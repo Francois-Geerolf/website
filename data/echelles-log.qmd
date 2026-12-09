@@ -14,6 +14,9 @@ format:
     theme: [flatly, _fgeerolf.scss]
     embed-resources: false
     other-links:
+      - text: "Article : Échelles logarithmiques en économie"
+        href: "https://fgeerolf.com/echelles-log.html"
+        icon: file-earmark-text
       - text: "Autres données"
         href: "https://fgeerolf.com/data/"
         icon: layers
@@ -41,6 +44,62 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # sh ~/iCloud/website/website_short.sh
 ```
 
+
+::: {.callout-note}
+Ces graphiques illustrent l'article [*Échelles logarithmiques en économie*](https://fgeerolf.com/echelles-log.html).
+:::
+
+# Graphiques de l'article
+
+Chaque graphique est reconstruit dans la page source de ses données (lien sous le graphique).
+
+## Loi de Moore
+
+```{r}
+ig_d("log", "microprocessor-trend-data", "transistors-echelles-log-both")
+```
+
+## Prix à la consommation aux États-Unis
+
+```{r}
+ig_d("fred", "cpi", "CPIAUCNS-echelles-log-both")
+```
+
+## Nasdaq
+
+```{r}
+ig_d("fred", "log", "NASDAQCOM-echelles-log-both")
+```
+
+## Pouvoir d'achat par unité de consommation
+
+```{r}
+ig_d("insee", "reve-niv-vie-pouv-achat-trim", "pouvoir-achat-UC-tendances-echelles-log-both")
+```
+
+## PIB par habitant en volume
+
+```{r}
+ig_d("insee", "CNA-2020-PIB", "PIB-habitant-tendances-echelles-log-both")
+```
+
+## PIB et consommation des ménages en valeur
+
+```{r}
+ig_d("insee", "CNA-2020-PIB", "PIB-conso-valeur-echelles-log-both")
+```
+
+## Smic horaire brut et prix depuis 1990
+
+```{r}
+ig_d("insee", "SMIC-COTISATIONS", "SMIC-IPC-1990-echelles-log-both")
+```
+
+## PIB par habitant : États-Unis, France, Japon, Chine
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.CD", "US-FR-JP-CN-echelles-log-both")
+```
 
 # Pouvoir d'achat
 

@@ -16,6 +16,10 @@ log <- tribble(
   arrange(source, dataset)
 ```
 
+::: {.callout-note}
+These charts illustrate the paper [*Échelles logarithmiques en économie*](https://fgeerolf.com/echelles-log.html) (in French).
+:::
+
 # Info
 
 ```{r, echo = F}
