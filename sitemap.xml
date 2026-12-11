@@ -186,7 +186,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/acoss/</loc>
@@ -1345,7 +1345,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/compustat/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/comtrade/</loc>
@@ -1409,11 +1409,11 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/crsp/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/dallas-fed/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/dares/</loc>
@@ -4471,7 +4471,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/fhfa/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/finance.html</loc>
@@ -4491,7 +4491,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/frb-ny/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/frb/</loc>
@@ -5067,7 +5067,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/A10.html</loc>
@@ -6734,6 +6734,302 @@
     <lastmod>2026-12-10</lastmod>
   </url>
   <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_1970-2024_IG_A.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_1970-2024_IG_B.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_1970-2024_IG_C.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_1970-2024_IG1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_DNV01_bis.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_DNV01.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_DNV02.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_DNV03.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_DNV04.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_DR01.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_DRD01.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_DRD02.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_DRD03.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_DRD04.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_IG_A.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_IG_B.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_IG_C.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_IG_D.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_IG_E.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_IG1.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_IG5.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_t01.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_t02.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_t03.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_t12.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_t13.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti01a.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti01b.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti02c.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti03.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti04.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti06.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti07.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti08.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti09.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti10.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti12.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti13.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti19.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti20.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_ti24.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TNV01.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TNV06.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TNV07.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TNV08.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TNV09.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_tp01a.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_tp01b.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_tp02c.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_tp04.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_tp06.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_tp07.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_tp08.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_tp09.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_tp10.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_tp12.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_tp13.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_tp19.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_tp20.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TPA-NPA50_01.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TPA-NPA50_06.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TPA-NPA50_07.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TPA-NPA50_08.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TPA-NPA50_09.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TPA-NPA60_01.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TPA-NPA60_06.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TPA-NPA60_07.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TPA-NPA60_08.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TPA-NPA60_09.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TRD01.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TRD03.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TRD04.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024_TRD05.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/insee/irsocerfs2024.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
     <loc>https://fgeerolf.com/data/insee/irsocess10_CE_T1.html</loc>
     <lastmod>2026-12-10</lastmod>
   </url>
@@ -7359,2407 +7655,2407 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_1101.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_1101p.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_1102.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_1102p.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_1103.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_1103p.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_1104.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_1105.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_1106.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_1108.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_1109.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_1110.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_1111.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_1112.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_1113.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_1114.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_1115.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_1116.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2101.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2102.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2103.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2104_2018.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2104_2020.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2104_modified.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2104.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2104p_2018.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_2201_2202.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2201.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2201p.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2202.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2202p.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_2203_2204.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2203.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2203p.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2204.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_2204p.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3101-old.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3101.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3102.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3103.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3104.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3105.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3106.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3107.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3108.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3201.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3202.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3203.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3204.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3205.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3206.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3207.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3208.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3209.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3210.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3211.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3212.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3213.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3214.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3215.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3216.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_3217-table.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3217.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_32172.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_3301.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3302.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3303.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3304_2019.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3304.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3305.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3306.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_3307.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_4101.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_4102.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5101_5103.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5101.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5101d_5103d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5101d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5102.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5102d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5103.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5103d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5104_5106.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5104.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5104d_5106d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5104d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5105.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5105d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5106.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5106d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5201_5203.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5201.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5201d_5203d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5201d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5202.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5202d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5203.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5203d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5204_5206.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5204.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5204d_5206d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5204d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5205.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5205d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5206.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5206d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5207_5209.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5210_5212.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5213_5215.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5301_5303.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5301.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5301d_5303d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5301d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5302.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5302d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5303.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5303d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5401_5403.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5401.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5401d_5403d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5401d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5402.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5402d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5403.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5403d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5404_5406.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5404.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5404d_5406d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5404d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5405.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5405d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5406.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5406d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5407.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_5409_5410.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5409.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_5410.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_6101_6103.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6101.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_6101d_6103d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6101d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6102.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6102d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6103.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6103d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_6104_6106.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6104.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_6104d_6106d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6104d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6105.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6105d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6106.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6106d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_6201_6203.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6201.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_6201d_6203d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6201d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6202.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6202d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6203.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6203d.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_6212.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_6213.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_6214.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_6215.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_6301_6303.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6301.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6302.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6303.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6401.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6402.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6403.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6404.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6405.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6406.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6407.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6408.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6409.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6410.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6411.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6412.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6413.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6414.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6415.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6416.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6417.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6418.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6419.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6420.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6421.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6422.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6423.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6424.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6425.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6426.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6427.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6428.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6429.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6430.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6431.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6432.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6433.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6434.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6435.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6436.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6437.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6438.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6439.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6440.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6441.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6442.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6443.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6444.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6445.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6446.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6447.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6448.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6449.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6450.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6451.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6452.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6453.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6454.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6455.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6456.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6457.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6458.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6459.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6460.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_6461_6462.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_6461.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_6462.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_7101_2019.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7101.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7102.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7103.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7201.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7202.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7203.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7204.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7205.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_7301-old.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7301.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7302.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7303.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7304.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7305.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7306.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_7401_2019.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7401.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7501.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_7601.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_1995.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_1996.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_1997.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_1998.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_1999.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2000.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2001.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2002.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2003.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2004.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2005.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2006.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2007.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2008.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2009.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2010.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2011.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2012.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2013.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2014.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2015.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2016.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2017.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2018.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8100_2019.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8100_2022.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8100_2023.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8100_2024.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8100_2025.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8101.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1978.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1979.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1980.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1981.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1982.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1983.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1984.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1985.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1986.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1987.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1988.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1989.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1990.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1991.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1992.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1993.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1994.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1995.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1996.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1997.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1998.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_1999.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2000.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2001.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2002.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2003.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2004.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2005.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2006.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2007.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2008.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2009.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2010.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2011.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2012.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2013.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2014.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2015.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2016.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2017.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2018.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8200_2019.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8200_2020.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8200_2021.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8200_2022.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8200_2023.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8200_2024_fr.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8200_2024.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8200_2025_fr.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8200_2025.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8201.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8202.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8212.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8213.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8214.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8215.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8216.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8217.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8218.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8219.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8220.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_8221_8222.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8221.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_8222.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_82XX.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_9200.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_biens_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_biens_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_compteapu_val_variable.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_compteapu_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_CONSO_EFF_DURABILITE.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_CONSO_EFF_FONCTION_2014.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_CONSO_EFF_FONCTION_2023.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_CONSO_EFF_FONCTION.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_CONSO_EFF_PRODUITS_APU.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_CONSO_EFF_PRODUITS_ISBLSM.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_CONSO_EFF_PRODUITS_MENAGES.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_CONSO_EFF_PRODUITS.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_conso_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_conso_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_construc_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_construc_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_coutprodenf_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_coutprodmanuf_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T_DEP_PRE_ENG.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_dpe_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_emploi_etp.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_emploi_pp-2.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_emploi_pp.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_exports_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_exports_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_fbcfenf_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_fbcfenf_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_fbcfsi_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_fbcfsi_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_imports_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_imports_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_index_a.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_index.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_manuf_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_manuf_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_men_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_pib_val_2021T1.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_pib_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_pib_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_pouvachat_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_prod_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_prod_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_recapAgent_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_recapbranche_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_recapbranche_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_recapproduit_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_recapproduit_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_revfact_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_salaire_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_servmarch_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_servmarch_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_txmargeenf_val_May28.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_txmargeenf_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_txmargesnf_val_May28.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_txmargesnf_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_va_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_va_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_zonexp_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_zonexp_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_zonimp_val.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_zonimp_vol.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/t_zzz.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T101_salaires.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T101.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T102_salaires.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T102.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T102B.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T103_salaires.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T103.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T104_salaires.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T104.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T105.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T19F054.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T201_salaires_eqtp.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T201.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T202_salaires_eqtp.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T202.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T203_salaires_eqtp.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T203.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T204_salaires_eqtp.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T204.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T205.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T206.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T207.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T207B.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T208.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T20F054.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T20F063.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T20F072.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T20F161.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/T20F208.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/table_conso_moyenne_par_categorie_menages.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/table_NAF2-NA.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/table_poste_au_sein_sous_classe_ecoicopv2_france_entiere_.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/table-de-passage-tab-2011-tab-anterieurs.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TAUX-CHOMAGE.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRD_045.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRD_057.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRD_068.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRD_087.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-AGRICULTURE-CHEP-AGRI.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-AGRICULTURE-EXP-AGRI.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-AGRICULTURE-OCC-SOL.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-AGRICULTURE-PROD-VEG.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-CONDITIONSDEVIE-APE-PEC.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-CONDITIONSDEVIE-LICENCES-SPORTIVES.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-CONDITIONSDEVIE-LOG-SOC.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-CONDITIONSDEVIE-NMU-MOH.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-CONDITIONSDEVIE-TXP-CDE.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-CONSTRUCTION-LOCAUX.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-ECONOMIE-DEP-REC.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-ECONOMIE-PIB-REG-2014.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-ECONOMIE-PIB-REG.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-ECONOMIE-VAB-REG-2014.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-ECONOMIE-VAB-REG.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-EDUCATION-APP-JEN.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-EDUCATION-DIPLOMES-TECHNIQUES.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-EDUCATION-EFF-PSS.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-EDUCATION-ENS-PSD.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-EDUCATION-ETAB-SCOL.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-EDUCATION-REU-BAC.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-EMPLOI-31-DECEMBRE-BASE-2018.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-EMPLOI-31-DECEMBRE.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-EMPLOI-SALARIE-TRIM.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-ENTREPRISES-EFF-OPE.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-ENTREPRISES-EMP-SAL-AN-TAILLE.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-ESTIMATIONS-POPULATION.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SALAIRES-REVENUS-MEN.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SALAIRES-REVENUS-RET-BEN.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SALAIRES-REVENUS-REV-SAL-SEXE-CS.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SALAIRES-REVENUS-SAM-SEX-CSP.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SALAIRES-REVENUS-STRUCTURE-RDB.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SALAIRES-REVENUS-TAUX-PAUVRETE-AGE.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SALAIRES-REVENUS-TNB.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SANTE-ACCUEIL-PERS-AGEES.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SANTE-CAUSES-DECES.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SANTE-EQUIP-HOP.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SANTE-EQUIP-SPE.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SANTE-PERSONNELS.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SERVICES-TOURISME-TRANSPORTS-IMM-VN.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-SERVICES-TOURISME-TRANSPORTS-RR.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-TRAVAIL-EMPLOI-EFF-FP-RATIO.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-TRAVAIL-EMPLOI-EFF-FPE.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-TRAVAIL-EMPLOI-EFF-FPH.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-TRAVAIL-EMPLOI-EFF-FPT.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TCRED-TRAVAIL-EMPLOI-TCHOMA-SA.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1949.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1950.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1951.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1952.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1953.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1954.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1955.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1956.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1957.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1958.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1959.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1960.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1961.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1962.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1963.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1964.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1965.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1966.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1967.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1968.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1969.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1970.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1971.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1972.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1973.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1974.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1975.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1976.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1977.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1978.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1979.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1980.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1981.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1982.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1983.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1984.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1985.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1986.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1987.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1988.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1989.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1990.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1991.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1992.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1993.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1994.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1995.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1996.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1997.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1998.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_1999.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2000.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2001.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2002.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2003.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2004.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2005.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2006.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2007.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2008.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2009.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2010.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2011.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2012.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2013.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tee_2014.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/Tee_2015.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/Tee_2016.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/Tee_2017.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/Tee_2018.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TEE_2021.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TEE_2022.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TEE_2023.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TEE_2024.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TEE_2025.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TEES_2017.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/Tes_17_2018.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_17_2020.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_17_2021.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_17_2022.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_17_2023.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_17_2024.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/Tes_38_2018.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_38_2020.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_38_2021.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_38_2022.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_38_2023.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_38_2024.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_symetrique_A38_2019DEF.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_symetrique_A38_2020DEF.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_symetrique_A38_2021DEF.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TES_symetrique_A38_2022DEF.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TOURISME-FRANCE-METHODE-REDRESSEMENT-2019.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TOURISME-FRANCE.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/tranches_unitesurbaines.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/TRANSPORTS.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/twitter.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/UEM.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/Varietes_dans_postes_eCOICOPv1_eCOICOPv2.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/VOV-2015-COMMERCE.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/VOV-2021-COMMERCE.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/WOE.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/WSBDM_familles_source_2020Q2.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/ze_internet-stj17emml.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/ZE_NACE88_2015.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/ZE_NACE88_2019.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/insee/ZE2010.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/interest-rates.html</loc>
@@ -9902,7 +10198,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/john-fernald-tfp/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/log-scales.html</loc>
@@ -9938,7 +10234,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/maddison/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/matieres-premieres.html</loc>
@@ -9949,7 +10245,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/meteo/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/monetary-policy.html</loc>
@@ -11909,7 +12205,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/uk/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/un/</loc>
@@ -12337,7 +12633,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/wid/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/xrates.html</loc>
@@ -13288,23 +13584,35 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/pouvoir-achat-PB-handouts.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/pouvoir-achat-PB-slides.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/pouvoir-achat-PB-slides.pdf</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/pouvoir-achat-PB.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/pouvoir-achat-PB.pdf</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/purchasing-power-PB-handouts.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/purchasing-power-PB-slides.html</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/purchasing-power-PB-slides.pdf</loc>
+    <lastmod>2026-12-10</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/quality-adjustments-PisaniMahfouz2023.html</loc>
