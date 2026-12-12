@@ -1,404 +1,246 @@
 ---
 title: Données sur la dette publique
-metadata-files: 
+metadata-files:
   - _common_fr.yml
 ---
-
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
-colors <- arrow::read_parquet(here::here("flags", "colors.parquet"))
 
-`dette-publique` <- tribble(
-  ~source, ~dataset,
-  "insee",  "COMPTES-ETAT",
-  "insee", "DETTE-TRIM-APU-2020",
-  "insee", "CNA-2014-DETTE-APU",
-  "insee", "t_compteapu_val",
-  "insee", "T_3217",
-  "insee", "T_7301",
-  "gfd", "debt",
-  "imf", "HPDD") %>%
-  arrange(source, dataset)
+# Mise en forme « à la française » : 3 595,5 ; +1,2 pt ; T2 2026
+nb <- function(x, d = 1) formatC(x, format = "f", digits = d, big.mark = " ", decimal.mark = ",")
+sgn <- function(x, d = 1) paste0(ifelse(x >= 0, "+", "−"), nb(abs(x), d))
+trim_fr <- function(q) sub("^(\\d{4})-Q(\\d)$", "T\\2 \\1", q)
+
+# Mini-courbe SVG (même dessin que bdf/EXR)
+spark_svg <- function(v, col = "#2C3E50", w = 120, h = 28, pad = 3) {
+  v <- v[!is.na(v)]
+  if (length(v) < 2) return("")
+  x <- pad + (seq_along(v) - 1) / (length(v) - 1) * (w - 2 * pad)
+  r <- range(v)
+  y <- if (diff(r) == 0) rep(h / 2, length(v)) else h - pad - (v - r[1]) / diff(r) * (h - 2 * pad)
+  sprintf(paste0("<svg width='%d' height='%d' viewBox='0 0 %d %d' role='img' aria-label='Évolution'>",
+                 "<polyline points='%s' fill='none' stroke='%s' stroke-width='1.4' stroke-linejoin='round'/>",
+                 "<circle cx='%.1f' cy='%.1f' r='2.4' fill='%s'/></svg>"),
+          w, h, w, h, paste(sprintf("%.1f,%.1f", x, y), collapse = " "), col,
+          tail(x, 1), tail(y, 1), col)
+}
+# Variation colorée : rouge = la dette augmente, vert = elle baisse
+var_dette <- function(x, d = 1, unit = "") {
+  ifelse(is.na(x), "<span style='color:#bbb'>–</span>",
+         sprintf("<span style='color:%s;font-weight:600;white-space:nowrap'>%s%s</span>",
+                 ifelse(x > 0, "#C0392B", "#1a7f52"), sgn(x, d), unit))
+}
 ```
 
+::: {.fg-lead}
+Dette au sens de Maastricht, déficit et charge d'intérêts des administrations publiques, budget de l'État, financement par les OAT et conditions de marché. Les chiffres clés ci-dessous sont lus directement auprès de l'Insee et de la BCE à chaque compilation de la page ; les graphiques proviennent des pages de données de chaque source (lien sous chaque graphique).
+:::
 
-# Données récentes
+# En un coup d'œil {#coup-doeil}
 
-## Dette des administrations publiques au sens de Maastricht
+```{r}
+#| label: donnees-cles
+#| message: false
+#| warning: false
+# Séries Insee (BDM) : dette trimestrielle (base 2020) et compte trimestriel
+# des APU (CVS-CJO). Le ratio dette/PIB se calcule sur le PIB des 4 derniers
+# trimestres, comme le fait l'Insee.
+idbanks <- c(dette_pib = "010777608", dette = "010777616", etat = "010777610",
+             odac = "010777613", apul = "010777626", asso = "010777625",
+             nette = "010777611", b9 = "011794759", int_v = "011794584",
+             int_r = "011794585", pib = "011794859")
 
-```{r echo = F}
-"https://www.insee.fr/fr/statistiques/2830301#tableau-figure1" |>
-  rvest::read_html() |>
-  rvest::html_table(header = T, fill = T) |>
-  pluck(1) |>
-  gt::gt() |>
-  #gt::cols_width(Indicateur ~ gt::px(350), everything() ~ gt::px(90)) |>
-  gt::opt_interactive(use_search = F,
-                      use_pagination = F,
-                      use_pagination_info = F,
-                      use_compact_mode = T,
-                      page_size_default = 20,
-                      page_size_values = c(5, 10, 15, 20)) |>
-  gt::tab_footnote(
-    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M %z (%Z)"), ". Source: <https://www.insee.fr/fr/statistiques/2830301#tableau-figure1>"))
+insee <- tryCatch({
+  paste0("https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/", paste(idbanks, collapse = "+")) |>
+    rsdmx::readSDMX() |>
+    as.data.frame() |>
+    transmute(var = names(idbanks)[match(IDBANK, idbanks)], q = TIME_PERIOD,
+              v = as.numeric(OBS_VALUE)) |>
+    tidyr::pivot_wider(names_from = var, values_from = v) |>
+    arrange(q) |>
+    mutate(pib4  = zoo::rollsumr(pib, 4, fill = NA) / 1000,               # Md€
+           def4  = zoo::rollsumr(b9, 4, fill = NA) / 1000 / pib4 * 100,   # % PIB
+           int4  = zoo::rollsumr(int_v - int_r, 4, fill = NA) / 1000,     # Md€
+           intp  = int4 / pib4 * 100)
+}, error = function(e) NULL)
+
+# Taux souverains à 10 ans (critère de convergence, moyenne mensuelle, BCE)
+taux <- tryCatch({
+  readr::read_csv("https://data-api.ecb.europa.eu/service/data/IRS/M.FR+DE.L.L40.CI.0000.EUR.N.Z?format=csvdata&startPeriod=2015-01",
+                  show_col_types = FALSE) |>
+    select(REF_AREA, TIME_PERIOD, OBS_VALUE) |>
+    tidyr::pivot_wider(names_from = REF_AREA, values_from = OBS_VALUE) |>
+    arrange(TIME_PERIOD) |>
+    mutate(spread = 100 * (FR - DE))
+}, error = function(e) NULL)
+
+if (!is.null(insee)) {
+  d  <- insee |> filter(!is.na(dette))
+  l  <- tail(d, 1); l4 <- d |> filter(q == sub("^(\\d{4})", as.numeric(substr(l$q, 1, 4)) - 1, l$q))
+  f  <- insee |> filter(!is.na(def4)) |> tail(1)
+  f4 <- insee |> filter(q == sub("^(\\d{4})", as.numeric(substr(f$q, 1, 4)) - 1, f$q))
+  tiles <- tibble(
+    label = c("Dette publique (Maastricht)", "Dette publique, % du PIB",
+              "Déficit public, % du PIB", "Charge d'intérêts nette"),
+    value = c(paste0(nb(l$dette, 0), "\u202fMd€"),
+              paste0(nb(l$dette_pib), " %"),
+              paste0(nb(-f$def4), " %"),
+              paste0(nb(f$int4, 0), " Md€")),
+    delta = c(paste0(sgn(l$dette - l4$dette, 0), " Md€ sur un an"),
+              paste0(sgn(l$dette_pib - l4$dette_pib), " pt sur un an"),
+              paste0(sgn(f4$def4 - f$def4), " pt sur un an"),
+              paste0(nb(f$intp), " % du PIB (", sgn(f$intp - f4$intp), " pt)")),
+    good  = c(l$dette < l4$dette, l$dette_pib < l4$dette_pib,
+              f$def4 > f4$def4, f$intp < f4$intp),
+    sub   = c(paste0(trim_fr(l$q), " · Insee"), paste0(trim_fr(l$q), " · Insee"),
+              paste0("4 trimestres à ", trim_fr(f$q), " · Insee"),
+              paste0("4 trimestres à ", trim_fr(f$q), " · Insee")))
+} else tiles <- tibble(label = character(), value = character())
+
+if (!is.null(taux)) {
+  t  <- tail(taux, 1); t12 <- taux |> filter(TIME_PERIOD == sub("^(\\d{4})", as.numeric(substr(t$TIME_PERIOD, 1, 4)) - 1, t$TIME_PERIOD))
+  mois <- format(as.Date(paste0(t$TIME_PERIOD, "-01")), "%B %Y")
+  tiles <- bind_rows(tiles, tibble(
+    label = c("Taux de l'OAT à 10 ans", "Écart OAT – Bund à 10 ans"),
+    value = c(paste0(nb(t$FR, 2), " %"), paste0(nb(t$spread, 0), " pb")),
+    delta = c(paste0(sgn(100 * (t$FR - t12$FR), 0), " pb sur un an"),
+              paste0(sgn(t$spread - t12$spread, 0), " pb sur un an")),
+    good  = c(t$FR < t12$FR, t$spread < t12$spread),
+    sub   = paste0("Moyenne de ", mois, " · BCE")))
+}
+
+if (nrow(tiles) > 0) kpi_tiles(tiles) else
+  knitr::asis_output("<p><em>Chiffres clés momentanément indisponibles (API Insee / BCE).</em></p>")
+```
+
+::: {.panel-tabset}
+
+## Dette par sous-secteur
+
+```{r}
+#| label: tableau-sous-secteurs
+if (!is.null(insee)) {
+  d <- insee |> filter(!is.na(dette))
+  n <- nrow(d)
+  ligne <- function(var, nom, sous = "") {
+    v <- d[[var]]
+    tibble(nom = sprintf("<b>%s</b>%s", nom, if (nzchar(sous)) paste0("<br><span style='font-size:.75em;color:#888'>", sous, "</span>") else ""),
+           encours = sprintf("<b style='font-size:1.05em'>%s</b>", nb(v[n], 1)),
+           pib = paste0(nb(100 * v[n] / d$pib4[n], 1), " %"),
+           q1 = var_dette(v[n] - v[n - 1], 1),
+           a1 = var_dette(v[n] - v[n - 4], 1),
+           a5 = var_dette(v[n] - v[n - 20], 0),
+           spark = spark_svg(tail(v, 40)))
+  }
+  bind_rows(
+    ligne("dette", "Ensemble des administrations publiques"),
+    ligne("etat",  "État"),
+    ligne("odac",  "Organismes divers d'administration centrale", "ODAC"),
+    ligne("apul",  "Administrations publiques locales", "APUL"),
+    ligne("asso",  "Administrations de sécurité sociale", "ASSO"),
+    ligne("nette", "Pour mémoire : dette nette", "Dette brute − dépôts, crédits et titres de créance détenus")
   ) |>
-  gt::tab_options(table.width = "100%")
+    gt::gt() |>
+    gt::fmt_passthrough(columns = everything(), escape = FALSE) |>
+    gt::cols_label(nom = "", encours = gt::html(paste0("Encours<br><span style='font-weight:400;color:#888'>Md€, ", trim_fr(d$q[n]), "</span>")),
+                   pib = "% du PIB", q1 = "1 trimestre", a1 = "1 an", a5 = "5 ans",
+                   spark = "10 ans") |>
+    gt::tab_spanner(label = "Variation (Md€)", columns = c(q1, a1, a5)) |>
+    gt::cols_align("right", columns = c(encours, pib, q1, a1, a5)) |>
+    gt::cols_align("center", columns = spark) |>
+    gt::tab_style(gt::cell_fill(color = "#EEF2F8"), gt::cells_body(rows = 1)) |>
+    gt::tab_style(gt::cell_text(color = "#6c757d"), gt::cells_body(rows = 6)) |>
+    gt::tab_source_note(gt::html(paste0(
+      "Dette au sens de Maastricht, en valeur nominale, consolidée ; contribution de chaque sous-secteur. ",
+      "Ratio calculé sur le PIB nominal des quatre derniers trimestres. ",
+      "<span style='color:#C0392B'>Rouge</span> : hausse de la dette, <span style='color:#1a7f52'>vert</span> : baisse. ",
+      "Source : <a href='https://www.insee.fr/fr/statistiques/serie/010777616'>Insee, dette trimestrielle de Maastricht</a>."))) |>
+    gt::tab_options(table.width = "100%", table.font.size = gt::px(14),
+                    data_row.padding = gt::px(5), column_labels.font.weight = "bold",
+                    quarto.disable_processing = TRUE)
+}
 ```
 
-## Dette des administrations publiques au sens de Maastricht par sous-secteur
-
-
-### en % du PIB
-
-```{r echo = F}
-"https://www.insee.fr/fr/statistiques/2830192#figure1_radio1" |>
-  rvest::read_html() |>
-  rvest::html_table(header = T, fill = T) |>
-  pluck(2) |>
-  gt::gt() |>
-  #gt::cols_width(Indicateur ~ gt::px(350), everything() ~ gt::px(90)) |>
-  gt::opt_interactive(use_search = F,
-                      use_pagination = F,
-                      use_pagination_info = F,
-                      use_compact_mode = T,
-                      page_size_default = 20,
-                      page_size_values = c(5, 10, 15, 20)) |>
-  gt::tab_footnote(
-    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M %z (%Z)"), ". Source: <https://www.insee.fr/fr/statistiques/2830301#tableau-figure1>"))
-  ) |>
-  gt::tab_options(table.width = "100%")
-```
-
-
-### en Md€
-
-
-```{r echo = F}
-"https://www.insee.fr/fr/statistiques/2830192#figure1_radio1" |>
-  rvest::read_html() |>
-  rvest::html_table(header = T, fill = T) |>
-  pluck(1) |>
-  gt::gt() |>
-  #gt::cols_width(Indicateur ~ gt::px(350), everything() ~ gt::px(90)) |>
-  gt::opt_interactive(use_search = F,
-                      use_pagination = F,
-                      use_pagination_info = F,
-                      use_compact_mode = T,
-                      page_size_default = 20,
-                      page_size_values = c(5, 10, 15, 20)) |>
-  gt::tab_footnote(
-    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M %z (%Z)"), ". Source: <https://www.insee.fr/fr/statistiques/2830301#tableau-figure1>"))
-  ) |>
-  gt::tab_options(table.width = "100%")
-```
-
-
-
-
-## Agences de notation / de rating
-
-
-### Historique
+## Derniers trimestres
 
 ```{r}
-ig_b("dette", "france-credit-rating-20260919")
+#| label: tableau-trimestres
+if (!is.null(insee)) {
+  insee |>
+    filter(!is.na(dette) | !is.na(def4)) |>
+    slice_tail(n = 12) |>
+    arrange(desc(q)) |>
+    transmute(Trimestre = trim_fr(q),
+              `Dette (Md€)` = ifelse(is.na(dette), "…", nb(dette, 1)),
+              `Dette (% PIB)` = ifelse(is.na(dette_pib), "…", nb(dette_pib, 1)),
+              `Dette nette (Md€)` = ifelse(is.na(nette), "…", nb(nette, 1)),
+              `Déficit (% PIB, 4 trim.)` = nb(-def4, 1),
+              `Intérêts nets (Md€, 4 trim.)` = nb(int4, 1)) |>
+    gt::gt() |>
+    gt::cols_align("right", columns = -Trimestre) |>
+    gt::tab_style(gt::cell_text(weight = "bold"), gt::cells_body(columns = Trimestre)) |>
+    gt::tab_source_note(gt::html(
+      "« … » : trimestre pas encore publié dans la dette trimestrielle. Déficit et intérêts : comptes trimestriels des APU, CVS-CJO, cumul sur 4 trimestres. Source : Insee.")) |>
+    gt::tab_options(table.width = "100%", table.font.size = gt::px(14),
+                    data_row.padding = gt::px(4), column_labels.font.weight = "bold",
+                    quarto.disable_processing = TRUE)
+}
 ```
 
-
-
-### Historique
-
-```{r}
-ig_b("dette", "france-credit-rating", ext = ".jpeg")
-```
-
-### Historique 2
-
-```{r}
-ig_b("public-debt", "credit-watch", ext = ".jpeg")
-```
-
-## Spreads
-
-### Historique FR-DE
-
-```{r}
-ig_d("investing", "spreads", "spreads-fr-de-longterme")
-```
-
-### Récent
-
-```{r}
-ig_d("investing", "spreads", "spreads-evolution")
-```
-
-
-# OAT 
-
-## Encours par maturité
-
-```{r}
-ig_d("aft", "list-OAT", "encours-maturite")
-```
-
-## Encours des OAT en circulation
-
-```{r}
-ig_d("aft", "list-OAT", "timeline")
-```
-
-# OAT indexées
-
-## Sur l'IPC hors tabac, OATi
-
-```{r}
-ig_d("aft", "list-OATi", "timeline")
-```
-
- 
-## Sur l'IPCH zone euro, OAT€i
-
-```{r}
-ig_d("aft", "list-OATeuroi", "timeline")
-```
-
-# Déficit public
-
-
-## Deficit total, déficit primaire
-
-### Annuel
-
-#### Milliards
-
-```{r}
-ig_d("insee", "T_7301", "B9-2000")
-```
-
-
-#### % du PIB
-
-```{r}
-ig_d("insee", "T_7301", "B9-PIB-2000")
-```
-
-
-### Trimestriel
-
-#### Tous
-
-
-```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF")
-```
-
-#### 2005-
-
-
-```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-2005")
-```
-
-#### 2008-2016
-
-
-```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-2008-2016")
-```
-
-
-
-## Deficit total, déficit primaire, charges d'intérêt
-
-### Tous
-
-
-```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-interet")
-```
-
-### 2005-
-
-
-```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-interet-2005")
-```
-
-### 2008-2016
-
-
-```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-interet-2008-2016")
-```
-
+:::
 
 # Dette publique
 
-## France
+## Ratio de dette
 
-### Comparer les sources
+::: {.panel-tabset}
 
-```{r}
-ig_d("insee", "econ-gen-dette-trim-adm-pub-2", "GFD-Insee-FMI")
-```
-
-
-
-### 1995-
+### France, 1995-
 
 ```{r}
 ig_d("insee", "econ-gen-dette-trim-adm-pub-2", "dette-PIB-1995")
 ```
 
+### France, sources comparées
 
+```{r}
+ig_d("insee", "econ-gen-dette-trim-adm-pub-2", "GFD-Insee-FMI")
+```
 
-## France, US, UK
+### France, États-Unis, Royaume-Uni, Japon
 
 ```{r}
 ig_d("imf", "HPDD", "US-UK-FR-JP-GFD")
 ```
 
-
-
-## France, US, UK
-
-```{r}
-ig_d("imf", "HPDD", "US-UK-FR-JP-GFD")
-```
+:::
 
 ## Dette en valeur
 
-### Linéaire
+::: {.panel-tabset}
+
+### Échelle linéaire
 
 ```{r}
 ig_d("insee", "DETTE-TRIM-APU-2020", "MAASTRICHT-NETTE")
 ```
 
-### Log
-
+### Échelle logarithmique
 
 ```{r}
 ig_d("insee", "DETTE-TRIM-APU-2020", "MAASTRICHT-NETTE-log")
 ```
 
+:::
 
-## Solde d'exécution
+## Qui détient la dette ?
 
-### 2009-
+::: {.panel-tabset}
 
-#### Euros Courants
-
-```{r}
-ig_d("insee", "COMPTES-ETAT", "SGE-2009")
-```
-
-#### Euros Constants
-
-```{r}
-ig_d("insee", "COMPTES-ETAT", "SGE-2009-euros-constants")
-```
-
-
-#### % du PIB
-
-```{r}
-ig_d("insee", "COMPTES-ETAT", "SGE-2009-PIB")
-```
-
-
-### 2018-
-
-```{r}
-ig_d("insee", "COMPTES-ETAT", "SGE-2018")
-```
-
-
-## Dépenses
-
-### 2009-
-
-```{r}
-ig_d("insee", "COMPTES-ETAT", "DEP-2009")
-```
-
-
-### 2018-
-
-```{r}
-ig_d("insee", "COMPTES-ETAT", "DEP-2018")
-```
-
-
-## Recettes
-
-### 2009-
-
-```{r}
-ig_d("insee", "COMPTES-ETAT", "REC-2009")
-```
-
-### 2018-
-
-```{r}
-ig_d("insee", "COMPTES-ETAT", "REC-2018")
-```
-
-## Dépenses, et Recettes
-
-```{r}
-ig_d("insee", "COMPTES-ETAT", "DEP-REC-2017")
-```
-
-
-
-## Trajectory (Source: Oxford Economics)
-
-```{r}
-ig_b("debt", "france-trajectory-march2024")
-```
-
-
-## Charge d'intérêt
-
-```{r}
-ig_d("insee", "T_3201", "line7")
-```
-
-
-
-## Déficit primaire VS total
-
-### Tous
-
-```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF")
-```
-
-
-
-### 2005-
-
-```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-2005")
-```
-
-
-
-## Charge d'intérêt
-
-```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41")
-```
-
-
-
-
-## Détention par les non-résidents de la dette
-
-### Juste dette
+### Non-résidents
 
 ```{r}
 ig_d("bdf", "DET", "dette-negociable-non-residents")
@@ -410,19 +252,248 @@ ig_d("bdf", "DET", "dette-negociable-non-residents")
 ig_d("bdf", "DET", "dette-negociable-non-residents-maturite")
 ```
 
-
-
-### Avec CAC40
+### Comparaison avec le CAC 40
 
 ```{r}
 ig_d("bdf", "DET", "detention-non-residents")
 ```
 
+:::
 
+## Trajectoire
+
+Projection d'Oxford Economics (mars 2024).
+
+```{r}
+ig_b("debt", "france-trajectory-march2024")
+```
+
+# Déficit public
+
+## Déficit total et déficit primaire
+
+::: {.panel-tabset}
+
+### Annuel, Md€
+
+```{r}
+ig_d("insee", "T_7301", "B9-2000")
+```
+
+### Annuel, % du PIB
+
+```{r}
+ig_d("insee", "T_7301", "B9-PIB-2000")
+```
+
+### Trimestriel, 1949-
+
+```{r}
+ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF")
+```
+
+### Trimestriel, 2005-
+
+```{r}
+ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-2005")
+```
+
+### 2008-2016
+
+```{r}
+ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-2008-2016")
+```
+
+:::
+
+## Charge d'intérêts
+
+::: {.panel-tabset}
+
+### Déficits et intérêts, 1949-
+
+```{r}
+ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-interet")
+```
+
+### 2005-
+
+```{r}
+ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-interet-2005")
+```
+
+### 2008-2016
+
+```{r}
+ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-interet-2008-2016")
+```
+
+### Intérêts, % du PIB
+
+```{r}
+ig_d("insee", "t_compteapu_val", "PIB-D41")
+```
+
+### Intérêts, comptes annuels
+
+```{r}
+ig_d("insee", "T_3201", "line7")
+```
+
+:::
+
+# Budget de l'État
+
+## Solde d'exécution
+
+::: {.panel-tabset}
+
+### Md€ courants, 2009-
+
+```{r}
+ig_d("insee", "COMPTES-ETAT", "SGE-2009")
+```
+
+### Euros constants
+
+```{r}
+ig_d("insee", "COMPTES-ETAT", "SGE-2009-euros-constants")
+```
+
+### % du PIB
+
+```{r}
+ig_d("insee", "COMPTES-ETAT", "SGE-2009-PIB")
+```
+
+### 2018-
+
+```{r}
+ig_d("insee", "COMPTES-ETAT", "SGE-2018")
+```
+
+:::
+
+## Dépenses et recettes
+
+::: {.panel-tabset}
+
+### Dépenses et recettes
+
+```{r}
+ig_d("insee", "COMPTES-ETAT", "DEP-REC-2017")
+```
+
+### Dépenses, 2009-
+
+```{r}
+ig_d("insee", "COMPTES-ETAT", "DEP-2009")
+```
+
+### Dépenses, 2018-
+
+```{r}
+ig_d("insee", "COMPTES-ETAT", "DEP-2018")
+```
+
+### Recettes, 2009-
+
+```{r}
+ig_d("insee", "COMPTES-ETAT", "REC-2009")
+```
+
+### Recettes, 2018-
+
+```{r}
+ig_d("insee", "COMPTES-ETAT", "REC-2018")
+```
+
+:::
+
+# Financement et marchés
+
+## Écart de taux avec l'Allemagne
+
+::: {.panel-tabset}
+
+### Long terme
+
+```{r}
+ig_d("investing", "spreads", "spreads-fr-de-longterme")
+```
+
+### Récent
+
+```{r}
+ig_d("investing", "spreads", "spreads-evolution")
+```
+
+:::
+
+## Notation souveraine
+
+::: {.panel-tabset}
+
+### Historique, 2010-2026
+
+```{r}
+ig_b("dette", "france-credit-rating-20260919")
+```
+
+### Historique, 2010-2025
+
+```{r}
+ig_b("dette", "france-credit-rating", ext = ".jpeg")
+```
+
+### Mises sous surveillance
+
+```{r}
+ig_b("public-debt", "credit-watch", ext = ".jpeg")
+```
+
+:::
+
+## OAT en circulation
+
+::: {.panel-tabset}
+
+### Encours par maturité
+
+```{r}
+ig_d("aft", "list-OAT", "encours-maturite")
+```
+
+### Échéancier
+
+```{r}
+ig_d("aft", "list-OAT", "timeline")
+```
+
+### OAT indexées sur l'inflation française (OATi)
+
+```{r}
+ig_d("aft", "list-OATi", "timeline")
+```
+
+### OAT indexées sur l'inflation européenne (OAT€i)
+
+```{r}
+ig_d("aft", "list-OATeuroi", "timeline")
+```
+
+:::
+
+# Données utilisées
+
+```{r, echo = F}
+theme_source_datasets("dette-publique") |>
+  source_dataset_file_updates()
+```
 
 # Bibliographie
 
-## En Français
+## En français
 
 {{< include ../public-debate/fr/Geerolf2025.qmd >}}
 
@@ -432,8 +503,7 @@ ig_d("bdf", "DET", "detention-non-residents")
 
 {{< include ../publications/fr/Geerolf2021c.qmd >}}
 
-
-## En Anglais
+## En anglais
 
 {{< include ../public-debate/en/Geerolf2025.qmd >}}
 
@@ -442,10 +512,6 @@ ig_d("bdf", "DET", "detention-non-residents")
 {{< include ../working-papers/en/Geerolf2018a.qmd >}}
 
 {{< include ../publications/en/Geerolf2013.qmd >}}
-
-
-
-
 
 ```{r, echo = F}
 #| output: asis

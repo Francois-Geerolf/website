@@ -73,9 +73,15 @@ theme_icon_md <- function(theme = character()) {
 }
 
 
-ig_d <- function(source, dataset, file){
-  path_base <- paste0("data/", source, "/", dataset, "_files/figure-html/", file, "-1")
+ig_d <- function(source, dataset, file, root = "data"){
+  # root = "en/data" points to the English rendering of a bilingual page
+  # (e.g. https://fgeerolf.com/en/data/bdf/EXR.html).
+  path_base <- paste0(root, "/", source, "/", dataset, "_files/figure-html/", file, "-1")
   img_path <- paste0(path_base, ".png")
+  # Caption language: the page's own `lang:` (Quarto passes it to knitr),
+  # else the session's LC_TIME locale.
+  lg <- tryCatch(rmarkdown::metadata$lang, error = function(e) NULL)
+  fr <- if (length(lg) == 1) grepl("^fr", lg) else grepl("^fr", Sys.getlocale("LC_TIME"))
 
   # The chart shown below is a static PNG baked in at the dataset's last
   # render -- it's only as fresh as the OLDER of "when the underlying data
@@ -89,50 +95,76 @@ ig_d <- function(source, dataset, file){
   freshness <- datasets %>%
     dplyr::filter(.data$source == .env$source, .data$dataset == .env$dataset)
   updated <- if (nrow(freshness) == 1) {
-    format(pmin(as.Date(freshness$data_updated), as.Date(freshness$.html), na.rm = TRUE), "%d %b %Y")
+    u <- pmin(as.Date(freshness$data_updated), as.Date(freshness$.html), na.rm = TRUE)
+    mois <- if (fr) c("janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août",
+                      "sept.", "oct.", "nov.", "déc.") else month.abb
+    if (is.na(u)) NA_character_ else
+      paste(as.integer(format(u, "%d")), mois[as.integer(format(u, "%m"))], format(u, "%Y"))
   } else {
     NA_character_
   }
-
-  # Source/Dataset link to this site's own pages -- same URL convention as
-  # source_dataset_file_updates() above (https://fgeerolf.com/data/<source>
-  # and .../<source>/<dataset>.html) -- which works for every source in
-  # this codebase, unlike an upstream-database link (only verified for
-  # eurostat's databrowser, dropped here in favor of this fully general
-  # pattern).
-  links <- tibble::tibble(
-    Source = paste0(source_logo_md(source),
-                    "[", source, "](https://fgeerolf.com/data/", source, ")"),
-    Dataset = paste0("[", dataset, "](https://fgeerolf.com/data/", source, "/", dataset, ".html)"),
-    Updated = updated,
-    PNG = paste0("[png](https://fgeerolf.com/", path_base, ".png)"),
-    PDF = paste0("[pdf](https://fgeerolf.com/", path_base, ".pdf)")
-  ) %>%
-    gt::gt() %>%
-    gt::fmt_markdown(columns = everything()) %>%
-    gt::cols_align(align = "center", columns = everything()) %>%
-    gt::tab_options(column_labels.font.weight = "bold")
+  # Human title from the catalog ("<title> - <DATASET>" -> "<title>"),
+  # falling back to the dataset code.
+  title <- if (nrow(freshness) == 1 && !is.na(freshness$Title)) {
+    sub(paste0("\\s*-\\s*", gsub("([.|()\\^{}+$*?\\[\\]])", "\\\\\\1", dataset), "\\s*$"), "", freshness$Title)
+  } else dataset
+  if (!nzchar(title) || root != "data") title <- dataset   # catalog titles are the French ones
 
   if (knitr::is_html_output()) {
-    # print()-ing a gt table as a side effect (rather than returning it as
-    # the chunk's last value) skips knitr's special knit_print handling for
-    # recognized table/graphics classes: gt's print.gt_tbl method just
-    # writes its raw HTML to the console as plain text in a non-interactive
-    # render, which knitr then captures like any other printed output and
-    # HTML-escapes (`<table>` shows up as literal `&lt;table&gt;` on the
-    # page). knitr::asis_output() bypasses that by inserting its argument
-    # verbatim regardless of the calling chunk's own results option, so we
-    # build the table's raw HTML (gt::as_raw_html()) and the image tag
-    # ourselves and hand the combination to it directly.
-    img_tag <- sprintf('<p><img src="https://fgeerolf.com/%s" class="img-fluid figure-img"></p>', img_path)
-    return(knitr::asis_output(paste0(gt::as_raw_html(links), img_tag)))
+    # One-line source caption under the chart (was a 5-column gt table
+    # above every chart: heavy on pages with dozens of charts). Raw HTML
+    # through knitr::asis_output() so it is inserted verbatim.
+    esc <- function(x) htmltools::htmlEscape(x)
+    sep <- '<span class="fg-sep">·</span>'
+    cap <- paste0(
+      source_logo_md(source),
+      '<a href="https://fgeerolf.com/', root, '/', source, '/">', esc(source), '</a>', sep,
+      '<a href="https://fgeerolf.com/', root, '/', source, '/', dataset, '.html" title="', esc(dataset), '">',
+      esc(title), '</a>',
+      if (!is.na(updated)) paste0(sep, '<span class="fg-date">',
+                                  if (fr) "Mis à jour le " else "Updated ", updated, '</span>') else "",
+      sep, '<a href="https://fgeerolf.com/', path_base, '.png">PNG</a>',
+      ' <a href="https://fgeerolf.com/', path_base, '.pdf">PDF</a>')
+    html <- sprintf(paste0('<figure class="fg-fig"><img src="https://fgeerolf.com/%s" ',
+                           'class="img-fluid figure-img" loading="lazy" alt="%s">',
+                           '<figcaption class="fg-figcap">%s</figcaption></figure>'),
+                    img_path, esc(paste0(title, " (", source, ")")), cap)
+    return(knitr::asis_output(html))
   }
 
-  # Interactive preview / LaTeX-PDF output: no asis-output escaping issue
-  # there (gt renders in RStudio's viewer; the table is a secondary detail
-  # in a PDF), so keep the simple print()-then-graphic behavior.
+  # Interactive preview / LaTeX-PDF output: keep the simple
+  # print()-then-graphic behavior.
+  links <- tibble::tibble(
+    Source = source, Dataset = dataset, Updated = updated,
+    PNG = paste0("https://fgeerolf.com/", path_base, ".png"))
   print(links)
   i_g(img_path)
+}
+
+# Key-figure tiles ("En un coup d'œil" / "At a glance"), styled by
+# .fg-kpis / .fg-kpi in data/_fgeerolf.scss. `df` columns:
+#   label (required), value (required, already formatted),
+#   sub (optional small grey line), delta (optional formatted change),
+#   good (optional TRUE/FALSE/NA: colours delta green/red/grey).
+kpi_tiles <- function(df) {
+  if (!"sub" %in% names(df)) df$sub <- NA_character_
+  if (!"delta" %in% names(df)) df$delta <- NA_character_
+  if (!"good" %in% names(df)) df$good <- NA
+  tiles <- vapply(seq_len(nrow(df)), function(i) {
+    r <- df[i, ]
+    cls <- if (is.na(r$good)) "fg-neutral" else if (isTRUE(r$good)) "fg-up" else "fg-down"
+    paste0('<div class="fg-kpi"><div class="fg-kpi-label">', r$label, '</div>',
+           '<div class="fg-kpi-value">', r$value, '</div>',
+           if (!is.na(r$delta)) paste0('<div class="fg-kpi-delta ', cls, '">', r$delta, '</div>') else "",
+           if (!is.na(r$sub)) paste0('<div class="fg-kpi-sub">', r$sub, '</div>') else "",
+           '</div>')
+  }, character(1))
+  # Columns: 6 tiles -> 3 x 2, 4 -> 4, 5 -> 5 ... (never an orphan row);
+  # collapses to 2 columns on phones (.fg-kpis in _fgeerolf.scss).
+  n <- nrow(df)
+  k <- if (n <= 5) n else if (n %% 3 == 0) 3 else 4
+  knitr::asis_output(paste0('<div class="fg-kpis" style="grid-template-columns:repeat(', k,
+                            ',minmax(0,1fr))">', paste(tiles, collapse = ""), '</div>'))
 }
 
 i_g <- function(path) {

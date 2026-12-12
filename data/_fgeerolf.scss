@@ -139,3 +139,70 @@
 }
 .dataset-info-footer p { margin-bottom: .2rem; }
 .dataset-info-footer strong { font-weight: 600; color: inherit; }
+
+/* --- Figures des pages thèmes (ig_d) ------------------------------------ */
+/* Image + légende d'une ligne (logo · source · jeu de données · date ·
+   PNG/PDF) au lieu de l'ancienne fiche gt à 5 colonnes au-dessus. */
+figure.fg-fig {
+  margin: .6rem 0 1.6rem;
+}
+figure.fg-fig img {
+  display: block;
+  margin: 0 auto;
+}
+.fg-figcap {
+  margin-top: .35rem;
+  padding-top: .35rem;
+  border-top: 1px solid #e9ecef;
+  font-size: .78rem;
+  line-height: 1.4;
+  color: #6c757d;
+  text-align: left;
+}
+.fg-figcap a { color: #6c757d; text-decoration: none; }
+.fg-figcap a:hover { color: #2C3E50; text-decoration: underline; }
+.fg-figcap .fg-sep { margin: 0 .45em; color: #ced4da; }
+
+/* --- Chiffres clés (kpi_tiles) ------------------------------------------ */
+.fg-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: .75rem;
+  margin: 1rem 0 1.5rem;
+}
+.fg-kpi {
+  border: 1px solid #e3e8ef;
+  border-radius: 8px;
+  padding: .7rem .85rem .65rem;
+  background: #fbfcfd;
+}
+.fg-kpi-label {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #6c757d;
+  line-height: 1.25;
+  min-height: 2.5em;
+}
+.fg-kpi-value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #2C3E50;
+  line-height: 1.15;
+  margin-top: .2rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fg-kpi-delta { font-size: .8rem; font-weight: 600; margin-top: .15rem; }
+.fg-kpi-delta.fg-up { color: #1a7f52; }
+.fg-kpi-delta.fg-down { color: #C0392B; }
+.fg-kpi-delta.fg-neutral { color: #6c757d; }
+.fg-kpi-sub { font-size: .72rem; color: #8a939b; margin-top: .2rem; line-height: 1.3; }
+.fg-lead { font-size: 1.02rem; color: #495057; }
+@media (max-width: 767.98px) {
+  .fg-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .fg-kpi-value { font-size: 1.3rem; }
+}
+
+/* Onglets (panel-tabset) : moins d'espace perdu entre onglets et figure */
+.panel-tabset .tab-content { padding-top: .4rem; }

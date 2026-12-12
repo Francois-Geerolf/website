@@ -67,7 +67,7 @@ extract_ig_d <- function(path) {
   txt <- paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
   m <- stringr::str_match_all(
     txt,
-    'ig_d\\(\\s*"([^"]+)"\\s*,\\s*"([^"]+)"\\s*,\\s*"([^"]+)"\\s*\\)'
+    'ig_d\\(\\s*"([^"]+)"\\s*,\\s*"([^"]+)"\\s*,\\s*"([^"]+)"\\s*(?:,[^)]*)?\\)'
   )[[1]]
   if (nrow(m) == 0L)
     return(tibble::tibble(source = character(), dataset = character(), file = character()))
