@@ -35,6 +35,9 @@ editor: source
 
 ## Français
 
+<!-- Quel taux d'actualisation public ? -->
+{{< include ../working-papers/fr/Geerolf2026p.qmd >}}
+
 <!-- L'indépendance de la statistique publique à l'épreuve du pouvoir d'achat -->
 {{< include ../working-papers/fr/Geerolf2026n.qmd >}}
 
