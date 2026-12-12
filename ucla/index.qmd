@@ -41,6 +41,8 @@ Visiting Professor at *Sciences Po* (on leave from UCLA) \hfill 2017; 2021-2022.
 
 # Research
 
+## English
+
 {{< include ../working-papers/en/Geerolf2017.qmd >}}
 Revision requested at American Economic Review
 
@@ -55,6 +57,11 @@ Revision requested at American Economic Review
 {{< include ../working-papers/en/Geerolf2019b.qmd >}}
 
 {{< include ../working-papers/en/Geerolf2019c.qmd >}}
+
+## Français
+
+<!-- Quel taux d'actualisation public ? -->
+{{< include ../working-papers/fr/Geerolf2019.qmd >}}
 
 # Invited Seminars (Selected)
 
