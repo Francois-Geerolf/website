@@ -10,10 +10,6 @@ source(here::here("_rinit.R"))
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
 knitr::opts_chunk$set(echo = T)
-emploi <- tribble(
-  ~source, ~dataset,
-  "citepa",  "emissions_2020") %>%
-  arrange(source, dataset)
 ```
 
 
@@ -26,13 +22,7 @@ emploi <- tribble(
 
 # Emissions
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R TAUX-CHOMAGE; /usr/local/bin/R -e 'quarto::quarto_render("TAUX-CHOMAGE.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CHOMAGE-TRIM-NATIONAL; /usr/local/bin/R -e 'quarto::quarto_render("CHOMAGE-TRIM-NATIONAL.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## En Mt
+## En Mt (Citepa)
 
 ```{r}
 ig_d("citepa", "emissions_2020", "emissions")
@@ -45,6 +35,75 @@ ig_d("citepa", "emissions_2020", "emissions-log-100")
 ```
 
 
+
+# Émissions trimestrielles (Eurostat)
+
+## France, Allemagne, Italie, Espagne
+
+```{r}
+ig_d("eurostat", "env_ac_aigg_q", "FR-DE-IT-ES-GHG-total")
+```
+
+## Union européenne, par secteur
+
+```{r}
+ig_d("eurostat", "env_ac_aigg_q", "EU27-GHG-by-sector")
+```
+
+## Variation depuis 2010, par pays
+
+```{r}
+ig_d("eurostat", "env_ac_aigg_q", "gl-lollipop")
+```
+
+# Énergies renouvelables
+
+## Part dans la consommation finale brute
+
+```{r}
+ig_d("eurostat", "nrg_ind_ren", "overall-share-FR-DE-ES-SE")
+```
+
+## 2004 vs. 2024, par pays
+
+```{r}
+ig_d("eurostat", "nrg_ind_ren", "fg-nrg_ind_ren-dumbbell")
+```
+
+# Énergie
+
+## Dépendance énergétique
+
+```{r}
+ig_d("eurostat", "nrg_bal_c", "nrg-new-dependency")
+```
+
+## Mix de consommation finale, par pays
+
+```{r}
+ig_d("eurostat", "nrg_bal_c", "nrg-new-mix")
+```
+
+# Fiscalité environnementale
+
+```{r}
+ig_d("eurostat", "env_ac_tax", "FR-DE-ES-IT-total-env-tax")
+```
+
+# Transports
+
+## Part des véhicules électriques et hybrides rechargeables dans le parc
+
+```{r}
+ig_d("sdes", "parc_vp_france_2024", "carburant-electrique")
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("ecologie") |>
+  source_dataset_file_updates()
+```
 
 ```{r, echo = F}
 #| output: asis

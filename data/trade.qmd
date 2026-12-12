@@ -25,12 +25,56 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 # Net Exports
 
-## OECD
+## OECD: United States, euro area, France, Germany
 
 ```{r}
 ig_d("oecd", "QNA_EXPENDITURE_NATIO_CURR", "B11-B1GQ-EA20-USA-FRA-DEU-1990")
 ```
 
+
+## Eurostat: France, Germany, Italy
+
+```{r}
+ig_d("eurostat", "nama_10_gdp", "P6-P7-NSA-FR-DE-IT-EA20")
+```
+
+# Goods trade balance
+
+## Monthly, France, Germany, Italy
+
+```{r}
+ig_d("eurostat", "ext_st_27_2020msbec", "BAL-RT-TOTAL-FR-DE-IT")
+```
+
+## 2019 vs. last 12 months, EU countries
+
+```{r}
+ig_d("eurostat", "ext_st_27_2020msbec", "trade-balance-dumbbell")
+```
+
+## EU, China, United States
+
+```{r}
+ig_d("eurostat", "ext_lt_introeu27_2020", "BAL-EU272020-CNXHK-US")
+```
+
+# World export shares
+
+```{r}
+ig_d("eurostat", "ext_lt_introeu27_2020", "gl-shares")
+```
+
+# Extra-EU exports by product group
+
+```{r}
+ig_d("eurostat", "ext_st_27_2020msbec", "trade-extra-eu-index")
+```
+
+# Terms of trade
+
+```{r}
+ig_d("eurostat", "ext_lt_intertrd", "gl-tot")
+```
 
 # Datasets
 

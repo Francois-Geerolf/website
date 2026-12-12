@@ -60,6 +60,47 @@ ig_d("ecb", "BSI", "M3-M2-E")
 
 
 
+## M1, M2, M3: annual growth
+
+```{r}
+ig_d("ecb", "BSI", "M1-M2-M3-A")
+```
+
+# Credit
+
+## Loans to households
+
+```{r}
+ig_d("ecb", "BSI", "adjusted-loans-households-FR-DE-IT-U2")
+```
+
+## Loans to non-financial corporations
+
+```{r}
+ig_d("ecb", "BSI", "adjusted-loans-NFC-FR-DE-IT-U2")
+```
+
+# Central bank balance sheets
+
+## ECB vs. Fed
+
+```{r}
+ig_d("fred", "money", "assets-ECB-FED")
+```
+
+## Eurosystem liquidity-providing operations (% of GDP)
+
+```{r}
+ig_d("ecb", "ILM", "liquidity-providing-stacked-GDP")
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("money") |>
+  source_dataset_file_updates()
+```
+
 # Related papers
 
 {{< include ../publications/monetary-policy.qmd >}}

@@ -313,10 +313,10 @@ ig_d("insee", "IPCH-2025", "IPC-IPCH-10")
 
 # Autres différences
 
-## Redevance audiovisuelle
+## Redevance audiovisuelle (supprimée en 2022, base 2015)
 
 ```{r}
-ig_d("insee", "IPCH-2025", "IPC-IPCH-094231")
+ig_d("insee", "IPCH-2015", "IPC-IPCH-094231")
 ```
 
 
@@ -326,7 +326,13 @@ ig_d("insee", "IPCH-2025", "IPC-IPCH-094231")
 ### Poids
 
 ```{r}
-ig_d("insee", "IPC-2025", "POND-0943")
+ig_d("insee", "IPC-2025", "POND-0947")
+```
+
+#### Base 2015 (COICOP 2016, 09.4.3)
+
+```{r}
+ig_d("insee", "IPC-2015", "POND-0943")
 ```
 
 ### Comparaison
@@ -340,7 +346,13 @@ ig_b("insee", "ponderations-elementaires-IPC-2024", "liste-varietes-ponderations
 Pour 0.9%-1% de l'indice depuis 2016. (l'IPC base 2016)
 
 ```{r}
-ig_d("insee", "IPCH-2025", "IPC-IPCH-0943")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-0947")
+```
+
+#### Depuis 1996 (base 2015)
+
+```{r}
+ig_d("insee", "IPCH-2015", "IPC-IPCH-0943")
 ```
 
 ### 1er quintile pour le SMIC ?

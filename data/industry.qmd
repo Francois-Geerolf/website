@@ -398,17 +398,7 @@ ig_d("eurostat", "nama_10_a64", "manufacturing-value-added-1995-2019")
 
 # OECD - QNA
 
-## Germany, Italy, France
-
-```{r}
-ig_d("oecd", "QNA", "B1GVB-E-CQR-B1-GE-DEU-FRA-ITA-1995")
-```
-
-
-
-
-
-## Germany, Italy, France
+## Germany, France, Japan, China, United Kingdom, India
 
 ```{r}
 ig_d("oecd", "QNA_manufacturing", "B1GVC-CQR-B1-GE-DEU-FRA-JPN-CHN-GBR-IND")
@@ -503,7 +493,7 @@ ig_d("wdi", "SL.IND.EMPL.ZS", "FR-DE-OE")
 ## China, India, France, Germany, Japan
 
 ```{r}
-ig_d("wdi", "SL.IND.EMPL.ZS", "CN-FR-DE-IN-GB-US")
+ig_d("wdi", "SL.IND.EMPL.ZS", "CN-FR-DE-IN-GB-US-JP")
 ```
 
 ## China, France, Germany

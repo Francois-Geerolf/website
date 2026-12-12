@@ -53,7 +53,9 @@ ig_d("eurostat", "hbs_str_t223", "CP041-CP042-CP041042-DE-FR-IT-2015")
 ig_d("oecd", "SNA_TABLE5", "P31CP041-P31CP042-DEU-FRA-USA")
 ```
 
-## Price Index
+## Price Index: imputed rentals in the CPI (United States, Japan)
+
+France and Germany do not include owner-occupiers' imputed rents in their CPI, so only the United States and Japan appear below (OECD HOUSING series, discontinued in 2019).
 
 ```{r}
 ig_d("oecd", "HOUSING", "CP040200-FRA-USA-DEU-JPN")

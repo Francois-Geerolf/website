@@ -53,16 +53,16 @@ tribble(~ theme,
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## Investment and saving
+## Investment and saving (Germany, for comparison)
 
 ```{r}
-ig_d("oecd", "QNA", "DEU-S-I-french")
+ig_d("oecd", "QNA_NX", "DEU-S-I-french")
 ```
 
 ## GDP Per capita
 
 ```{r}
-ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA20-FRA-ITA-2000")
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-FRA-ITA-2000")
 ```
 
 

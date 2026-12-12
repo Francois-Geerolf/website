@@ -10,10 +10,7 @@ source(here::here("_rinit.R"))
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
-investment <- tribble(
-  ~source, ~dataset,
-  "bea",  "FAAt207") %>%
-  arrange(source, dataset)
+# (auto: theme_source_datasets("investment"))
 ```
 
 # Info
@@ -34,6 +31,47 @@ investment <- tribble(
 
 
 
+
+# France
+
+## Investment by institutional sector, % of GDP
+
+```{r}
+ig_d("insee", "CNT", "P51-P51B-P51G-P51M-P51P-P51S-1980")
+```
+
+## Contributions to GDP growth: consumption vs. investment
+
+```{r}
+ig_d("insee", "CNA-2020-PIB", "PIB-P3-P51G")
+```
+
+# United States: capital stock
+
+## Private fixed assets, % of GDP
+
+```{r}
+ig_d("bea", "FAAt303ESI", "net-stock-to-gdp")
+```
+
+## Composition of nonresidential fixed assets
+
+```{r}
+ig_d("bea", "FAAt401", "fa401-asset-mix")
+```
+
+## Rise of intellectual property products
+
+```{r}
+ig_d("bea", "FAAt401", "fa401-ipp-share-industry")
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("investment") |>
+  source_dataset_file_updates()
+```
 
 ```{r, echo = F}
 #| output: asis

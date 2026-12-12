@@ -55,7 +55,7 @@ tribble(~ theme,
 ## Investment and Saving
 
 ```{r}
-ig_d("oecd", "QNA", "DEU-S-I-french")
+ig_d("oecd", "QNA_NX", "DEU-S-I-french")
 ```
 
 
@@ -941,7 +941,7 @@ ig_d("oecd", "REV", "DEU-5120-95-04")
 (ref:DEU-X-M-95-04) <span style="font-variant:small-caps;">Exports and Imports in Germany (1995-2004)</span>
 
 ```{r DEU-X-M-95-04, fig.cap="(ref:DEU-X-M-95-04)"}
-ig_d("oecd", "QNA", "DEU-X-M-95-04")
+ig_d("oecd", "QNA_NX", "DEU-X-M-95-04")
 ```
 
 

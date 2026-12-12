@@ -23,6 +23,40 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 ```
 
 
+# Productivity levels
+
+## France vs. United States: GDP per capita decomposition
+
+```{r}
+ig_d("oecd", "PDB_LV", "PDB_LV-FRA-USA-components")
+```
+
+## Gap in GDP per capita with the United States
+
+```{r}
+ig_d("oecd", "PDB_LV", "PDB_LV-gap-decomposition")
+```
+
+## Catch-up vs. the United States, GDP per hour worked
+
+```{r}
+ig_d("oecd", "PDB_LV", "PDB_LV-catchup-GDPHRS")
+```
+
+# Productivity growth
+
+## GDP per hour worked, 1995 = 100
+
+```{r}
+ig_d("oecd", "PDB_GR", "PDB_GR-lines-GDPHRS")
+```
+
+## Growth accounting: ICT capital, other capital, MFP
+
+```{r}
+ig_d("oecd", "PDB_GR", "PDB_GR-growth-accounting-FRA-USA")
+```
+
 # Hours worked
 
 ## Measurement problems
@@ -34,7 +68,7 @@ ig_d("oecd", "ANHRS", "FRA-USA-DEU")
 ## Total & Dependent
 
 ```{r}
-ig_d("oecd", "ANHRS", "FRA-USA-DEU")
+ig_d("oecd", "ANHRS", "ANHRS-employees-vs-all")
 ```
 
 ## Productivity levels
@@ -44,6 +78,12 @@ ig_d("oecd", "PDB_LV", "THRSPOP-EU-PEHRS")
 ```
 
 
+
+## Annual hours per worker, long run
+
+```{r}
+ig_d("oecd", "ANHRS", "ANHRS-long-run")
+```
 
 ## Total Employment
 

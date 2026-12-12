@@ -70,7 +70,7 @@ ig_d("eurostat", "tec00114", "FR-DE-IT-ES-EL-PL-HU")
 #### 100 = 2008
 
 ```{r}
-ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-FRA-GRC-DEU-EA20-2001")
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-FRA-GRC-DEU-EA-2001")
 ```
 
 
@@ -78,7 +78,7 @@ ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-FRA-GRC-DEU-EA20-2001")
 #### 100 = 2001
 
 ```{r}
-ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-FRA-GRC-DEU-EA20-base2001")
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-FRA-GRC-DEU-EA-base2001")
 ```
 
 
@@ -86,7 +86,7 @@ ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-FRA-GRC-DEU-EA20-base2001")
 ### France, Germany, Greece, United States
 
 ```{r}
-ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA20-GRC-2000-new-english")
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-GRC-2000-new-english")
 ```
 
 ### Greece

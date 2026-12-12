@@ -25,6 +25,48 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 
 
+# Stock market valuations
+
+## Shiller CAPE, 1880-
+
+```{r}
+ig_d("shiller", "index", "CAPE-1880-2020")
+```
+
+## Dividend and earnings yields
+
+```{r}
+ig_d("shiller", "index", "dividend-earnings-yield")
+```
+
+# Stock market returns
+
+## Euro area, United States, Japan
+
+```{r}
+ig_d("ecb", "FM", "fm-equity")
+```
+
+## S&P 500 vs. CAC 40, total returns
+
+```{r}
+ig_d("yahoo", "indices", "SP500TR-CAC40TR-1990-bind")
+```
+
+## CAC 40: price index vs. gross return
+
+```{r}
+ig_d("yahoo", "indices", "FCHI-cac40GR-1990")
+```
+
+# Bond yields
+
+## 10-year government bond yields
+
+```{r}
+ig_d("ecb", "FM", "fm-yields")
+```
+
 # European finance
 
 ## Indices

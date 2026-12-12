@@ -33,7 +33,7 @@ ig_d("fred", "inflation", "CPIAUCSL-CUUR0000SA0L2-2017")
 ## GDP
 
 ```{r}
-ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA20-FRA-ITA-2017-01")
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-FRA-ITA-2017-01")
 ```
 
 

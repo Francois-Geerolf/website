@@ -13,6 +13,60 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ```
 
 
+# Niveaux de productivité
+
+## France vs. États-Unis : décomposition du PIB par habitant
+
+```{r}
+ig_d("oecd", "PDB_LV", "PDB_LV-FRA-USA-components")
+```
+
+## Écart de PIB par habitant avec les États-Unis, par pays
+
+```{r}
+ig_d("oecd", "PDB_LV", "PDB_LV-gap-decomposition")
+```
+
+## Productivité horaire, Europe du Sud vs. France et Allemagne
+
+```{r}
+ig_d("oecd", "PDB_LV", "GDPHRS-ITA-DEU-GRC-ESP-PRT-FRA")
+```
+
+## Rattrapage (ou décrochage) vis-à-vis des États-Unis, 2000-2023
+
+```{r}
+ig_d("oecd", "PDB_LV", "PDB_LV-catchup-GDPHRS")
+```
+
+# Croissance de la productivité
+
+## PIB par heure travaillée, base 100 en 1995
+
+```{r}
+ig_d("oecd", "PDB_GR", "PDB_GR-lines-GDPHRS")
+```
+
+## Comptabilité de la croissance : capital TIC, autre capital, PGF
+
+```{r}
+ig_d("oecd", "PDB_GR", "PDB_GR-growth-accounting-FRA-USA")
+```
+
+## Productivité horaire trimestrielle, base 100 en 2000
+
+```{r}
+ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-productivity")
+```
+
+# Heures travaillées
+
+## Heures annuelles par travailleur, depuis 1970
+
+```{r}
+ig_d("oecd", "ANHRS", "ANHRS-long-run")
+```
+
 # Bases de données
 
 ```{r, echo = F}
