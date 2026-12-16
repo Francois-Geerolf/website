@@ -101,6 +101,19 @@ bdf <- essayer("Banque de France", function() {
   dplyr::bind_rows(b[!sect, ], grp) |> dplyr::transmute(d, h = NA_character_, t, c, f, u = NA_character_)
 })
 
+# Repli : le site de la Banque de France refuse les connexions depuis GitHub. La page
+# locale bdf/calendrier.qmd (rendue sur Dropbox) écrit ses dates dans bdf/calendrier.json,
+# publié avec elle sur fgeerolf.com : on reprend cette copie, en indiquant sa date.
+bdf_releve <- NA_character_
+if (is.null(bdf)) {
+  bdf <- essayer("Banque de France (copie fgeerolf.com)", function() {
+    j <- jsonlite::fromJSON(Sys.getenv("BDF_COPIE_URL", "https://fgeerolf.com/data/bdf/calendrier.json"))
+    bdf_releve <<- j$releve
+    as.data.frame(j$events) |>
+      dplyr::transmute(d = as.Date(d), h = NA_character_, t, c, f = paste0(k, " · ", f), u = NA_character_)
+  }, essais = 2)
+}
+
 # ---- BCE (calendrier statistique) ----------------------------------------------
 bce <- essayer("BCE", function() {
   page <- lire_html("https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html")
@@ -148,9 +161,14 @@ events <- dplyr::bind_rows(lapply(names(sources), function(k) if (!is.null(sourc
   dplyr::filter(d >= aujourd_hui - 100, d <= horizon) |>
   dplyr::arrange(d)
 manquantes <- names(sources)[vapply(sources, is.null, logical(1))]
+releve_fr <- function(x) { x <- as.POSIXct(x, tz = "Europe/Paris"); paste0(as.integer(format(x, "%d")), " ", MOIS[as.integer(format(x, "%m"))], format(x, " %Y à %Hh%M")) }
+note_bdf <- if (!is.na(bdf_releve) && !"bdf" %in% manquantes)
+  paste0("Le site de la Banque de France refusant les connexions automatiques depuis le serveur qui construit cette page, ses dates sont celles du [calendrier de la Banque de France](bdf/calendrier.html) relevé le ", releve_fr(bdf_releve), ".") else ""
 ```
 
 `r n30 <- function(k) sum(events$k == k & events$d >= aujourd_hui & events$d < aujourd_hui + 30); paste0("Les publications des quatre producteurs de statistiques économiques que suit ce site, réunies dans un seul calendrier : ", paste0(vapply(names(noms), function(k) paste0("[", noms[[k]], "](", pages_detail[[k]], ")", if (!k %in% manquantes) paste0(" (", n30(k), " dans les 30 prochains jours)") else ""), character(1)), collapse = ", "), ". Chaque nom renvoie au calendrier détaillé de l'institution. Pour Eurostat, seuls les Euro indicators et les données du thème « Economy and finance » sont repris.")`
+
+`r note_bdf`
 
 `r if (length(manquantes)) paste0("::: {.callout-warning appearance=\"simple\"}\n", sub(", ([^,]*)$", " et \\1", paste(noms[manquantes], collapse = ", ")), if (length(manquantes) > 1) " étaient injoignables" else " était injoignable", " lors de cette mise à jour : ", if (length(manquantes) > 1) "leurs publications n'apparaissent" else "ses publications n'apparaissent", " pas ci-dessous. La page est reconstruite toutes les heures.\n:::") else ""`
 
@@ -171,6 +189,7 @@ phares <- data.frame(
 calendar_widget(events, types = types, lang = "fr", phares = phares, tz = "Europe/Paris",
                 back = 3, ahead = 3, agenda = 14,
                 srcnote = paste0("Sources : Insee, Banque de France, BCE et Eurostat. Heures de Paris ; la Banque de France et une partie d'Eurostat ne donnent pas d'heure",
+                                 if (!is.na(bdf_releve)) paste0(". Banque de France : calendrier relevé le ", releve_fr(bdf_releve)) else "",
                                  if (length(manquantes)) paste0(". Source injoignable : ", paste(noms[manquantes], collapse = ", ")) else ""),
                 ics = list(name = "publications-economiques", prefix = NULL, uid = "fgeerolf-cal", prodid = "Calendrier des publications"))
 ```
