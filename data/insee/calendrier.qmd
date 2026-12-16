@@ -47,9 +47,10 @@ calendrier_donnees <- "https://www.insee.fr/fr/information/5235017" |>
   purrr::pluck(1) |>
   dplyr::mutate(X2 = ifelse(is.na(X2), X1, X2),
                 X3 = ifelse(is.na(X3), "", X3))|>
-  dplyr::select(-X1) |>
   #dplyr::filter(X3 != "DATE D'EMBARGO", X3 != "") |>
-  dplyr::select(`Données` = X2, `Mise à jour` = X3) |>
+  # Section = rubrique du tableau Insee (INDICATEURS CONJONCTURELS, PUBLICATIONS
+  # NATIONALES...) : sert à colorer le calendrier, n'est pas écrite dans l'historique.
+  dplyr::select(Section = X1, `Données` = X2, `Mise à jour` = X3) |>
   dplyr::mutate(`Données` = stringr::str_remove_all(`Données`, "\\\t|\\\n|\\\r"),
          `Données` = substr(`Données`, 1,190),
          # Insee's page uses U+00A0 (espace insécable) between words, not a
@@ -86,6 +87,7 @@ cle <- function(df) paste(stringr::str_squish(df[["Données"]]),
                           sep = " |~| ")
 
 nouveau <- calendrier_donnees |>
+  dplyr::select(Horodatage, `Données`, `Mise à jour`, `Date/heure`) |>
   dplyr::mutate(dplyr::across(dplyr::everything(), as.character)) |>
   dplyr::filter(!stringr::str_detect(`Données`, "^Semaine du"),
                 stringr::str_detect(`Date/heure`, "^\\d{4}-\\d{2}-\\d{2}"))
@@ -99,54 +101,79 @@ if (nrow(nouveau) > 0) {
                    append = file.exists(calendrier_historique_path))
 }
 
-calendrier_donnees |>
-  dplyr::select(-Horodatage, -`Date/heure`) |>
-  gt::gt() |>
-  #gt::cols_width(`Données` ~ gt::px(400), everything() ~ gt::px(150)) |>
-  gt::cols_label(`Données` = "", `Mise à jour` = "") |>
-  gt::opt_interactive(use_search = F,
-                      use_resizers = T,
-                      use_highlight = T,
-                      use_pagination = F,
-                      use_pagination_info = F,
-                      use_compact_mode = T) |>
-  tab_style(
-    style = cell_fill(color = alpha("#7A57FF", 0.10)),  # couleur fond
-    locations = cells_body(
-      rows = grepl("Semaine du", `Données`)
-    )
-  ) |>
-  tab_style(
-    style = cell_fill(color = alpha("#F5A623", 0.15)),  # couleur fond
-    locations = cells_body(
-      rows = str_detect(`Données`, "^[^a-z]*$") & `Données` != ""
-    )
-  ) |>
-  tab_style(
-    style = cell_borders(
-      sides = "top",
-      color = "#7A57FF",   # couleur Insee
-      weight = px(2)
-    ),
-    locations = cells_body(
-      rows = str_detect(`Données`, "Semaine du")
-    )
-  ) |>
-  tab_style(
-    style = cell_borders(
-      sides = "top",
-      color = "#F5A623",   # couleur Insee
-      weight = px(2)
-    ),
-    locations = cells_body(
-      rows = str_detect(`Données`, "^[^a-z]*$")  & `Données` != ""
-    )
-  ) |>
-  
-  gt::tab_footnote(
-    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ". Source: <https://www.insee.fr/fr/information/5235017>"))
-  ) |>
-  gt::tab_options(table.width = "100%")
+# ---- Calendrier visuel (_calendrier-insee.inc) ------------------------------
+# Jours passés : historique cumulatif ; jours à venir : tableau Insee du jour.
+aujourd_hui <- as.Date(format(Sys.time(), "%Y-%m-%d", tz = "Europe/Paris"))
+coll_re <- "\\s+[–-]\\s+(Insee (Première|Focus|Analyses|Références|Résultats|Méthodes))$"
+ind_re <- paste0("^(Indices?|Index|Enquête|Climat|Comptes|Volume|Créations|Mise à jour|Estimations|",
+                 "Fréquentation|Dépenses|Prix|Chiffre|Taux|Demandeurs|Défaillances|Ventes|Production|",
+                 "Commerce extérieur|Immatriculations|Coût|Emploi salarié|Informations rapides)")
+type_publication <- function(section, titre) {
+  section <- dplyr::coalesce(section, "")
+  dplyr::case_when(
+    grepl("CONJONCTURELS", section) ~ "ind",
+    grepl("CONFÉRENCE", section) ~ "conf",
+    grepl("^[^a-z]+$", section) & section != "" ~ "pub",
+    grepl("^Présentation|[Cc]onférence de presse", titre) ~ "conf",
+    grepl(ind_re, titre) & !grepl(coll_re, titre) ~ "ind",
+    TRUE ~ "pub")
+}
+evenements <- function(df) {
+  df |>
+    dplyr::mutate(t = stringr::str_squish(`Données`),
+                  c = stringr::str_match(t, coll_re)[, 2],
+                  k = type_publication(Section, t),
+                  t = stringr::str_remove(t, coll_re),
+                  t = sub("^Les articles du numéro (\\d+) d'Économie et Statistique.*$",
+                          "Économie et Statistique / Economics and Statistics, n° \\1", t),
+                  f = t,
+                  t = sub("\\s+Elle se tiendra.*$", "", t),
+                  t = ifelse(nchar(t) > 150, paste0(substr(t, 1, 147), "…"), t),
+                  f = ifelse(f == t, NA_character_, f),
+                  d = substr(`Date/heure`, 1, 10),
+                  hh = as.integer(substr(`Date/heure`, 12, 13)), mm = substr(`Date/heure`, 15, 16),
+                  h = ifelse(is.na(hh), "", paste0(hh, "h", ifelse(mm %in% c("00", ""), "", mm))))
+}
+jour_re <- "^\\d{4}-\\d{2}-\\d{2}"
+cal_courant <- calendrier_donnees |>
+  dplyr::mutate(Semaine = ifelse(grepl("^Semaine du", `Données`), sub("\\s*\\*\\s*$", "", `Données`), NA)) |>
+  tidyr::fill(Semaine, .direction = "down")
+ev_courant <- cal_courant |>
+  dplyr::filter(!grepl("^Semaine du", `Données`), grepl(jour_re, `Date/heure`)) |>
+  evenements()
+ev_passe <- if (file.exists(calendrier_historique_path)) {
+  readr::read_csv(calendrier_historique_path, col_types = readr::cols(.default = "c"), na = character()) |>
+    dplyr::filter(!grepl("^Semaine du", `Données`), grepl(jour_re, `Date/heure`),
+                  as.Date(substr(`Date/heure`, 1, 10)) < aujourd_hui) |>
+    dplyr::mutate(Section = NA_character_) |>
+    evenements()
+} else ev_courant[0, ]
+ev_tous <- dplyr::bind_rows(ev_courant, ev_passe) |>
+  dplyr::distinct(t, d, .keep_all = TRUE) |>
+  dplyr::arrange(d, hh, mm)
+notes <- cal_courant |>
+  dplyr::filter(!is.na(Semaine), Section == `Données`, !grepl("^Semaine du", `Données`),
+                !grepl("^[^a-z]+$", `Données`), `Données` != "", `Date/heure` == "") |>
+  dplyr::mutate(n = paste0(Semaine, " : ", tolower(substr(`Données`, 1, 1)), substr(`Données`, 2, 500))) |>
+  dplyr::pull(n)
+sans_date <- cal_courant |>
+  dplyr::filter(grepl("non précisée", `Mise à jour`)) |>
+  dplyr::mutate(`Date/heure` = "") |>
+  evenements()
+garder <- function(df, cols) lapply(seq_len(nrow(df)), function(i) {
+  x <- as.list(df[i, cols]); x[!is.na(x) & x != ""] })
+cal_json <- jsonlite::toJSON(list(
+  maj = format(Sys.time(), "%A %d %B %Y à %Hh%M", tz = "Europe/Paris"),
+  events = garder(ev_tous, c("d", "h", "t", "f", "c", "k")),
+  notes = as.list(notes),
+  undated = garder(sans_date, c("t", "f", "c", "k"))), auto_unbox = TRUE)
+cal_json <- gsub("</", "<\\/", cal_json, fixed = TRUE)
+knitr::asis_output(paste0(
+  '\n```{=html}\n<div id="insee-cal" class="insee-cal"></div>\n',
+  '<script type="application/json" id="insee-cal-data">', cal_json, '</script>\n',
+  paste(readLines(here::here("data", "insee", "_calendrier-insee.inc"), encoding = "UTF-8", warn = FALSE),
+        collapse = "\n"),
+  '\n```\n'))
 ```
 
 - Actualités des indices et séries chronologiques. [html](https://www.insee.fr/fr/information/2862832)
