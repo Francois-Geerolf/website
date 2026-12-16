@@ -16,3 +16,6 @@ _pageviews.RData
 data/**/*.html
 data/**/*_files/
 data/**/*.rmarkdown
+
+# Prochaines publications écrites par data/calendrier.qmd à chaque build (publiées, non versionnées)
+data/calendrier.json

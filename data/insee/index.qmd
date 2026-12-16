@@ -9,6 +9,16 @@ source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et no
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 ```
 
+```{r, echo = F}
+# Aperçu des prochaines publications (code/calendar_widget.R), d'après l'historique
+# calendrier_historique.csv ; lien vers le calendrier visuel et le calendrier global
+source(here::here("code", "calendar_widget.R"))
+source(here::here("data", "insee", "_calendrier_evenements.R"))
+calendar_teaser(insee_evenements(as.Date(format(Sys.time(), "%Y-%m-%d", tz = "Europe/Paris")), prefixe = ""),
+                lang = "fr", url = "calendrier.html", title = "Prochaines publications de l'Insee",
+                extra = c("Insee, Banque de France, BCE, Eurostat →" = "../calendrier.html"))
+```
+
 # Données de l'Insee
 
 ## Toutes les données
