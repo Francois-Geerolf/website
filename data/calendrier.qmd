@@ -1,0 +1,203 @@
+---
+title: Calendrier des publications économiques - Insee, Banque de France, BCE, Eurostat
+metadata-files:
+  - _common_fr.yml
+---
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "lire_html.R"))        # lecture avec cache et nouvelles tentatives
+source(here::here("code", "calendar_widget.R"))  # calendrier visuel commun (code/calendar_widget.inc)
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+```
+
+```{r collecte}
+# Calendrier agrégé : construit par le CI (GitHub Actions, workflow themes.yml) comme
+# data/insee/calendrier.qmd, et donc indépendant des pages locales (bdf/, ecb/, eurostat/,
+# rendues sur Dropbox) : chaque source est relue ici directement sur le web.
+# - Insee : historique versionné data/insee/calendrier_historique.csv, que
+#   data/insee/calendrier.qmd complète à chaque build (_build.R compile cette page après) ;
+# - Banque de France, BCE, Eurostat : sites des institutions, avec nouvelles tentatives.
+# Une source injoignable est signalée en tête de page et n'empêche pas la page d'être construite.
+aujourd_hui <- as.Date(format(Sys.time(), "%Y-%m-%d", tz = "Europe/Paris"))
+horizon <- aujourd_hui + 183
+ua <- "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+MOIS <- c("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
+
+essayer <- function(nom, f, essais = 4) {
+  for (i in seq_len(essais)) {
+    res <- tryCatch(f(), error = function(e) { message(nom, " : tentative ", i, "/", essais, " : ", conditionMessage(e)); NULL })
+    if (!is.null(res) && nrow(res) > 0) return(res)
+    if (i < essais) Sys.sleep(10 * i)
+  }
+  NULL
+}
+get_texte <- function(url) {
+  r <- httr::GET(url, httr::user_agent(ua), httr::timeout(60))
+  httr::stop_for_status(r)
+  httr::content(r, "text", encoding = "UTF-8")
+}
+heure <- function(hh, mm) ifelse(is.na(hh) | is.na(mm), NA_character_,
+                                 paste0(as.integer(hh), "h", ifelse(mm == "00", "", mm)))
+norm <- function(t) tolower(t) |> gsub("[’`]", "'", x = _) |> gsub("[–—]", "-", x = _) |> stringr::str_squish()
+pages <- read.csv(here::here("data", "_calendrier_pages.csv"), stringsAsFactors = FALSE)
+page_de <- function(source, codes) vapply(codes, function(x) {
+  x <- trimws(strsplit(dplyr::coalesce(x, ""), ",")[[1]])
+  x <- x[x %in% pages$code[pages$source == source]]
+  if (length(x)) paste0(source, "/", x[1], ".html") else NA_character_
+}, character(1), USE.NAMES = FALSE)
+
+# ---- Insee (historique) ------------------------------------------------------
+insee <- essayer("Insee", function() {
+  h <- readr::read_csv(here::here("data", "insee", "calendrier_historique.csv"),
+                       col_types = readr::cols(.default = "c"), na = character()) |>
+    dplyr::filter(!grepl("^Semaine du", `Données`), grepl("^\\d{4}-\\d{2}-\\d{2}", `Date/heure`)) |>
+    dplyr::mutate(titre = stringr::str_squish(`Données`), d = as.Date(substr(`Date/heure`, 1, 10)),
+                  h = heure(substr(`Date/heure`, 12, 13), substr(`Date/heure`, 15, 16)))
+  # Passé : tout ce qui a été relevé ; à venir : la date du relevé le plus récent de chaque titre.
+  passe <- h |> dplyr::filter(d < aujourd_hui) |> dplyr::distinct(titre, d, .keep_all = TRUE)
+  avenir <- h |> dplyr::arrange(dplyr::desc(Horodatage)) |> dplyr::distinct(titre, .keep_all = TRUE) |>
+    dplyr::filter(d >= aujourd_hui)
+  coll_re <- "\\s+[–-]\\s+(Insee (Première|Focus|Analyses|Références|Résultats|Méthodes))$"
+  series <- readr::read_csv(here::here("data", "insee", "_calendrier_series.csv"), col_types = "cccc", na = character())
+  lien <- function(t) vapply(norm(t), function(x) {
+    i <- which(vapply(series$motif, function(m) grepl(m, x, perl = TRUE), logical(1)))
+    if (length(i)) paste0("insee/", series$page[i[1]], ".html") else NA_character_
+  }, character(1), USE.NAMES = FALSE)
+  dplyr::bind_rows(passe, avenir) |>
+    dplyr::transmute(d, h, c = stringr::str_match(titre, coll_re)[, 2],
+                     t = stringr::str_remove(titre, coll_re), f = NA_character_, u = lien(titre))
+})
+
+# ---- Banque de France ----------------------------------------------------------
+bdf <- essayer("Banque de France", function() {
+  lire_page <- function(p) {
+    h <- rvest::read_html(get_texte(paste0("https://www.banque-france.fr/fr/publications-et-statistiques/statistiques/calendrier?page=", p)))
+    cards <- rvest::html_elements(h, "section.unpublished-cards .card-vertical")
+    if (!length(cards)) return(NULL)
+    data.frame(pub = rvest::html_text2(rvest::html_element(cards, ".card-title")),
+               cat = rvest::html_text2(rvest::html_element(cards, ".card-body span")),
+               df  = rvest::html_text2(rvest::html_element(cards, "small")))
+  }
+  out <- list()
+  for (p in 0:20) { x <- lire_page(p); if (is.null(x)) break; out[[length(out) + 1]] <- x }
+  b <- dplyr::bind_rows(out)
+  if (!nrow(b)) return(NULL)
+  motif_periode <- " - ([0-9]{4}(-[0-9]{2}|-[QTS][1-4])?)$"
+  dm <- stringr::str_match(tolower(stringr::str_squish(b$df)), "^(\\d{1,2})(er)? ([^ ]+) (\\d{4})(?: - (.*))?$")
+  b <- b |>
+    dplyr::mutate(d = as.Date(sprintf("%s-%02d-%02d", dm[, 5], match(dm[, 4], MOIS), as.integer(dm[, 2]))),
+                  theme = sub(" - .*", "", cat), sous = sub("^[^-]* - ", "", cat),
+                  c = stringr::str_match(pub, motif_periode)[, 2], t = stringr::str_remove(pub, motif_periode),
+                  f = paste0(cat, ifelse(is.na(dm[, 6]), "", paste0(" · ", dm[, 6])))) |>
+    dplyr::filter(!is.na(d))
+  # Résultats sectoriels de l'enquête de conjoncture : une ligne par jour.
+  sect <- b$theme == "Conjoncture" & !grepl("compl[ée]ment sectoriel", b$sous, ignore.case = TRUE)
+  grp <- b[sect, ] |> dplyr::group_by(d, c) |>
+    dplyr::summarise(f = paste(t, collapse = " · "), n = dplyr::n(), .groups = "drop") |>
+    dplyr::mutate(t = paste0("Enquête de conjoncture : résultats sectoriels (", n, " secteurs)"))
+  dplyr::bind_rows(b[!sect, ], grp) |> dplyr::transmute(d, h = NA_character_, t, c, f, u = NA_character_)
+})
+
+# ---- BCE (calendrier statistique) ----------------------------------------------
+bce <- essayer("BCE", function() {
+  page <- lire_html("https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html")
+  dl <- rvest::html_element(page, ".definition-list")
+  dt <- rvest::html_text2(rvest::html_elements(dl, "dt"))
+  dd <- rvest::html_text2(rvest::html_elements(dl, "dd"))
+  stopifnot(length(dt) == length(dd))
+  m <- stringr::str_match(dt, "(\\d{2})/(\\d{2})/(\\d{4})\\s+(\\d{2}):(\\d{2})")
+  premiere <- sub("\n.*", "", dd)
+  code <- stringr::str_match(premiere, "\\(Dataset:\\s*([^)]+)\\)")[, 2]
+  provisoire <- grepl("Tentative", dt)
+  communique <- grepl("Includes press release", dd)
+  data.frame(d = as.Date(paste(m[, 4], m[, 3], m[, 2], sep = "-")), h = heure(m[, 5], m[, 6]),
+             t = stringr::str_squish(sub("\\s*\\(Dataset:[^)]+\\)\\s*$", "", premiere)),
+             c = stringr::str_match(dd, "Reference period:\\s*([^\n]+)")[, 2],
+             f = paste0("Dataset : ", code, ifelse(communique, " · avec communiqué de presse", ""),
+                        ifelse(provisoire, " · date provisoire", "")),
+             u = page_de("ecb", code)) |>
+    dplyr::filter(!is.na(d))
+})
+
+# ---- Eurostat (Euro indicators et données « Economy and finance ») -------------
+eurostat <- essayer("Eurostat", function() {
+  url <- paste0("https://ec.europa.eu/eurostat/o/calendars/eventsJson",
+                "?theme=0&category=0&keywords=&isEuroindicator=&authorInclude=&authorExclude=",
+                "&start=", format(aujourd_hui - 92, "%Y-%m-%dT00:00:00Z"),
+                "&end=", format(aujourd_hui + 120, "%Y-%m-%dT00:00:00Z"), "&timeZone=Europe/Luxembourg")
+  e <- jsonlite::fromJSON(get_texte(url), flatten = TRUE)
+  types <- purrr::map_chr(e$types, ~ paste(.x$label, collapse = ", "))
+  garde <- e$euroind %in% TRUE | (e$theme %in% "Economy and finance" & grepl("Data release", types))
+  e <- e[garde, ]
+  data.frame(d = as.Date(substr(e$start, 1, 10)),
+             # Les Euro indicators paraissent à 11h (heure de Luxembourg) ; les autres sans heure fixe.
+             h = ifelse(e$euroind %in% TRUE, "11h", NA_character_),
+             t = e$title, c = e$period,
+             f = paste0(ifelse(e$euroind %in% TRUE, "Euro indicator", "Données"), " · ", e$theme),
+             u = page_de("eurostat", e$datasetCodes))
+})
+
+sources <- list(insee = insee, bdf = bdf, bce = bce, eurostat = eurostat)
+noms <- c(insee = "Insee", bdf = "Banque de France", bce = "BCE", eurostat = "Eurostat")
+pages_detail <- c(insee = "insee/calendrier.html", bdf = "bdf/calendrier.html",
+                  bce = "ecb/statscal.html", eurostat = "eurostat/calendar.html")
+events <- dplyr::bind_rows(lapply(names(sources), function(k) if (!is.null(sources[[k]])) dplyr::mutate(sources[[k]], k = k))) |>
+  dplyr::filter(d >= aujourd_hui - 100, d <= horizon) |>
+  dplyr::arrange(d)
+manquantes <- names(sources)[vapply(sources, is.null, logical(1))]
+```
+
+`r n30 <- function(k) sum(events$k == k & events$d >= aujourd_hui & events$d < aujourd_hui + 30); paste0("Les publications des quatre producteurs de statistiques économiques que suit ce site, réunies dans un seul calendrier : ", paste0(vapply(names(noms), function(k) paste0("[", noms[[k]], "](", pages_detail[[k]], ")", if (!k %in% manquantes) paste0(" (", n30(k), " dans les 30 prochains jours)") else ""), character(1)), collapse = ", "), ". Chaque nom renvoie au calendrier détaillé de l'institution. Pour Eurostat, seuls les Euro indicators et les données du thème « Economy and finance » sont repris.")`
+
+`r if (length(manquantes)) paste0("::: {.callout-warning appearance=\"simple\"}\n", sub(", ([^,]*)$", " et \\1", paste(noms[manquantes], collapse = ", ")), if (length(manquantes) > 1) " étaient injoignables" else " était injoignable", " lors de cette mise à jour : ", if (length(manquantes) > 1) "leurs publications n'apparaissent" else "ses publications n'apparaissent", " pas ci-dessous. La page est reconstruite toutes les heures.\n:::") else ""`
+
+```{r widget}
+#| output: asis
+types <- data.frame(k = c("insee", "bdf", "bce", "eurostat"),
+                    label = unname(noms[c("insee", "bdf", "bce", "eurostat")]),
+                    short = unname(noms[c("insee", "bdf", "bce", "eurostat")]),
+                    color = c("#257de0", "#2a9d8f", "#7a57ff", "#e76f51"))
+types <- types[types$k %in% events$k, ]
+phares <- data.frame(
+  l = c("Inflation France (IPC, Insee)", "PIB France (Insee)", "Chômage France (Insee)", "Climat des affaires (Insee)",
+        "Enquête de conjoncture (BdF)", "Crédits aux particuliers (BdF)", "Inflation zone euro, estimation rapide (Eurostat)",
+        "PIB zone euro, estimation rapide (Eurostat)", "Chômage zone euro (Eurostat)", "Agrégats monétaires zone euro (BCE)"),
+  m = c("^indice des prix à la consommation", "^comptes nationaux trimestriels", "chômage au sens du bit", "^climat des affaires",
+        "enquête de conjoncture|complément sectoriel", "crédits aux particuliers", "^flash estimate.*inflation",
+        "flash estimate gdp", "^unemployment", "^monetary developments"))
+calendar_widget(events, types = types, lang = "fr", phares = phares, tz = "Europe/Paris",
+                back = 3, ahead = 3, agenda = 14,
+                srcnote = paste0("Sources : Insee, Banque de France, BCE et Eurostat. Heures de Paris ; la Banque de France et une partie d'Eurostat ne donnent pas d'heure",
+                                 if (length(manquantes)) paste0(". Source injoignable : ", paste(noms[manquantes], collapse = ", ")) else ""),
+                ics = list(name = "publications-economiques", prefix = NULL, uid = "fgeerolf-cal", prodid = "Calendrier des publications"))
+```
+
+## Par institution
+
+```{r par-source}
+prochaine <- function(k) {
+  maintenant <- as.integer(format(Sys.time(), "%H")) * 60 + as.integer(format(Sys.time(), "%M"))
+  minutes <- ifelse(is.na(events$h), 24 * 60, as.integer(sub("h.*", "", events$h)) * 60 + dplyr::coalesce(as.integer(sub(".*h", "", events$h)), 0L))
+  x <- events[events$k == k & (events$d > aujourd_hui | (events$d == aujourd_hui & minutes >= maintenant)), ]
+  if (!nrow(x)) return(c("—", "—"))
+  c(paste0(format(x$d[1], "%d/%m"), if (!is.na(x$h[1])) paste0(", ", x$h[1]) else ""), x$t[1])
+}
+tab <- do.call(rbind, lapply(names(noms), function(k) {
+  p <- prochaine(k)
+  data.frame(Institution = paste0("[", noms[[k]], "](", pages_detail[[k]], ")"),
+             `30 prochains jours` = if (k %in% manquantes) NA else sum(events$k == k & events$d >= aujourd_hui & events$d < aujourd_hui + 30),
+             `Prochaine date` = p[1], `Prochaine publication` = p[2],
+             check.names = FALSE)
+}))
+tab |>
+  gt::gt() |>
+  gt::fmt_markdown(columns = Institution) |>
+  gt::sub_missing(missing_text = "injoignable") |>
+  gt::cols_align("center", columns = c(`30 prochains jours`, `Prochaine date`)) |>
+  gt::tab_footnote(footnote = gt::md(paste0("Mise à jour : ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ".
+Sources : [Insee](https://www.insee.fr/fr/information/5235017), [Banque de France](https://www.banque-france.fr/fr/publications-et-statistiques/statistiques/calendrier), [BCE](https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html), [Eurostat](https://ec.europa.eu/eurostat/news/release-calendar)."))) |>
+  gt::tab_options(table.width = "100%")
+```
