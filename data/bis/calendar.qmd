@@ -1,0 +1,118 @@
+---
+title: BIS Release Calendar - calendar
+---
+
+```{r, echo = FALSE, message = FALSE}
+# Built by the CI (GitHub Actions, themes.yml), hourly, unlike the other data/bis/ pages
+# which are rendered locally: the BIS calendar is read from its JSON API on each build.
+source(here::here("_rinit.R"))
+source(here::here("code", "calendar_widget.R"))  # shared visual calendar (code/calendar_widget.inc)
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+```
+
+```{r data}
+# data.bis.org/release-calendar is a Next.js page fed by this JSON endpoint (the
+# full calendar, past releases included); a few tries in case the site is slow.
+url <- "https://data.bis.org/api/v0/releasecalendar"
+raw <- NULL
+for (i in 1:4) {
+  raw <- tryCatch({
+    r <- httr::GET(url, httr::user_agent("Mozilla/5.0 (compatible; fgeerolf.com)"), httr::timeout(60))
+    httr::stop_for_status(r)
+    jsonlite::fromJSON(httr::content(r, "text", encoding = "UTF-8"))
+  }, error = function(e) { message("BIS, try ", i, "/4: ", conditionMessage(e)); NULL })
+  if (!is.null(raw) && NROW(raw) > 0) break
+  if (i < 4) Sys.sleep(10 * i)
+}
+stopifnot("BIS release calendar unreachable" = !is.null(raw) && NROW(raw) > 0)
+
+today <- as.Date(format(Sys.time(), "%Y-%m-%d", tz = "Europe/Paris"))
+# Theme of each statistical domain (category_id), for the colours of the calendar
+theme_of <- c(CBPOL = "Policy rates and central banks", CBTA = "Policy rates and central banks",
+              CPI = "Prices", RPP = "Prices", CPP = "Prices",
+              EER = "Exchange rates", XRU = "Exchange rates",
+              CBS = "Banking and credit", LBS = "Banking and credit", GLI = "Banking and credit",
+              TOTAL_CREDIT = "Banking and credit", CREDIT_GAPS = "Banking and credit", DSR = "Banking and credit",
+              IDS = "Securities and derivatives", DSS = "Securities and derivatives", XTD_DER = "Securities and derivatives",
+              OTC_DER = "Securities and derivatives", DER = "Securities and derivatives")
+# Local page of each domain on this site (data/bis/*.qmd)
+page_of <- c(CBPOL = "CBPOL", CBTA = "CBTA", CPI = "CPI", EER = "EER", XRU = "XRU", CBS = "CBS", LBS = "LBS_D",
+             GLI = "GLI", TOTAL_CREDIT = "TOTAL_CREDIT", CREDIT_GAPS = "CREDIT_GAP", DSR = "DSR", IDS = "DEBTSEC",
+             DSS = "DEBTSEC", XTD_DER = "XTD", OTC_DER = "OTC", DER = "DER", RPP = "SELECTED_PP")
+
+calendar <- raw |>
+  dplyr::mutate(Date = as.Date(release_date, format = "%Y/%m/%d"),
+                Theme = dplyr::coalesce(unname(theme_of[category_id]), "Other"),
+                page = unname(page_of[category_id]),
+                page = ifelse(category_id == "RPP" & grepl("^Detailed", release_type), "LONG_PP", page)) |>
+  dplyr::filter(!is.na(Date)) |>
+  dplyr::arrange(Date)
+upcoming <- calendar |> dplyr::filter(Date >= today)
+```
+
+The Bank for International Settlements announces **`r nrow(upcoming)`** upcoming releases of its statistics, up to `r format(max(calendar$Date), "%e %B %Y")`, **`r sum(upcoming$Date < today + 30)`** of them within the next 30 days. Most frequent are the exchange-rate and policy-rate updates; the banking statistics (locational, consolidated), global liquidity, credit and debt service ratios come out each quarter.
+
+# Calendar
+
+```{r widget}
+#| output: asis
+themes <- c("Policy rates and central banks", "Prices", "Exchange rates", "Banking and credit",
+            "Securities and derivatives", "Other")
+types <- data.frame(k = themes, label = themes,
+                    short = c("Policy rates", "Prices", "Exchange rates", "Banking", "Securities", "Other"),
+                    color = c("#1f4e79", "#e76f51", "#2a9d8f", "#7a57ff", "#e9a23b", "#8d99ae"))
+types <- types[types$k %in% calendar$Theme, ]
+events <- calendar |>
+  dplyr::filter(Date >= today - 100) |>
+  dplyr::transmute(d = Date, t = category_name, c = time_period, k = Theme,
+                   f = paste0(category_id, " · ", release_type), u = ifelse(is.na(page), NA, paste0(page, ".html")))
+phares <- data.frame(
+  l = c("Central bank policy rates", "Consumer prices", "Residential property prices", "Locational banking statistics",
+        "Consolidated banking statistics", "Global liquidity", "Credit to the non-financial sector", "Debt service ratios",
+        "Effective exchange rates"),
+  m = c("^Central bank policy rates", "^Consumer prices", "^Residential property prices", "^Locational banking",
+        "^Consolidated banking", "^Global liquidity", "^Credit to the non-financial", "^Debt service ratios",
+        "^Effective exchange rates"))
+calendar_widget(events, types = types, lang = "en", phares = phares, tz = "Europe/Zurich",
+                noun = c("release", "releases"), back = 3, ahead = 6, agenda = 45,
+                src = list(label = "BIS, release calendar", url = "https://data.bis.org/release-calendar"),
+                srcnote = "The BIS does not give release times",
+                ics = list(name = "bis-releases", prefix = "BIS", uid = "bis", prodid = "BIS release calendar"))
+```
+
+# Releases by domain
+
+```{r by-domain}
+calendar |>
+  dplyr::group_by(Theme, Domain = category_name, Code = category_id, page) |>
+  dplyr::summarise(Upcoming = sum(Date >= today),
+                   `Last release` = suppressWarnings(max(Date[Date < today])),
+                   `Next release` = suppressWarnings(min(Date[Date >= today])),
+                   .groups = "drop") |>
+  dplyr::arrange(`Next release`) |>
+  dplyr::mutate(Domain = ifelse(is.na(page), Domain, paste0("[", Domain, "](", page, ".html)")),
+                dplyr::across(c(`Last release`, `Next release`), ~ ifelse(is.finite(.x), format(.x, "%d %b %Y"), "—"))) |>
+  dplyr::select(-page) |>
+  gt::gt() |>
+  gt::fmt_markdown(columns = Domain) |>
+  gt::cols_align("center", columns = c(Code, Upcoming, `Last release`, `Next release`)) |>
+  gt::opt_interactive(use_search = T, use_filters = T, use_pagination = F, use_compact_mode = T) |>
+  gt::tab_options(table.width = "100%")
+```
+
+# Full calendar
+
+```{r full}
+upcoming |>
+  dplyr::transmute(Date, Domain = category_name, Code = category_id, Theme, `Release type` = release_type,
+                   Period = time_period) |>
+  gt::gt() |>
+  gt::fmt_date(columns = Date, date_style = "yMMMd", locale = "en") |>
+  gt::opt_interactive(use_search = T, use_filters = T, use_resizers = T, use_highlight = T,
+                      use_pagination = T, use_pagination_info = T, use_compact_mode = T) |>
+  gt::tab_footnote(footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M"),
+                                            ". Source: <https://data.bis.org/release-calendar>"))) |>
+  gt::tab_options(table.width = "100%")
+```
