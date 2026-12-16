@@ -136,9 +136,10 @@ evenements <- function(df) {
 }
 jour_re <- "^\\d{4}-\\d{2}-\\d{2}"
 # Séries Insee -> pages de données du site : motif (regex, sur le titre en minuscules,
-# apostrophes droites, tirets simples) -> page. Le premier motif reconnu l'emporte.
+# apostrophes droites, tirets simples) -> page, nom court et rythme de parution connu
+# (mensuel, bimestriel, trimestriel...). Le premier motif reconnu l'emporte.
 series_pages <- readr::read_csv(here::here("data", "insee", "_calendrier_series.csv"),
-                                col_types = "ccc")
+                                col_types = "cccc", na = character())
 norm_titre <- function(x) {
   x <- gsub("[–—]", "-", gsub("[’`]", "'", tolower(x)))
   stringr::str_squish(x)
@@ -228,6 +229,11 @@ ev_series <- ev_tous |>
                 instant = as.POSIXct(paste(d, ifelse(is.na(hh), "23:59", sprintf("%02d:%s", hh, mm))),
                                      format = "%Y-%m-%d %H:%M", tz = "Europe/Paris"))
 maintenant <- Sys.time()
+# Fin de la période couverte par le tableau Insee : vendredi de sa dernière semaine
+# (y compris une semaine annoncée « pas de publication »), ou sa dernière date.
+semaines <- cal_courant$`Date/heure`[grepl("^Semaine du", cal_courant$`Données`) & grepl(jour_re, cal_courant$`Date/heure`)]
+horizon_insee <- suppressWarnings(max(c(as.Date(ev_courant$d), as.Date(substr(semaines, 1, 10)) + 4), na.rm = TRUE))
+if (!is.finite(horizon_insee)) horizon_insee <- aujourd_hui
 ev_series$i_page <- vapply(ev_series$cle, function(z) {
   w <- which(stringr::str_detect(z, series_pages$motif)); if (length(w)) w[1] else NA_integer_ }, 1L)
 
@@ -246,8 +252,10 @@ fiches <- fiches |>
   dplyr::rowwise() |>
   dplyr::mutate(
     ecart = if (n >= 2) as.numeric(stats::median(diff(dates))) else NA_real_,
-    rythme = dplyr::case_when(is.na(ecart) ~ "", ecart <= 10 ~ "hebdomadaire", ecart <= 45 ~ "mensuel",
-                              ecart <= 75 ~ "bimestriel", ecart <= 135 ~ "trimestriel", TRUE ~ "irrégulier"),
+    # Rythme déclaré dans _calendrier_series.csv, sinon déduit de l'écart médian observé
+    rythme = if (!is.na(i_page) && series_pages$rythme[i_page] != "") series_pages$rythme[i_page] else
+      dplyr::case_when(is.na(ecart) ~ "", ecart <= 10 ~ "hebdomadaire", ecart <= 45 ~ "mensuel",
+                       ecart <= 75 ~ "bimestriel", ecart <= 135 ~ "trimestriel", TRUE ~ "irrégulier"),
     jours_mois = if (rythme == "mensuel" && n >= 3) {
       j <- range(as.POSIXlt(dates)$mday); if (j[1] == j[2]) paste0("le ", j[1]) else paste0("du ", j[1], " au ", j[2])
     } else "",
@@ -256,8 +264,10 @@ fiches <- fiches |>
     estimee = if (is.na(annoncee) && rythme %in% c("hebdomadaire", "mensuel", "bimestriel", "trimestriel")) {
       pas <- c(hebdomadaire = 0, mensuel = 1, bimestriel = 2, trimestriel = 3)[[rythme]]
       suiv <- function(x, j) if (pas == 0) x + 7 * j else plus_mois(x, pas * j)
+      # Une date non annoncée ne peut pas tomber dans la période déjà couverte par le
+      # tableau Insee (jusqu'à sa dernière date) : on passe alors à la période suivante.
       j <- 1; e <- jour_ouvre(suiv(max(dates), j))
-      while (e < aujourd_hui) { j <- j + 1; e <- jour_ouvre(suiv(max(dates), j)) }
+      while (e < aujourd_hui || e <= horizon_insee) { j <- j + 1; e <- jour_ouvre(suiv(max(dates), j)) }
       e
     } else as.Date(NA),
     prochaine = dplyr::coalesce(annoncee, estimee)) |>
@@ -285,7 +295,7 @@ ligne_fiche <- function(i) {
   nom <- if (is.na(f$page)) esc(f$nom) else
     paste0('<a href="', f$page, '" title="Insee : ', esc(f$fam), '">', esc(f$nom), '</a>')
   sous <- ""
-  rythme <- paste(c(if (f$rythme != "") f$rythme else if (f$n == 1) "1 parution observée" else "",
+  rythme <- paste(c(if (f$rythme != "") f$rythme else "1 parution observée",
                     if (f$jours_mois != "") f$jours_mois else NULL,
                     if (f$h != "") f$h else NULL), collapse = " · ")
   prochaine <- if (!is.na(f$annoncee)) paste0('<b>', jour_court(f$annoncee), '</b>', if (f$h != "") paste0(", ", f$h) else "")
@@ -332,7 +342,7 @@ knitr::asis_output(paste0('\n```{=html}\n<style>
 .ic-series .frise i.e { border:1.5px dashed var(--muted); background:#fff; }
 @media (max-width: 720px) { .ic-series td.fr, .ic-series th.fr, .ic-series td.ry, .ic-series th.ry { display:none; } }
 </style>\n<div class="ic-series"><p class="intro">', nrow(fiches), ' séries suivies, dont ', n_ann,
-  ' avec une date annoncée par l\'Insee et ', n_est, ' avec une date estimée (≈, d\'après l\'écart habituel entre parutions). ',
+  ' avec une date annoncée par l\'Insee et ', n_est, ' avec une date estimée (≈, d\'après le rythme de la série, après la période couverte par le calendrier Insee). ',
   'Rythme et jours habituels calculés sur les parutions relevées depuis le ',
   sub("^0", "", format(min(do.call(c, fiches$dates)), "%d %B %Y")), '. Le trait rouge marque aujourd\'hui ; ',
   'points pleins : parutions passées, cerclés : annoncées, pointillés : estimées.</p>',

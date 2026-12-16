@@ -1,45 +1,45 @@
-motif,page,nom
-^indice des prix à la consommation - résultats provisoires,IPC-2025,Inflation (IPC) - provisoire
-^indice des prix à la consommation,IPC-2025,Inflation (IPC) - définitif
-^comptes nationaux trimestriels - première estimation,CNA-2020-PIB,PIB - première estimation
-^comptes nationaux trimestriels,CNA-2020-PIB,PIB - résultats détaillés
-^chômage au sens du bit,CHOMAGE-TRIM-NATIONAL,Chômage (BIT)
-^emploi et taux de chômage localisés,TAUX-CHOMAGE,Chômage localisé
-^estimation flash de l'emploi salarié,EMPLOI-SALARIE-TRIM-NATIONAL,Emploi salarié - flash
-^estimations trimestrielles d'emploi,EMPLOI-SALARIE-TRIM-NATIONAL,Emploi salarié - détaillé
-^dépenses de consommation des ménages,CONSO-MENAGES-2020,Consommation des ménages en biens
-^climat des affaires,CLIMAT-AFFAIRES,Climat des affaires
-^enquête mensuelle de conjoncture auprès des ménages,ENQ-CONJ-MENAGES,Confiance des ménages
-^enquête mensuelle de conjoncture dans l'industrie du bâtiment,ENQ-CONJ-IND-BAT,Conjoncture - bâtiment
-^enquête mensuelle de conjoncture dans l'industrie,ENQ-CONJ-ACT-IND,Conjoncture - industrie
-^enquête trimestrielle de conjoncture dans l'industrie,ENQ-CONJ-ACT-IND,Conjoncture - industrie (trimestrielle)
-^enquête mensuelle de conjoncture dans les services,ENQ-CONJ-SERV,Conjoncture - services
-^enquête mensuelle de conjoncture dans le commerce de détail,ENQ-CONJ-COM-DET,Conjoncture - commerce de détail
-^enquête bimestrielle de conjoncture dans le commerce de gros,ENQ-CONJ-COM-GROS,Conjoncture - commerce de gros
-^enquête trimestrielle dans la promotion immobilière,ENQ-CONJ-PROMO-IMMO,Conjoncture - promotion immobilière
-^enquête trimestrielle dans les travaux publics,ENQ-CONJ-TP,Conjoncture - travaux publics
-^indice de la production industrielle,IPI-2021,Production industrielle (IPI)
-^indice de production dans les services,IPS-2021-SERVICES,Production dans les services
-^chiffre d'affaires dans l'industrie et la construction,ICA-2021-IND-CONS,Chiffre d'affaires - industrie et construction
-^volume des ventes dans le commerce,VOV-2021-COMMERCE,Volume des ventes dans le commerce
-^indices? de prix de production et d'importation de l'industrie,IPPI-2021,Prix de production de l'industrie (IPPI)
-^indices des prix de production des services,IPPS-2021,Prix de production des services
-^prix des énergies et des matières premières importées,IPPMP,Prix des matières premières importées
-^indices des prix agricoles,IPAGRI,Prix agricoles
-^indices des coûts de production dans la construction,IC-PROD-CONS-2021,Coûts de production dans la construction
-^index bâtiment,INDEX-BT-TP-DIV-IM-2010,"Index BT, TP et divers"
-^indice des prix de l'entretien-amélioration,IPEA-2021,Prix de l'entretien-amélioration (IPEA)
-^indice des prix des logements neufs et anciens,IPLA-IPLNA-2015,Prix des logements neufs et anciens
-^indices notaires-insee,IPLA-IPLNA-2015,Prix des logements anciens (Notaires-Insee)
-^indice des loyers commerciaux,ILC-ILAT-ICC,Loyers commerciaux (ILC)
-^indice des loyers des activités tertiaires,ILC-ILAT-ICC,Loyers des activités tertiaires (ILAT)
-^indice du coût de la construction,ILC-ILAT-ICC,Coût de la construction (ICC)
-^indices des loyers d'habitation,INDICES_LOYERS,Loyers d'habitation (ILH)
-^indice de référence des loyers,IRL,Indice de référence des loyers (IRL)
-^indice du coût du travail \(ict\) - estimation flash,ICT-2020,Coût du travail (ICT) - flash
-^indice du coût du travail,ICT-2020,Coût du travail (ICT) - détaillé
-^dette trimestrielle de maastricht,DETTE-TRIM-APU-2020,Dette publique (Maastricht)
-^fréquentation touristique,TOURISME-FRANCE,Fréquentation touristique
-statistiques sur les décès,DECES-MORTALITE,Décès (mise à jour mensuelle)
-statistiques sur les naissances,NAISSANCES-FECONDITE,Naissances (mise à jour mensuelle)
-^créations d'entreprises,CREATIONS-ENTREPRISES,Créations d'entreprises
+motif,page,nom,rythme
+^indice des prix à la consommation - résultats provisoires,IPC-2025,Inflation (IPC) - provisoire,mensuel
+^indice des prix à la consommation,IPC-2025,Inflation (IPC) - définitif,mensuel
+^comptes nationaux trimestriels - première estimation,CNA-2020-PIB,PIB - première estimation,trimestriel
+^comptes nationaux trimestriels,CNA-2020-PIB,PIB - résultats détaillés,trimestriel
+^chômage au sens du bit,CHOMAGE-TRIM-NATIONAL,Chômage (BIT),trimestriel
+^emploi et taux de chômage localisés,TAUX-CHOMAGE,Chômage localisé,trimestriel
+^estimation flash de l'emploi salarié,EMPLOI-SALARIE-TRIM-NATIONAL,Emploi salarié - flash,trimestriel
+^estimations trimestrielles d'emploi,EMPLOI-SALARIE-TRIM-NATIONAL,Emploi salarié - détaillé,trimestriel
+^dépenses de consommation des ménages,CONSO-MENAGES-2020,Consommation des ménages en biens,mensuel
+^climat des affaires,CLIMAT-AFFAIRES,Climat des affaires,mensuel
+^enquête mensuelle de conjoncture auprès des ménages,ENQ-CONJ-MENAGES,Confiance des ménages,mensuel
+^enquête mensuelle de conjoncture dans l'industrie du bâtiment,ENQ-CONJ-IND-BAT,Conjoncture - bâtiment,mensuel
+^enquête mensuelle de conjoncture dans l'industrie,ENQ-CONJ-ACT-IND,Conjoncture - industrie,mensuel
+^enquête trimestrielle de conjoncture dans l'industrie,ENQ-CONJ-ACT-IND,Conjoncture - industrie (trimestrielle),trimestriel
+^enquête mensuelle de conjoncture dans les services,ENQ-CONJ-SERV,Conjoncture - services,mensuel
+^enquête mensuelle de conjoncture dans le commerce de détail,ENQ-CONJ-COM-DET,Conjoncture - commerce de détail,mensuel
+^enquête bimestrielle de conjoncture dans le commerce de gros,ENQ-CONJ-COM-GROS,Conjoncture - commerce de gros,bimestriel
+^enquête trimestrielle dans la promotion immobilière,ENQ-CONJ-PROMO-IMMO,Conjoncture - promotion immobilière,trimestriel
+^enquête trimestrielle dans les travaux publics,ENQ-CONJ-TP,Conjoncture - travaux publics,trimestriel
+^indice de la production industrielle,IPI-2021,Production industrielle (IPI),mensuel
+^indice de production dans les services,IPS-2021-SERVICES,Production dans les services,mensuel
+^chiffre d'affaires dans l'industrie et la construction,ICA-2021-IND-CONS,Chiffre d'affaires - industrie et construction,mensuel
+^volume des ventes dans le commerce,VOV-2021-COMMERCE,Volume des ventes dans le commerce,mensuel
+^indices? de prix de production et d'importation de l'industrie,IPPI-2021,Prix de production de l'industrie (IPPI),mensuel
+^indices des prix de production des services,IPPS-2021,Prix de production des services,trimestriel
+^prix des énergies et des matières premières importées,IPPMP,Prix des matières premières importées,mensuel
+^indices des prix agricoles,IPAGRI,Prix agricoles,mensuel
+^indices des coûts de production dans la construction,IC-PROD-CONS-2021,Coûts de production dans la construction,mensuel
+^index bâtiment,INDEX-BT-TP-DIV-IM-2010,"Index BT, TP et divers",mensuel
+^indice des prix de l'entretien-amélioration,IPEA-2021,Prix de l'entretien-amélioration (IPEA),trimestriel
+^indice des prix des logements neufs et anciens,IPLA-IPLNA-2015,Prix des logements neufs et anciens,trimestriel
+^indices notaires-insee,IPLA-IPLNA-2015,Prix des logements anciens (Notaires-Insee),trimestriel
+^indice des loyers commerciaux,ILC-ILAT-ICC,Loyers commerciaux (ILC),trimestriel
+^indice des loyers des activités tertiaires,ILC-ILAT-ICC,Loyers des activités tertiaires (ILAT),trimestriel
+^indice du coût de la construction,ILC-ILAT-ICC,Coût de la construction (ICC),trimestriel
+^indices des loyers d'habitation,INDICES_LOYERS,Loyers d'habitation (ILH),trimestriel
+^indice de référence des loyers,IRL,Indice de référence des loyers (IRL),trimestriel
+^indice du coût du travail \(ict\) - estimation flash,ICT-2020,Coût du travail (ICT) - flash,trimestriel
+^indice du coût du travail,ICT-2020,Coût du travail (ICT) - détaillé,trimestriel
+^dette trimestrielle de maastricht,DETTE-TRIM-APU-2020,Dette publique (Maastricht),trimestriel
+^fréquentation touristique,TOURISME-FRANCE,Fréquentation touristique,trimestriel
+statistiques sur les décès,DECES-MORTALITE,Décès (mise à jour mensuelle),mensuel
+statistiques sur les naissances,NAISSANCES-FECONDITE,Naissances (mise à jour mensuelle),mensuel
+^créations d'entreprises,CREATIONS-ENTREPRISES,Créations d'entreprises,mensuel
