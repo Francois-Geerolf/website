@@ -68,9 +68,21 @@ jobs:
           ssh-private-key: ${{ secrets.DEPLOY_KEY }}
       
       - name: 🧾 Add server to known_hosts
+        # Le serveur ne répond pas toujours du premier coup : on réessaie (6 tentatives,
+        # pause croissante) avant d'abandonner le déploiement.
         run: |
           mkdir -p ~/.ssh
-          ssh-keyscan -p 65002 147.79.103.253 >> ~/.ssh/known_hosts
+          for i in 1 2 3 4 5 6; do
+            if ssh-keyscan -T 20 -p 65002 147.79.103.253 > /tmp/server_keys 2>/dev/null && [ -s /tmp/server_keys ]; then
+              cat /tmp/server_keys >> ~/.ssh/known_hosts
+              echo "ssh-keyscan : réussi à la tentative $i"
+              exit 0
+            fi
+            echo "ssh-keyscan : tentative $i échouée, nouvel essai dans $((i * 15)) s"
+            sleep $((i * 15))
+          done
+          echo "::error::Serveur 147.79.103.253:65002 injoignable après 6 tentatives"
+          exit 1
   
       - name: 📤 Deploy to remote server via rsync
         run: |
