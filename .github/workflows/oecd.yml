@@ -68,22 +68,16 @@ jobs:
           ssh-private-key: ${{ secrets.DEPLOY_KEY }}
       
       - name: 🧾 Add server to known_hosts
-        # Le serveur ne répond pas toujours du premier coup : on réessaie (6 tentatives,
-        # pause croissante) avant d'abandonner le déploiement.
+        # Clé publique du serveur épinglée : plus de ssh-keyscan, que le serveur refusait
+        # souvent depuis GitHub. Si l'hébergeur change de clé, la récupérer avec
+        # ssh-keyscan -p 65002 147.79.103.253 et remplacer les lignes ci-dessous.
         run: |
           mkdir -p ~/.ssh
-          for i in 1 2 3 4 5 6; do
-            if ssh-keyscan -T 20 -p 65002 147.79.103.253 > /tmp/server_keys 2>/dev/null && [ -s /tmp/server_keys ]; then
-              cat /tmp/server_keys >> ~/.ssh/known_hosts
-              echo "ssh-keyscan : réussi à la tentative $i"
-              exit 0
-            fi
-            echo "ssh-keyscan : tentative $i échouée, nouvel essai dans $((i * 15)) s"
-            sleep $((i * 15))
-          done
-          echo "::error::Serveur 147.79.103.253:65002 injoignable après 6 tentatives"
-          exit 1
-  
+          cat >> ~/.ssh/known_hosts <<'EOF'
+          [147.79.103.253]:65002 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGERUd1/sVIY6eiizEN3LPCasGGiIVMZpcPL6a9Vzttx4BETRk745P4EM0bzveATMbySQ/iM8AUa2QSlkk7C71I=
+          [147.79.103.253]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOL4BXKMz9cqxqKqAJ3bm8HCksgePR7+PRm9E1vF3azy
+          EOF
+
       - name: 📤 Deploy to remote server via rsync
         # Le serveur décroche parfois : jusqu'à 3 tentatives (rsync reprend là où il s'est arrêté).
         run: |
