@@ -117,7 +117,9 @@ jobs:
           exit 1
   
       - name: 📤 Deploy to remote server via rsync
+        # Le serveur décroche parfois : jusqu'à 3 tentatives (rsync reprend là où il s'est arrêté).
         run: |
+          deploy() {
           rsync --include='/robots.txt' --exclude-from=<(cat <<EOF
             .git
             *.RData
@@ -136,3 +138,11 @@ jobs:
           EOF
           ) -avr -e 'ssh -p65002 -oHostKeyAlgorithms=+ssh-rsa' ./ \
           u597408863@147.79.103.253:~/domains/fgeerolf.com/public_html/
+          }
+          for i in 1 2 3; do
+            if deploy; then exit 0; fi
+            echo "rsync : tentative $i échouée"
+            if [ "$i" -lt 3 ]; then sleep $((i * 30)); fi
+          done
+          echo "::error::Déploiement rsync impossible après 3 tentatives"
+          exit 1
