@@ -75,12 +75,14 @@ if (!is.null(.cal) && NROW(.cal$events)) {
   calendar_teaser(.cal$events,
                   types = data.frame(k = c("insee", "bdf", "bce", "eurostat"),
                                      short = c("INSEE", "Banque de France", "ECB", "Eurostat"),
-                                     color = c("#257de0", "#2a9d8f", "#7a57ff", "#e76f51")),
+                                     color = c("#257de0", "#2a9d8f", "#7a57ff", "#e76f51"),
+                                     logo = paste0("https://fgeerolf.com/data/logos/", c("insee", "bdf", "ecb", "eurostat"), ".png")),
                   lang = "en", url = "calendrier.html", days = 7,
-                  title = "Upcoming releases: INSEE, Banque de France, ECB, Eurostat", extra = .liens)
+                  title = "Upcoming releases: INSEE, Banque de France, ECB, Eurostat", extra = .liens,
+                  extra_logos = paste0("https://fgeerolf.com/data/logos/", c("insee", "bdf", "ecb", "eurostat", "bis"), ".png"))
 } else {
   knitr::asis_output(paste0("Release calendars: [all (INSEE, Banque de France, ECB, Eurostat)](calendrier.html), ",
-                            paste0("[", names(.liens), "](", .liens, ")", collapse = ", "), ".\n"))
+                            paste0(source_logo_md(sub("/.*", "", .liens)), "[", names(.liens), "](", .liens, ")", collapse = ", "), ".\n"))
 }
 ```
 

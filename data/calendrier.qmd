@@ -137,6 +137,7 @@ eurostat <- essayer("Eurostat", function() {
 
 sources <- list(insee = insee, bdf = bdf, bce = bce, eurostat = eurostat)
 noms <- c(insee = "Insee", bdf = "Banque de France", bce = "BCE", eurostat = "Eurostat")
+dossier <- c(insee = "insee", bdf = "bdf", bce = "ecb", eurostat = "eurostat")  # logos : data/logos/<dossier>.png
 pages_detail <- c(insee = "insee/calendrier.html", bdf = "bdf/calendrier.html",
                   bce = "ecb/statscal.html", eurostat = "eurostat/calendar.html")
 events <- dplyr::bind_rows(lapply(names(sources), function(k) if (!is.null(sources[[k]])) dplyr::mutate(sources[[k]], k = k))) |>
@@ -154,7 +155,7 @@ note_bdf <- if (!is.na(bdf_releve) && !"bdf" %in% manquantes)
   paste0("Le site de la Banque de France refusant les connexions automatiques depuis le serveur qui construit cette page, ses dates sont celles du [calendrier de la Banque de France](bdf/calendrier.html) relevé le ", releve_fr(bdf_releve), ".") else ""
 ```
 
-`r n30 <- function(k) sum(events$k == k & events$d >= aujourd_hui & events$d < aujourd_hui + 30); paste0("Les publications des quatre producteurs de statistiques économiques que suit ce site, réunies dans un seul calendrier : ", paste0(vapply(names(noms), function(k) paste0("[", noms[[k]], "](", pages_detail[[k]], ")", if (!k %in% manquantes) paste0(" (", n30(k), " dans les 30 prochains jours)") else ""), character(1)), collapse = ", "), ". Chaque nom renvoie au calendrier détaillé de l'institution. Pour Eurostat, seuls les Euro indicators et les données du thème « Economy and finance » sont repris.")`
+`r n30 <- function(k) sum(events$k == k & events$d >= aujourd_hui & events$d < aujourd_hui + 30); paste0("Les publications des quatre producteurs de statistiques économiques que suit ce site, réunies dans un seul calendrier : ", paste0(vapply(names(noms), function(k) paste0(source_logo_md(dossier[[k]]), "[", noms[[k]], "](", pages_detail[[k]], ")", if (!k %in% manquantes) paste0(" (", n30(k), " dans les 30 prochains jours)") else ""), character(1)), collapse = ", "), ". Chaque nom renvoie au calendrier détaillé de l'institution. Pour Eurostat, seuls les Euro indicators et les données du thème « Economy and finance » sont repris.")`
 
 `r note_bdf`
 
@@ -165,7 +166,8 @@ note_bdf <- if (!is.na(bdf_releve) && !"bdf" %in% manquantes)
 types <- data.frame(k = c("insee", "bdf", "bce", "eurostat"),
                     label = unname(noms[c("insee", "bdf", "bce", "eurostat")]),
                     short = unname(noms[c("insee", "bdf", "bce", "eurostat")]),
-                    color = c("#257de0", "#2a9d8f", "#7a57ff", "#e76f51"))
+                    color = c("#257de0", "#2a9d8f", "#7a57ff", "#e76f51"),
+                    logo = paste0("https://fgeerolf.com/data/logos/", c("insee", "bdf", "ecb", "eurostat"), ".png"))
 types <- types[types$k %in% events$k, ]
 phares <- data.frame(
   l = c("Inflation France (IPC, Insee)", "PIB France (Insee)", "Chômage France (Insee)", "Climat des affaires (Insee)",
@@ -194,7 +196,7 @@ prochaine <- function(k) {
 }
 tab <- do.call(rbind, lapply(names(noms), function(k) {
   p <- prochaine(k)
-  data.frame(Institution = paste0("[", noms[[k]], "](", pages_detail[[k]], ")"),
+  data.frame(Institution = paste0(source_logo_md(dossier[[k]]), "[", noms[[k]], "](", pages_detail[[k]], ")"),
              `30 prochains jours` = if (k %in% manquantes) NA else sum(events$k == k & events$d >= aujourd_hui & events$d < aujourd_hui + 30),
              `Prochaine date` = p[1], `Prochaine publication` = p[2],
              check.names = FALSE)

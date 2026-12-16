@@ -63,6 +63,8 @@
 .fg-cal .ic-row { display:grid; grid-template-columns:3.2rem 8.6rem 1fr auto; gap:.55rem; align-items:baseline; padding:.32rem 0; border-top:1px solid #eef1f4; }
 .fg-cal .ic-row:first-of-type { border-top:0; }
 .fg-cal .ic-row .tm { color:var(--muted); font-variant-numeric:tabular-nums; }
+.fg-cal .ic-logo { height:1.05em; width:1.05em; object-fit:contain; vertical-align:-.18em; margin-right:.3em; }
+.fg-cal .ic-tag.ic-tag-logo { background:#fff !important; color:var(--c); box-shadow:inset 0 0 0 1px var(--c); }
 .fg-cal .ic-tag { font-size:.7rem; font-weight:600; border-radius:4px; padding:.05rem .4rem; color:#fff; white-space:nowrap; justify-self:start;
   max-width:8.6rem; overflow:hidden; text-overflow:ellipsis; }
 .fg-cal .ic-coll { font-size:.72rem; color:var(--muted); border:1px solid #cfd6dd; border-radius:4px; padding:0 .3rem; margin-left:.35rem; white-space:nowrap; }
@@ -158,7 +160,12 @@
     return '<span class="ic-t"' + (e.f ? ' title="' + esc(e.f) + '"' : '') + '>' + esc(e.t) +
       (e.c ? '<span class="ic-coll">' + esc(e.c) + '</span>' : '') + '</span>';
   }
-  function tag(k) { var t = TYPES[k] || { short: k }; return '<span class="ic-tag" style="background:' + col(k) + '" title="' + esc(t.label || t.short) + '">' + esc(t.short || t.label) + '</span>'; }
+  function logo(k) { var t = TYPES[k]; return t && t.logo ? '<img class="ic-logo" src="' + esc(t.logo) + '" alt="">' : ''; }
+  function tag(k) {
+    var t = TYPES[k] || { short: k };
+    if (t.logo) return '<span class="ic-tag ic-tag-logo" style="--c:' + col(k) + '" title="' + esc(t.label || t.short) + '">' + logo(k) + esc(t.short || t.label) + '</span>';
+    return '<span class="ic-tag" style="background:' + col(k) + '" title="' + esc(t.label || t.short) + '">' + esc(t.short || t.label) + '</span>';
+  }
   function ligne(e) {
     return '<div class="ic-row"><span class="tm">' + esc(e.h || "") + '</span>' + tag(e.k) + titre(e) +
       (e.u ? '<a class="ic-go" href="' + esc(e.u) + '">' + L.data + '</a>' : '<span></span>') + '</div>';
@@ -226,7 +233,7 @@
     html += '<div class="ic-legend">';
     ORDRE.forEach(function (k) {
       if (!ev.some(function (e) { return e.k === k; })) return;
-      html += '<button type="button" class="ic-chip' + (hidden[k] ? ' off' : '') + '" data-k="' + esc(k) + '"><i style="background:' + col(k) + '"></i>' + esc(TYPES[k].label) + '</button>';
+      html += '<button type="button" class="ic-chip' + (hidden[k] ? ' off' : '') + '" data-k="' + esc(k) + '"><i style="background:' + col(k) + '"></i>' + logo(k) + esc(TYPES[k].label) + '</button>';
     });
     html += '<span><span class="ic-today-key"></span>' + L.todayKey + '</span><span>' + L.click + '</span></div>';
 

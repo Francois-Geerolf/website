@@ -45,12 +45,14 @@ calendar_widget <- function(events, types, lang = c("fr", "en"), phares = NULL, 
 #   calendar_teaser(events, types, lang = "fr", url = "calendrier.html")
 #
 # events : mêmes colonnes que calendar_widget() (d, t obligatoires ; h, c, k, u facultatifs).
-# types  : facultatif, data frame k, short (ou label), color — couleur et texte des pastilles.
+# types  : facultatif, data frame k, short (ou label), color — couleur et texte des pastilles ;
+#          colonne logo facultative (URL d'une petite image, p. ex. https://fgeerolf.com/data/logos/insee.png).
 # days   : fenêtre affichée (jours) ; n : nombre maximal de lignes. Si la fenêtre contient
 #          moins de 3 publications, l'aperçu montre les n suivantes, quelle que soit leur date.
-# extra  : liens supplémentaires en pied d'encadré, vecteur nommé c(libellé = url).
+# extra  : liens supplémentaires en pied d'encadré, vecteur nommé c(libellé = url) ;
+#          extra_logos : URL d'un logo pour chacun (NA pour aucun).
 calendar_teaser <- function(events, types = NULL, lang = c("fr", "en"), url, days = 14, n = 8,
-                            title = NULL, extra = NULL, today = NULL) {
+                            title = NULL, extra = NULL, extra_logos = NULL, today = NULL) {
   lang <- match.arg(lang)
   fr <- lang == "fr"
   esc <- function(x) htmltools::htmlEscape(as.character(x))
@@ -86,7 +88,8 @@ calendar_teaser <- function(events, types = NULL, lang = c("fr", "en"), url, day
     i <- if (!is.null(types)) match(k, types$k) else NA
     lab <- if (!is.na(i)) (if (!is.null(types$short)) types$short[i] else types$label[i]) else k
     col <- if (!is.na(i)) types$color[i] else "#8d99ae"
-    sprintf('<span class="fgt-tag" style="--c:%s">%s</span>', esc(col), esc(lab))
+    lg <- if (!is.na(i) && !is.null(types$logo) && !is.na(types$logo[i])) sprintf('<img class="fgt-logo" src="%s" alt="">', esc(types$logo[i])) else ""
+    sprintf('<span class="fgt-tag" style="--c:%s">%s%s</span>', esc(col), lg, esc(lab))
   }
 
   lignes <- character(0)
@@ -113,7 +116,9 @@ calendar_teaser <- function(events, types = NULL, lang = c("fr", "en"), url, day
     else paste0("and ", reste, " more announced up to ", trimws(format(max(ev$d), "%e")), " ", month.name[as.integer(format(max(ev$d), "%m"))], format(max(ev$d), " %Y"))
   } else ""
   liens <- c(stats::setNames(url, if (fr) "Calendrier complet →" else "Full calendar →"), extra)
-  liens_html <- paste(sprintf('<a class="fgt-go" href="%s">%s</a>', esc(liens), esc(names(liens))), collapse = "")
+  logos <- c(NA, if (length(extra)) rep_len(if (is.null(extra_logos)) NA else extra_logos, length(extra)))
+  logos <- ifelse(is.na(logos), "", sprintf('<img class="fgt-logo" src="%s" alt="">', esc(logos)))
+  liens_html <- paste(sprintf('<a class="fgt-go" href="%s">%s%s</a>', esc(liens), logos, esc(names(liens))), collapse = "")
   corps <- if (length(lignes)) paste0('<ul class="fgt-list">', paste(lignes, collapse = ""), "</ul>") else
     sprintf('<p class="fgt-vide">%s</p>', if (fr) "Aucune publication annoncée pour le moment." else "No release announced at the moment.")
   css <- paste0(
@@ -125,6 +130,7 @@ calendar_teaser <- function(events, types = NULL, lang = c("fr", "en"), url, day
     ".fg-teaser .fgt-list li.fgt-new{border-top:1px solid #eef0f4}.fg-teaser .fgt-list li:first-child{border-top:0}",
     ".fg-teaser .fgt-d{font-weight:600;white-space:nowrap}.fg-teaser .fgt-h{color:#6b7280;font-variant-numeric:tabular-nums}",
     ".fg-teaser .fgt-tag{font-size:.72rem;font-weight:600;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:999px;padding:.05rem .5rem;white-space:nowrap}",
+    ".fg-teaser .fgt-logo{height:1.05em;width:1.05em;object-fit:contain;vertical-align:-.2em;margin-right:.3em}",
     ".fg-teaser .fgt-t a{text-decoration:none}.fg-teaser .fgt-t a:hover{text-decoration:underline}",
     ".fg-teaser .fgt-c{color:#6b7280;font-size:.8rem;margin-left:.3rem}",
     ".fg-teaser .fgt-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem .8rem;margin-top:.5rem;color:#6b7280;font-size:.85rem}",
