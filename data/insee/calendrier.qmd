@@ -41,10 +41,26 @@ parse_date_evenement <- function(donnees, mise_a_jour, annee) {
   ""
 }
 
-calendrier_donnees <- "https://www.insee.fr/fr/information/5235017" |>
-  rvest::read_html() |>
-  rvest::html_table(header = F, fill = T) |>
-  purrr::pluck(1) |>
+# insee.fr refuse parfois la connexion (« cannot open the connection », vu en CI
+# comme en local) : on réessaie avec une pause croissante. NULL si tout échoue.
+lire_tableau_insee <- function(url, essais = 5) {
+  for (i in seq_len(essais)) {
+    tab <- tryCatch(rvest::html_table(rvest::read_html(url), header = F, fill = T)[[1]],
+                    error = function(e) {
+                      message("insee.fr, tentative ", i, "/", essais, " : ", conditionMessage(e))
+                      NULL
+                    })
+    if (!is.null(tab)) return(tab)
+    if (i < essais) Sys.sleep(10 * i)
+  }
+  NULL
+}
+calendrier_historique_path <- here::here("data", "insee", "calendrier_historique.csv")
+tableau_insee <- lire_tableau_insee("https://www.insee.fr/fr/information/5235017")
+insee_ok <- !is.null(tableau_insee)
+
+if (insee_ok) {
+calendrier_donnees <- tableau_insee |>
   dplyr::mutate(X2 = ifelse(is.na(X2), X1, X2),
                 X3 = ifelse(is.na(X3), "", X3))|>
   #dplyr::filter(X3 != "DATE D'EMBARGO", X3 != "") |>
@@ -71,12 +87,23 @@ calendrier_donnees <- "https://www.insee.fr/fr/information/5235017" |>
   dplyr::ungroup() |>
   dplyr::select(-Annee_semaine) |>
   dplyr::mutate(Horodatage = horodatage, .before = 1)
+} else {
+  # Repli : insee.fr injoignable. Les parutions à venir sont reprises de
+  # l'historique (chaque relevé y écrit aussi les dates futures), en gardant pour
+  # chaque titre la date du relevé le plus récent. Rien n'est écrit dans l'historique.
+  jour_paris <- as.Date(format(Sys.time(), "%Y-%m-%d", tz = "Europe/Paris"))
+  calendrier_donnees <- readr::read_csv(calendrier_historique_path,
+                                        col_types = readr::cols(.default = "c"), na = character()) |>
+    dplyr::filter(!grepl("^Semaine du", `Données`), grepl("^\\d{4}-\\d{2}-\\d{2}", `Date/heure`)) |>
+    dplyr::arrange(dplyr::desc(Horodatage)) |>
+    dplyr::distinct(titre_cle = stringr::str_squish(`Données`), .keep_all = TRUE) |>
+    dplyr::filter(as.Date(substr(`Date/heure`, 1, 10)) >= jour_paris) |>
+    dplyr::transmute(Horodatage, Section = NA_character_, `Données`, `Mise à jour`, `Date/heure`)
+}
 
 # Historique cumulatif : versionné dans le dépôt, car cette page est
 # compilée par le CI (GitHub Actions) sur un runner neuf qui n'a pas de
 # stockage persistant. Le workflow themes.yml committe le CSV après build.
-calendrier_historique_path <- here::here("data", "insee", "calendrier_historique.csv")
-
 # Historique : on ne persiste QUE les vraies publications datées -- ni les
 # repères "Semaine du …" (simple structure visuelle du tableau courant), ni
 # les en-têtes de section ("INDICATEURS CONJONCTURELS", etc.).
@@ -96,7 +123,7 @@ if (file.exists(calendrier_historique_path)) {
                               col_types = readr::cols(.default = "c"), na = character())
   nouveau  <- dplyr::filter(nouveau, !(cle(nouveau) %in% cle(existant)))
 }
-if (nrow(nouveau) > 0) {
+if (insee_ok && nrow(nouveau) > 0) {
   readr::write_csv(nouveau, calendrier_historique_path,
                    append = file.exists(calendrier_historique_path))
 }
@@ -173,6 +200,7 @@ garder <- function(df, cols) lapply(seq_len(nrow(df)), function(i) {
   x <- as.list(df[i, cols]); x[!is.na(x) & x != ""] })
 cal_json <- jsonlite::toJSON(list(
   maj = format(Sys.time(), "%A %d %B %Y à %Hh%M", tz = "Europe/Paris"),
+  repli = !insee_ok,
   events = garder(ev_tous, c("d", "h", "t", "f", "c", "k")),
   notes = as.list(notes),
   undated = garder(sans_date, c("t", "f", "c", "k")),

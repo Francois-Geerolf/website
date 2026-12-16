@@ -282,7 +282,9 @@
       html += '<div class="ic-dayblock"><h5>Date non précisée</h5>' +
         und.map(function (e) { var o = {}; for (var k in e) o[k] = e[k]; o.h = ""; o.u = lien(e.t); return ligne(o); }).join("") + '</div>';
     }
-    if (data.maj) html += '<p class="ic-src">Calendrier Insee relevé le ' + esc(data.maj) +
+    if (data.maj) html += '<p class="ic-src">' + (data.repli
+        ? 'insee.fr était injoignable lors de la mise à jour du ' + esc(data.maj) + ' : les dates à venir sont reprises des relevés précédents'
+        : 'Calendrier Insee relevé le ' + esc(data.maj)) +
       '. Source : <a href="https://www.insee.fr/fr/information/5235017">Insee, calendrier des publications</a>. Les jours passés viennent de l\'historique ci-dessous.</p>';
     html += '</div>';
     root.innerHTML = html;
