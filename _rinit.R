@@ -146,7 +146,7 @@ ig_d <- function(source, dataset, file, root = "data"){
 #   label (required), value (required, already formatted),
 #   sub (optional small grey line), delta (optional formatted change),
 #   good (optional TRUE/FALSE/NA: colours delta green/red/grey).
-kpi_tiles <- function(df) {
+kpi_tiles <- function(df, compact = FALSE) {
   if (!"sub" %in% names(df)) df$sub <- NA_character_
   if (!"delta" %in% names(df)) df$delta <- NA_character_
   if (!"good" %in% names(df)) df$good <- NA
@@ -162,8 +162,10 @@ kpi_tiles <- function(df) {
   # Columns: 6 tiles -> 3 x 2, 4 -> 4, 5 -> 5 ... (never an orphan row);
   # collapses to 2 columns on phones (.fg-kpis in _fgeerolf.scss).
   n <- nrow(df)
-  k <- if (n <= 5) n else if (n %% 3 == 0) 3 else 4
-  knitr::asis_output(paste0('<div class="fg-kpis" style="grid-template-columns:repeat(', k,
+  # compact = TRUE: smaller tiles, up to 6 on one row (.fg-kpis-sm).
+  k <- if (compact) min(n, 6) else if (n <= 5) n else if (n %% 3 == 0) 3 else 4
+  knitr::asis_output(paste0('<div class="fg-kpis', if (compact) ' fg-kpis-sm' else '',
+                            '" style="grid-template-columns:repeat(', k,
                             ',minmax(0,1fr))">', paste(tiles, collapse = ""), '</div>'))
 }
 

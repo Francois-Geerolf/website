@@ -83,19 +83,20 @@ if (!is.null(insee)) {
   f  <- insee |> filter(!is.na(def4)) |> tail(1)
   f4 <- insee |> filter(q == sub("^(\\d{4})", as.numeric(substr(f$q, 1, 4)) - 1, f$q))
   tiles <- tibble(
-    label = c("Dette publique (Maastricht)", "Dette publique, % du PIB",
+    label = c("Dette publique (Maastricht)", "Dette publique, en années de PIB",
               "Déficit public, % du PIB", "Charge d'intérêts nette"),
     value = c(paste0(nb(l$dette, 0), "\u202fMd€"),
-              paste0(nb(l$dette_pib), " %"),
+              paste0(nb(l$dette_pib / 100, 2), " année", ifelse(l$dette_pib >= 200, "s", ""), " de PIB"),
               paste0(nb(-f$def4), " %"),
               paste0(nb(f$int4, 0), " Md€")),
     delta = c(paste0(sgn(l$dette - l4$dette, 0), " Md€ sur un an"),
-              paste0(sgn(l$dette_pib - l4$dette_pib), " pt sur un an"),
+              paste0(sgn((l$dette_pib - l4$dette_pib) / 100, 2), " année sur un an"),
               paste0(sgn(f4$def4 - f$def4), " pt sur un an"),
               paste0(nb(f$intp), " % du PIB (", sgn(f$intp - f4$intp), " pt)")),
     good  = c(l$dette < l4$dette, l$dette_pib < l4$dette_pib,
               f$def4 > f4$def4, f$intp < f4$intp),
-    sub   = c(paste0(trim_fr(l$q), " · Insee"), paste0(trim_fr(l$q), " · Insee"),
+    sub   = c(paste0(trim_fr(l$q), " · Insee"),
+              paste0("soit ", nb(l$dette_pib), "\u202f% du PIB · ", trim_fr(l$q), " · Insee"),
               paste0("4 trimestres à ", trim_fr(f$q), " · Insee"),
               paste0("4 trimestres à ", trim_fr(f$q), " · Insee")))
 } else tiles <- tibble(label = character(), value = character())
@@ -195,6 +196,12 @@ if (!is.null(insee)) {
 # Dette publique
 
 ## Ratio de dette
+
+::: {.callout-tip appearance="simple"}
+## Dire « années de PIB » plutôt que « % du PIB »
+
+La dette est un **stock** (un encours, mesuré à une date donnée) ; le PIB est un **flux** (ce qui est produit en une année). Leur rapport n'est donc pas un pourcentage comme un autre : c'est une durée. Une dette publique de `r if (!is.null(insee)) paste0(nb(l$dette_pib, 0), "\u202f%") else "115\u202f%"` du PIB, c'est une dette égale à **`r if (!is.null(insee)) nb(l$dette_pib / 100, 2) else "1,15"` année de PIB**, c'est-à-dire ce que le pays tout entier produit en `r if (!is.null(insee)) nb(l$dette_pib / 100, 2) else "1,15"` année, de la même façon qu'on dit d'un ménage qu'il doit deux ou trois années de revenu pour son logement. Le chiffre n'a de sens que parce que le PIB est compté sur un an : rapportée au PIB d'un seul trimestre, la même dette ferait `r if (!is.null(insee)) paste0(nb(4 * l$dette_pib, 0), "\u202f%") else "460\u202f%"` du PIB. Le **déficit**, lui, est un flux rapporté à un flux : l'exprimer en % du PIB est naturel.
+:::
 
 ::: {.panel-tabset}
 
