@@ -103,25 +103,11 @@
   var JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
   var TYPES = { ind: "Indicateur conjoncturel", pub: "Publication", conf: "Conférence de presse" };
   var COURT = { ind: "Indicateur", pub: "Publication", conf: "Conférence" };
-  // Pages du site liées aux publications (premier motif reconnu)
-  var LIENS = [
-    [/^Indice des prix à la consommation/i, "IPC-2025.html"],
-    [/^Comptes nationaux trimestriels/i, "CNA-2020-PIB.html"],
-    [/chômage/i, "CHOMAGE-TRIM-NATIONAL.html"],
-    [/^Climat des affaires/i, "CLIMAT-AFFAIRES.html"],
-    [/^Estimations trimestrielles d.emploi/i, "EMPLOI-SALARIE-TRIM-NATIONAL.html"],
-    [/^Dépenses de consommation des ménages/i, "CONSO-MENAGES-2020.html"],
-    [/conjoncture auprès des ménages/i, "ENQ-CONJ-MENAGES.html"],
-    [/^Indice de la production industrielle/i, "IPI-2021.html"],
-    [/^Indices? de prix de production et d.importation/i, "IPPI-2021.html"],
-    [/^Indice du coût du travail/i, "ICT-2020.html"],
-    [/^Créations d.entreprises/i, "CREATIONS-ENTREPRISES.html"],
-    [/statistiques sur les décès/i, "DECES-MORTALITE.html"],
-    [/^Enquête mensuelle de conjoncture dans l.industrie du bâtiment/i, "ENQ-CONJ-IND-BAT.html"],
-    [/^Enquête mensuelle de conjoncture dans l.industrie/i, "ENQ-CONJ-ACT-IND.html"],
-    [/^Enquête mensuelle de conjoncture dans les services/i, "ENQ-CONJ-SERV.html"],
-    [/^Enquête mensuelle de conjoncture dans le commerce de détail/i, "ENQ-CONJ-COM-DET.html"]
-  ];
+  // Pages du site liées aux publications : data.liens = [{m: motif, u: page}], tiré de
+  // _calendrier_series.csv ; le motif s'applique au titre normalisé (minuscules,
+  // apostrophes droites, tirets simples), le premier reconnu l'emporte.
+  var LIENS = (data.liens || []).map(function (l) { try { return [new RegExp(l.m), l.u]; } catch (e) { return null; } }).filter(Boolean);
+  function norm(t) { return String(t).toLowerCase().replace(/[’`]/g, "'").replace(/[–—]/g, "-").replace(/\s+/g, " ").trim(); }
   // Indicateurs phares (carte de droite)
   var PHARES = [
     ["Inflation (IPC)", /^Indice des prix à la consommation/i],
@@ -141,7 +127,7 @@
   function dans(d) { var n = Math.round((d - today) / DAY);
     return n > 1 ? "dans " + n + " jours" : n === 1 ? "demain" : n === 0 ? "aujourd'hui" : n === -1 ? "hier" : "il y a " + (-n) + " jours"; }
   function minutes(h) { var m = /^(\d{1,2})h(\d{2})?$/.exec(h || ""); return m ? +m[1] * 60 + +(m[2] || 0) : 9999; }
-  function lien(t) { for (var i = 0; i < LIENS.length; i++) if (LIENS[i][0].test(t)) return LIENS[i][1]; return ""; }
+  function lien(t) { var n = norm(t); for (var i = 0; i < LIENS.length; i++) if (LIENS[i][0].test(n)) return LIENS[i][1]; return ""; }
 
   var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   var ev = (data.events || []).map(function (e) {

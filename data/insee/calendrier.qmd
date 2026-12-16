@@ -135,6 +135,14 @@ evenements <- function(df) {
                   h = ifelse(is.na(hh), "", paste0(hh, "h", ifelse(mm %in% c("00", ""), "", mm))))
 }
 jour_re <- "^\\d{4}-\\d{2}-\\d{2}"
+# Séries Insee -> pages de données du site : motif (regex, sur le titre en minuscules,
+# apostrophes droites, tirets simples) -> page. Le premier motif reconnu l'emporte.
+series_pages <- readr::read_csv(here::here("data", "insee", "_calendrier_series.csv"),
+                                col_types = "ccc")
+norm_titre <- function(x) {
+  x <- gsub("[–—]", "-", gsub("[’`]", "'", tolower(x)))
+  stringr::str_squish(x)
+}
 cal_courant <- calendrier_donnees |>
   dplyr::mutate(Semaine = ifelse(grepl("^Semaine du", `Données`), sub("\\s*\\*\\s*$", "", `Données`), NA)) |>
   tidyr::fill(Semaine, .direction = "down")
@@ -166,7 +174,9 @@ cal_json <- jsonlite::toJSON(list(
   maj = format(Sys.time(), "%A %d %B %Y à %Hh%M", tz = "Europe/Paris"),
   events = garder(ev_tous, c("d", "h", "t", "f", "c", "k")),
   notes = as.list(notes),
-  undated = garder(sans_date, c("t", "f", "c", "k"))), auto_unbox = TRUE)
+  undated = garder(sans_date, c("t", "f", "c", "k")),
+  liens = lapply(seq_len(nrow(series_pages)), function(i)
+    list(m = series_pages$motif[i], u = paste0(series_pages$page[i], ".html")))), auto_unbox = TRUE)
 cal_json <- gsub("</", "<\\/", cal_json, fixed = TRUE)
 knitr::asis_output(paste0(
   '\n```{=html}\n<div id="insee-cal" class="insee-cal"></div>\n',
@@ -177,6 +187,160 @@ knitr::asis_output(paste0(
 ```
 
 - Actualités des indices et séries chronologiques. [html](https://www.insee.fr/fr/information/2862832)
+
+## Séries récurrentes
+
+```{r, echo = F, message = FALSE, warning = FALSE}
+# Une fiche par série Insee : rythme et heure habituels, dernière et prochaine
+# parution (annoncée, sinon estimée d'après l'écart habituel), frise des dates.
+# Calculé sur ev_tous = historique (jours passés) + tableau Insee du jour.
+mois_re <- "(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)"
+periode_re <- paste0("\\s+[–-]\\s+(", mois_re, " \\d{4}|\\d(er|e) (trimestre|semestre) \\d{4}|\\d{4})\\s*$")
+famille <- function(t) stringr::str_squish(sub(periode_re, "", sub("\\s*\\[[^]]*\\]\\s*$", "", t)))
+jour_court <- function(d) paste0(c("dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam.")[as.POSIXlt(d)$wday + 1], " ",
+                                 as.POSIXlt(d)$mday, " ",
+                                 c("janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.",
+                                   "oct.", "nov.", "déc.")[as.POSIXlt(d)$mon + 1])
+esc <- function(x) htmltools::htmlEscape(x)
+# Jours fériés français (dont Pâques, Ascension, Pentecôte) et jour ouvré précédent
+feries <- function(an) {
+  a <- an %% 19; b <- an %/% 100; c <- an %% 100; d <- b %/% 4; e <- b %% 4; f <- (b + 8) %/% 25
+  g <- (b - f + 1) %/% 3; h <- (19 * a + b - d - g + 15) %% 30; i <- c %/% 4; k <- c %% 4
+  l <- (32 + 2 * e + 2 * i - h - k) %% 7; m <- (a + 11 * h + 22 * l) %/% 451
+  paques <- as.Date(sprintf("%d-%02d-%02d", an, (h + l - 7 * m + 114) %/% 31, (h + l - 7 * m + 114) %% 31 + 1))
+  c(as.Date(paste0(an, c("-01-01", "-05-01", "-05-08", "-07-14", "-08-15", "-11-01", "-11-11", "-12-25"))),
+    paques + c(1, 39, 50))
+}
+jour_ouvre <- function(d) {
+  while (as.POSIXlt(d)$wday %in% c(0, 6) || d %in% feries(as.POSIXlt(d)$year + 1900)) d <- d - 1
+  d
+}
+# Même jour du mois, k mois plus tard (borné à la fin du mois)
+plus_mois <- function(d, k) {
+  p <- seq(as.Date(format(d, "%Y-%m-01")), by = "month", length.out = k + 2)
+  min(p[k + 1] + (as.POSIXlt(d)$mday - 1), p[k + 2] - 1)
+}
+mode_de <- function(x) { x <- x[!is.na(x) & x != ""]; if (!length(x)) "" else names(sort(table(x), decreasing = TRUE))[1] }
+
+ev_series <- ev_tous |>
+  dplyr::filter(k != "conf") |>
+  dplyr::mutate(fam = famille(t), cle = norm_titre(fam), date = as.Date(d),
+                instant = as.POSIXct(paste(d, ifelse(is.na(hh), "23:59", sprintf("%02d:%s", hh, mm))),
+                                     format = "%Y-%m-%d %H:%M", tz = "Europe/Paris"))
+maintenant <- Sys.time()
+ev_series$i_page <- vapply(ev_series$cle, function(z) {
+  w <- which(stringr::str_detect(z, series_pages$motif)); if (length(w)) w[1] else NA_integer_ }, 1L)
+
+fiches <- ev_series |>
+  dplyr::arrange(date) |>
+  dplyr::group_by(cle) |>
+  dplyr::summarise(
+    fam = dplyr::last(fam), k = mode_de(k), h = mode_de(h), i_page = dplyr::first(i_page),
+    dates = list(sort(unique(date))),
+    passees = list(sort(unique(date[instant < maintenant]))),
+    a_venir = list(sort(unique(date[instant >= maintenant]))), .groups = "drop") |>
+  dplyr::mutate(n = lengths(dates)) |>
+  dplyr::filter(n >= 2 | !is.na(i_page))
+
+fiches <- fiches |>
+  dplyr::rowwise() |>
+  dplyr::mutate(
+    ecart = if (n >= 2) as.numeric(stats::median(diff(dates))) else NA_real_,
+    rythme = dplyr::case_when(is.na(ecart) ~ "", ecart <= 10 ~ "hebdomadaire", ecart <= 45 ~ "mensuel",
+                              ecart <= 75 ~ "bimestriel", ecart <= 135 ~ "trimestriel", TRUE ~ "irrégulier"),
+    jours_mois = if (rythme == "mensuel" && n >= 3) {
+      j <- range(as.POSIXlt(dates)$mday); if (j[1] == j[2]) paste0("le ", j[1]) else paste0("du ", j[1], " au ", j[2])
+    } else "",
+    derniere = if (length(passees)) max(passees) else as.Date(NA),
+    annoncee = if (length(a_venir)) min(a_venir) else as.Date(NA),
+    estimee = if (is.na(annoncee) && rythme %in% c("hebdomadaire", "mensuel", "bimestriel", "trimestriel")) {
+      pas <- c(hebdomadaire = 0, mensuel = 1, bimestriel = 2, trimestriel = 3)[[rythme]]
+      suiv <- function(x, j) if (pas == 0) x + 7 * j else plus_mois(x, pas * j)
+      j <- 1; e <- jour_ouvre(suiv(max(dates), j))
+      while (e < aujourd_hui) { j <- j + 1; e <- jour_ouvre(suiv(max(dates), j)) }
+      e
+    } else as.Date(NA),
+    prochaine = dplyr::coalesce(annoncee, estimee)) |>
+  dplyr::ungroup() |>
+  dplyr::mutate(nom = ifelse(is.na(i_page), fam, series_pages$nom[i_page]),
+                page = ifelse(is.na(i_page), NA, paste0(series_pages$page[i_page], ".html"))) |>
+  dplyr::arrange(is.na(prochaine), prochaine, nom)
+
+# Frise commune : du premier mois observé à la fin du mois de la dernière date prévue
+debut <- as.Date(format(min(do.call(c, fiches$dates)), "%Y-%m-01"))
+fin_x <- max(c(do.call(c, fiches$dates), fiches$prochaine, aujourd_hui), na.rm = TRUE)
+fin <- seq(as.Date(format(fin_x, "%Y-%m-01")), by = "month", length.out = 2)[2]
+pos <- function(d) sprintf("%.1f%%", 100 * as.numeric(d - debut) / as.numeric(fin - debut))
+mois_axe <- seq(debut, fin, by = "month")
+mois_lib <- c("janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc.")
+axe <- paste0(
+  paste0('<span class="t" style="left:', pos(mois_axe[-length(mois_axe)]), '" title="',
+         format(mois_axe[-length(mois_axe)], "%B %Y"), '">',
+         c("J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D")[as.POSIXlt(mois_axe[-length(mois_axe)])$mon + 1],
+         '</span>', collapse = ""),
+  '<span class="auj" style="left:', pos(aujourd_hui), '"></span>')
+
+ligne_fiche <- function(i) {
+  f <- fiches[i, ]; d <- f$dates[[1]]
+  nom <- if (is.na(f$page)) esc(f$nom) else
+    paste0('<a href="', f$page, '" title="Insee : ', esc(f$fam), '">', esc(f$nom), '</a>')
+  sous <- ""
+  rythme <- paste(c(if (f$rythme != "") f$rythme else if (f$n == 1) "1 parution observée" else "",
+                    if (f$jours_mois != "") f$jours_mois else NULL,
+                    if (f$h != "") f$h else NULL), collapse = " · ")
+  prochaine <- if (!is.na(f$annoncee)) paste0('<b>', jour_court(f$annoncee), '</b>', if (f$h != "") paste0(", ", f$h) else "")
+    else if (!is.na(f$estimee)) paste0('<span class="est" title="Estimation : dernière parution + écart habituel entre parutions">≈ ',
+                                        jour_court(f$estimee), '</span>')
+    else '<span class="na">non annoncée</span>'
+  points <- paste0('<i class="', ifelse(d %in% f$passees[[1]], "p", "a"), '" style="left:', pos(d),
+                   '" title="', esc(jour_court(d)), '"></i>', collapse = "")
+  if (is.na(f$annoncee) && !is.na(f$estimee))
+    points <- paste0(points, '<i class="e" style="left:', pos(f$estimee), '" title="estimée : ', esc(jour_court(f$estimee)), '"></i>')
+  paste0('<tr class="', f$k, '"><td class="nom">', nom, sous, '</td><td class="ry">', rythme, '</td>',
+         '<td class="der">', if (is.na(f$derniere)) "" else jour_court(f$derniere), '</td>',
+         '<td class="pro">', prochaine, '</td>',
+         '<td class="fr"><div class="frise">', points, '<span class="auj" style="left:', pos(aujourd_hui), '"></span></div></td></tr>')
+}
+
+n_ann <- sum(!is.na(fiches$annoncee)); n_est <- sum(!is.na(fiches$estimee))
+knitr::asis_output(paste0('\n```{=html}\n<style>
+.ic-series { --ind:#257de0; --pub:#f47230; --ink:#2c3e50; --muted:#7b8a8b; font-size:.86rem; color:var(--ink); }
+.ic-series .intro { color:var(--muted); margin:.1rem 0 .6rem; }
+.ic-series table { width:100%; border-collapse:collapse; }
+.ic-series th { font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:600;
+  text-align:left; padding:.3rem .45rem; border-bottom:2px solid #e3e8ee; vertical-align:bottom; }
+.ic-series td { padding:.42rem .45rem; border-bottom:1px solid #eef1f4; vertical-align:middle; }
+.ic-series tr:hover td { background:#f7f9fb; }
+.ic-series td.nom { border-left:4px solid var(--ind); min-width:13rem; }
+.ic-series tr.pub td.nom { border-left-color:var(--pub); }
+.ic-series td.nom a { font-weight:600; text-decoration:none; } .ic-series td.nom a:hover { text-decoration:underline; }
+.ic-series .ins { color:var(--muted); font-size:.74rem; line-height:1.25; margin-top:.1rem; }
+.ic-series td.ry { color:var(--muted); white-space:nowrap; }
+.ic-series td.der, .ic-series td.pro { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.ic-series td.pro b { color:var(--ind); }
+.ic-series .est { color:var(--muted); font-style:italic; } .ic-series .na { color:#b6bfc8; }
+.ic-series td.fr, .ic-series th.fr { width:26%; min-width:170px; }
+.ic-series .frise, .ic-series .axe { position:relative; height:14px; }
+.ic-series .frise { border-bottom:1px solid #e3e8ee; }
+.ic-series .axe .t { position:absolute; top:0; font-size:.64rem; font-weight:600; color:var(--muted); text-transform:none; letter-spacing:0;
+  border-left:1px solid #d5dbe2; padding-left:2px; line-height:14px; }
+.ic-series .auj { position:absolute; top:0; bottom:-1px; width:0; border-left:2px solid #e74c3c; }
+.ic-series .frise i { position:absolute; top:3px; width:8px; height:8px; margin-left:-4px; border-radius:50%; }
+.ic-series .frise i.p { background:var(--ind); opacity:.55; }
+.ic-series tr.pub .frise i.p { background:var(--pub); }
+.ic-series .frise i.a { background:var(--ind); box-shadow:0 0 0 2px #fff, 0 0 0 3px var(--ind); }
+.ic-series .frise i.e { border:1.5px dashed var(--muted); background:#fff; }
+@media (max-width: 720px) { .ic-series td.fr, .ic-series th.fr, .ic-series td.ry, .ic-series th.ry { display:none; } }
+</style>\n<div class="ic-series"><p class="intro">', nrow(fiches), ' séries suivies, dont ', n_ann,
+  ' avec une date annoncée par l\'Insee et ', n_est, ' avec une date estimée (≈, d\'après l\'écart habituel entre parutions). ',
+  'Rythme et jours habituels calculés sur les parutions relevées depuis le ',
+  sub("^0", "", format(min(do.call(c, fiches$dates)), "%d %B %Y")), '. Le trait rouge marque aujourd\'hui ; ',
+  'points pleins : parutions passées, cerclés : annoncées, pointillés : estimées.</p>',
+  '<table data-quarto-disable-processing="true"><thead><tr><th>Série</th><th class="ry">Rythme</th><th>Dernière</th><th>Prochaine</th>',
+  '<th class="fr"><div class="axe">', axe, '</div></th></tr></thead><tbody>',
+  paste(vapply(seq_len(nrow(fiches)), ligne_fiche, ""), collapse = "\n"),
+  '</tbody></table></div>\n```\n'))
+```
 
 ## Historique
 
