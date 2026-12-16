@@ -5,6 +5,7 @@ title: Calendrier des prochaines publications de l'Insee
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 # cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
 # cd ~/iCloud/website/data; /usr/local/bin/Rscript --vanilla _update_qmd_folder.R insee reset
@@ -41,19 +42,11 @@ parse_date_evenement <- function(donnees, mise_a_jour, annee) {
   ""
 }
 
-# insee.fr refuse parfois la connexion (« cannot open the connection », vu en CI
-# comme en local) : on réessaie avec une pause croissante. NULL si tout échoue.
-lire_tableau_insee <- function(url, essais = 5) {
-  for (i in seq_len(essais)) {
-    tab <- tryCatch(rvest::html_table(rvest::read_html(url), header = F, fill = T)[[1]],
-                    error = function(e) {
-                      message("insee.fr, tentative ", i, "/", essais, " : ", conditionMessage(e))
-                      NULL
-                    })
-    if (!is.null(tab)) return(tab)
-    if (i < essais) Sys.sleep(10 * i)
-  }
-  NULL
+# insee.fr refuse parfois la connexion : lire_html() (code/lire_html.R) réessaie
+# avec une pause croissante ; NULL si toutes les tentatives échouent (repli plus bas).
+lire_tableau_insee <- function(url) {
+  tryCatch(rvest::html_table(lire_html(url), header = F, fill = T)[[1]],
+           error = function(e) { message(conditionMessage(e)); NULL })
 }
 calendrier_historique_path <- here::here("data", "insee", "calendrier_historique.csv")
 tableau_insee <- lire_tableau_insee("https://www.insee.fr/fr/information/5235017")

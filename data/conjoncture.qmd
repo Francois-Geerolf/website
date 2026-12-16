@@ -6,6 +6,7 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
 knitr::opts_chunk$set(echo = T)
@@ -57,7 +58,7 @@ ig_b("insee", "ndc-sept-2026", "annexe1-table1")
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2107840" |>
-  rvest::read_html() |>
+  lire_html() |>
   rvest::html_table(header = T, fill = T) |>
   pluck(1) |>
   gt::gt() |>

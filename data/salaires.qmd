@@ -7,6 +7,7 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
 
@@ -267,7 +268,7 @@ ig_d("insee", "T_2101", "brut-net-rdb")
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/1375188#figure1_radio1" |>
-  rvest::read_html() |>
+  lire_html() |>
   rvest::html_table(header = T, fill = T) |>
   pluck(1) |>
   gt::gt() |>

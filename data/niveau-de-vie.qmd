@@ -38,6 +38,7 @@ editor: source
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
 ## cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
@@ -71,7 +72,7 @@ tribble(~ theme,
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2415628" |>
-  rvest::read_html() |>
+  lire_html() |>
   rvest::html_table(header = T, fill = T) |>
   pluck(1) |>
   gt::gt() |>
@@ -94,7 +95,7 @@ tribble(~ theme,
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2415628" |>
-  rvest::read_html() |>
+  lire_html() |>
   rvest::html_table(header = T, fill = T) |>
   pluck(2) |>
   gt::gt() |>
@@ -119,7 +120,7 @@ tribble(~ theme,
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2415628" |>
-  rvest::read_html() |>
+  lire_html() |>
   rvest::html_table(header = T, fill = T) |>
   pluck(1) |>
   # "[\\s\\u00A0\\u202F]+" removes all whitespace, including non-breaking ones (and normal spaces), e.g. \u00A0 or narrow no-break \u202F) as thousands separators
@@ -144,7 +145,7 @@ tribble(~ theme,
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2415628" |>
-  rvest::read_html() |>
+  lire_html() |>
   rvest::html_table(header = T, fill = T) |>
   pluck(2) |>
   # "[\\s\\u00A0\\u202F]+" removes all whitespace, including non-breaking ones (and normal spaces), e.g. \u00A0 or narrow no-break \u202F) as thousands separators
@@ -172,7 +173,7 @@ tribble(~ theme,
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2416878" |>
-  rvest::read_html() |>
+  lire_html() |>
   rvest::html_table(header = T, fill = T) |>
   pluck(1) |>
   gt::gt() |>
@@ -195,7 +196,7 @@ tribble(~ theme,
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2416878" |>
-  rvest::read_html() |>
+  lire_html() |>
   rvest::html_table(header = T, fill = T) |>
   pluck(2) |>
   gt::gt() |>
@@ -220,7 +221,7 @@ tribble(~ theme,
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2416878" |>
-  rvest::read_html() |>
+  lire_html() |>
   rvest::html_table(header = T, fill = T) |>
   pluck(1) |>
   # "[\\s\\u00A0\\u202F]+" removes all whitespace, including non-breaking ones (and normal spaces), e.g. \u00A0 or narrow no-break \u202F) as thousands separators
@@ -245,7 +246,7 @@ tribble(~ theme,
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2416878" |>
-  rvest::read_html() |>
+  lire_html() |>
   rvest::html_table(header = T, fill = T) |>
   pluck(2) |>
   # "[\\s\\u00A0\\u202F]+" removes all whitespace, including non-breaking ones (and normal spaces), e.g. \u00A0 or narrow no-break \u202F) as thousands separators
@@ -272,7 +273,7 @@ tribble(~ theme,
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2417897" |>
-  rvest::read_html() |>
+  lire_html() |>
   rvest::html_table(header = T, fill = T) |>
   pluck(1) |>
   gt::gt() |>
@@ -295,7 +296,7 @@ tribble(~ theme,
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2417897" |>
-  rvest::read_html() |>
+  lire_html() |>
   rvest::html_table(header = T, fill = T) |>
   pluck(1) |>
   slice(-n()) |>

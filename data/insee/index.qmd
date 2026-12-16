@@ -5,6 +5,7 @@ title: INSEE - Institut national de la statistique et des études économiques
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 ```
 
@@ -505,7 +506,7 @@ ig_d("insee", "TAUX-CHOMAGE", "carte-chomage-2019Q4")
 
 ```{r, echo = F}
 "https://www.insee.fr/fr/information/5235017" |>
-  rvest::read_html() |>
+  lire_html() |>
   rvest::html_table(header = F, fill = T) |>
   purrr::pluck(1) |>
   dplyr::mutate(X2 = ifelse(is.na(X2), X1, X2),
