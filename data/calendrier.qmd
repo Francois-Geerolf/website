@@ -54,6 +54,9 @@ source(here::here("data", "insee", "_calendrier_evenements.R"))  # insee_eveneme
 insee <- essayer("Insee", function() insee_evenements(aujourd_hui))
 
 # ---- Banque de France ----------------------------------------------------------
+# Enquêtes de conjoncture -> page CONJ, même règle que bdf_page() dans
+# data/bdf/_calendrier_evenements.R (Dropbox).
+bdf_page <- function(theme, t) ifelse(theme %in% "Conjoncture", "bdf/CONJ.html", NA_character_)
 bdf <- essayer("Banque de France", function() {
   lire_page <- function(p) {
     h <- rvest::read_html(get_texte(paste0("https://www.banque-france.fr/fr/publications-et-statistiques/statistiques/calendrier?page=", p)))
@@ -79,8 +82,10 @@ bdf <- essayer("Banque de France", function() {
   sect <- b$theme == "Conjoncture" & !grepl("compl[ée]ment sectoriel", b$sous, ignore.case = TRUE)
   grp <- b[sect, ] |> dplyr::group_by(d, c) |>
     dplyr::summarise(f = paste(t, collapse = " · "), n = dplyr::n(), .groups = "drop") |>
-    dplyr::mutate(t = paste0("Enquête de conjoncture : résultats sectoriels (", n, " secteurs)"))
-  dplyr::bind_rows(b[!sect, ], grp) |> dplyr::transmute(d, h = NA_character_, t, c, f, u = NA_character_)
+    dplyr::mutate(t = paste0("Enquête de conjoncture : résultats sectoriels (", n, " secteurs)"),
+                  theme = "Conjoncture")
+  dplyr::bind_rows(b[!sect, ], grp) |>
+    dplyr::transmute(d, h = NA_character_, t, c, f, u = bdf_page(theme, t))
 })
 
 # Repli : le site de la Banque de France refuse les connexions depuis GitHub. La page
@@ -91,8 +96,11 @@ if (is.null(bdf)) {
   bdf <- essayer("Banque de France (copie fgeerolf.com)", function() {
     j <- jsonlite::fromJSON(Sys.getenv("BDF_COPIE_URL", "https://fgeerolf.com/data/bdf/calendrier.json"))
     bdf_releve <<- j$releve
-    as.data.frame(j$events) |>
-      dplyr::transmute(d = as.Date(d), h = NA_character_, t, c, f = paste0(k, " · ", f), u = NA_character_)
+    ev <- as.data.frame(j$events)
+    if (!"u" %in% names(ev)) ev$u <- NA_character_  # copies antérieures au champ u
+    ev |>
+      dplyr::transmute(d = as.Date(d), h = NA_character_, t, c, f = paste0(k, " · ", f),
+                       u = ifelse(is.na(u), NA_character_, paste0("bdf/", u)))
   }, essais = 2)
 }
 
