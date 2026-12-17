@@ -1,6 +1,6 @@
 ---
 title: Données sur la redistribution
-metadata-files: 
+metadata-files:
   - _common_fr.yml
 ---
 
@@ -12,7 +12,39 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: redistribution <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("redistribution"))
 ```
 
-# Redistribution élargie
+# L'essentiel
+
+Le système socio-fiscal français est l'un des plus redistributifs du monde développé. Toutes les sources concordent :
+
+- **En France même**, la redistribution monétaire (prestations sociales, impôts directs) fait passer l'indice de Gini de 0,378 avant redistribution à 0,302 après (Insee, ERFS, 2024). Si l'on ajoute les services publics (santé, éducation, logement social…), le rapport entre le revenu moyen des 20 % les plus aisés et celui des 20 % les plus modestes (S80/S20) passe de 10,1 pour le revenu primaire à 2,6 pour le revenu disponible ajusté (Insee, comptes distribués, 2023).
+- **En comparaison internationale**, la France fait partie des trois pays de l'OCDE où impôts et transferts réduisent le plus l'indice de Gini, avec la Finlande et la Belgique. Elle a les dépenses sociales publiques les plus élevées de l'OCDE (30,7 % du PIB en 2019) et le deuxième taux de prélèvements obligatoires (45,2 % du PIB en 2021).
+- **Avant impôts et transferts, les inégalités françaises sont toutefois surestimées** dans les comparaisons de l'OCDE. Les retraites publiques par répartition y sont comptées comme des transferts, et non comme un revenu primaire. Voir la [section dédiée](#retraites-ocde).
+
+# La redistribution monétaire en France
+
+## Indice de Gini avant et après redistribution {#gini-insee}
+
+Avant redistribution, au sens de l'Insee, le revenu comprend les revenus d'activité et du patrimoine, mais aussi les revenus de remplacement (pensions de retraite, allocations chômage) : ce sont des revenus « primaires » au sens de l'assurance sociale contributive. Après redistribution, il faut ajouter les prestations sociales non contributives (prestations familiales, minima sociaux, allocations logement, prime d'activité) et retrancher les impôts directs.
+
+```{r}
+ig_d("insee", "ip2117", "ip2117-gini")
+```
+
+## Du revenu primaire au revenu disponible ajusté, par cinquième de niveau de vie
+
+Les comptes nationaux distribués de l'Insee répartissent l'ensemble du revenu des ménages de la comptabilité nationale, y compris les services publics individualisables (santé, éducation…), comptés comme transferts sociaux en nature. En 2023, les 20 % les plus modestes gagnent environ 20 000 € par unité de consommation, et les 20 % les plus aisés en perdent autant.
+
+```{r}
+ig_d("insee", "ia119", "ia119-redistribution")
+```
+
+## Rapport S80/S20 selon le concept de revenu
+
+```{r}
+ig_d("insee", "ia119", "ia119-s8020")
+```
+
+# Redistribution élargie (Insee)
 
 ## Données Gini
 
@@ -20,14 +52,11 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ig_b("insee", "RPM2021", "D2", "fig8")
 ```
 
-
 ## Décomposition Gini
 
 ```{r}
 ig_b("insee", "IA88", "fig4")
 ```
-
-
 
 ## Comptes nationaux distribués
 
@@ -35,24 +64,134 @@ ig_b("insee", "IA88", "fig4")
 ig_b("insee", "RPM2021", "D2", "table2")
 ```
 
-
-
 ## Ménages pauvres et aisés avant et après redistribution élargie
 
 ```{r}
 ig_b("insee", "IA88", "fig2")
 ```
 
+# Comparaisons internationales
+
+## Gini avant et après impôts et transferts
+
+Indice de Gini du revenu marchand (point gris, avant impôts et transferts) et du revenu disponible (flèche, après), dernière année disponible. La France est au troisième rang de l'OCDE pour la réduction du Gini (de 0,517 à 0,299 en 2023), derrière la Finlande et la Belgique. Une partie de cet écart tient à la façon dont l'OCDE traite les retraites publiques : voir [plus bas](#retraites-ocde).
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-redistribution")
+```
+
+## Gini du revenu disponible
+
+Après impôts et transferts, la France est nettement moins inégalitaire que la moyenne de l'OCDE, le Royaume-Uni ou les États-Unis.
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-ranking")
+```
+
+## Pauvreté avant et après impôts et transferts
+
+Taux de pauvreté au seuil de 50 % du revenu disponible médian, avant impôts et transferts (abscisse) et après (ordonnée). La France a le taux de pauvreté avant transferts le plus élevé de l'OCDE (autour de 36 %), mais l'un des plus faibles après (autour de 8-9 %). Les États-Unis passent d'environ 27 % à 18 %.
+
+```{r}
+ig_d("oecd", "IDD", "poverty-before-after-total")
+```
+
+## Taux de pauvreté par pays (Eurostat)
+
+Au seuil de 60 % du niveau de vie médian retenu par Eurostat, la France se situe dans la moyenne européenne (16,3 % en 2025). Le taux de pauvreté après transferts dépend aussi de la dispersion des revenus primaires et du seuil choisi : au seuil de 50 % retenu par l'OCDE, la France fait mieux que la moyenne.
+
+```{r}
+ig_d("eurostat", "ilc_li02", "fg-li02-lollipop")
+```
+
+# Dépenses sociales et prélèvements obligatoires
+
+## Dépenses sociales publiques et privées
+
+La France a les dépenses sociales publiques les plus élevées de l'OCDE : 30,7 % du PIB en 2019. Les dépenses privées obligatoires ou volontaires (assurance santé, retraites d'entreprise) y restent faibles. Aux États-Unis, la dépense sociale totale, publique et privée, est presque aussi élevée (30,6 % du PIB contre 34,3 %). Mais la part privée, financée selon les moyens de chacun, redistribue beaucoup moins.
+
+```{r}
+ig_d("oecd", "SOCX_AGG", "SOCX_AGG-public-private")
+```
+
+## Dépenses sociales publiques par fonction
+
+```{r}
+ig_d("oecd", "SOCX_AGG", "SOCX_AGG-branches-countries")
+```
+
+## Prélèvements obligatoires, par type d'impôt
+
+```{r}
+ig_d("oecd", "REV", "REV-TAXGDP-families-countries")
+```
+
+# Inégalités primaires surestimées : le biais des retraites par répartition {#retraites-ocde}
+
+Dans la base de données de l'OCDE sur la distribution des revenus (*Income Distribution Database*, IDD), le revenu « marchand » (avant impôts et transferts) comprend les salaires, les revenus d'activité indépendante et les revenus du capital, **y compris les pensions privées et les retraites d'entreprise par capitalisation**. En revanche, **les retraites publiques sont comptées comme des transferts**, au même titre que le RSA ou les allocations familiales. En France, la quasi-totalité des retraites relève de régimes publics par répartition (régime général, Agirc-Arrco, fonction publique). Les retraites complémentaires sont obligatoires et gérées par répartition : elles sont elles aussi comptées comme des transferts.
+
+Il en résulte que **la plupart des retraités français ont un revenu marchand quasi nul**. Le Gini du revenu marchand des plus de 65 ans atteint 0,81 en France, contre 0,59 aux Pays-Bas et 0,52 en Suisse, où les retraites de deuxième pilier par capitalisation sont comptées en revenu primaire. Cela gonfle mécaniquement le Gini « avant impôts et transferts » de l'ensemble de la population française, et donc l'ampleur apparente de la redistribution. Une retraite par répartition n'est pourtant pas, pour l'essentiel, une redistribution entre riches et pauvres : c'est un revenu différé, acquis par des cotisations assises sur le salaire.
+
+Les données de l'IDD permettent de le montrer de trois façons :
+
+1. **Restreindre l'analyse à la population d'âge actif (18-65 ans).** Le Gini du revenu marchand de la France tombe alors de 0,517 à 0,433 (2023). L'écart (0,084) est l'un des plus grands de l'OCDE. Il n'est que de 0,042 aux États-Unis, 0,035 au Canada et 0,046 aux Pays-Bas, où les retraites passent largement par des fonds de pension. Pour les 18-65 ans, le Gini marchand français est proche de celui de l'Italie, de la Grèce ou de l'Irlande, et nettement inférieur à celui des États-Unis (0,465) ou du Royaume-Uni (0,472). La correction reste incomplète : en France, une part importante des 60-65 ans est déjà à la retraite, et des actifs vivent dans des ménages de retraités.
+2. **La redistribution reste forte chez les 18-65 ans.** Entre revenu marchand et revenu disponible, la baisse du Gini est de 0,135 en France, au 5e rang des 37 pays de l'OCDE, contre 0,08 aux États-Unis. Hors retraites, le système français reste donc parmi les plus redistributifs.
+3. **Compter les retraites comme un revenu primaire.** C'est ce que fait l'Insee : son revenu « avant redistribution » inclut les pensions et les allocations chômage. Le Gini avant redistribution n'est alors plus que de 0,378 (ERFS 2024), contre 0,517 pour le « revenu marchand » de l'OCDE. Le passage à 0,302 après redistribution mesure la redistribution proprement dite, par les prestations non contributives et les impôts directs (voir [plus haut](#gini-insee)).
+
+## D'où vient le revenu des plus de 65 ans ?
+
+En France, 78 % du revenu disponible des plus de 65 ans provient de transferts publics, contre 45 % aux Pays-Bas, 43 % au Royaume-Uni et en Suisse et 41 % aux États-Unis. Dans ces pays, les retraites d'entreprise (en orange) sont comptées dans le revenu marchand.
+
+```{r}
+ig_d("oecd", "PAG", "PAG-income-sources-65")
+```
+
+## Gini du revenu marchand des plus de 65 ans
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-mrkt-over-65")
+```
+
+## Gini du revenu marchand : 18-65 ans et population totale
+
+Point gris : Gini du revenu marchand des 18-65 ans. Flèche : Gini du revenu marchand de l'ensemble de la population, la même année. L'écart est le plus grand dans les pays à retraites publiques par répartition, et faible dans les pays à fonds de pension.
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-mrkt-total-vs-18-65")
+```
+
+## Gini avant et après impôts et transferts, 18-65 ans
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-redistribution-18-65")
+```
+
+## Pauvreté avant et après transferts : ensemble, 18-65 ans, plus de 65 ans
+
+Avant transferts, la France a le taux de pauvreté le plus élevé de l'OCDE pour l'ensemble de la population (environ 36 %). Pour les 18-65 ans, il n'est plus que d'environ 23 %. Chez les plus de 65 ans, il atteint près de 84 %, puisque les retraites publiques ne sont pas comptées. Après transferts, la pauvreté des 18-65 ans est en France inférieure à la moyenne de l'OCDE, et celle des plus de 65 ans est l'une des plus faibles (autour de 6 %).
+
+```{r}
+ig_d("oecd", "IDD", "poverty-before-after-3panels")
+```
+
+## France : indice de Gini selon le concept de revenu et l'âge
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-FRA-age")
+```
+
+# Politique familiale
+
 ## Politique familiale
 
 ```{r}
-ig_b("igf", "Revue de dépenses_politiques familiales (2026)", "graphique3")
+ig_b("igf", "revue-depenses-politiques-familiales-2026", "graphique3")
 ```
 
 ## Majoration de pension
 
 ```{r}
-ig_b("igf", "Revue de dépenses_politiques familiales (2026)", "graphique6")
+ig_b("igf", "revue-depenses-politiques-familiales-2026", "graphique6")
 ```
 
 # Taux d'imposition
@@ -76,7 +215,9 @@ ig_b("redistribution", "redistribution-decile")
 ```{r, echo = F}
 tribble(~ theme,
         "inegalites",
-        "redistribution") |>
+        "pauvrete",
+        "retraites",
+        "depenses-publiques") |>
   theme_file_updates()
 ```
 
