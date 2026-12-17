@@ -1,5 +1,5 @@
 ---
-title: Calendrier des publications économiques - Insee, Banque de France, BCE, Eurostat
+title: Calendrier des publications économiques - Insee, Banque de France, BCE, Eurostat, Commission européenne
 metadata-files:
   - _common_fr.yml
 ---
@@ -135,11 +135,24 @@ eurostat <- essayer("Eurostat", function() {
              u = page_de("eurostat", e$datasetCodes))
 })
 
-sources <- list(insee = insee, bdf = bdf, bce = bce, eurostat = eurostat)
-noms <- c(insee = "Insee", bdf = "Banque de France", bce = "BCE", eurostat = "Eurostat")
-dossier <- c(insee = "insee", bdf = "bdf", bce = "ecb", eurostat = "eurostat")  # logos : data/logos/<dossier>.png
+# ---- Commission européenne (Weekly Oil Bulletin) --------------------------------
+# Pas de calendrier publié : le bulletin pétrolier hebdomadaire paraît chaque jeudi,
+# avec les prix à la pompe relevés le lundi de la même semaine. Dates générées, donc
+# indicatives (décalage possible les jours fériés de la Commission).
+jeudis <- seq(aujourd_hui - 100, horizon, by = "day")
+jeudis <- jeudis[format(jeudis, "%u") == "4"]
+lundis <- jeudis - 3
+ce <- data.frame(d = jeudis, h = NA_character_,
+                 t = "Weekly Oil Bulletin : prix des carburants dans l'Union européenne",
+                 c = paste0("prix du lundi ", as.integer(format(lundis, "%d")), " ", MOIS[as.integer(format(lundis, "%m"))]),
+                 f = "Bulletin pétrolier hebdomadaire · paraît chaque jeudi (date indicative)",
+                 u = "ec/WOB.html")
+
+sources <- list(insee = insee, bdf = bdf, bce = bce, eurostat = eurostat, ce = ce)
+noms <- c(insee = "Insee", bdf = "Banque de France", bce = "BCE", eurostat = "Eurostat", ce = "Commission européenne")
+dossier <- c(insee = "insee", bdf = "bdf", bce = "ecb", eurostat = "eurostat", ce = "ec")  # logos : data/logos/<dossier>.png
 pages_detail <- c(insee = "insee/calendrier.html", bdf = "bdf/calendrier.html",
-                  bce = "ecb/statscal.html", eurostat = "eurostat/calendar.html")
+                  bce = "ecb/statscal.html", eurostat = "eurostat/calendar.html", ce = "ec/WOB.html")
 events <- dplyr::bind_rows(lapply(names(sources), function(k) if (!is.null(sources[[k]])) dplyr::mutate(sources[[k]], k = k))) |>
   dplyr::filter(d >= aujourd_hui - 100, d <= horizon) |>
   dplyr::arrange(d)
@@ -155,7 +168,7 @@ note_bdf <- if (!is.na(bdf_releve) && !"bdf" %in% manquantes)
   paste0("Le site de la Banque de France refusant les connexions automatiques depuis le serveur qui construit cette page, ses dates sont celles du [calendrier de la Banque de France](bdf/calendrier.html) relevé le ", releve_fr(bdf_releve), ".") else ""
 ```
 
-`r n30 <- function(k) sum(events$k == k & events$d >= aujourd_hui & events$d < aujourd_hui + 30); paste0("Les publications des quatre producteurs de statistiques économiques que suit ce site, réunies dans un seul calendrier : ", paste0(vapply(names(noms), function(k) paste0(source_logo_md(dossier[[k]]), "[", noms[[k]], "](", pages_detail[[k]], ")", if (!k %in% manquantes) paste0(" (", n30(k), " dans les 30 prochains jours)") else ""), character(1)), collapse = ", "), ". Chaque nom renvoie au calendrier détaillé de l'institution. Pour Eurostat, seuls les Euro indicators et les données du thème « Economy and finance » sont repris.")`
+`r n30 <- function(k) sum(events$k == k & events$d >= aujourd_hui & events$d < aujourd_hui + 30); paste0("Les publications des producteurs de statistiques économiques que suit ce site, réunies dans un seul calendrier : ", paste0(vapply(names(noms), function(k) paste0(source_logo_md(dossier[[k]]), "[", noms[[k]], "](", pages_detail[[k]], ")", if (!k %in% manquantes) paste0(" (", n30(k), " dans les 30 prochains jours)") else ""), character(1)), collapse = ", "), ". Chaque nom renvoie au calendrier détaillé de l'institution. Pour Eurostat, seuls les Euro indicators et les données du thème « Economy and finance » sont repris. Pour la Commission européenne, il s'agit du bulletin pétrolier hebdomadaire (prix des carburants), publié chaque jeudi.")`
 
 `r note_bdf`
 
@@ -163,22 +176,23 @@ note_bdf <- if (!is.na(bdf_releve) && !"bdf" %in% manquantes)
 
 ```{r widget}
 #| output: asis
-types <- data.frame(k = c("insee", "bdf", "bce", "eurostat"),
-                    label = unname(noms[c("insee", "bdf", "bce", "eurostat")]),
-                    short = unname(noms[c("insee", "bdf", "bce", "eurostat")]),
-                    color = c("#257de0", "#2a9d8f", "#7a57ff", "#e76f51"),
-                    logo = paste0("https://fgeerolf.com/data/logos/", c("insee", "bdf", "ecb", "eurostat"), ".png"))
+types <- data.frame(k = c("insee", "bdf", "bce", "eurostat", "ce"),
+                    label = unname(noms[c("insee", "bdf", "bce", "eurostat", "ce")]),
+                    short = unname(noms[c("insee", "bdf", "bce", "eurostat", "ce")]),
+                    color = c("#257de0", "#2a9d8f", "#7a57ff", "#e76f51", "#b7791f"),
+                    logo = paste0("https://fgeerolf.com/data/logos/", c("insee", "bdf", "ecb", "eurostat", "ec"), ".png"))
 types <- types[types$k %in% events$k, ]
 phares <- data.frame(
   l = c("Inflation France (IPC, Insee)", "PIB France (Insee)", "Chômage France (Insee)", "Climat des affaires (Insee)",
         "Enquête de conjoncture (BdF)", "Crédits aux particuliers (BdF)", "Inflation zone euro, estimation rapide (Eurostat)",
-        "PIB zone euro, estimation rapide (Eurostat)", "Chômage zone euro (Eurostat)", "Agrégats monétaires zone euro (BCE)"),
+        "PIB zone euro, estimation rapide (Eurostat)", "Chômage zone euro (Eurostat)", "Agrégats monétaires zone euro (BCE)",
+        "Prix des carburants (Commission européenne)"),
   m = c("^indice des prix à la consommation", "^comptes nationaux trimestriels", "chômage au sens du bit", "^climat des affaires",
         "enquête de conjoncture|complément sectoriel", "crédits aux particuliers", "^flash estimate.*inflation",
-        "flash estimate gdp", "^unemployment", "^monetary developments"))
+        "flash estimate gdp", "^unemployment", "^monetary developments", "^weekly oil bulletin"))
 calendar_widget(events, types = types, lang = "fr", phares = phares, tz = "Europe/Paris",
                 back = 3, ahead = 3, agenda = 14,
-                srcnote = paste0("Sources : Insee, Banque de France, BCE et Eurostat. Heures de Paris ; la Banque de France et une partie d'Eurostat ne donnent pas d'heure",
+                srcnote = paste0("Sources : Insee, Banque de France, BCE, Eurostat et Commission européenne. Heures de Paris ; la Banque de France, la Commission européenne et une partie d'Eurostat ne donnent pas d'heure",
                                  if (!is.na(bdf_releve)) paste0(". Banque de France : calendrier relevé le ", releve_fr(bdf_releve)) else "",
                                  if (length(manquantes)) paste0(". Source injoignable : ", paste(noms[manquantes], collapse = ", ")) else ""),
                 ics = list(name = "publications-economiques", prefix = NULL, uid = "fgeerolf-cal", prodid = "Calendrier des publications"))
@@ -207,6 +221,6 @@ tab |>
   gt::sub_missing(missing_text = "injoignable") |>
   gt::cols_align("center", columns = c(`30 prochains jours`, `Prochaine date`)) |>
   gt::tab_footnote(footnote = gt::md(paste0("Mise à jour : ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ".
-Sources : [Insee](https://www.insee.fr/fr/information/5235017), [Banque de France](https://www.banque-france.fr/fr/publications-et-statistiques/statistiques/calendrier), [BCE](https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html), [Eurostat](https://ec.europa.eu/eurostat/news/release-calendar)."))) |>
+Sources : [Insee](https://www.insee.fr/fr/information/5235017), [Banque de France](https://www.banque-france.fr/fr/publications-et-statistiques/statistiques/calendrier), [BCE](https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html), [Eurostat](https://ec.europa.eu/eurostat/news/release-calendar), [Commission européenne](https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en)."))) |>
   gt::tab_options(table.width = "100%")
 ```

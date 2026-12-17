@@ -70,16 +70,17 @@ source(here::here("code", "calendar_widget.R"))
                      else "https://fgeerolf.com/data/calendrier.json")
 }, error = function(e) NULL)
 .liens <- c("INSEE" = "insee/calendrier.html", "Banque de France" = "bdf/calendrier.html",
-            "ECB" = "ecb/statscal.html", "Eurostat" = "eurostat/calendar.html", "BIS" = "bis/calendar.html")
+            "ECB" = "ecb/statscal.html", "Eurostat" = "eurostat/calendar.html", "BIS" = "bis/calendar.html",
+            "Oil Bulletin" = "ec/WOB.html")
 if (!is.null(.cal) && NROW(.cal$events)) {
   calendar_teaser(.cal$events,
-                  types = data.frame(k = c("insee", "bdf", "bce", "eurostat"),
-                                     short = c("INSEE", "Banque de France", "ECB", "Eurostat"),
-                                     color = c("#257de0", "#2a9d8f", "#7a57ff", "#e76f51"),
-                                     logo = paste0("https://fgeerolf.com/data/logos/", c("insee", "bdf", "ecb", "eurostat"), ".png")),
+                  types = data.frame(k = c("insee", "bdf", "bce", "eurostat", "ce"),
+                                     short = c("INSEE", "Banque de France", "ECB", "Eurostat", "European Commission"),
+                                     color = c("#257de0", "#2a9d8f", "#7a57ff", "#e76f51", "#b7791f"),
+                                     logo = paste0("https://fgeerolf.com/data/logos/", c("insee", "bdf", "ecb", "eurostat", "ec"), ".png")),
                   lang = "en", url = "calendrier.html", days = 7,
-                  title = "Upcoming releases: INSEE, Banque de France, ECB, Eurostat", extra = .liens,
-                  extra_logos = paste0("https://fgeerolf.com/data/logos/", c("insee", "bdf", "ecb", "eurostat", "bis"), ".png"))
+                  title = "Upcoming releases: INSEE, Banque de France, ECB, Eurostat, European Commission", extra = .liens,
+                  extra_logos = paste0("https://fgeerolf.com/data/logos/", c("insee", "bdf", "ecb", "eurostat", "bis", "ec"), ".png"))
 } else {
   knitr::asis_output(paste0("Release calendars: [all (INSEE, Banque de France, ECB, Eurostat)](calendrier.html), ",
                             paste0(source_logo_md(sub("/.*", "", .liens)), "[", names(.liens), "](", .liens, ")", collapse = ", "), ".\n"))
