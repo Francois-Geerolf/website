@@ -71,32 +71,11 @@ jobs:
           [147.79.103.253]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOL4BXKMz9cqxqKqAJ3bm8HCksgePR7+PRm9E1vF3azy
           EOF
 
-      - name: 📤 Deploy to remote server via rsync
-        # Le serveur décroche parfois : jusqu'à 3 tentatives (rsync reprend là où il s'est arrêté).
-        run: |
-          deploy() {
-          rsync --exclude-from=<(cat <<EOF
-            .git
-            *.RData
-            *.Rmd
-            *.qmd
-            *.xlsx
-            *.xls
-            *.txt
-            *.zip
-            *.csv
-            *.sh
-            *.parquet
-            *.crdownload
-            *.curltmp
-          EOF
-          ) -avr -e 'ssh -p65002 -oHostKeyAlgorithms=+ssh-rsa' ./ \
-          u597408863@147.79.103.253:~/domains/fgeerolf.com/public_html/
-          }
-          for i in 1 2 3; do
-            if deploy; then exit 0; fi
-            echo "rsync : tentative $i échouée"
-            if [ "$i" -lt 3 ]; then sleep $((i * 30)); fi
-          done
-          echo "::error::Déploiement rsync impossible après 3 tentatives"
-          exit 1
+      - name: 📤 Deploy to remote server (rsync/SSH, repli FTPS)
+        # L'hébergeur bloque le port SSH 65002 pour certains runners GitHub :
+        # diagnostic (IP du runner, ports) puis rsync, ou repli FTPS (port 21).
+        # Voir .github/scripts/deploy.sh.
+        env:
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: bash .github/scripts/deploy.sh
