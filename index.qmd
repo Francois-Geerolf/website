@@ -44,14 +44,14 @@ Anciennement économiste à l'[OFCE](https://fgeerolf.com/ofce/), conseiller sci
 <!-- L'indépendance de la statistique publique à l'épreuve du pouvoir d'achat -->
 {{< include working-papers/fr/Geerolf2026n.qmd >}}
 
-<!-- Et si les parités de pouvoir d'achat permettaient de comparer les évolutions en volume ? -->
-{{< include working-papers/fr/Geerolf2026p.qmd >}}
-
 <!-- Un IPCH alternatif -->
 <!-- {{< include working-papers/fr/Geerolf2026l.qmd >}} -->
 
 <!-- Ce que vaut un euro chez le pharmacien -->
 {{< include working-papers/fr/Geerolf2026k.qmd >}}
+
+<!-- Et si les parités de pouvoir d'achat permettaient de comparer les évolutions en volume ? -->
+{{< include working-papers/fr/Geerolf2026p.qmd >}}
 
 <!-- CAS Pensions : l'Insee et la convention budgétaire -->
 <!-- {{< include working-papers/fr/Geerolf2026m.qmd >}} -->
