@@ -48,9 +48,9 @@
       "#dataset-search .ds-logo{flex:0 0 auto;width:18px;height:18px;object-fit:contain;",
       "border-radius:3px;background:#fff}",
       "#dataset-search .ds-logo.ph{background:transparent}",
-      // theme rows have no org logo -- a grey layer-group glyph fills the
-      // slot so themes read as themes at a glance, mirroring theme_icon_md()
-      // in the catalog tables (_rinit.R).
+      // theme rows have no org logo -- a grey per-theme Bootstrap icon
+      // (it.i, from data/_theme_icons.csv; bi-layers if none) fills the slot,
+      // mirroring theme_icon_md() in the catalog tables (_rinit.R).
       "#dataset-search .ds-logo.ds-theme{display:flex;align-items:center;",
       "justify-content:center;color:#8a8a8a;font-size:13px}",
       "#dataset-search .ds-k{flex:0 0 auto;font-size:.68rem;text-transform:uppercase;",
@@ -226,7 +226,8 @@
           '.png" alt="" decoding="async" onerror="this.className=\'ds-logo ph\'">'
         : (it.k === "t"
           ? '<span class="ds-logo ph ds-theme" aria-hidden="true">' +
-            '<i class="fas fa-layer-group"></i></span>'
+            '<i class="bi bi-' + (/^[a-z0-9-]+$/.test(it.i || "") ? it.i : "layers") +
+            '"></i></span>'
           : '<span class="ds-logo ph"></span>');
       // Source slug next to the title, dataset rows only -- a source-level
       // or theme row's title already says "insee" / "inflation-france", so

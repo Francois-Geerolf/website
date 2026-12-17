@@ -64,12 +64,23 @@ source_logo_md <- function(source) {
 # Icons (bi-layers) plutôt que Font Awesome (fa-layer-group) : plus léger
 # visuellement, et déjà chargé site-wide par Quarto/bslib (cf. les icônes
 # "layers"/"house" de other-links). HTML seulement.
+.theme_icons_env <- new.env()
 theme_icon_md <- function(theme = character()) {
   if (!isTRUE(knitr::is_html_output())) return(rep("", length(theme)))
-  rep(paste0('<i class="bi bi-layers" aria-hidden="true" title="Thème" ',
-             'style="font-size:1.1em;color:#888780;opacity:.75;',
-             'margin-right:.45em;vertical-align:-0.05em"></i>'),
-      length(theme))
+  # Une icône Bootstrap Icons par thème (data/_theme_icons.csv, versionné
+  # dans github et symlinké dans ~/iCloud/website/data/) ; bi-layers si le
+  # thème n'y figure pas. Table lue une seule fois par session R.
+  if (is.null(.theme_icons_env$map)) {
+    f <- here::here("data", "_theme_icons.csv")
+    m <- if (file.exists(f)) utils::read.csv(f, stringsAsFactors = FALSE) else
+      data.frame(theme = character(), icon = character())
+    .theme_icons_env$map <- stats::setNames(m$icon, m$theme)
+  }
+  ic <- unname(.theme_icons_env$map[as.character(theme)])
+  ic[is.na(ic) | ic == ""] <- "layers"
+  paste0('<i class="bi bi-', ic, '" aria-hidden="true" title="Thème" ',
+         'style="font-size:1.1em;color:#888780;opacity:.75;',
+         'margin-right:.45em;vertical-align:-0.05em"></i>')
 }
 
 

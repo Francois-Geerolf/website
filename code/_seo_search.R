@@ -18,6 +18,8 @@
 #   m  last-modified date "YYYY-MM-DD"  (omitted when unknown)
 #   r  rank_score (audience, GoatCounter) rounded 3dp  (omitted when 0 / NA)
 #   f  number of chart images on the page (page "richness")  (omitted when 0)
+#   i  theme rows only: Bootstrap Icons name from data/_theme_icons.csv,
+#      shown by search.js in place of the source logo (omitted if none)
 # search.js turns r + f into gentle log-scaled ranking bonuses.
 # ---------------------------------------------------------------------------
 
@@ -123,6 +125,12 @@ src <- tibble(s = all_src) %>%
   )
 
 # --- themes ---------------------------------------------------------------
+theme_icons <- local({
+  f <- file.path(data_dir, "_theme_icons.csv")
+  m <- if (file.exists(f)) utils::read.csv(f, stringsAsFactors = FALSE) else
+    data.frame(theme = character(), icon = character())
+  stats::setNames(m$icon, m$theme)
+})
 th <- themes %>%
   transmute(
     k = "t", s = theme, d = NA_character_,
@@ -131,7 +139,8 @@ th <- themes %>%
     m = as_day(suppressWarnings(
           as.Date(file.info(file.path(data_dir, paste0(theme, ".qmd")))$mtime))),
     r = rk(unname(pv_src[theme])),
-    f = vapply(theme, n_figs, 0L, USE.NAMES = FALSE)
+    f = vapply(theme, n_figs, 0L, USE.NAMES = FALSE),
+    i = unname(theme_icons[theme])
   )
 
 idx <- bind_rows(src, th, ds)
