@@ -17,7 +17,7 @@ root_dir <- "~/iCloud/website/data"
 
 # Required core (case-insensitive) + allowed data
 targets_core <- c("qmd", "html")
-targets_data <- c("rdata", "parquet")
+targets_data <- c("rdata", "parquet", "csv")   # csv : pages saisies à la main (hcfp, bdf/projections...)
 
 # --- Helper: robustly extract title from a .qmd's YAML front matter ---
 get_qmd_title <- function(qmd_path) {
@@ -72,7 +72,7 @@ get_qmd_title <- function(qmd_path) {
 # List candidate files recursively, ignoring case on pattern
 files <- list.files(
   root_dir,
-  pattern = "\\.(qmd|html|rdata|parquet)$",
+  pattern = "\\.(qmd|html|rdata|parquet|csv)$",
   ignore.case = TRUE,
   recursive = TRUE,
   full.names = TRUE
@@ -229,14 +229,14 @@ if (length(complete_bases) == 0) {
     pivot_wider(names_from = ext, values_from = path)
   
   # Ensure expected columns exist even if entirely missing in this slice
-  for (col in c("qmd", "html", "rdata", "parquet")) {
+  for (col in c("qmd", "html", "rdata", "parquet", "csv")) {
     if (!col %in% names(paths_wide)) paths_wide[[col]] <- NA_character_
   }
   
   # Derive rel_dir and dataset (stem), compute mtimes, and extract Title from .qmd
   datasets <- paths_wide %>%
     mutate(
-      rel_dir = dplyr::coalesce(dirname(html), dirname(qmd), dirname(rdata), dirname(parquet)),
+      rel_dir = dplyr::coalesce(dirname(html), dirname(qmd), dirname(rdata), dirname(parquet), dirname(csv)),
       rel_dir = {
         rd <- normalizePath(root_dir, winslash = "/", mustWork = FALSE)
         pr <- normalizePath(rel_dir, winslash = "/", mustWork = FALSE)
@@ -248,6 +248,7 @@ if (length(complete_bases) == 0) {
       html_mtime     = as.Date(file.info(html)$mtime),
       rdata_mtime    = as.Date(file.info(rdata)$mtime),
       parquet_mtime  = as.Date(file.info(parquet)$mtime),
+      csv_mtime      = as.Date(file.info(csv)$mtime),
       Title          = map_chr(qmd, get_qmd_title)
     ) %>%
     mutate(
@@ -264,7 +265,7 @@ if (length(complete_bases) == 0) {
       # since the last real download (it isn't wired into every build
       # script), so pmax() below trusts whichever signal is more recent
       # instead of blindly preferring the checkpoint.
-      .data_mtime = coalesce(parquet_mtime, rdata_mtime)
+      .data_mtime = coalesce(parquet_mtime, rdata_mtime, csv_mtime)
     ) %>%
     left_join(parquet_info, by = c("source", "dataset")) %>%
     left_join(qmd_info, by = c("source", "dataset")) %>%
