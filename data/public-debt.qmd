@@ -198,10 +198,10 @@ ig_d("bea", "T50100", "sectoral-balances")
 ig_d("insee", "econ-gen-dette-trim-adm-pub-2", "dette-PIB-1995")
 ```
 
-## Gross and net debt
+## Gross and net debt (log scale)
 
 ```{r}
-ig_d("insee", "DETTE-TRIM-APU-2020", "MAASTRICHT-NETTE")
+ig_d("insee", "DETTE-TRIM-APU-2020", "MAASTRICHT-NETTE-log")
 ```
 
 ## Primary and total deficit

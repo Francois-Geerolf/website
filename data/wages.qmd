@@ -183,10 +183,10 @@ ig_d("eurostat", "nama_10_lp_ulc", "RLPRPER-D1SALPER-NULCPER-FR-values")
 ig_d("eurostat", "earn_mw_cur", "mw-dumbbell")
 ```
 
-## Europe: minimum wages over time
+## Europe: minimum wages over time (log scale)
 
 ```{r}
-ig_d("eurostat", "earn_mw_cur", "mw-lines")
+ig_d("eurostat", "earn_mw_cur", "mw-lines-log")
 ```
 
 ## OECD: real hourly minimum wages

@@ -291,10 +291,10 @@ ig_d("insee", "IPCH-2025", "IPC-IPCH-ponderation-041")
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## Carburants : essence, gazole
+## Carburants : essence, gazole (échelle log)
 
 ```{r}
-ig_d("insee", "IPC-PM-2015", "essence-gazole-fioul-linear")
+ig_d("insee", "IPC-PM-2015", "essence-gazole-fioul")
 ```
 
 ## Grande distribution : viandes, boissons, produits alimentaires, entretien

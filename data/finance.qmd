@@ -21,10 +21,10 @@ Daily, interactive charts of stock indices, bond yields and exchange rates are o
 
 # Latest data
 
-## Stock markets: Euro Stoxx, S&P 500, Nikkei (2019 = 100)
+## Stock markets: Euro Stoxx, S&P 500, Nikkei (2019 = 100, log scale)
 
 ```{r}
-ig_d("ecb", "FM", "fm-equity")
+ig_d("ecb", "FM", "fm-equity-log")
 ```
 
 ## Sovereign CDS, today
@@ -79,10 +79,10 @@ ig_d("investing", "indices", "FCHI-PX1GR-SPX-SPXTR-2010")
 ig_d("yahoo", "indices", "SP500TR-CAC40TR-1990-bind")
 ```
 
-## CAC 40: price index vs. gross return
+## CAC 40: price index vs. gross return (log scale)
 
 ```{r}
-ig_d("yahoo", "indices", "FCHI-cac40GR-1990")
+ig_d("yahoo", "indices", "FCHI-cac40GR-1990-log")
 ```
 
 ## DAX, IBEX, CAC 40

@@ -218,10 +218,10 @@ capacite_achat <- function(i, d){(1/i)*(1-1/(1+i)^d)}
   scales::percent(acc = 0.1)
 ```
 
-## Encours de crédits à l'habitat
+## Encours de crédits à l'habitat (échelle log)
 
 ```{r}
-ig_d("bdf", "BSI1", "encours-habitat")
+ig_d("bdf", "BSI1", "encours-habitat-log")
 ```
 
 ## Croissance des crédits aux ménages, corrigée des cessions (BCE)
@@ -416,10 +416,10 @@ ig_d("insee", "IRL", "variation")
 ig_d("insee", "ILC-ILAT-ICC", "variation")
 ```
 
-## Loyers réels vs. implicites
+## Loyers réels vs. implicites (échelle log)
 
 ```{r}
-ig_d("insee", "conso-eff-fonction", "04.1-04.2")
+ig_d("insee", "conso-eff-fonction", "04.1-04.2-log")
 ```
 
 # Parc de logements

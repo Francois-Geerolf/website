@@ -64,10 +64,10 @@ ig_d("fred", "inflation", "CPILFESL-PCEPILFE-TOTNRGFOODEA20MI15XM-2020")
 ig_d("bis", "CBPOL_D", "US-XM-2022-dates2-deposit")
 ```
 
-## Size of central bank balance sheets
+## Size of central bank balance sheets (log scale)
 
 ```{r}
-ig_d("fred", "money", "assets-ECB-FED")
+ig_d("fred", "money", "assets-ECB-FED-log")
 ```
 
 # GDP

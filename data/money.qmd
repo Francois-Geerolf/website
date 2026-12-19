@@ -48,10 +48,10 @@ ig_d("ecb", "ILM_PUB", "ilm-pub-qt")
 ig_d("ecb", "BSI", "M1-M2-M3-A")
 ```
 
-## M1: currency and overnight deposits
+## M1: currency and overnight deposits (log scale)
 
 ```{r}
-ig_d("ecb", "BSI", "M1-E")
+ig_d("ecb", "BSI", "M1-E-log")
 ```
 
 ## M2-M1: short-term deposits
@@ -118,10 +118,10 @@ ig_d("ecb", "ILM", "ilm-assets")
 ig_d("ecb", "liq_daily", "liq-daily-app")
 ```
 
-## ECB vs. Fed
+## ECB vs. Fed (log scale)
 
 ```{r}
-ig_d("fred", "money", "assets-ECB-FED")
+ig_d("fred", "money", "assets-ECB-FED-log")
 ```
 
 ## Eurosystem liquidity-providing operations (% of GDP)

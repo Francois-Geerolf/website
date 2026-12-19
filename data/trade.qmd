@@ -49,10 +49,10 @@ ig_d("eurostat", "ext_st_easitc", "EXT-EA21-BAL")
 ig_d("eurostat", "ext_st_easitc", "easitc-balance-dumbbell")
 ```
 
-## EU27 trade with China, 12-month sum
+## EU27 trade with China, 12-month sum (log scale)
 
 ```{r}
-ig_d("eurostat", "ext_st_eu27_2020sitc", "CN-MONTHLY-ROLL12")
+ig_d("eurostat", "ext_st_eu27_2020sitc", "CN-MONTHLY-ROLL12-log")
 ```
 
 ## Extra-EU exports by product group

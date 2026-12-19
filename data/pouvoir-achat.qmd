@@ -327,10 +327,10 @@ ig_d("insee", "T_7401", "18-26-42-montant-log-1995")
 
 ## Dividendes, ménages
 
-### Mds € (montants trimestriels)
+### Mds € (montants trimestriels, échelle log)
 
 ```{r}
-ig_d("insee", "t_recapAgent_val", "D42-menages")
+ig_d("insee", "t_recapAgent_val", "D42-menages-log")
 ```
 
 ### % du PIB
