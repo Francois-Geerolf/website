@@ -12,8 +12,6 @@ knitr::opts_chunk$set(echo = T)
 # (was: us-eu <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("us-eu"))
 ```
 
-# Info
-
 ```{r, echo = F}
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("us-eu.qmd")'
@@ -28,33 +26,71 @@ knitr::opts_chunk$set(echo = T)
 # sh ~/iCloud/website/website_short.sh
 ```
 
-# GDP Data
+# Latest data
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_new.R OECD.SDD.NAD DSD_NAMAIN1 QNA_EXPENDITURE_CAPITA; /usr/local/bin/R -e 'quarto::quarto_render(input = "QNA_EXPENDITURE_CAPITA.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# sh ~/iCloud/website/website_short.sh
+## Real GDP since 2019: major economies
+
+```{r}
+ig_d("oecd", "KEI", "KEI-index-major-economies")
 ```
 
-## In volume
+## Real GDP per capita since 2019: US, euro area, OECD
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-OECD-2019-new-english")
+```
+
+## Unemployment rate
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "USA-EA-1990")
+```
+
+## Inflation: contributions in the euro area and the US
+
+```{r}
+ig_d("fred", "inflation", "eu-us-contributions-fred")
+```
+
+## Core inflation: euro area vs. US
+
+```{r}
+ig_d("fred", "inflation", "CPILFESL-PCEPILFE-TOTNRGFOODEA20MI15XM-2020")
+```
+
+## Policy rates
+
+```{r}
+ig_d("bis", "CBPOL_D", "US-XM-2022-dates2-deposit")
+```
+
+## Size of central bank balance sheets
+
+```{r}
+ig_d("fred", "money", "assets-ECB-FED")
+```
+
+# GDP
+
+## In volume, per capita, since 1999
 
 ```{r}
 ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-1999")
 ```
 
-## Current Dollars
+## Current dollars
 
 ```{r}
 ig_d("wdi", "NY.GDP.PCAP.CD", "XC-US-PIB-dollars")
 ```
 
-## With PPA
+## With PPP
 
 ```{r}
 ig_d("wdi", "NY.GDP.PCAP.PP.CD", "US-FR-XC-GDP-PPP-1990")
 ```
 
-## Compare
+## Compare with China
 
 ### Eurozone
 
@@ -68,16 +104,9 @@ ig_d("wdi", "NY.GDP.MKTP.PP.CD", "CN-US-XC-PPP-current")
 ig_d("wdi", "NY.GDP.MKTP.PP.CD", "CN-US-EU-PPP-current")
 ```
 
-# International: NX, CA, IIP
+# International: current account, net exports
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_new.R OECD.SDD.TPS DSD_BOP BOP; /usr/local/bin/R -e 'quarto::quarto_render(input = "BOP.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_new.R OECD.SDD.NAD DSD_NAMAIN1 QNA_EXPENDITURE_NATIO_CURR; /usr/local/bin/R -e 'quarto::quarto_render(input = "QNA_EXPENDITURE_NATIO_CURR.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Current Account
+## Current account
 
 ### EA20 vs USA
 
@@ -91,37 +120,27 @@ ig_d("oecd", "BOP", "CA-USA-EA20-2012")
 ig_d("oecd", "BOP", "CA-EU27-USA-1999")
 ```
 
+## Net exports
 
-## Net Exports
-
-```{r}
-ig_d("oecd", "QNA_EXPENDITURE_NATIO_CURR", "B11-B1GQ-EA20-USA-1970")
-```
-
-## International Investment Position
+### United States
 
 ```{r}
-ig_d("imf", "IFR_BP6_USD", "U2-US-1999")
+ig_d("bea", "T10105", "net-exports-plain")
 ```
 
+### Euro area, Germany, France
 
-
-# Public Debt, public deficit
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/imf; /usr/local/bin/Rscript --vanilla _download_one.R FM GGXCNL_G01_GDP_PT; /usr/local/bin/R -e 'quarto::quarto_render("GGXCNL_G01_GDP_PT.qmd")'
-# cd ~/iCloud/website/data/imf; /usr/local/bin/Rscript --vanilla _download_one.R FM GGXONLB_G01_GDP_PT; /usr/local/bin/R -e 'quarto::quarto_render("GGXONLB_G01_GDP_PT.qmd")'
-# cd ~/iCloud/website/data/imf; /usr/local/bin/Rscript --vanilla _download_one.R FM GGCB_G01_PGDP_PT
-# cd ~/iCloud/website/data/imf; /usr/local/bin/Rscript --vanilla _download_one.R FM GGCBP_G01_PGDP_PT
-# cd ~/iCloud/website/data/imf; /usr/local/bin/Rscript --vanilla _download_one.R FM GGXCNL_G01_GDP_PT
-# cd ~/iCloud/website/data/imf; /usr/local/bin/Rscript --vanilla _download_one.R FM GGXONLB_G01_GDP_PT
-# cd ~/iCloud/website/data/imf/; /usr/local/bin/R -e 'quarto::quarto_render("GGCB_G01_PGDP_PT.qmd")'
-# cd ~/iCloud/website/data/imf/; /usr/local/bin/R -e 'quarto::quarto_render("GGCBP_G01_PGDP_PT.qmd")'
-# cd ~/iCloud/website/data/imf/; /usr/local/bin/R -e 'quarto::quarto_render("GGXCNL_G01_GDP_PT.qmd")'
-# cd ~/iCloud/website/data/imf/; /usr/local/bin/R -e 'quarto::quarto_render("GGXONLB_G01_GDP_PT.qmd")'
-# sh ~/iCloud/website/website_short.sh
-# sh ~/iCloud/website/website_short.sh
+```{r}
+ig_d("eurostat", "namq_10_gdp", "P6-P7-SCA-FR-DE-EA")
 ```
+
+## Euro area goods trade balance by partner
+
+```{r}
+ig_d("eurostat", "ext_st_easitc", "easitc-balance-dumbbell")
+```
+
+# Public debt, public deficit
 
 ## Deficit
 
@@ -129,30 +148,11 @@ ig_d("imf", "IFR_BP6_USD", "U2-US-1999")
 ig_d("imf", "GGXCNL_G01_GDP_PT", "U2-US-2010-french")
 ```
 
-
-
-## New
+## Gross debt
 
 ```{r}
 ig_d("imf", "G_XWDG_G01_GDP_PT", "US-U2-1999-2023")
 ```
-
-# Monetary policy
-
-## Policy rates
-
-```{r}
-ig_d("bis", "CBPOL_D", "US-XM-2022-dates2-deposit")
-```
-
-
-
-## Size of the balance sheet
-
-```{r}
-ig_d("fred", "money", "assets-ECB-FED")
-```
-
 
 # Datasets
 

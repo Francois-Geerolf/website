@@ -1,6 +1,6 @@
 ---
 title: Données sur la productivité
-metadata-files: 
+metadata-files:
   - _common_fr.yml
 ---
 
@@ -12,8 +12,78 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: productivite <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("productivite"))
 ```
 
+```{r, echo = F}
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R insee only=CNT-2020-CB.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R eurostat only=namq_10_lp_ulc.qmd
+# cd ~/github/website; quarto render data/productivite.qmd --quiet
+# sh ~/iCloud/website/website_short.sh
+```
+
+# Dernières données
+
+## France : valeur ajoutée par emploi, base 100 en 2019
+
+```{r}
+ig_d("insee", "CNT-2020-CB", "CNT-2020-CB-productivite")
+```
+
+## Productivité horaire trimestrielle en Europe, base 100 en 2000
+
+```{r}
+ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-productivity")
+```
+
+## Productivité horaire : France, Allemagne, Italie depuis 2010
+
+```{r}
+ig_d("eurostat", "namq_10_lp_ulc", "RLPRHW-PER-FR-DE-IT-2010")
+```
+
+## Coûts salariaux unitaires, glissement annuel
+
+```{r}
+ig_d("eurostat", "namq_10_lp_ulc", "NULC-PER-GROWTH-EA20-FR-DE-IT-ES")
+```
+
+## Productivité et coûts salariaux unitaires depuis fin 2019
+
+```{r}
+ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-scatter")
+```
+
+# France sur longue période
+
+## Croissance annuelle de la productivité horaire depuis 1950
+
+```{r}
+ig_d("insee", "T_6215", "total")
+```
+
+## Par décennie
+
+```{r}
+ig_d("insee", "T_6215", "decennie")
+```
+
+## Par grand secteur
+
+```{r}
+ig_d("insee", "T_6215", "decennie-a5")
+```
+
+## Durée annuelle effective du travail
+
+```{r}
+ig_d("insee", "CNA-2014-EMPLOI", "duree-annuelle-eff")
+```
 
 # Niveaux de productivité
+
+## PIB par heure travaillée, par pays
+
+```{r}
+ig_d("oecd", "PDB_LV", "PDB_LV-rank-GDPHRS")
+```
 
 ## France vs. États-Unis : décomposition du PIB par habitant
 
@@ -47,16 +117,16 @@ ig_d("oecd", "PDB_LV", "PDB_LV-catchup-GDPHRS")
 ig_d("oecd", "PDB_GR", "PDB_GR-lines-GDPHRS")
 ```
 
+## Ralentissement : 1995-2007 vs. 2007-2023
+
+```{r}
+ig_d("oecd", "PDB_GR", "PDB_GR-dumbbell-GDPHRS")
+```
+
 ## Comptabilité de la croissance : capital TIC, autre capital, PGF
 
 ```{r}
 ig_d("oecd", "PDB_GR", "PDB_GR-growth-accounting-FRA-USA")
-```
-
-## Productivité horaire trimestrielle, base 100 en 2000
-
-```{r}
-ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-productivity")
 ```
 
 # Heures travaillées
@@ -74,9 +144,14 @@ theme_source_datasets("productivite") |>
   source_dataset_file_updates()
 ```
 
+# Thèmes reliés
 
-
-
+```{r, echo = F}
+tribble(~ theme,
+        "productivity",
+        "emploi") |>
+  theme_file_updates()
+```
 
 
 ```{r, echo = F}

@@ -30,6 +30,72 @@ tribble(~ theme,
   theme_file_updates()
 ```
 
+# Latest data
+
+## Real GDP since Covid-19, European countries
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
+```
+
+## Real GDP since 2008: Europe and the big four
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-rebased")
+```
+
+## Quarterly GDP growth by country
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-heatmap")
+```
+
+## Inflation: latest month, by country
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-ranking")
+```
+
+## Inflation in the large economies since 2021
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-big-countries")
+```
+
+## Unemployment rate: latest vs. 10 years ago
+
+```{r}
+ig_d("eurostat", "une_rt_m", "glance-ranking")
+```
+
+## Economic sentiment, euro area
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "gl-ea-area")
+```
+
+## Manufacturing production by country
+
+```{r}
+ig_d("eurostat", "sts_inpr_m", "countries-lollipop")
+```
+
+## Public debt and deficit
+
+```{r}
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-scatter")
+```
+
+```{r}
+ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-dumbbell")
+```
+
+## Current account balances
+
+```{r}
+ig_d("eurostat", "bop_c6_q", "q-glance-lollipop")
+```
+
 # Related papers
 
 ```{r, echo = F}
@@ -83,7 +149,7 @@ tribble(~ theme,
 
 # Relative importance
 
-## PIB relatif
+## Share of world GDP: US, China, EU
 
 ### 1960-
 
@@ -97,121 +163,57 @@ ig_d("wdi", "NY.GDP.MKTP.CD", "US-CN-EU")
 ig_d("wdi", "NY.GDP.MKTP.CD", "US-CN-EU-1995")
 ```
 
-
-
-## GDP per capita
+## GDP per capita in PPS, European countries
 
 ```{r}
-ig_d("eurostat", "nama_10_pc", "FR-EU-PL-HU-PL-EL-IT")
+ig_d("eurostat", "tec00114", "glance-ranking")
 ```
-
-## Compare
 
 ```{r}
-ig_d("eurostat", "nama_10_pc", "FR-EU-PL-HU-PL-EL-IT-using-groups-linear")
+ig_d("eurostat", "nama_10_pc", "FR-EU-PL-HU-PL-EL-IT-main-EU")
 ```
 
+# GDP horse races
 
+## Europe vs. U.S. (OECD)
 
-
-# GDP Horse races
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R namq_10_gdp; /usr/local/bin/R -e 'quarto::quarto_render("namq_10_gdp.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R namq_10_a10_e; /usr/local/bin/R -e 'quarto::quarto_render("namq_10_a10_e.qmd")'
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/Rscript --vanilla _dl_one_value.R NY.GDP.PCAP.PP.CD; /usr/local/bin/R -e 'quarto::quarto_render("NY.GDP.PCAP.PP.CD.qmd")'
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/Rscript --vanilla _dl_one_value.R NY.GDP.PCAP.CD; /usr/local/bin/R -e 'quarto::quarto_render("NY.GDP.PCAP.CD.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f QNA_9.R; /usr/local/bin/R -e 'quarto::quarto_render("QNA_live.qmd")'; /usr/local/bin/R -e 'quarto::quarto_render("QNA_live.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("QNA_live.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-
-## Europe, U.S., OCDE
-
-
-
-## Europe, U.S.
-
-### OECD
-
-#### US vs Euro Area 20
-
+### US vs Euro Area 20
 
 ```{r}
 ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-2000-new-english")
 ```
 
-#### US vs Euro Area 20, EU-27
-
+### US vs Euro Area 20, EU-27
 
 ```{r}
 ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-EU2027-1999")
 ```
 
-### WDI (2008-)
+## Europe vs. U.S. since 2008 (World Bank)
 
-#### PIB
-
-##### Current Dollar
+### GDP, current dollars
 
 ```{r}
 ig_d("wdi", "NY.GDP.MKTP.CD", "XC-US-PIB-dollars")
 ```
 
-
-
-##### 2015 Dollars
-
-```{r}
-ig_d("wdi", "NY.GDP.MKTP.KD", "XC-US-PIB-dollars")
-```
-
-##### Current PPP Dollars
-
-```{r}
-ig_d("wdi", "NY.GDP.MKTP.PP.CD", "XC-US-PIB-dollars")
-```
-
-
-##### 2015 PPP Dollars
+### GDP, constant PPP dollars
 
 ```{r}
 ig_d("wdi", "NY.GDP.MKTP.PP.KD", "XC-US-PIB-dollars")
 ```
 
-
-
-#### PIB/habitant
-
-##### Current Dollar
+### GDP per capita, current dollars
 
 ```{r}
 ig_d("wdi", "NY.GDP.PCAP.CD", "XC-US-PIB-dollars")
 ```
 
-
-
-##### 2015 Dollars
-
-```{r}
-ig_d("wdi", "NY.GDP.PCAP.KD", "XC-US-PIB-dollars")
-```
-
-##### Current PPP Dollars
-
-```{r}
-ig_d("wdi", "NY.GDP.PCAP.PP.CD", "XC-US-PIB-dollars")
-```
-
-
-##### 2015 PPP Dollars
+### GDP per capita, constant PPP dollars
 
 ```{r}
 ig_d("wdi", "NY.GDP.PCAP.PP.KD", "XC-US-PIB-dollars")
 ```
-
-
 
 ## Germany, France, Italy, Spain
 
@@ -221,57 +223,33 @@ ig_d("wdi", "NY.GDP.PCAP.PP.KD", "XC-US-PIB-dollars")
 ig_d("eurostat", "namq_10_gdp", "DE-IT-ES-FR-2019")
 ```
 
-
-
 ### 1996-
 
 ```{r}
 ig_d("eurostat", "namq_10_gdp", "B1GQ-SCA-CLV10MEUR-DE-EA19-FR-IT-1996")
 ```
 
-
-## Germany, France, Italy, Spain
-
-```{r}
-ig_d("eurostat", "namq_10_gdp", "DE-IT-ES-FR-2019")
-```
-
 # Unemployment
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f STLABOUR_7.R; /usr/local/bin/R -e 'quarto::quarto_render("STLABOUR.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Europe, France, United States
-
-### 1990-
+## Euro area vs. United States
 
 ```{r}
-ig_d("oecd", "STLABOUR", "LRHUTTTT-M-USA-EA20-FRA-1990")
+ig_d("oecd", "IALFS_UNE_M", "USA-EA-1990")
 ```
 
-### 2005-
+## Euro area and the big four
 
 ```{r}
-ig_d("oecd", "STLABOUR", "LRHUTTTT-M-USA-EA19-FRA-2005")
+ig_d("eurostat", "une_rt_m", "EA21-FR-DE-IT-ES-2002")
 ```
 
-## Germany, France, Italy
-
-### All
+## Annual averages by country since 2011
 
 ```{r}
-ig_d("oecd", "STLABOUR", "LRHUTTTT-Q-DEU-FRA-ITA")
+ig_d("eurostat", "une_rt_m", "glance-heatmap")
 ```
 
-
-# Employment in Manufacturing
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R namq_10_a10_e; /usr/local/bin/R -e 'quarto::quarto_render("namq_10_a10_e.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
+# Employment in manufacturing
 
 ## France, Italy, Germany
 
@@ -293,33 +271,19 @@ ig_d("eurostat", "namq_10_a10_e", "C-TOTAL-ES-NL-PT-1995-flags")
 
 # Current account balance
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R bop_gdp6_q; /usr/local/bin/R -e 'quarto::quarto_render("bop_gdp6_q.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
 ## All
 
 ```{r}
 ig_d("eurostat", "bop_gdp6_q", "DE-ES-FR-IT-NL-EA20")
 ```
 
-## 2012
+## 2012-
 
 ```{r}
 ig_d("eurostat", "bop_gdp6_q", "DE-ES-FR-IT-NL-EA20-2012")
 ```
 
-
-
-
 # Net international investment position
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R tipsii40; /usr/local/bin/R -e 'quarto::quarto_render("tipsii40.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R ei_bpm6iip_q; /usr/local/bin/R -e 'quarto::quarto_render("ei_bpm6iip_q.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
 
 ## Quarterly
 
@@ -337,6 +301,12 @@ ig_d("eurostat", "ei_bpm6iip_q", "iip-lines")
 
 ## % of GDP
 
+### Latest, by country
+
+```{r}
+ig_d("eurostat", "bop_gdp6_q", "gdp6-glance-lollipop")
+```
+
 ### Germany, Spain, France, Italy, Netherlands
 
 ```{r}
@@ -349,33 +319,25 @@ ig_d("eurostat", "tipsii40", "DE-ES-FR-IT-NL-2000")
 ig_d("eurostat", "tipsii40", "DE-BE-FR-IT-NL-ES-EL")
 ```
 
+# External trade
 
-
-
-# Commerce extérieur
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R tipsbp20; /usr/local/bin/R -e 'quarto::quarto_render("tipsbp20.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R namq_10_gdp; /usr/local/bin/R -e 'quarto::quarto_render("namq_10_gdp.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Trimestriel
+## Net exports, quarterly
 
 ```{r}
 ig_d("eurostat", "namq_10_gdp", "P6-P7-SCA-FR-DE-IT-EA-ES-1998")
 ```
 
-
-
-## Moyenne 3 ans
+## Current account, 3-year average
 
 ```{r}
 ig_d("eurostat", "tipsbp20", "mean-sd-EU27-FR-DE")
 ```
 
+## Euro area goods trade balance by partner: 2019 vs. last 12 months
 
-
+```{r}
+ig_d("eurostat", "ext_st_easitc", "easitc-balance-dumbbell")
+```
 
 # Datasets
 

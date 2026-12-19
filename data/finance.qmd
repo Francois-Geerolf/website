@@ -11,19 +11,39 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: finance <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("finance"))
 ```
 
-# Info
-
 ```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("housing.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("immobilier.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro.qmd")'
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/housing.html
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/immobilier.html
-# sh ~/iCloud/website/website_short.sh
+# cd /Users/geerolf/github/website && quarto render data/finance.qmd --quiet
+# Live daily charts (stock indices, yields, FX, commodities): see the iCloud theme pages
+# stocks.qmd, interest-rates.qmd, xrates.qmd, commodities.qmd.
 ```
 
+Daily, interactive charts of stock indices, bond yields and exchange rates are on the [stocks](stocks.html), [interest rates](interest-rates.html) and [exchange rates](xrates.html) pages.
 
+# Latest data
+
+## Stock markets: Euro Stoxx, S&P 500, Nikkei (2019 = 100)
+
+```{r}
+ig_d("ecb", "FM", "fm-equity")
+```
+
+## Sovereign CDS, today
+
+```{r}
+ig_d("investing", "cds", "cds-niveau")
+```
+
+## Sovereign CDS in Europe, since 2025
+
+```{r}
+ig_d("investing", "cds", "cds-euro-2025")
+```
+
+## Systemic stress in the euro area (CISS)
+
+```{r}
+ig_d("ecb", "CISS", "ciss-ea")
+```
 
 # Stock market valuations
 
@@ -39,15 +59,21 @@ ig_d("shiller", "index", "CAPE-1880-2020")
 ig_d("shiller", "index", "dividend-earnings-yield")
 ```
 
-# Stock market returns
-
-## Euro area, United States, Japan
+## Equity risk premium across countries
 
 ```{r}
-ig_d("ecb", "FM", "fm-equity")
+ig_d("investing", "indices", "erp-slope-plot")
 ```
 
-## S&P 500 vs. CAC 40, total returns
+# Stock market returns
+
+## S&P 500 vs. CAC 40, price and total-return indices, 2010-
+
+```{r}
+ig_d("investing", "indices", "FCHI-PX1GR-SPX-SPXTR-2010")
+```
+
+## S&P 500 vs. CAC 40, total returns, 1990-
 
 ```{r}
 ig_d("yahoo", "indices", "SP500TR-CAC40TR-1990-bind")
@@ -59,29 +85,62 @@ ig_d("yahoo", "indices", "SP500TR-CAC40TR-1990-bind")
 ig_d("yahoo", "indices", "FCHI-cac40GR-1990")
 ```
 
-# Bond yields
-
-## 10-year government bond yields
-
-```{r}
-ig_d("ecb", "FM", "fm-yields")
-```
-
-# European finance
-
-## Indices
+## DAX, IBEX, CAC 40
 
 ```{r}
 ig_d("yahoo", "indices", "GDAXI-IBEX-FCHI-1995-bind")
 ```
 
-## Profits
+## Large international stocks
+
+```{r}
+ig_d("investing", "stocks", "stocks-intl")
+```
+
+# Bond markets
+
+## 10-year government bond yields: US, euro area, Japan
+
+```{r}
+ig_d("ecb", "FM", "fm-yields")
+```
+
+## 10-year yields: US, UK, France, Germany, 2017-
+
+```{r}
+ig_d("investing", "bonds", "DEU-GBR-FRA-USA-10Y-2017")
+```
+
+## Sovereign CDS in Europe, 2005-
+
+```{r}
+ig_d("investing", "cds", "cds-euro-longterme-2005")
+```
+
+## Sovereign stress by country (CISS)
+
+```{r}
+ig_d("ecb", "CISS", "ciss-sov")
+```
+
+# Corporate profits
+
+## Profit share of non-financial corporations
 
 ```{r}
 ig_d("eurostat", "nasq_10_nf_tr", "B2A3G-S11-BE-DE-FR-EA20-SCA-GVA")
 ```
 
+# Linked themes
 
+```{r, echo = F}
+tribble(~ theme,
+        "stocks",
+        "interest-rates",
+        "xrates",
+        "money") |>
+  theme_file_updates()
+```
 
 # Datasets
 

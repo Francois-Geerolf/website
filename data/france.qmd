@@ -12,22 +12,75 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: france <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("france"))
 ```
 
-# Relative importance vs. European countries
+# Latest data
 
-
-## Compare
+## France, Germany, US: key indicators and OECD projections
 
 ```{r}
-ig_d("eurostat", "nama_10_pc", "FR-EU-PL-HU-PL-EL-IT-using-groups-linear")
+ig_d("oecd", "EO", "EO-indicators-since-2000")
 ```
 
-## Other european countries
+## Real GDP growth since 2019, OECD countries
+
+```{r}
+ig_d("oecd", "KEI", "KEI-growth-since-2019")
+```
+
+## Quarterly GDP growth: contributions (Insee)
+
+```{r}
+ig_d("insee", "CNT-2020-PIB-EQB-RF", "CNT-2020-PIB-EQB-RF-contrib")
+```
+
+## Inflation (CPI and HICP)
+
+```{r}
+ig_d("insee", "IPCH-2025", "IPC-IPCH-00-inflation-3-dernieres-annees")
+```
+
+## Unemployment rate
+
+```{r}
+ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "chomage-tous")
+```
+
+## Industrial production
+
+```{r}
+ig_d("insee", "IPI-2021", "IPI-2021-long")
+```
+
+## Government balance, EU countries
+
+```{r}
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-lollipop")
+```
+
+## OECD Economic Outlook dashboard
+
+```{r}
+ig_d("oecd", "EO", "EO-dashboard-heatmap")
+```
+
+# Relative importance vs. European countries
+
+## GDP per capita in PPS, European countries
+
+```{r}
+ig_d("eurostat", "tec00114", "glance-ranking")
+```
+
+## France and other European countries (PPS, EU27 = 100)
 
 ```{r}
 ig_d("eurostat", "nama_10_pc", "FR-EU-PL-HU-PL-EL-IT-main-EU")
 ```
 
+## GDP per capita in PPS: France, EU27, euro area
 
+```{r}
+ig_d("eurostat", "nama_10_pc", "FR-EA20-CPEURHAB-2008")
+```
 
 # Datasets
 

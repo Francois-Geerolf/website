@@ -16,7 +16,7 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: loyers <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("loyers"))
 ```
 
-# Chiffres officiels de l'Insee
+# Dernières données
 
 ## Indice de Référence des loyers (IRL)
 
@@ -69,55 +69,57 @@ readSDMX("https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/001515333+010600351+0
 
 
 
+## IRL, glissement annuel
+
+```{r}
+ig_d("insee", "IRL", "IRL-long")
+```
+
+## IRL et ILH depuis 2014
+
 ```{r}
 ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-IRL-2014")
 ```
 
-
-
-# Loi 1948
-
-## 1983-
+## ILH par secteur depuis 2017
 
 ```{r}
-ig_d("insee", "SERIES_LOYERS", "BASE100-SECTEURS-TRIMESTRIEL-1983")
+ig_d("insee", "INDICES_LOYERS", "FM-2017")
 ```
 
-## 1990-
+## Inflation des loyers : zone euro vs. États-Unis
 
 ```{r}
-ig_d("insee", "SERIES_LOYERS", "BASE100-SECTEURS-TRIMESTRIEL-1990")
+ig_d("fred", "housing", "all-rents-HICP-CPI-french")
 ```
 
+# Indices des loyers d'habitation (ILH)
 
-# Indices des loyers
-
-## Indice des Loyers d'Habitation (ILH)
-
-### France métropolitaine
+## France métropolitaine, par secteur
 
 ```{r}
 ig_d("insee", "INDICES_LOYERS", "FM")
 ```
 
-
-
-### Agglomération parisienne
+## Agglomération parisienne, par secteur
 
 ```{r}
 ig_d("insee", "INDICES_LOYERS", "AGGLO-PARIS")
 ```
 
-### Secteur libre, Paris vs. province
+## Secteur libre : Paris vs. province
 
 ```{r}
 ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE")
 ```
 
+## Secteur social : Paris vs. province
 
-## Indice de Référence des Loyers (IRL)
+```{r}
+ig_d("insee", "INDICES_LOYERS", "SECTEUR-SOCIAL")
+```
 
-### IRL Seul
+## Indice de référence des loyers (IRL), niveau
 
 Hausse supposément très inférieure à l'IRL...
 
@@ -125,31 +127,60 @@ Hausse supposément très inférieure à l'IRL...
 ig_d("insee", "IRL", "indice")
 ```
 
-### Tous
+# Paris
 
-```{r}
-ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE")
-```
-
-
-
-# Source OLAP
-
-## Agglomération parisienne
+## Agglomération parisienne (OLAP)
 
 ```{r}
 ig_d("olap", "loyers_agglo_paris", "loyers-2001")
 ```
 
-## Paris: OLAP/Insee
+## OLAP vs. Insee vs. indices de prix
 
 ```{r}
-ig_d("insee", "if_ina_220", "figure-encadre-echelle-log")
+ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-INSEE-vs-OLAP-2001-2025")
+```
+
+## Loyers parisiens et indice de référence, depuis 1987
+
+```{r}
+ig_d("insee", "if_ina_220", "figure-encadre-1987")
+```
+
+## Hausse annuelle des loyers parisiens et de l'indice de référence
+
+```{r}
+ig_d("insee", "if_ina_220", "if_ina_220-hausse-loyers")
+```
+
+## Encadrement des loyers : hausse du loyer de référence 2019-2025
+
+```{r}
+ig_d("paris", "logement-encadrement-des-loyers", "evol-secteur-carte")
+```
+
+## Encadrement des loyers : prime « meublé »
+
+```{r}
+ig_d("paris", "logement-encadrement-des-loyers", "prime-meuble")
+```
+
+# Historique : loi de 1948 (1983-2012)
+
+## Hausse cumulée par secteur
+
+```{r}
+ig_d("insee", "SERIES_LOYERS", "SERIES_LOYERS-cumul")
+```
+
+## Base 100 en 1983
+
+```{r}
+ig_d("insee", "SERIES_LOYERS", "BASE100-SECTEURS-TRIMESTRIEL-1983")
 ```
 
 
-
-# ILH
+# ILH : législation et méthodologie
 
 ## Législation
 
@@ -172,7 +203,7 @@ ig_b("insee", "RPM2024", "F31", "fig4")
 ig_b("insee", "Note méthodologique_IndiceLoyers_décembre2021 def", "traitement-statistique")
 ```
 
-# Ile de France
+# Île-de-France : niveaux de loyers
 
 ## Petite couronne
 
@@ -217,6 +248,8 @@ ig_d("insee", "logement-meubles-petite-couronne", "carte-iris-statique")
 
 ```{r, echo = F}
 tribble(~ theme,
+        "immobilier",
+        "housing",
         "pouvoir-achat",
         "inflation-france") |>
   theme_file_updates()

@@ -1,6 +1,6 @@
 ---
 title: Analyse des Données du Secteur Immobilier
-metadata-files: 
+metadata-files:
   - _common_fr.yml
 ---
 
@@ -11,343 +11,77 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: immobilier <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("immobilier"))
 ```
 
+# Dernières données
 
-# Nombre de logements, France
-
-## Parc de logements
-
-```{r}
-ig_b("sdes", "statistiques_sdes_datalab_143_rapport_compte_logement_2024_novembre2025_0", "parc-de-logements")
-```
-
-## Dépense en logement
+## Prix des logements anciens, Paris et France
 
 ```{r}
-ig_b("sdes", "statistiques_sdes_datalab_143_rapport_compte_logement_2024_novembre2025_0", "depense-nationale-en-logement")
+ig_d("insee", "IPLA-IPLNA-2015", "IPLA-paris-france-2014")
 ```
 
-## Quelques chiffres
-
-- 37,8 millions de logements en France au 1er janvier 2023, Insee Focus N°309. [[html](https://www.insee.fr/fr/statistiques/7700305)]
-
-- Mises en chantier sur 12 mois = ~ 1% du stock. (300K-400K)
-
-## Répartition du parc de logements selon la catégorie
-
-- Logements vacants (2023): 8.2%.
-- Résidences secondaires: 9.8%.
-
-```{r}
-ig_b("insee", "if309", "figure1")
-```
-
-
-## Répartition des résidences principales selon le statut d'occupation
-
-```{r}
-ig_b("insee", "if309", "figure3")
-```
-
-
-## Selon le type d’habitat et la taille de l’unité urbaine au 1er janvier 2023
-
-### Répartition des logements
-
-```{r}
-ig_b("insee", "if309", "figure4a")
-```
-
-
-### Nombre de logements
-
-```{r}
-ig_b("insee", "if309", "figure4b")
-```
-
-## Proportion de propriétaires
-
-```{r}
-ig_d("insee", "PARC-LOGEMENTS", "residences-principales")
-```
-
-
-## Proportion de locataires
-
-```{r}
-ig_d("insee", "PARC-LOGEMENTS", "proportion-locataires")
-```
-
-## Transactions immobilières
-
-
-
-### Tous
-
-```{r}
-ig_d("cgedd", "nombre-vente-maison-appartement-ancien", "nombre-transactions")
-```
-
-### 2000-
-
-```{r}
-ig_d("cgedd", "nombre-vente-maison-appartement-ancien", "nombre-transactions-2000")
-```
-
-
-### 2017-
+## Ventes de logements anciens (cumul sur 12 mois)
 
 ```{r}
 ig_d("cgedd", "nombre-vente-maison-appartement-ancien", "nombre-transactions-2017")
 ```
 
+## Logements autorisés et commencés (Sit@del)
 
-# Crédit immobilier
+```{r}
+ig_d("sdes", "sitadel_logements", "autorises-commences")
+```
 
-- Crédits aux particuliers. [html](https://www.banque-france.fr/statistiques/credit/credit/credits-aux-particuliers)
+## Taux des crédits à l'habitat et taux de la BCE
 
-- Panorama des prêts à l’habitat des ménages. [html](https://www.banque-france.fr/panorama-des-prets-lhabitat-des-menages)
+```{r}
+ig_d("bdf", "immobilier", "immo-taux-spread")
+```
+
+## Production de crédits à l'habitat (cumul sur 12 mois)
+
+```{r}
+ig_d("bdf", "immobilier", "immo-production-12m")
+```
+
+## Croissance de l'encours de crédits à l'habitat
+
+```{r}
+ig_d("bdf", "immobilier", "immo-encours-croissance")
+```
+
+## Prix des logements en Europe, glissement annuel
+
+```{r}
+ig_d("ecb", "RESR", "resr-yoy")
+```
+
+# Prix des logements
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data/bdf; /usr/local/bin/Rscript --vanilla _download_one.R MIR1; /usr/local/bin/R -e 'quarto::quarto_render("MIR1.qmd")'
-# cd ~/iCloud/website/data/bdf; /usr/local/bin/Rscript --vanilla _metadata_one.R MIR1
-# cd ~/iCloud/website/data/bdf; /usr/local/bin/Rscript --vanilla _metadata_one.R BSI1; /usr/local/bin/R -e 'quarto::quarto_render("BSI1.qmd")'
-# cd ~/iCloud/website/data/bdf
-# cd ~/iCloud/website/data/bdf; /usr/local/bin/R -f "immobilier.R"; /usr/local/bin/R -e 'quarto::quarto_render("immobilier.qmd")'
-```
-
-## Volumes de crédit
-
-### All
-
-```{r}
-ig_d("bdf", "immobilier", "credits-nouveaux-habitat")
-```
-
-
-### 2015-
-
-```{r}
-ig_d("bdf", "MIR1", "credits-habitat")
-```
-
-### 2015-
-
-```{r}
-ig_d("bdf", "MIR1", "credits-habitat-2015")
-```
-
-## Adjusted loan growth (ECB)
-
-```{r}
-ig_d("ecb", "BSI", "adjusted-loans-households-FR")
-```
-
-
-
-## BCE et taux immobilier
-
-### 1998-
-
-```{r}
-ig_d("bdf", "immobilier", "habitat-BCE")
-```
-
-
-
-### 1998-
-
-
-- 4% vs. 1.5%, sur 15 ans:
-
-$$
-\frac{1}{i}\left(1-\frac{1}{(1+i)^d}\right)
-$$ 
-
-```{r}
-capacite_achat <- function(i, d){(1/i)*(1-1/(1+i)^d)}
-(capacite_achat(0.035, 25)/capacite_achat(0.01, 25)-1) %>%
-  scales::percent(acc = 0.1)
-```
-
-
-- Allongement sur 25 ans vs. 15 ans, à 4%:
-
-```{r}
-(capacite_achat(0.04, 25)/capacite_achat(0.04, 15)-1) %>%
-  scales::percent(acc = 0.1)
-```
-
-- 3.5% vs. 1.25% sur 15 ans:
-
-```{r}
-(capacite_achat(0.04, 25)/capacite_achat(0.04, 15)-1) %>%
-  scales::percent(acc = 0.1)
-```
-
-
-
-```{r}
-ig_d("bdf", "immobilier", "habitat-BCE-2-2021")
-```
-
-
-## Taux banque centrale
-
-```{r}
-ig_d("bdf", "FM", "taux-credits-habitats")
-```
-
-
-## Taux crédit habitat
-
-```{r}
-ig_d("bdf", "MIR1", "taux-credits-habitats")
-```
-
-## Part des renégociations
-
-```{r}
-ig_d("bdf", "MIR1", "part-renegociations")
-```
-
-# Remboursements de crédits immobiliers
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("t_3217.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CNA-2014-PIB; /usr/local/bin/R -e 'quarto::quarto_render("CNA-2014-PIB.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-
-## Remboursements
-
-```{r}
-ig_d("insee", "bdf2017", "132Z-0411-0412-DECUC")
-```
-
-## Loyers, remboursements
-
-```{r}
-ig_d("insee", "bdf2017", "132Z-0411-DECUC")
-```
-
-# Fiscalité
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("t_3217.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CNA-2014-PIB; /usr/local/bin/R -e 'quarto::quarto_render("CNA-2014-PIB.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Taxe foncière + taxe d'habitation
-
-```{r}
-ig_d("insee", "T_3217", "TF-TH")
-```
-
-
-
-## Droits de mutation à titre gratuit
-
-```{r}
-ig_d("insee", "T_3217", "droits-de-mutation")
-```
-
-
-
-## Taxe foncière
-
-### Montant
-
-```{r}
-ig_d("insee", "T_3217", "taxe-fonciere")
-```
-
-
-
-### Par centile
-
-```{r}
-ig_b("insee", "RPM2021", "F31", "table1")
-```
-
-
-
-# Taux BC
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/bdf; /usr/local/bin/R -f "FM.R"; /usr/local/bin/R -e 'quarto::quarto_render("FM.qmd")'
-# cd ~/iCloud/website/data/bdf; /usr/local/bin/R -f "BSI1.R"; /usr/local/bin/R -e 'quarto::quarto_render("BSI1.qmd")'
-# cd ~/iCloud/website/data/bdf; /usr/local/bin/Rscript --vanilla _metadata_one.R BSI1
-# cd ~/iCloud/website/data/bdf
-```
-
-
-
-## Encours de crédits à l'habitat
-
-```{r}
-ig_d("bdf", "BSI1", "encours-habitat")
-```
-
-
-
-## Encours de crédits à l'habitat
-
-```{r}
-ig_d("bdf", "BSI1", "encours-habitat-log")
-```
-
-
-
-## Taux d'effort
-
-```{r}
-ig_d("acpr", "as160", "taux-effort")
-```
-
-## Apport Personnel
-
-```{r}
-ig_d("acpr", "as160", "taux-apport-joli")
-```
-
-
-# Durée d'emprunt
-
-## ACPR
-
-```{r}
-ig_d("acpr", "as160", "duree-moyenne-des-prets")
-```
-
-## Friggit
-
-```{r}
-ig_b("igedd", "duree-credit-immo_cle211647-1", "graphique1")
-```
-
-
-# Prix Immobilier
-
-```{r, echo = F}
+# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R IPLA-IPLNA-2015; /usr/local/bin/R -e 'quarto::quarto_render("IPLA-IPLNA-2015.qmd")'
 # cd ~/iCloud/website/data/bdf; /usr/local/bin/R -f "RPP.R"; /usr/local/bin/R -e 'quarto::quarto_render("RPP.qmd")'
+# sh ~/iCloud/website/website_short.sh
 ```
 
-## Banque de France
+## Anciens vs. neufs
+
+```{r}
+ig_d("insee", "IPLA-IPLNA-2015", "IPLN-IPLNA-indice-2000")
+```
+
+## Paris, Lyon, Marseille
+
+```{r}
+ig_d("insee", "IPLA-IPLNA-2015", "IPLA-paris-lyon-marseille-france-2008")
+```
+
+## France, Paris, petite couronne (Banque de France)
 
 ```{r}
 ig_d("bdf", "RPP", "ED-EF-2000")
 ```
 
-
-## Banque de France
-
-```{r}
-ig_d("bdf", "RPP", "ED-EF-1999")
-```
-
-## Notaires - Arrondissements
+## Notaires - Arrondissements de Paris
 
 ```{r}
 ig_d("notaires", "arrdt", "14e-5e-6e")
@@ -359,26 +93,296 @@ ig_d("notaires", "arrdt", "14e-5e-6e")
 ig_d("notaires", "dep", "Paris-Essonne-SeineetMarne-Em2")
 ```
 
+## Comparaison européenne depuis la pandémie
 
-## Taux BCE VS Immobilier
+```{r}
+ig_d("ecb", "RESR", "resr-2019")
+```
+
+## France, Allemagne, Espagne, Pays-Bas, Italie
+
+```{r}
+ig_d("eurostat", "ei_hppi_q", "FR-DE-ES-NL-IT-index")
+```
+
+## Taux BCE vs. immobilier
 
 ```{r}
 ig_b("bdf", "prix-immobilier-taux")
+```
+
+# Transactions
+
+## Nombre de ventes depuis 1970
+
+```{r}
+ig_d("cgedd", "nombre-vente-maison-appartement-ancien", "nombre-transactions")
+```
+
+## Ventes et droits de mutation
+
+```{r}
+ig_d("cgedd", "nombre-vente-maison-appartement-ancien", "transactions-dmto-base100")
+```
+
+## Droits de mutation par département, écart au pic de 2022
+
+```{r}
+ig_d("cgedd", "droits-mutation-departement", "carte-pic-2022")
+```
+
+# Crédit immobilier
+
+- Crédits aux particuliers. [html](https://www.banque-france.fr/statistiques/credit/credit/credits-aux-particuliers)
+
+- Panorama des prêts à l’habitat des ménages. [html](https://www.banque-france.fr/panorama-des-prets-lhabitat-des-menages)
+
+```{r, echo = F}
+# cd ~/iCloud/website/data/bdf; /usr/local/bin/Rscript --vanilla _download_one.R MIR1; /usr/local/bin/R -e 'quarto::quarto_render("MIR1.qmd")'
+# cd ~/iCloud/website/data/bdf; /usr/local/bin/Rscript --vanilla _metadata_one.R MIR1
+# cd ~/iCloud/website/data/bdf; /usr/local/bin/Rscript --vanilla _metadata_one.R BSI1; /usr/local/bin/R -e 'quarto::quarto_render("BSI1.qmd")'
+# cd ~/iCloud/website/data/bdf; /usr/local/bin/R -f "immobilier.R"; /usr/local/bin/R -e 'quarto::quarto_render("immobilier.qmd")'
+```
+
+## Production mensuelle de crédits à l'habitat (ACPR)
+
+```{r}
+ig_d("acpr", "credithab_statistiques_mensuelles", "production-mensuelle")
+```
+
+## Crédits nouveaux à l'habitat, depuis 2003
+
+```{r}
+ig_d("bdf", "immobilier", "credits-nouveaux-habitat")
+```
+
+## Crédits nouveaux à l'habitat, depuis 2015
+
+```{r}
+ig_d("bdf", "MIR1", "credits-habitat-2015")
+```
+
+## Part des renégociations
+
+```{r}
+ig_d("bdf", "MIR1", "part-renegociations")
+```
+
+## Taux des crédits à l'habitat, depuis 2018
+
+```{r}
+ig_d("bdf", "MIR1", "taux-credits-habitats-2018")
+```
+
+## Taux des crédits à l'habitat, depuis 1998
+
+```{r}
+ig_d("bdf", "MIR1", "taux-credits-habitats")
+```
+
+## Taux des crédits à l'habitat : France, Allemagne, Italie
+
+```{r}
+ig_d("ecb", "MIR", "A2C-2010")
+```
+
+## Taux BCE et taux immobilier
+
+```{r}
+ig_d("bdf", "immobilier", "habitat-BCE-2-2021")
+```
+
+- 3,5 % vs. 1 %, sur 25 ans :
+
+$$
+\frac{1}{i}\left(1-\frac{1}{(1+i)^d}\right)
+$$
+
+```{r}
+capacite_achat <- function(i, d){(1/i)*(1-1/(1+i)^d)}
+(capacite_achat(0.035, 25)/capacite_achat(0.01, 25)-1) %>%
+  scales::percent(acc = 0.1)
+```
+
+- Allongement sur 25 ans vs. 15 ans, à 4 % :
+
+```{r}
+(capacite_achat(0.04, 25)/capacite_achat(0.04, 15)-1) %>%
+  scales::percent(acc = 0.1)
+```
+
+- 3,5 % vs. 1,25 % sur 15 ans :
+
+```{r}
+(capacite_achat(0.035, 15)/capacite_achat(0.0125, 15)-1) %>%
+  scales::percent(acc = 0.1)
+```
+
+## Encours de crédits à l'habitat
+
+```{r}
+ig_d("bdf", "BSI1", "encours-habitat")
+```
+
+## Croissance des crédits aux ménages, corrigée des cessions (BCE)
+
+```{r}
+ig_d("ecb", "BSI", "adjusted-loans-households-FR")
+```
+
+# Conditions d'octroi
+
+## Répartition des prêts par durée
+
+```{r}
+ig_d("acpr", "credithab_statistiques_mensuelles", "repartition-duree")
+```
+
+## Répartition des prêts par taux d'effort
+
+```{r}
+ig_d("acpr", "credithab_statistiques_mensuelles", "repartition-taux-effort")
+```
+
+## Répartition des prêts par rapport prêt / valeur (LTV)
+
+```{r}
+ig_d("acpr", "credithab_statistiques_mensuelles", "repartition-ltv")
+```
+
+## Prêts non conformes aux normes du HCSF
+
+```{r}
+ig_d("acpr", "credithab_statistiques_mensuelles", "non-conformite-hcsf")
+```
+
+## Répartition par taux d'effort (enquête annuelle)
+
+```{r}
+ig_d("acpr", "as174", "taux-effort")
+```
+
+## Apport personnel
+
+```{r}
+ig_d("acpr", "as174", "taux-apport-joli")
+```
+
+## Durée d'emprunt (Friggit)
+
+```{r}
+ig_b("igedd", "duree-credit-immo_cle211647-1", "graphique1")
+```
+
+# Remboursements de crédits immobiliers
+
+```{r, echo = F}
+# cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("t_3217.qmd")'
+# sh ~/iCloud/website/website_short.sh
+```
+
+## Remboursements de capital, en % du revenu disponible
+
+```{r}
+ig_d("acpr", "remboursements_credit_habitat", "remboursements-2000s")
+```
+
+## Encours / revenu et service de la dette
+
+```{r}
+ig_d("acpr", "remboursements_credit_habitat", "encours-dsr")
+```
+
+## Remboursements par décile de niveau de vie
+
+```{r}
+ig_d("insee", "bdf2017", "132Z-0411-0412-DECUC")
+```
+
+## Loyers et remboursements par décile
+
+```{r}
+ig_d("insee", "bdf2017", "132Z-0411-DECUC")
+```
+
+# Construction
+
+```{r, echo = F}
+# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CONSTRUCTION-LOGEMENTS; /usr/local/bin/R -e 'quarto::quarto_render("CONSTRUCTION-LOGEMENTS.qmd")'
+# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R ILC-ILAT-ICC; /usr/local/bin/R -e 'quarto::quarto_render("ILC-ILAT-ICC.qmd")'
+# sh ~/iCloud/website/website_short.sh
+```
+
+## Logements commencés, par type (Sit@del)
+
+```{r}
+ig_d("sdes", "sitadel_logements", "commences-type")
+```
+
+## Commencés, autorisés, mensuel
+
+```{r}
+ig_d("insee", "CONSTRUCTION-LOGEMENTS", "france-logements-mensuel")
+```
+
+## Indice, par type
+
+```{r}
+ig_d("insee", "CONSTRUCTION-LOGEMENTS", "type-indice-2016")
+```
+
+## Logements ordinaires, individuels purs
+
+```{r}
+ig_d("insee", "CONSTRUCTION-LOGEMENTS", "NLCR-101")
+```
+
+## Production dans la construction en Europe, depuis 2019
+
+```{r}
+ig_d("eurostat", "ei_isbu_m", "gl-rebased")
+```
+
+## Variation annuelle de l'indice du coût de la construction (ICC)
+
+```{r}
+ig_d("insee", "ILC-ILAT-ICC", "VA-ICC-2008")
+```
+
+```{r}
+ig_d("insee", "ILC-ILAT-ICC", "VA-ICC-1990")
+```
+
+# Enquêtes de conjoncture
+
+```{r, echo = F}
+# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R ENQ-CONJ-TP; /usr/local/bin/R -e 'quarto::quarto_render("ENQ-CONJ-TP.qmd")'
+# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R ENQ-CONJ-PROMO-IMMO; /usr/local/bin/R -e 'quarto::quarto_render("ENQ-CONJ-PROMO-IMMO.qmd")'
+# sh ~/iCloud/website/website_short.sh
+```
+
+## Promotion immobilière : perspectives de mises en chantier
+
+```{r}
+ig_d("insee", "ENQ-CONJ-PROMO-IMMO", "logements-neufs-ensemble")
+```
+
+## Travaux publics : carnets de commandes
+
+```{r}
+ig_d("insee", "ENQ-CONJ-TP", "carnet-commandes")
 ```
 
 # Loyers
 
 ```{r, echo = F}
 # cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R IRL; /usr/local/bin/R -e 'quarto::quarto_render("IRL.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R ILC-ILAT-ICC; /usr/local/bin/R -e 'quarto::quarto_render("ILC-ILAT-ICC.qmd")'
 # sh ~/iCloud/website/website_short.sh
 ```
 
+Voir aussi le thème [Loyers](loyers.qmd).
+
 ## Derniers IRL
-
-
-
-## Inflation en moyenne annuelle
 
 ```{r, echo = F}
 c("001515333") |>
@@ -387,7 +391,7 @@ c("001515333") |>
   rsdmx::readSDMX() |>
   dplyr::as_tibble() |>
   dplyr::transmute(TIME_PERIOD,
-            OBS_VALUE = as.numeric(OBS_VALUE), 
+            OBS_VALUE = as.numeric(OBS_VALUE),
             DATE_JO = as.Date(DATE_JO)) |>
   head(8) |>
   gt::gt() |>
@@ -400,8 +404,7 @@ c("001515333") |>
   )
 ```
 
-
-## IRL
+## IRL, variation annuelle
 
 ```{r}
 ig_d("insee", "IRL", "variation")
@@ -413,148 +416,101 @@ ig_d("insee", "IRL", "variation")
 ig_d("insee", "ILC-ILAT-ICC", "variation")
 ```
 
-## Réels vs. implicites
+## Loyers réels vs. implicites
 
 ```{r}
 ig_d("insee", "conso-eff-fonction", "04.1-04.2")
 ```
 
-# Indice des prix
+# Parc de logements
+
+## Quelques chiffres
+
+- 38,6 millions de logements en France (hors Mayotte) au 1er janvier 2026, dont 82,7 % de résidences principales, 9,7 % de résidences secondaires et logements occasionnels et 7,6 % de logements vacants. Insee Focus n° 388.
+
+- Mises en chantier sur 12 mois = ~ 1 % du stock (300 000 à 400 000).
+
+## Parc de logements, 1982 vs. 2026
 
 ```{r}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R IPLA-IPLNA-2015; /usr/local/bin/R -e 'quarto::quarto_render("IPLA-IPLNA-2015.qmd")'
-# sh ~/iCloud/website/website_short.sh
+ig_d("insee", "if388", "figure1")
 ```
 
-## Anciens vs. neufs
+## Logements et population depuis 1982
 
 ```{r}
-ig_d("insee", "IPLA-IPLNA-2015", "IPLN-IPLNA-indice-2000")
+ig_d("insee", "if388", "figure2")
 ```
 
-
-
-# Construction
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CONSTRUCTION-LOGEMENTS; /usr/local/bin/R -e 'quarto::quarto_render("CONSTRUCTION-LOGEMENTS.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Commencés, autorisés
-
-### 12 mois
+## Répartition du parc par catégorie
 
 ```{r}
-ig_d("insee", "CONSTRUCTION-LOGEMENTS", "france-logements")
+ig_d("insee", "if388", "figure3")
 ```
 
-
-### Mensuel
+## Statut d'occupation des résidences principales
 
 ```{r}
-ig_d("insee", "CONSTRUCTION-LOGEMENTS", "france-logements-mensuel")
+ig_d("insee", "if388", "figure5")
 ```
 
-## Nombre
+## Selon la taille de l'unité urbaine
 
 ```{r}
-ig_d("insee", "CONSTRUCTION-LOGEMENTS", "type")
+ig_d("insee", "if388", "figure6")
 ```
 
-
-
-## Indice
+## Proportion de propriétaires
 
 ```{r}
-ig_d("insee", "CONSTRUCTION-LOGEMENTS", "type-indice-2016")
+ig_d("insee", "PARC-LOGEMENTS", "residences-principales")
 ```
 
-## Logements ordinaires, individuels purs
+## Proportion de locataires
 
 ```{r}
-ig_d("insee", "CONSTRUCTION-LOGEMENTS", "NLCR-101")
+ig_d("insee", "PARC-LOGEMENTS", "proportion-locataires")
 ```
 
-
-
-## Variation annuelle de l'ICC
+## Compte du logement : parc
 
 ```{r}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R ILC-ILAT-ICC
-# cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("ILC-ILAT-ICC.qmd")'
-# sh ~/iCloud/website/website_short.sh
+ig_b("sdes", "statistiques_sdes_datalab_143_rapport_compte_logement_2024_novembre2025_0", "parc-de-logements")
 ```
 
-### All
+## Compte du logement : dépense en logement
 
 ```{r}
-ig_d("insee", "ILC-ILAT-ICC", "VA-ICC-1990")
+ig_b("sdes", "statistiques_sdes_datalab_143_rapport_compte_logement_2024_novembre2025_0", "depense-nationale-en-logement")
 ```
 
-### 2008-
+# Fiscalité
+
+## Taxe foncière + taxe d'habitation
 
 ```{r}
-ig_d("insee", "ILC-ILAT-ICC", "VA-ICC-2008")
+ig_d("insee", "T_3217", "TF-TH")
 ```
 
-# Immobilier commercial
-
-## 2008-
+## Droits de mutation à titre gratuit
 
 ```{r}
-ig_d("bdf", "CPP", "Q")
+ig_d("insee", "T_3217", "droits-de-mutation")
 ```
 
+## Taxe foncière
 
-# Enquêtes de Conjoncture
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R ENQ-CONJ-TP; /usr/local/bin/R -e 'quarto::quarto_render("ENQ-CONJ-TP.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R ENQ-CONJ-PROMO-IMMO; /usr/local/bin/R -e 'quarto::quarto_render("ENQ-CONJ-PROMO-IMMO.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Promotion immobilière
-
-### Ensemble
+### Montant
 
 ```{r}
-ig_d("insee", "ENQ-CONJ-PROMO-IMMO", "logements-neufs-ensemble")
+ig_d("insee", "T_3217", "taxe-fonciere")
 ```
 
-### En fonction du financement
+### Par centile
 
 ```{r}
-ig_d("insee", "ENQ-CONJ-PROMO-IMMO", "logements-neufs-financement")
+ig_b("insee", "RPM2021", "F31", "table1")
 ```
-
-## Travaux publics
-
-```{r}
-ig_d("insee", "ENQ-CONJ-TP", "carnet-commandes")
-```
-
-
-## Artisanat dans le Bâtiment
-
-### Difficultés de recrutement, Apprentis
-
-```{r}
-ig_d("insee", "ENQ-CONJ-ART-BAT", "ECB-DREC-FAPPR")
-```
-
-## Industrie du Bâtiment
-
-### Difficultés de recrutement
-
-```{r}
-ig_d("insee", "ENQ-CONJ-IND-BAT", "ECB-DMAN-DQUA-DSPE-DTEC")
-```
-
-
-
-
 
 # Bases de données
 
@@ -563,14 +519,11 @@ theme_source_datasets("immobilier") |>
   source_dataset_file_updates()
 ```
 
-
-
-
 # Thèmes reliés
 
 ```{r, echo = F}
 tribble(~ theme,
-        "immobilier",
+        "loyers",
         "housing") |>
   theme_file_updates()
 ```

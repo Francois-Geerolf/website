@@ -23,16 +23,65 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 
 
-# Net Exports
+# Latest data
 
-## OECD: United States, euro area, France, Germany
+## Goods trade balance: 2019 vs. last 12 months, EU countries
 
 ```{r}
-ig_d("oecd", "QNA_EXPENDITURE_NATIO_CURR", "B11-B1GQ-EA20-USA-FRA-DEU-1990")
+ig_d("eurostat", "ext_st_27_2020msbec", "trade-balance-dumbbell")
 ```
 
+## Current account, last 12 months, EU countries
 
-## Eurostat: France, Germany, Italy
+```{r}
+ig_d("eurostat", "ei_bpm6ca_m", "bpcam-lollipop")
+```
+
+## Euro area goods trade balance with the rest of the world
+
+```{r}
+ig_d("eurostat", "ext_st_easitc", "EXT-EA21-BAL")
+```
+
+## Euro area trade balance by partner
+
+```{r}
+ig_d("eurostat", "ext_st_easitc", "easitc-balance-dumbbell")
+```
+
+## EU27 trade with China, 12-month sum
+
+```{r}
+ig_d("eurostat", "ext_st_eu27_2020sitc", "CN-MONTHLY-ROLL12")
+```
+
+## Extra-EU exports by product group
+
+```{r}
+ig_d("eurostat", "ext_st_27_2020msbec", "trade-extra-eu-index")
+```
+
+## Current accounts of the largest economies
+
+```{r}
+ig_d("oecd", "BOP", "BOP-CA-big5-lines")
+```
+
+# Net exports
+
+## United States
+
+```{r}
+ig_d("bea", "T10105", "net-exports-plain")
+```
+
+## Germany, France, euro area (quarterly)
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "P6-P7-SCA-FR-DE-EA")
+```
+
+## France, Germany, Italy, euro area (annual)
 
 ```{r}
 ig_d("eurostat", "nama_10_gdp", "P6-P7-NSA-FR-DE-IT-EA20")
@@ -46,10 +95,10 @@ ig_d("eurostat", "nama_10_gdp", "P6-P7-NSA-FR-DE-IT-EA20")
 ig_d("eurostat", "ext_st_27_2020msbec", "BAL-RT-TOTAL-FR-DE-IT")
 ```
 
-## 2019 vs. last 12 months, EU countries
+## EU27 balance with the US, China, UK, Japan
 
 ```{r}
-ig_d("eurostat", "ext_st_27_2020msbec", "trade-balance-dumbbell")
+ig_d("eurostat", "ext_st_eu27_2020sitc", "BAL-US-CN-UK-JP")
 ```
 
 ## EU, China, United States
@@ -58,16 +107,30 @@ ig_d("eurostat", "ext_st_27_2020msbec", "trade-balance-dumbbell")
 ig_d("eurostat", "ext_lt_introeu27_2020", "BAL-EU272020-CNXHK-US")
 ```
 
+# EU-China trade
+
+## EU27 trade balance with China (% of GDP)
+
+```{r}
+ig_d("eurostat", "ext_st_eu27_2020sitc", "CN-BALANCE-PCT-GDP")
+```
+
+## China's share of extra-EU trade
+
+```{r}
+ig_d("eurostat", "ext_st_eu27_2020sitc", "CN-SHARE-EXTRA-EU")
+```
+
 # World export shares
 
 ```{r}
 ig_d("eurostat", "ext_lt_introeu27_2020", "gl-shares")
 ```
 
-# Extra-EU exports by product group
+# Euro area trade by product
 
 ```{r}
-ig_d("eurostat", "ext_st_27_2020msbec", "trade-extra-eu-index")
+ig_d("eurostat", "ext_st_easitc", "easitc-composition-area")
 ```
 
 # Terms of trade

@@ -44,6 +44,34 @@ followed the 2008 crisis, and that pockets of it are still visible.
 The individual charts live on their own dataset pages; here they are lined up
 by theme.
 
+# Where things stand now
+
+The latest readings, before the longer-run evidence below.
+
+## Unemployment rate: latest vs. 10 years ago
+
+```{r}
+ig_d("eurostat", "une_rt_m", "glance-ranking")
+```
+
+## Youth unemployment: 2025 vs. 2015
+
+```{r}
+ig_d("eurostat", "tipslm80", "glance-ranking")
+```
+
+## Real GDP since Covid-19
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
+```
+
+## Economic sentiment in the euro area
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "gl-ea-area")
+```
+
 # Output gap and potential output
 
 ## Europe vs. U.S. since 1999

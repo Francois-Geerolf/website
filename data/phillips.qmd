@@ -17,17 +17,131 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 ```
 
 
-# Bibliography
+# Linked themes
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("phillips.qmd")';
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro.qmd")';
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/macro-france.html
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/inflation-france.html
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/macro-us.html
+tribble(~ theme,
+        "inflation",
+        "wages",
+        "inflation-expectations") |>
+  theme_file_updates()
+```
+
+# Latest data
+
+```{r, echo = F}
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R fred only=phillips.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R ecb only=phillips.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R eurostat only=phillips.qmd
 # sh ~/iCloud/website/website_short.sh
 ```
+
+## United States: CPI inflation and unemployment since 2011
+
+```{r}
+ig_d("fred", "phillips", "CPIAUCSL-UNRATE-2010")
+```
+
+## Euro area: core inflation and unemployment
+
+```{r}
+ig_d("ecb", "phillips", "XEF000-UNEH")
+```
+
+## Europe: wage inflation vs. unemployment across countries, latest year
+
+```{r}
+ig_d("eurostat", "phillips", "fg-ph-cross")
+```
+
+## Europe: wage Phillips curves by country, 2003-2012, 2013-2019, 2020-
+
+```{r}
+ig_d("eurostat", "phillips", "fg-ph-scatter")
+```
+
+# United States
+
+## A flatter Phillips curve: change in inflation vs. unemployment gap
+
+```{r}
+ig_d("fred", "phillips", "us-flattening")
+```
+
+## Persistence of inflation and slope of the Phillips curve (rolling estimates)
+
+```{r}
+ig_d("fred", "phillips", "rolling-US-1980")
+```
+
+## Wage inflation and unemployment since 1945
+
+```{r}
+ig_d("fred", "phillips", "us-history-wage")
+```
+
+## Bretton Woods vs. flexible exchange rates, 1947-2020
+
+```{r}
+ig_d("fred", "phillips", "UNRATE-CPIAUCSL-1947-2020")
+```
+
+# Euro area
+
+## Inflation vs. unemployment, 1998-2015 vs. 2015-2020
+
+```{r}
+ig_d("ecb", "phillips", "ecb-1998-2015-2020")
+```
+
+## Unemployment vs. structural unemployment (NAWRU, European Commission)
+
+```{r}
+ig_d("ameco", "ZNAWRU", "EA19-unemp-vs-nawru")
+```
+
+# OECD countries, by decade (to 2020)
+
+```{r}
+ig_d("oecd", "phillips", "phillips-decades-big4")
+```
+
+# Original Phillips curve, UK
+
+## Wage inflation and unemployment, 1860-1915
+
+```{r}
+ig_d("fred", "phillips", "uk-1860-1915-colors-new2")
+```
+
+## With prices
+
+```{r}
+ig_d("fred", "phillips", "uk-1860-1915-with-prices")
+```
+
+# Eurostat: wages, unit labour costs and unemployment
+
+## Greece
+
+```{r}
+ig_d("eurostat", "phillips", "nama-10-lp-ulc-EL")
+```
+
+## France
+
+```{r}
+ig_d("eurostat", "phillips", "nama-10-lp-ulc-FR")
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("phillips") |>
+  source_dataset_file_updates()
+```
+
+# Bibliography
 
 ## English
 
@@ -42,51 +156,6 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 {{< include ../publications/fr/Geerolf2021b.qmd >}}
 
 {{< include ../publications/fr/Geerolf2021a.qmd >}}
-
-# Original Phillips curve, UK
-
-## United Kingdom
-
-### old
-
-```{r}
-ig_d("fred", "phillips", "uk-1860-1915-colors")
-```
-
-### New
-
-```{r}
-ig_d("fred", "phillips", "uk-1860-1915-colors-new2")
-```
-
-## With Prices
-
-```{r}
-ig_d("fred", "phillips", "uk-1860-1915-with-prices")
-```
-
-# Eurostat
-
-## Greece
-
-```{r}
-ig_d("eurostat", "phillips", "nama-10-lp-ulc-EL")
-```
-
-## France
-
-```{r}
-ig_d("eurostat", "phillips", "nama-10-lp-ulc-FR")
-```
-
-
-
-# Datasets
-
-```{r, echo = F}
-theme_source_datasets("phillips") |>
-  source_dataset_file_updates()
-```
 
 
 ```{r, echo = F}

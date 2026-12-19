@@ -18,44 +18,107 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 
 
-# Inégalités en France
+Inégalités de niveau de vie, de salaires et de patrimoine en France, et comparaisons internationales. Voir aussi les thèmes [redistribution](redistribution.html), [pauvreté](pauvrete.html), [niveau de vie](niveau-de-vie.html) et [patrimoine](patrimoine.html).
 
-## Données Gini
+# Dernières données
+
+::: {.panel-tabset}
+
+## Niveau de vie : indice de Gini
+
+```{r}
+ig_d("insee", "ip2117", "ip2117-gini")
+```
+
+## Niveau de vie : Gini, S80/S20, D9/D1
+
+```{r}
+ig_d("insee", "ip2117", "figure2")
+```
+
+## Salaires : rapport D9/D1
+
+```{r}
+ig_d("insee", "IP2132", "figure5-d9d1")
+```
+
+## Patrimoine : part des 10 % les plus dotés
+
+```{r}
+ig_d("bdf", "DWA1", "dwa-parts")
+```
+
+:::
+
+# Niveau de vie
+
+::: {.panel-tabset}
+
+## D1, médiane, D9
+
+```{r}
+ig_d("insee", "ip2117", "figure1")
+```
+
+## Éventail des déciles
+
+```{r}
+ig_d("insee", "ip2117", "tc1-fan-chart")
+```
+
+## Seuils de décile, en euros constants
+
+```{r}
+ig_d("insee", "irsocerfs2024", "g-deciles")
+```
+
+## Évolution sur un an, par décile
+
+```{r}
+ig_d("insee", "ip2117", "ip2117-deciles")
+```
+
+:::
+
+# Redistribution élargie
+
+::: {.panel-tabset}
+
+## Du revenu primaire au revenu disponible ajusté
+
+```{r}
+ig_d("insee", "ia119", "ia119-redistribution")
+```
+
+## Rapport S80/S20 selon le concept de revenu
+
+```{r}
+ig_d("insee", "ia119", "ia119-s8020")
+```
+
+## Données Gini (2018)
 
 ```{r}
 ig_b("insee", "RPM2021", "D2", "fig8")
 ```
 
-## Comptes nationaux distribués
-
-```{r}
-ig_b("insee", "RPM2021", "D2", "table2")
-```
-
-
-## Décomposition Gini
+## Décomposition Gini (2019)
 
 ```{r}
 ig_b("insee", "IA88", "fig4")
 ```
 
-
-## Ménages pauvres et aisés avant et après redistribution élargie
+## Ménages pauvres et aisés (2019)
 
 ```{r}
 ig_b("insee", "IA88", "fig2")
 ```
 
-# Thèmes reliés
-
-```{r, echo = F}
-tribble(~ theme,
-        "inegalites",
-        "redistribution") |>
-  theme_file_updates()
-```
+:::
 
 # Salaires
+
+::: {.panel-tabset}
 
 ## Distribution 2025
 
@@ -63,12 +126,91 @@ tribble(~ theme,
 ig_d("insee", "IP2132", "figure3")
 ```
 
-## Evolution 2017-2025, Par centile
+## Évolution 2017-2025, par centile
 
 ```{r}
 ig_d("insee", "IP2132", "series-longues-2017-2025")
 ```
 
+## Évolution sur un an, par décile et sexe
+
+```{r}
+ig_d("insee", "IP2132", "figure4-evol")
+```
+
+:::
+
+# Patrimoine
+
+::: {.panel-tabset}
+
+## Moyenne, médiane et Gini
+
+```{r}
+ig_d("bdf", "DWA1", "dwa-moy-med")
+```
+
+## Patrimoine moyen par décile
+
+```{r}
+ig_d("bdf", "DWA1", "dwa-deciles-niveau")
+```
+
+## Composition par décile
+
+```{r}
+ig_d("insee", "reve-patrim-brut-compo", "composition")
+```
+
+:::
+
+# Comparaisons internationales
+
+::: {.panel-tabset}
+
+## Part du revenu des 10 % les plus aisés (Europe)
+
+```{r}
+ig_d("eurostat", "ilc_di01", "fg-di01-lollipop")
+```
+
+## 10 % les plus aisés et 40 % les plus modestes
+
+```{r}
+ig_d("eurostat", "ilc_di01", "fg-di01-palma")
+```
+
+## Gini du revenu disponible (OCDE)
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-ranking")
+```
+
+## Gini du patrimoine (zone euro)
+
+```{r}
+ig_d("ecb", "DWA", "dwa-gini")
+```
+
+:::
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "redistribution",
+        "pauvrete",
+        "niveau-de-vie",
+        "patrimoine") |>
+  theme_file_updates()
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("inegalites") |>
+  source_dataset_file_updates()
+```
 
 # Bibliographie en lien
 

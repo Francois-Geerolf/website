@@ -12,45 +12,169 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: patrimoine <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("patrimoine"))
 ```
 
-# Info
+Patrimoine des ménages et des secteurs institutionnels : comptes de patrimoine de l'Insee (annuels, dernière année : fin 2025) et comptes distributionnels de patrimoine de la Banque de France et de la BCE (trimestriels).
 
-```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("patrimoine.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("saving.qmd")'
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/patrimoine.html
-# sh ~/iCloud/website/website_short.sh
+# Dernières données
+
+::: {.panel-tabset}
+
+## Patrimoine des ménages, par actif
+
+```{r}
+ig_d("bdf", "DWA1", "dwa-agrege")
 ```
 
-# Comptes de patrimoine
+## Concentration : 10 % et 5 % les plus dotés
 
-## Terrains
+```{r}
+ig_d("bdf", "DWA1", "dwa-parts")
+```
+
+## Moyenne, médiane et Gini
+
+```{r}
+ig_d("bdf", "DWA1", "dwa-moy-med")
+```
+
+## Patrimoine net par secteur, % du PIB
+
+```{r}
+ig_d("insee", "T_82XX", "T_82XX-secteurs")
+```
+
+:::
+
+# Comptes de patrimoine (Insee)
+
+## Ménages
+
+::: {.panel-tabset}
+
+### Composition, % du PIB
+
+```{r}
+ig_d("insee", "T_82XX", "T_82XX-menages")
+```
+
+### Actifs financiers
+
+```{r}
+ig_d("insee", "T_82XX", "T_82XX-financiers")
+```
+
+:::
+
+## Économie nationale
+
+::: {.panel-tabset}
+
+### Évolution et contributions
+
+```{r}
+ig_d("insee", "IP2081", "figure1")
+```
+
+### Patrimoine rapporté aux flux
+
+```{r}
+ig_d("insee", "IP2081", "tc-ratios")
+```
+
+### Terrains
 
 ```{r}
 ig_d("insee", "T_82XX", "terrains")
 ```
 
-## Actifs on financiers
+### Actifs non financiers, années de PIB
 
 ```{r}
 ig_d("insee", "T_82XX", "AN-AN1-AN2-annees-PIB")
 ```
 
-# Le patrimoine des secteurs institutionnels
-
-## Fin 2024
+### Secteurs institutionnels, fin 2024
 
 ```{r}
 ig_b("insee", "IP2081", "table2")
 ```
 
-## Fin 2023
+### Secteurs institutionnels, fin 2023
 
 ```{r}
 ig_b("insee", "ip2028", "fig2")
 ```
 
+:::
 
+# Répartition du patrimoine
+
+::: {.panel-tabset}
+
+## Patrimoine moyen par décile
+
+```{r}
+ig_d("bdf", "DWA1", "dwa-deciles-niveau")
+```
+
+## Composition par décile
+
+```{r}
+ig_d("bdf", "DWA1", "dwa-compo")
+```
+
+## Qui détient quoi ?
+
+```{r}
+ig_d("bdf", "DWA1", "dwa-qui-detient")
+```
+
+## Patrimoine brut par décile (Insee)
+
+```{r}
+ig_d("insee", "reve-patrim-brut-compo", "composition")
+```
+
+:::
+
+# Comparaisons dans la zone euro
+
+::: {.panel-tabset}
+
+## Patrimoine médian
+
+```{r}
+ig_d("ecb", "DWA", "dwa-median")
+```
+
+## Indice de Gini
+
+```{r}
+ig_d("ecb", "DWA", "dwa-gini")
+```
+
+## Répartition par groupe
+
+```{r}
+ig_d("ecb", "DWA", "dwa-shares")
+```
+
+## Part des 10 % les plus dotés, 2019-
+
+```{r}
+ig_d("ecb", "DWA", "dwa-top-change")
+```
+
+:::
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "inegalites",
+        "epargne",
+        "wealth") |>
+  theme_file_updates()
+```
 
 # Pour en savoir plus...
 

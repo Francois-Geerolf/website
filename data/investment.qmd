@@ -13,8 +13,6 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (auto: theme_source_datasets("investment"))
 ```
 
-# Info
-
 ```{r, echo = F}
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("investment.qmd")'
@@ -24,13 +22,61 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Latest data
 
+## Investment by asset, % of GDP, European countries
 
+```{r}
+ig_d("eurostat", "namq_10_an6", "fg-inv-composition")
+```
 
+## Investment (GFCF) since 2019: Europe and the big four
 
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-components")
+```
 
+## Investment rate of non-financial corporations
 
+```{r}
+ig_d("eurostat", "nasq_10_ki", "IRGS11-FR-DE-IT-ES-EA20-2000")
+```
 
+## Housing investment since the 2022 rate hikes
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "hx-countries")
+```
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "hx-scatter")
+```
+
+## Mortgage rates and the ECB deposit rate
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "hx-ea-rates")
+```
+
+## United States: investment components since Covid-19
+
+```{r}
+ig_d("bea", "T10101", "components-since-covid")
+```
+
+# Europe
+
+## Investment by asset type, selected countries
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "fg-inv-multiples")
+```
+
+## Total fixed investment: France, Germany, Italy, Spain
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "total-fixed-assets-FR-DE-IT-ES")
+```
 
 # France
 
@@ -38,6 +84,18 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 ```{r}
 ig_d("insee", "CNT", "P51-P51B-P51G-P51M-P51P-P51S-1980")
+```
+
+## Investment and profit share of non-financial corporations
+
+```{r}
+ig_d("insee", "CNT-2020-CSI", "investissement-taux-marge")
+```
+
+## Investment by product, % of GDP
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "asset-composition-FR")
 ```
 
 ## Contributions to GDP growth: consumption vs. investment

@@ -43,38 +43,122 @@ tribble(~ theme,
   theme_file_updates()
 ```
 
-# GDP
+# Latest data
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f QNA_9.R
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("QNA_live.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("QNA.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Investment and saving (Germany, for comparison)
+## Real GDP since 2008: Italy vs. Europe, France, Germany, Spain
 
 ```{r}
-ig_d("oecd", "QNA_NX", "DEU-S-I-french")
+ig_d("eurostat", "namq_10_gdp", "gdp-new-rebased")
 ```
 
-## GDP Per capita
+## Quarterly GDP growth, European countries
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-heatmap")
+```
+
+## GDP components since 2019
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-components")
+```
+
+## Inflation: headline and core
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-big-countries")
+```
+
+## Unemployment rate
+
+```{r}
+ig_d("eurostat", "une_rt_m", "IT-sex")
+```
+
+## Economic sentiment: Italy, France, Germany, Spain
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "ESI-FR-DE-IT-ES")
+```
+
+## Industrial production since 2019
+
+```{r}
+ig_d("eurostat", "sts_inpr_m", "FR-DE-IT-2019")
+```
+
+## Public debt
+
+```{r}
+ig_d("eurostat", "gov_10q_ggdebt", "FR-DE-IT-ES-NL")
+```
+
+## Debt and deficit, EU countries
+
+```{r}
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-scatter")
+```
+
+# GDP and productivity
+
+## GDP per capita: Italy vs. US, euro area, France
 
 ```{r}
 ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-FRA-ITA-2000")
 ```
 
+## GDP per capita in PPS, European countries
+
+```{r}
+ig_d("eurostat", "tec00114", "glance-ranking")
+```
+
+## Labour productivity per hour worked
+
+```{r}
+ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-productivity")
+```
+
+## Net exports: Italy, Portugal
+
+```{r}
+ig_d("oecd", "QNA_NX", "NX-VOBARSA-ITA-PRT")
+```
+
+# Young people
+
+## Youth unemployment: Greece, Spain, Italy, Portugal
+
+```{r}
+ig_d("eurostat", "tipslm80", "EL-ES-IT-PT")
+```
+
+## NEET rate (15-29)
+
+```{r}
+ig_d("eurostat", "edat_lfse_18", "NEET-EA21-IT-ES-EL-DE")
+```
+
+## Emigration of young adults from southern Europe
+
+```{r}
+ig_d("eurostat", "migr_emi2", "emigration-young-south")
+```
 
 # Demography
+
+## Births (12-month sum): Germany, France, Italy
 
 ```{r}
 ig_d("eurostat", "demo_fmonth", "DE-FR-IT-1980-12months")
 ```
 
+# Datasets
 
-
-
+```{r, echo = F}
+theme_source_datasets("italy") |>
+  source_dataset_file_updates()
+```
 
 ```{r, echo = F}
 #| output: asis

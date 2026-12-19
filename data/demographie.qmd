@@ -1,6 +1,6 @@
 ---
 title: Données sur la démographie
-metadata-files: 
+metadata-files:
   - _common_fr.yml
 ---
 
@@ -12,44 +12,76 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: demographie <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("demographie"))
 ```
 
-
-
-# Thèmes reliés
-
 ```{r, echo = F}
-tribble(~ theme,
-        "demography") |>
-  theme_file_updates()
-```
-
-
-# Indicateur (conjoncturel) de fécondité
-
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R NAISSANCES-FECONDITE; /usr/local/bin/R -e 'quarto::quarto_render("NAISSANCES-FECONDITE.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R DECES-MORTALITE; /usr/local/bin/Rscript --vanilla _download_one.R NAISSANCES-FECONDITE; /usr/local/bin/R -e 'quarto::quarto_render("DECES-MORTALITE.qmd")'; /usr/local/bin/R -e 'quarto::quarto_render("NAISSANCES-FECONDITE.qmd")'
+# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R NAISSANCES-FECONDITE; cd ..; Rscript --vanilla _update_qmd_folder.R insee only=NAISSANCES-FECONDITE.qmd
+# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R DECES-MORTALITE; cd ..; Rscript --vanilla _update_qmd_folder.R insee only=DECES-MORTALITE.qmd
+# cd ~/github/website; quarto render data/demographie.qmd --quiet
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## France, Germany, Italy
+# Dernières données
+
+## Naissances et décès sur 12 mois, France entière
 
 ```{r}
-ig_d("oecd", "FAMILY", "FAM1-DEU-FRA-ITA")
+ig_d("insee", "DECES-MORTALITE", "deces-naissances-FE-dernier-chiffre")
 ```
 
-## France
+## Zoom sur la dernière année
 
 ```{r}
-ig_d("insee", "NAISSANCES-FECONDITE", "fecondite")
+ig_d("insee", "DECES-MORTALITE", "deces-naissances-FE-1-an-dernier")
 ```
 
-## Par département
+## Naissances sur 12 mois depuis 2012
+
+```{r}
+ig_d("insee", "NAISSANCES-FECONDITE", "naissances-2012")
+```
+
+## Décès du mois par rapport à 2015-2019
+
+```{r}
+ig_d("insee", "DECES-MORTALITE", "DECES-MORTALITE-surmortalite")
+```
+
+## Naissances en Europe, en % du même mois de 2019
+
+```{r}
+ig_d("eurostat", "demo_fmonth", "fm-glance-monthly")
+```
+
+# Indicateur conjoncturel de fécondité
+
+## France depuis 1900
+
+```{r}
+ig_d("insee", "NAISSANCES-FECONDITE", "NAISSANCES-FECONDITE-icf")
+```
+
+## Par âge de la mère
+
+```{r}
+ig_d("insee", "NAISSANCES-FECONDITE", "NAISSANCES-FECONDITE-age")
+```
+
+## Par région, 2015-2025
+
+```{r}
+ig_d("insee", "NAISSANCES-FECONDITE", "NAISSANCES-FECONDITE-regions")
+```
+
+## Paris, Hauts-de-Seine, Seine-Saint-Denis
 
 ```{r}
 ig_d("insee", "NAISSANCES-FECONDITE", "fecondite-dept")
 ```
 
+## Comparaison OCDE
+
+```{r}
+ig_d("oecd", "FAMILY", "FAMILY-FAM1-ranking")
+```
 
 ## Par revenu
 
@@ -91,39 +123,16 @@ ig_b("insee", "FPORSOC15a", "EC1_fecondite", "encadre1")
 
 # Naissances vs. Décès
 
-Données France Entière puis France Métropolitaine. 
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R NAISSANCES-FECONDITE; /usr/local/bin/R -e 'quarto::quarto_render("NAISSANCES-FECONDITE.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R DECES-MORTALITE; /usr/local/bin/Rscript --vanilla _download_one.R NAISSANCES-FECONDITE; /usr/local/bin/R -e 'quarto::quarto_render("DECES-MORTALITE.qmd")'; /usr/local/bin/R -e 'quarto::quarto_render("NAISSANCES-FECONDITE.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## France Entière
-
-### Dernier chiffre
+## Depuis 1900, France métropolitaine
 
 ```{r}
-ig_d("insee", "DECES-MORTALITE", "deces-naissances-FE-dernier-chiffre")
+ig_d("insee", "DECES-MORTALITE", "DECES-MORTALITE-naissances-deces-long")
 ```
 
-### Tous
+## France entière, depuis 1995
 
 ```{r}
 ig_d("insee", "DECES-MORTALITE", "deces-naissances-FE")
-```
-
-### 2024-
-
-```{r}
-ig_d("insee", "DECES-MORTALITE", "deces-naissances-FE-2024")
-```
-
-
-### 2025-
-
-```{r}
-ig_d("insee", "DECES-MORTALITE", "deces-naissances-FE-2025")
 ```
 
 ## Point de basculement démographique
@@ -136,98 +145,86 @@ ig_d("insee", "DECES-MORTALITE", "deces-naissances-FE-2025")
 ig_b("insee", "ip1881", "solde-naturel-negatif-2035")
 ```
 
-## France Métropolitaine
-
-### Tous
+## France métropolitaine, sur 24 mois
 
 ```{r}
-ig_d("insee", "DECES-MORTALITE", "deces-naissances-dernier-chiffre")
+ig_d("insee", "DECES-MORTALITE", "deces-naissances-24mois")
 ```
-
-
-
-### 2020-
-
-```{r}
-ig_d("insee", "DECES-MORTALITE", "deces-naissances-2020")
-```
-
-
-
-### 2024-
-
-```{r}
-ig_d("insee", "DECES-MORTALITE", "deces-naissances-2024")
-```
-
-
 
 # Nombre de naissances vivantes
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R NAISSANCES-FECONDITE; /usr/local/bin/R -e 'quarto::quarto_render("NAISSANCES-FECONDITE.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Tous
+## Sur 12 mois, depuis 1946
 
 ```{r}
 ig_d("insee", "NAISSANCES-FECONDITE", "naissances")
 ```
 
-## 2000-
+## Naissances annuelles depuis 1900
 
 ```{r}
-ig_d("insee", "NAISSANCES-FECONDITE", "naissances-2000")
+ig_d("insee", "NAISSANCES-FECONDITE", "NAISSANCES-FECONDITE-long")
 ```
 
-## 2012-
+# Mortalité et espérance de vie
+
+## Espérance de vie à la naissance et à 60 ans
 
 ```{r}
-ig_d("insee", "NAISSANCES-FECONDITE", "naissances-2012")
+ig_d("insee", "DECES-MORTALITE", "DECES-MORTALITE-esperance-long")
 ```
 
+## Évolution du taux de mortalité par âge, 2005-2025
 
-
-
-
-# Mortalité infantile
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R NAISSANCES-FECONDITE; /usr/local/bin/R -e 'quarto::quarto_render("NAISSANCES-FECONDITE.qmd")'
-# sh ~/iCloud/website/website_short.sh
+```{r}
+ig_d("insee", "DECES-MORTALITE", "DECES-MORTALITE-mortalite-age")
 ```
 
-## Infantile, Néonatale, Néonatale précoce
+## Mortalité infantile, néonatale, néonatale précoce
 
 ```{r}
 ig_d("ined", "fm_t70_2021.fr", "mortalite-1980-2")
 ```
 
-
-
-## France, Germany, Italy
-
-### OECD, Eurostat, INSEE
-
-```{r}
-ig_d("oecd", "FAMILY", "FAM16A-DEU-FRA-ITA-log")
-```
-
-### Eurostat
+## Mortalité infantile : France, Allemagne, Italie, Espagne
 
 ```{r}
 ig_d("eurostat", "demo_minfind", "FR-DE-IT-ES-1996")
 ```
 
+# Vieillissement
 
+## Ratio de dépendance des personnes âgées : France, Allemagne, Italie, Espagne
 
+```{r}
+ig_d("eurostat", "demo_pjanind", "OLDDEP1-5")
+```
+
+## Âge médian
+
+```{r}
+ig_d("eurostat", "demo_pjanind", "MEDAGEPOP-5")
+```
+
+## Projections jusqu'en 2050
+
+```{r}
+ig_d("oecd", "POP_PROJ", "POP_PROJ-oadr-lines")
+```
 
 # Bases de données
 
 ```{r, echo = F}
 theme_source_datasets("demographie") |>
   source_dataset_file_updates()
+```
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "demography",
+        "retraites") |>
+  theme_file_updates()
 ```
 
 

@@ -22,13 +22,14 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 ```{r, echo = F}
 tribble(~ theme,
-        "pouvoir-achat-2017",
+        "salaires",
         "inflation-france",
-        "inflation-france-2017") |>
+        "IPC-ou-IPCH",
+        "pouvoir-achat-2017") |>
   theme_file_updates()
 ```
 
-# Chiffres officiels de l'Insee
+# Derniers chiffres officiels de l'Insee
 
 ## Évolution du revenu disponible brut par (RDB) et du pouvoir d’achat 
 
@@ -141,28 +142,142 @@ tbl |>
 ```
 
 
-# Retraites, Point d'indice (net)
+# Dernières données en graphiques
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("t_pouvachat_val.qmd")'
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R insee only=t_pouvachat_val.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R insee only=t_men_val.qmd
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## Revalorisation retraites
+## Revenu disponible, prix et pouvoir d'achat (par unité de consommation), glissement annuel
 
-```{r, echo = F}
-ig_d("ipp", "revalorisation_pension", "reval-1999-reel")
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-ga")
 ```
 
+## Décomposition annuelle : pouvoir d'achat par UC, nombre d'UC, prix
 
-## Revalorisation retraites
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-decomp")
+```
+
+## Contributions des revenus à la croissance du RDB
+
+```{r}
+ig_d("insee", "t_men_val", "t_men_val-contrib")
+```
+
+## Taux d'épargne
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-epargne")
+```
+
+## Pouvoir d'achat du RDB et par UC depuis 2017 T2
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "pouvoir-achat-RDB-2017T2")
+```
+
+# Pouvoir d'achat par unité de consommation, long terme
+
+```{r, echo = F}
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R insee only=econ-gen-revenu-dispo-pouv-achat-2.qmd
+# sh ~/iCloud/website/website_short.sh
+```
+
+## Évolution annuelle depuis 1960
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-long")
+```
+
+## Croissance moyenne par décennie
+
+```{r}
+ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "econ-gen-revenu-dispo-pouv-achat-2-decennies")
+```
+
+## Revenu disponible : gain de pouvoir d'achat et hausse des prix
+
+```{r}
+ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "econ-gen-revenu-dispo-pouv-achat-2-contrib")
+```
+
+## Par ménage, par personne, par UC
+
+### 1999-
+
+```{r}
+ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "pouvoir-achat-1999")
+```
+
+### 2017-
+
+```{r}
+ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "pouvoir-achat-2017")
+```
+
+## Pouvoir d'achat arbitrable par ménage, personne, UC (base 2014, jusqu'en 2022)
+
+```{r, echo = F}
+# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CNA-2014-RDB; /usr/local/bin/R -e 'quarto::quarto_render("CNA-2014-RDB.qmd")'
+```
+
+```{r}
+ig_d("insee", "CNA-2014-RDB", "menage-personne-UC-arbitrable-1996")
+```
+
+# Population, unités de consommation
+
+## 1959-
+
+```{r}
+ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "demographie")
+```
+
+## 1999-
+
+```{r}
+ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "demographie-1999")
+```
+
+# Prix : quel déflateur ?
+
+## Évolution du RDB vs. déflateur de la consommation
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "P3prix-B6-B7-GA-1990")
+```
+
+## Déflateurs de la consommation et de l'investissement des ménages, 1999-
+
+```{r}
+ig_d("insee", "t_pib_vol", "deflateur-P3M-P51M-somme-1999")
+```
+
+## IPC ou IPCH ? Écart d'inflation annuelle
+
+```{r}
+ig_d("insee", "IPCH-IPC-2025-ensemble", "IPCH-IPC-2025-ensemble-gap")
+```
+
+# Retraites, point d'indice (réel)
+
+```{r, echo = F}
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R ipp only=revalorisation_pension.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R ipp only=indicefp.qmd
+# sh ~/iCloud/website/website_short.sh
+```
+
+## Revalorisation des retraites, réelle, depuis 1999
 
 ```{r}
 ig_d("ipp", "revalorisation_pension", "reval-1999-reel")
 ```
 
-
-## Indice de la fonction publique
+## Point d'indice de la fonction publique, réel
 
 ### 1999-
 
@@ -170,89 +285,19 @@ ig_d("ipp", "revalorisation_pension", "reval-1999-reel")
 ig_d("ipp", "indicefp", "indicefp-reel-1999-cpih-percent-net-brut-mensuel")
 ```
 
-
-
 ### 2017-
 
 ```{r}
 ig_d("ipp", "indicefp", "indicefp-reel-2017-cpih-percent-net-brut-mensuel")
 ```
 
-### 2017T2-
+# Types de revenus
 
-```{r}
-ig_d("ipp", "indicefp", "indicefp-reel-2017T2-cpih-percent-net-brut-mensuel")
-```
-
-
-
-# Evolution du pouvoir d'achat
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("t_men_val.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("t_pouvachat_val.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Annuel, 1999-
-
-```{r}
-ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "pouvoir-achat-1999")
-```
-
-
-## Annuel, 2017-
-
-```{r}
-ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "pouvoir-achat-2017")
-```
-
-## Annuel, 2019-
-
-```{r}
-ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "pouvoir-achat-2019")
-```
-
-
-
-## Evolution du RDB vs. déflateur de la conso
-
-```{r}
-ig_d("insee", "t_pouvachat_val", "P3prix-B6-B7-GA-1990")
-```
-
-## Comparer déflateur
-
-### 1990-
-
-```{r}
-ig_d("insee", "t_pib_vol", "deflateur-P3M-P51M-somme-1990")
-```
-
-### 1999-
-
-```{r}
-ig_d("insee", "t_pib_vol", "deflateur-P3M-P51M-somme-1999")
-```
-
-
-
-## Pouvoir d'achat du RDB
-
-```{r}
-ig_d("insee", "t_pouvachat_val", "pouvoir-achat-GA")
-```
-
-
-## RDB, RDB moins capital
+## RDB, RDB moins revenus du capital
 
 ```{r}
 ig_d("insee", "t_men_val", "RDB-RDBmoinsK")
 ```
-
-
-
-# Types de revenus
 
 ## Revenus de la propriété
 
@@ -261,8 +306,6 @@ ig_d("insee", "t_men_val", "RDB-RDBmoinsK")
 ```{r}
 ig_d("insee", "t_men_val", "B2S14-D4-log-1995")
 ```
-
-
 
 ### Annuel
 
@@ -276,115 +319,13 @@ ig_d("insee", "T_7401", "D4-D42-D44-1995")
 ig_d("insee", "T_7401", "D72-rdb")
 ```
 
-
-
-# Depuis 1996
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R SALAIRES-ANNUELS; /usr/local/bin/R -e 'quarto::quarto_render("SALAIRES-ANNUELS.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R IPCH-2015; /usr/local/bin/R -e 'quarto::quarto_render("IPCH-2015.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## PCS
-
-```{r}
-ig_d("insee", "SALAIRES-ANNUELS", "PCS-indice")
-```
-
-
-
-## Pas de hausse des inégalités ?
-
-### Nominal
-
-```{r}
-ig_d("insee", "SALAIRES-ANNUELS", "D1-D5-D9-C95-C99-indice")
-```
-
-
-
-### Reel
-
-
-```{r}
-ig_d("insee", "SALAIRES-ANNUELS", "D1-D5-D9-C95-C99-indice-reel")
-```
-
-
-# Depuis 2008
-
-
-## Pas de hausse des inégalités ?
-
-### Réel
-
-```{r}
-ig_d("insee", "SALAIRES-ANNUELS", "D1-D5-D9-C95-C99-indice-reel-2008")
-```
-
-
-
-
-# Pouvoir d'achat
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CNA-2014-RDB; /usr/local/bin/R -e 'quarto::quarto_render("CNA-2014-RDB.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Evolution depuis 1996
-
-```{r}
-ig_d("insee", "reve-niv-vie-individu-activite", "1996-2008-2019-moy")
-```
-
-## Personne > UC > Ménage
-
-Dernier chiffre RDB/ménage (2022): -0.6% 
-
-```{r}
-ig_d("insee", "CNA-2014-RDB", "menage-personne-UC-arbitrable-1996")
-```
-
-
-# Population, unités de consommation
-
-## 1959-
-
-```{r}
-ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "demographie")
-```
-
-
-
-## 1999-
-
-```{r}
-ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "demographie-1999")
-```
-
-
-
-## 2017-
-
-```{r}
-ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "demographie-2017")
-```
-
-
-
-# Détail du RDB
-
 ## Salaires
 
 ```{r}
 ig_d("insee", "T_7401", "18-26-42-montant-log-1995")
 ```
 
-
-
-## Dividendes, Ménages
+## Dividendes, ménages
 
 ### Mds € (montants trimestriels)
 
@@ -392,72 +333,74 @@ ig_d("insee", "T_7401", "18-26-42-montant-log-1995")
 ig_d("insee", "t_recapAgent_val", "D42-menages")
 ```
 
-
-
 ### % du PIB
 
 ```{r}
 ig_d("insee", "t_recapAgent_val", "D42-menages-percent-PIB")
 ```
 
-
-
-## Dividendes
+## Dividendes nets, % du PIB
 
 ```{r}
 ig_d("insee", "t_recapAgent_val", "D42-nets-percent-PIB")
 ```
 
-# Revenu disponible
+# Salaires et niveau de vie depuis 1996
 
-Dernier chiffre RDB/ménage (2022): -0.6% 
+```{r, echo = F}
+# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R SALAIRES-ANNUELS; /usr/local/bin/R -e 'quarto::quarto_render("SALAIRES-ANNUELS.qmd")'
+# sh ~/iCloud/website/website_short.sh
+```
 
-## Par ménage, par personne, par UC
+## Salaires par PCS
 
 ```{r}
-ig_d("insee", "CNA-2014-RDB", "menage-personne-UC")
+ig_d("insee", "SALAIRES-ANNUELS", "PCS-indice")
+```
+
+## Pas de hausse des inégalités ? Déciles du salaire net
+
+### Nominal
+
+```{r}
+ig_d("insee", "SALAIRES-ANNUELS", "D1-D5-D9-C95-C99-indice")
+```
+
+### Réel
+
+```{r}
+ig_d("insee", "SALAIRES-ANNUELS", "D1-D5-D9-C95-C99-indice-reel")
+```
+
+## Niveau de vie selon l'activité, 1996-2008 vs. 2008-2019
+
+```{r}
+ig_d("insee", "reve-niv-vie-individu-activite", "1996-2008-2019-moy")
 ```
 
 # Comparaisons internationales
 
-## GDI
-
-### 1999-
-
-```{r}
-ig_d("eurostat", "nasq_10_nf_tr", "B6G-FR-DE-IT-ES-NL-1999")
+```{r, echo = F}
+# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R nasq_10_nf_tr
+# sh ~/iCloud/website/website_short.sh
 ```
 
-
-
-## GDI, real, per person
-
-### 1999-
+## Revenu disponible brut réel par habitant, 1999-
 
 ```{r}
-ig_d("eurostat", "nasq_10_nf_tr", "B6G-R-HAB-FR-DE-IT-ES-NL-1999")
+ig_d("eurostat", "nasq_10_nf_tr", "B6G-R-HAB-FR-DE-IT-ES-EA-1999")
 ```
 
-### OECD
-
-```{r}
-ig_d("oecd", "NAAG", "B6NS14S15DEF-ITA-ESP-FRA-DEU-1999")
-```
-
-
-
-### 2017-
+## Revenu disponible brut réel par habitant, 2017-
 
 ```{r}
 ig_d("eurostat", "nasq_10_nf_tr", "B6G-R-HAB-FR-DE-IT-ES-NL-2017")
 ```
 
-## Quelle inflation ?
-
-### CPI vs. HICP
+## Revenu disponible brut (nominal), 1999-
 
 ```{r}
-ig_d("oecd", "PRICES_CPI", "CPHPTT01-CPALTT01-IXOB-M-FRA-DEU-1996")
+ig_d("eurostat", "nasq_10_nf_tr", "B6G-FR-DE-IT-ES-NL-1999")
 ```
 
 

@@ -12,18 +12,68 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: chomage <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("chomage"))
 ```
 
-# Taux de chômage
-
-## Pôle Emploi
-
-```{r}
-ig_d("insee", "DEMANDES-EMPLOIS-NATIONALES", "A-B-C-2005")
+```{r, echo = F}
+# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CHOMAGE-TRIM-NATIONAL; cd ..; Rscript --vanilla _update_qmd_folder.R insee only=CHOMAGE-TRIM-NATIONAL.qmd
+# cd ~/github/website; quarto render data/chomage.qmd --quiet
+# sh ~/iCloud/website/website_short.sh
 ```
 
-## Halo du chômage
+# Dernières données
+
+## Chômage, halo et sous-emploi
 
 ```{r}
-ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "halo-chomage-france")
+ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "CHOMAGE-TRIM-NATIONAL-contraintes")
+```
+
+## Taux de chômage BIT depuis 1990
+
+```{r}
+ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "chomage-tous-1990")
+```
+
+## Évolution sur un an, par âge et par sexe
+
+```{r}
+ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "CHOMAGE-TRIM-NATIONAL-dumbbell")
+```
+
+## Inscrits à France Travail, catégories A, B, C (mensuel)
+
+```{r}
+ig_d("dares", "demandeurs-emploi-inscrits-france-travail-donnees-mensuelles", "defm-abc")
+```
+
+## Taux d'emplois vacants
+
+```{r}
+ig_d("dares", "les-emplois-vacants", "taux-emplois-vacants-CVS")
+```
+
+## Licenciements
+
+```{r}
+ig_d("dares", "les-licenciements", "licenciements")
+```
+
+# Chômage au sens du BIT
+
+## Taux de chômage depuis 1975
+
+```{r}
+ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "chomage-tous")
+```
+
+## Par âge
+
+```{r}
+ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "CHOMAGE-TRIM-NATIONAL-age-long")
+```
+
+## Par sexe
+
+```{r}
+ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "chomage-T-H-F")
 ```
 
 ## Nombre de chômeurs
@@ -32,16 +82,52 @@ ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "halo-chomage-france")
 ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "CTCHC-tous")
 ```
 
-## Taux de chômage
+## Halo autour du chômage
 
 ```{r}
-ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "chomage-tous")
+ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "CHOMAGE-TRIM-NATIONAL-halo-compo")
 ```
 
-## Dares
+# Chômage localisé
+
+## Par zone d'emploi
 
 ```{r}
-ig_d("dares", "demandeurs-emploi-inscrits-france-travail-donnees-mensuelles", "defm-abc")
+ig_d("insee", "chomage-zone-t1-2003-t2-2026", "carte-ze-france")
+```
+
+## Paris, Hauts-de-Seine, Seine-Saint-Denis
+
+```{r}
+ig_d("insee", "TAUX-CHOMAGE", "92-93-75")
+```
+
+# Demandeurs d'emploi (France Travail)
+
+## Catégories A, B, C depuis 1996
+
+```{r}
+ig_d("insee", "DEMANDES-EMPLOIS-NATIONALES", "A-B-C")
+```
+
+## Femmes et hommes, catégorie A
+
+```{r}
+ig_d("dares", "demandeurs-emploi-inscrits-france-travail-donnees-mensuelles", "defm-sexe")
+```
+
+# Comparaisons internationales
+
+## France et zone euro
+
+```{r}
+ig_d("eurostat", "une_rt_m", "EA-FR-1998")
+```
+
+## Pays de l'OCDE : dernier mois et fourchette depuis 2000
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "IALFS_UNE_M-history-range")
 ```
 
 # BIT vs. Pôle Emploi
@@ -75,30 +161,18 @@ ig_b("insee", "ECRT19e_D4_chomeurs", "definitions")
 ig_b("insee", "ECRT19e_D4_chomeurs", "fig2")
 ```
 
-# Données Dares
+# Restructurations
 
-## Licenciements
-
-```{r}
-ig_d("dares", "les-licenciements", "licenciements")
-```
-
-## Emplois vacants
-
-```{r}
-ig_d("dares", "les-emplois-vacants", "taux-emplois-vacants-CVS")
-```
-
-## Intérimaires
-
-```{r}
-ig_d("dares", "lemploi-interimaire", "nb-interimaires")
-```
-
-## PSE
+## Plans de sauvegarde de l'emploi (PSE)
 
 ```{r}
 ig_d("dares", "les-dispositifs-publics-daccompagnement-des-restructurations", "pse")
+```
+
+## Inscriptions à France Travail après un licenciement économique
+
+```{r}
+ig_d("dares", "les-dispositifs-publics-daccompagnement-des-restructurations", "licencies-eco")
 ```
 
 # Pour en savoir plus...
@@ -108,6 +182,15 @@ ig_d("dares", "les-dispositifs-publics-daccompagnement-des-restructurations", "p
 ```{r, echo = F}
 theme_source_datasets("chomage") |>
   source_dataset_file_updates()
+```
+
+## Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "emploi",
+        "unemployment") |>
+  theme_file_updates()
 ```
 
 ## Info

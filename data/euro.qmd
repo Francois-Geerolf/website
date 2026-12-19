@@ -29,6 +29,50 @@ tribble(~ theme,
 ```
 
 
+# Latest data on the euro area
+
+## ECB deposit facility rate vs. Fed funds rate
+
+```{r}
+ig_d("bis", "CBPOL_D", "US-XM-2022-dates2-deposit")
+```
+
+## Euro area inflation by category, last three years
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-heatmap")
+```
+
+## Inflation by country, latest month
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-ranking")
+```
+
+## Real GDP since 2008
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-rebased")
+```
+
+## Euro area unemployment since 1998
+
+```{r}
+ig_d("eurostat", "une_rt_m", "EA21-since-1998")
+```
+
+## Economic sentiment, euro area
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "gl-ea-area")
+```
+
+## Euro area goods trade balance by partner
+
+```{r}
+ig_d("eurostat", "ext_st_easitc", "easitc-balance-dumbbell")
+```
+
 # Countries in Europe vs. UE
 
 ```{r, echo = F}
@@ -43,6 +87,13 @@ ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-EU2027-1999")
 ```
 
 
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("euro") |>
+  source_dataset_file_updates()
+```
 
 ```{r, echo = F}
 #| output: asis

@@ -13,8 +13,6 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 ```
 
 
-# Info
-
 ```{r, echo = F}
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro-us.qmd")'
@@ -25,35 +23,65 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Latest data
 
-# GDP, Consumption
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/bea; /usr/local/bin/Rscript --vanilla _download_one_NIPA.R 10105 A; /usr/local/bin/Rscript --vanilla _download_one_NIPA.R 10105 Q; /usr/local/bin/R -e 'quarto::quarto_render("T10105.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Linear
+## Real GDP growth by quarter
 
 ```{r}
-ig_d("bea", "T10105", "gdp-conso")
+ig_d("bea", "T10101", "quarterly-gdp-growth")
 ```
 
-## Log
+## GDP components, recent quarters
 
 ```{r}
-ig_d("bea", "T10105", "gdp-conso-log")
+ig_d("bea", "T10101", "recent-quarters-heatmap")
 ```
 
+## GDP components since Covid-19
+
+```{r}
+ig_d("bea", "T10101", "components-since-covid")
+```
+
+## Unemployment rate since 2017
+
+```{r}
+ig_d("fred", "unr", "UNRATE-17")
+```
+
+## Inflation: CPI and PCE, headline and core
+
+```{r}
+ig_d("fred", "inflation", "CPIAUCSL-PCEPI-PCEPILFE-CPILFESL-2020")
+```
+
+## United States vs. euro area: policy rates
+
+```{r}
+ig_d("bis", "CBPOL_D", "US-XM-2022-dates2-deposit")
+```
 
 # GDP
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/bea; /usr/local/bin/Rscript --vanilla _download_one_NIPA.R 10106 A; /usr/local/bin/Rscript --vanilla _download_one_NIPA.R 10106 Q; /usr/local/bin/R -e 'quarto::quarto_render("T10106.qmd")'
-# sh ~/iCloud/website/website_short.sh
+## GDP vs. its 1947-2007 trend
+
+```{r}
+ig_d("bea", "T10101", "gdp-level-vs-trend")
 ```
 
-## Real GDP
+## Annual real GDP growth
+
+```{r}
+ig_d("bea", "T10101", "annual-gdp-growth")
+```
+
+## Trailing 10- and 20-year average growth
+
+```{r}
+ig_d("bea", "T10101", "gdp-growth-10y-average")
+```
+
+## Real GDP, log scale
 
 ### Annual
 
@@ -61,13 +89,11 @@ ig_d("bea", "T10105", "gdp-conso-log")
 ig_d("bea", "T10106", "us-log-real-gdp-nipa-trend")
 ```
 
-### Quarterly
+### Quarterly, 2005-
 
 ```{r}
 ig_d("bea", "T10106", "us-log-real-gdp-nipa-Q-2005")
 ```
-
-
 
 ## Output gap (% of potential output)
 
@@ -75,11 +101,19 @@ ig_d("bea", "T10106", "us-log-real-gdp-nipa-Q-2005")
 ig_d("fred", "gdp", "output-gap-1965")
 ```
 
-# Fiscal
+## GDP and consumption (log scale)
 
-```{r, echo = F}
-# sh ~/iCloud/website/website_short.sh
+```{r}
+ig_d("bea", "T10105", "gdp-conso-log")
 ```
+
+## GDP shares of the main components
+
+```{r}
+ig_d("bea", "T10105", "gdp-shares-small-multiples")
+```
+
+# Fiscal
 
 ## Budget surplus (% of GDP)
 
@@ -87,12 +121,7 @@ ig_d("fred", "gdp", "output-gap-1965")
 ig_d("fred", "gdp", "surplus-gdp-1929-2019")
 ```
 
-
 # Unemployment rate
-
-```{r, echo = F}
-# sh ~/iCloud/website/website_short.sh
-```
 
 ## All
 
@@ -106,18 +135,7 @@ ig_d("fred", "unr", "UNRATE")
 ig_d("fred", "unr", "UNRATE-1990")
 ```
 
-
-## 2017-
-
-```{r}
-ig_d("fred", "unr", "UNRATE-17")
-```
-
-# Manufacturing Employment
-
-```{r, echo = F}
-# sh ~/iCloud/website/website_short.sh
-```
+# Manufacturing employment
 
 ## All
 
@@ -131,14 +149,7 @@ ig_d("fred", "industry", "MANEMP-presidents")
 ig_d("fred", "industry", "MANEMP-presidents-1993")
 ```
 
-
-
-# Net Exports
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/bea; /usr/local/bin/Rscript --vanilla _download_one_NIPA.R 10105 A; /usr/local/bin/Rscript --vanilla _download_one_NIPA.R 10105 Q; /usr/local/bin/R -e 'quarto::quarto_render("T10105.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
+# Net exports
 
 ## % of GDP
 
@@ -146,7 +157,11 @@ ig_d("fred", "industry", "MANEMP-presidents-1993")
 ig_d("bea", "T10105", "net-exports-plain")
 ```
 
+## Current account, largest economies
 
+```{r}
+ig_d("oecd", "BOP", "BOP-CA-big5-lines")
+```
 
 # Datasets
 

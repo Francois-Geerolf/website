@@ -1,6 +1,6 @@
 ---
 title: Statistiques sur les retraites
-metadata-files: 
+metadata-files:
   - _common_fr.yml
 ---
 
@@ -13,31 +13,117 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: retraites <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("retraites"))
 ```
 
-# Info
-
 ```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("retraites.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("retraites.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("wages.qmd")'
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R ipp only=revalorisation_pension.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R eurostat only=spr_exp_pens.qmd
+# cd ~/github/website; quarto render data/retraites.qmd --quiet
 # sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/retraites.html
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/macro-france.html
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/inflation-france.html
-# sh ~/iCloud/website/website_short.sh
 ```
 
-# Espérance de vie
+# Dernières données
 
-## Tous
+## Pouvoir d'achat des retraites et du point d'indice depuis 2017
+
+```{r}
+ig_d("ipp", "revalorisation_pension", "merge-indicefp-2017")
+```
+
+## Dépenses de retraite en Europe, % du PIB
+
+```{r}
+ig_d("eurostat", "spr_exp_pens", "fx-part2")
+```
+
+## Dépenses de vieillesse et de survie en France, % du PIB
+
+```{r}
+ig_d("insee", "T_3301", "GF1002-GF1003")
+```
+
+## Espérance de vie à la naissance et à 60 ans
+
+```{r}
+ig_d("insee", "DECES-MORTALITE", "DECES-MORTALITE-esperance-long")
+```
+
+# Revalorisation des retraites
+
+## Retraites en termes réels depuis 1996
+
+```{r}
+ig_d("ipp", "revalorisation_pension", "reval-1996-reel")
+```
+
+## Retraites et point d'indice de la fonction publique depuis 1999
+
+```{r}
+ig_d("ipp", "revalorisation_pension", "merge-indicefp")
+```
+
+## Retraites en termes réels depuis 2021
+
+```{r}
+ig_d("ipp", "revalorisation_pension", "reval-2021-reel")
+```
+
+# Dépenses de retraite
+
+## Europe, depuis 2000
+
+```{r}
+ig_d("eurostat", "spr_exp_pens", "fx-part4")
+```
+
+## Par type de pension
+
+```{r}
+ig_d("eurostat", "spr_exp_pens", "fx-part3")
+```
+
+## France, Allemagne, Italie
+
+```{r}
+ig_d("eurostat", "spr_exp_pens", "TOTAL-TOTAL-PC-GDP-DE-FR-IT")
+```
+
+## Projections 2015-2050 (OCDE)
+
+```{r}
+ig_d("oecd", "PAG", "PAG-public-spending-projection")
+```
+
+# Âge de départ et niveau des pensions (OCDE)
+
+## Âge effectif de sortie du marché du travail et durée de la retraite
+
+```{r}
+ig_d("oecd", "PAG", "PAG-exit-age-years-retirement")
+```
+
+## Âge légal de la retraite, actuel et futur
+
+```{r}
+ig_d("oecd", "PAG", "PAG-retirement-age-current-future")
+```
+
+## Taux de remplacement net
+
+```{r}
+ig_d("oecd", "PAG", "PAG-net-replacement-rate-rank")
+```
+
+## Taux de pauvreté des plus de 65 ans
+
+```{r}
+ig_d("oecd", "PAG", "PAG-old-age-poverty-rank")
+```
+
+# Espérance de vie et démographie
+
+## Espérance de vie à 0, 20, 40 et 60 ans
 
 ```{r}
 ig_d("insee", "DECES-MORTALITE", "esperance-vie")
-```
-
-## 1981-
-
-```{r}
-ig_d("insee", "DECES-MORTALITE", "esperance-vie-1981")
 ```
 
 ## Par CSP
@@ -46,41 +132,10 @@ ig_d("insee", "DECES-MORTALITE", "esperance-vie-1981")
 ig_b("insee", "ip2005", "fig3")
 ```
 
-# Revalorisation des retraites
-
-## Pensions vs. Indice FP
-
-### 1996-
+## Ratio de dépendance des personnes âgées, projections
 
 ```{r}
-ig_d("ipp", "revalorisation_pension", "reval-1996-reel")
-```
-
-### 1999-
-
-```{r}
-ig_d("ipp", "revalorisation_pension", "merge-indicefp")
-```
-
-### 2012-
-
-```{r}
-ig_d("ipp", "revalorisation_pension", "merge-indicefp-2012")
-```
-
-
-### 2017-
-
-```{r}
-ig_d("ipp", "revalorisation_pension", "merge-indicefp-2017")
-```
-
-# Dépenses de retraite, % du PIB
-
-## Comptabilité nationale
-
-```{r}
-ig_d("insee", "T_3301", "GF1002-GF1003")
+ig_d("oecd", "POP_PROJ", "POP_PROJ-oadr-lines")
 ```
 
 # Bases de données
@@ -90,6 +145,14 @@ theme_source_datasets("retraites") |>
   source_dataset_file_updates()
 ```
 
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "pensions",
+        "demographie") |>
+  theme_file_updates()
+```
 
 
 ```{r, echo = F}

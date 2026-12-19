@@ -211,13 +211,19 @@ La dette est un **stock** (un encours, mesuré à une date donnée) ; le PIB est
 ig_d("insee", "econ-gen-dette-trim-adm-pub-2", "dette-PIB-1995")
 ```
 
+### France, depuis 2020
+
+```{r}
+ig_d("insee", "DETTE-TRIM-APU-2020", "MAASTRICHT-NETTE-log-2020-gdp")
+```
+
 ### France, sources comparées
 
 ```{r}
 ig_d("insee", "econ-gen-dette-trim-adm-pub-2", "GFD-Insee-FMI")
 ```
 
-### France, États-Unis, Royaume-Uni, Japon
+### France, États-Unis, Royaume-Uni, Japon, 1800-
 
 ```{r}
 ig_d("imf", "HPDD", "US-UK-FR-JP-GFD")
@@ -250,30 +256,42 @@ ig_d("insee", "DETTE-TRIM-APU-2020", "MAASTRICHT-NETTE-log")
 ### Non-résidents
 
 ```{r}
-ig_d("bdf", "DET", "dette-negociable-non-residents")
+ig_d("bdf", "DET", "det-dne")
 ```
 
 ### Par maturité
 
 ```{r}
-ig_d("bdf", "DET", "dette-negociable-non-residents-maturite")
+ig_d("bdf", "DET", "det-maturite")
 ```
 
 ### Comparaison avec le CAC 40
 
 ```{r}
-ig_d("bdf", "DET", "detention-non-residents")
+ig_d("bdf", "DET", "det-tous")
 ```
 
 :::
 
 ## Trajectoire
 
-Projection d'Oxford Economics (mars 2024).
+::: {.panel-tabset}
+
+### Prévisions successives de la Commission
+
+Chaque trait fin est une édition des prévisions AMECO de la Commission européenne ; le trait noir est la dernière.
+
+```{r}
+ig_d("ameco", "vintages-public-finances", "debt-paths")
+```
+
+### Oxford Economics (mars 2024)
 
 ```{r}
 ig_b("debt", "france-trajectory-march2024")
 ```
+
+:::
 
 # Déficit public
 
@@ -281,16 +299,10 @@ ig_b("debt", "france-trajectory-march2024")
 
 ::: {.panel-tabset}
 
-### Annuel, Md€
+### Trimestriel, 2015-
 
 ```{r}
-ig_d("insee", "T_7301", "B9-2000")
-```
-
-### Annuel, % du PIB
-
-```{r}
-ig_d("insee", "T_7301", "B9-PIB-2000")
+ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-2015")
 ```
 
 ### Trimestriel, 1949-
@@ -299,16 +311,40 @@ ig_d("insee", "T_7301", "B9-PIB-2000")
 ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF")
 ```
 
-### Trimestriel, 2005-
+### Annuel, % du PIB
 
 ```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-2005")
+ig_d("insee", "T_7301", "B9-PIB-2000")
 ```
 
-### 2008-2016
+### Annuel, Md€
 
 ```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-2008-2016")
+ig_d("insee", "T_7301", "B9-2000")
+```
+
+### Solde primaire et intérêts, 1949-
+
+```{r}
+ig_d("insee", "T_7301", "T_7301-solde")
+```
+
+:::
+
+## Dépenses et recettes publiques
+
+::: {.panel-tabset}
+
+### Dépenses et recettes, % du PIB
+
+```{r}
+ig_d("insee", "t_compteapu_val", "t_compteapu_val-long")
+```
+
+### Ce qui a changé depuis 2019
+
+```{r}
+ig_d("insee", "t_compteapu_val", "t_compteapu_val-dumbbell")
 ```
 
 :::
@@ -317,34 +353,70 @@ ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-2008-2016")
 
 ::: {.panel-tabset}
 
-### Déficits et intérêts, 1949-
-
-```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-interet")
-```
-
-### 2005-
-
-```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-interet-2005")
-```
-
-### 2008-2016
-
-```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-interet-2008-2016")
-```
-
 ### Intérêts, % du PIB
 
 ```{r}
 ig_d("insee", "t_compteapu_val", "PIB-D41")
 ```
 
+### Déficits et intérêts, 2019-
+
+```{r}
+ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-interet-2019")
+```
+
+### Déficits et intérêts, 1949-
+
+```{r}
+ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-interet")
+```
+
 ### Intérêts, comptes annuels
 
 ```{r}
 ig_d("insee", "T_3201", "line7")
+```
+
+:::
+
+# Comparaisons européennes
+
+::: {.panel-tabset}
+
+### Dette, années de PIB
+
+```{r}
+ig_d("eurostat", "gov_10q_ggdebt", "GD-US-UK-FR-JP-IT-french")
+```
+
+### Dette : France et Allemagne
+
+```{r}
+ig_d("eurostat", "gov_10q_ggdebt", "FR-DE-french")
+```
+
+### Dette : 2019 et dernier trimestre
+
+```{r}
+ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-dumbbell")
+```
+
+### Déficit, dernier trimestre
+
+```{r}
+ig_d("eurostat", "gov_10q_ggnfa", "gov-ggnfa-lollipop")
+```
+
+### Dette et déficit, dernière année
+
+```{r}
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-scatter")
+```
+
+### Charge d'intérêts
+
+```{r}
+ig_d("eurostat", "gov_10q_ggnfa", "gov-ggnfa-interest")
 ```
 
 :::
@@ -361,22 +433,10 @@ ig_d("insee", "T_3201", "line7")
 ig_d("insee", "COMPTES-ETAT", "SGE-2009")
 ```
 
-### Euros constants
-
-```{r}
-ig_d("insee", "COMPTES-ETAT", "SGE-2009-euros-constants")
-```
-
 ### % du PIB
 
 ```{r}
 ig_d("insee", "COMPTES-ETAT", "SGE-2009-PIB")
-```
-
-### 2018-
-
-```{r}
-ig_d("insee", "COMPTES-ETAT", "SGE-2018")
 ```
 
 :::
@@ -391,22 +451,10 @@ ig_d("insee", "COMPTES-ETAT", "SGE-2018")
 ig_d("insee", "COMPTES-ETAT", "DEP-REC-2017")
 ```
 
-### Dépenses, 2009-
-
-```{r}
-ig_d("insee", "COMPTES-ETAT", "DEP-2009")
-```
-
 ### Dépenses, 2018-
 
 ```{r}
 ig_d("insee", "COMPTES-ETAT", "DEP-2018")
-```
-
-### Recettes, 2009-
-
-```{r}
-ig_d("insee", "COMPTES-ETAT", "REC-2009")
 ```
 
 ### Recettes, 2018-
@@ -423,16 +471,22 @@ ig_d("insee", "COMPTES-ETAT", "REC-2018")
 
 ::: {.panel-tabset}
 
-### Long terme
+### Écart OAT-Bund à 10 ans
 
 ```{r}
 ig_d("investing", "spreads", "spreads-fr-de-longterme")
 ```
 
-### Récent
+### Taux à 10 ans, zone euro
 
 ```{r}
-ig_d("investing", "spreads", "spreads-evolution")
+ig_d("eurostat", "ei_mfir_m", "MF-LTGBY-RT-FR-DE-IT-ES-2005")
+```
+
+### Courbe des taux : France et Europe du Sud
+
+```{r}
+ig_d("investing", "sovereign_yields", "index-yield-curve-france-PIGS")
 ```
 
 :::
@@ -445,12 +499,6 @@ ig_d("investing", "spreads", "spreads-evolution")
 
 ```{r}
 ig_b("dette", "france-credit-rating-20260919")
-```
-
-### Historique, 2010-2025
-
-```{r}
-ig_b("dette", "france-credit-rating", ext = ".jpeg")
 ```
 
 ### Mises sous surveillance

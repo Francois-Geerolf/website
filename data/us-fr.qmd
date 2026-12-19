@@ -12,8 +12,6 @@ knitr::opts_chunk$set(echo = T)
 # (was: us-fr <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("us-fr"))
 ```
 
-# Info
-
 ```{r, echo = F}
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("us-eu.qmd")'
@@ -28,20 +26,71 @@ knitr::opts_chunk$set(echo = T)
 # sh ~/iCloud/website/website_short.sh
 ```
 
-# GDP Data
+# Latest data
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_new.R OECD.SDD.NAD DSD_NAMAIN1 QNA_EXPENDITURE_CAPITA; /usr/local/bin/R -e 'quarto::quarto_render(input = "QNA_EXPENDITURE_CAPITA.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# sh ~/iCloud/website/website_short.sh
+## Real GDP since 2019: major economies
+
+```{r}
+ig_d("oecd", "KEI", "KEI-index-major-economies")
 ```
 
-## In volume
+## Consumer prices since 2019
+
+```{r}
+ig_d("oecd", "PRICES_ALL", "T-FRA-USA-2019")
+```
+
+## Unemployment rate, latest month (OECD countries)
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "ranked-latest")
+```
+
+## Unemployment rate: United States, France, euro area, Germany, Spain, Italy
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "USA-EA-FRA-DEU-ESP-ITA-1999")
+```
+
+## Current account
+
+```{r}
+ig_d("oecd", "BOP", "CA-EU27-USA-DEU-FRA-1999-smoothed")
+```
+
+# GDP
+
+## GDP per capita, PPP and current dollars
 
 ```{r}
 ig_d("wdi", "NY.GDP.PCAP.PP.CD", "US-FR-XC-GDP-PPP-1999")
 ```
 
+## Real household consumption per capita
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_NATIO_CURR", "USA-EA-FRA-DEU-1999-percapita")
+```
+
+## Real investment (GFCF) per capita
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_NATIO_CURR", "P51G-USA-EA-FRA-DEU-1999-percapita")
+```
+
+# Prices
+
+## Consumer prices since 2002
+
+```{r}
+ig_d("oecd", "PRICES_ALL", "T-FRA-USA-2002")
+```
+
+## Actual rentals for housing
+
+```{r}
+ig_d("oecd", "PRICES_ALL", "CP041-FRA-USA-2002")
+```
 
 # Datasets
 

@@ -16,31 +16,86 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
   arrange(source, dataset)
 ```
 
-# Comparaisons
+# Dernières données
 
-
-## Europe
-
-### Comparaison
+## PIB réel depuis le Covid-19, pays européens
 
 ```{r}
-ig_d("eurostat", "nama_10_pc", "FR-EU-PL-HU-PL-EL-IT-using-groups-linear")
+ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
 ```
 
+## Croissance trimestrielle du PIB, pays européens
 
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-heatmap")
+```
 
-### Grèce, Pologne, Hongrie
+## Inflation : ensemble et sous-jacente
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-big-countries")
+```
+
+## Taux de chômage
+
+```{r}
+ig_d("eurostat", "une_rt_m", "EL-sex")
+```
+
+## Dette publique : 2019 vs. dernier point
+
+```{r}
+ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-dumbbell")
+```
+
+## Solde public, pays de l'UE
+
+```{r}
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-lollipop")
+```
+
+## Balance courante : 2007, 2019, dernier point
+
+```{r}
+ig_d("eurostat", "bop_c6_q", "q-glance-dumbbell")
+```
+
+# Comparaisons
+
+## PIB par habitant en SPA, pays européens
+
+```{r}
+ig_d("eurostat", "tec00114", "glance-ranking")
+```
+
+## Grèce, Pologne, Hongrie
 
 ```{r}
 ig_d("eurostat", "tec00114", "EL-PL-HU")
 ```
 
-
-
-### Grèce, Pologne, Hongrie, France, Italie
+## France, Allemagne, Grèce, Pologne
 
 ```{r}
-ig_d("eurostat", "tec00114", "FR-DE-IT-ES-EL-PL-HU")
+ig_d("eurostat", "tec00114", "FR-DE-EL-PL")
+```
+
+## France, Portugal, Espagne, Grèce, Italie
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "FRA-PRT-ESP-GRC-ITA-1999")
+```
+
+## Balance courante : France, Grèce, États-Unis
+
+```{r}
+ig_d("oecd", "BOP", "GRC-FRA-USA-1999-smoothed")
+```
+
+## Chômage des jeunes : Grèce, Espagne, Italie, Portugal
+
+```{r}
+ig_d("eurostat", "tipslm80", "EL-ES-IT-PT")
 ```
 
 # Données
@@ -62,6 +117,13 @@ Ceci arrive avant la crise en réalité.
 
 
 
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("grece") |>
+  source_dataset_file_updates()
+```
 
 ```{r, echo = F}
 #| output: asis

@@ -13,8 +13,6 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 ```
 
 
-# Info
-
 ```{r, echo = F}
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro-france.qmd")'
@@ -25,7 +23,49 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Latest data
 
+## OECD Economic Outlook dashboard
+
+```{r}
+ig_d("oecd", "EO", "EO-dashboard-heatmap")
+```
+
+## Real GDP growth projected for 2027
+
+```{r}
+ig_d("oecd", "EO", "EO-growth-ranking")
+```
+
+## France, Germany, US: key indicators since 2000
+
+```{r}
+ig_d("oecd", "EO", "EO-indicators-since-2000")
+```
+
+## Real GDP since 2019: major economies
+
+```{r}
+ig_d("oecd", "KEI", "KEI-index-major-economies")
+```
+
+## Cumulative growth since 2019, OECD countries
+
+```{r}
+ig_d("oecd", "KEI", "KEI-growth-since-2019")
+```
+
+## Unemployment rate, latest month
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "ranked-latest")
+```
+
+## GDP per capita, % of the US level: 2000 vs. 2025
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "QNA_EXPENDITURE_CAPITA-dumbbell-us")
+```
 
 # US, Euro area, France
 
@@ -55,14 +95,6 @@ ig_d("wdi", "NY.GDP.PCAP.PP.CD", "US-XC-FR-base-100")
 ```
 
 
-
-
-
-### 2006-
-
-```{r}
-ig_d("wdi", "NY.GDP.PCAP.PP.CD", "US-XC-FR-base-100-2006")
-```
 
 
 
@@ -106,14 +138,6 @@ ig_d("wdi", "NY.GDP.PCAP.CD", "US-XC-FR-base-100")
 
 
 
-### 1990-
-
-```{r}
-ig_d("wdi", "NY.GDP.PCAP.CD", "US-XC-FR-base-100-1990")
-```
-
-
-
 ### 2008-
 
 ```{r}
@@ -129,14 +153,6 @@ ig_d("wdi", "NY.GDP.PCAP.CD", "US-XC-FR-base-100-2008")
 ig_d("wdi", "NY.GDP.PCAP.KD", "US-XC-FR-base-100")
 ```
 
-
-
-
-### 1990-
-
-```{r}
-ig_d("wdi", "NY.GDP.PCAP.KD", "US-XC-FR-base-100-1990")
-```
 
 
 

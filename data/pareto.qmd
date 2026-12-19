@@ -18,45 +18,81 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 ```
 
 
-# Salaires, France
+The upper tail of the French wage distribution is very close to a Pareto law: on a log-log scale, the share of full-time-equivalent employees earning more than *s* is a straight line, with a slope (Pareto exponent) of about −2.7, stable across years.
 
-## IP1288
+# Latest data: wages, 2025
+
+::: {.panel-tabset}
+
+## Log-log plot, 2025
 
 ```{r}
-ig_d("insee", "ip1288", "pareto-loglog")
+ig_d("insee", "IP2132", "figure3-pareto")
 ```
 
-## IP 2020
+## 2024 and 2025, relative to the median
 
-### Toute la distribution
+```{r}
+ig_d("insee", "IP2132", "pareto-2024-2025-relatif")
+```
+
+## 2024 and 2025, in euros
+
+```{r}
+ig_d("insee", "IP2132", "pareto-2024-2025-euros")
+```
+
+## Wage by percentile
+
+```{r}
+ig_d("insee", "IP2132", "figure3-centiles")
+```
+
+:::
+
+# Earlier vintages (Insee Première)
+
+::: {.panel-tabset}
+
+## IP 2020: whole distribution
 
 ```{r}
 ig_d("insee", "ip2020", "fig3")
 ```
 
-### Top distribution
+## IP 2020: top 10%
 
 ```{r}
 ig_d("insee", "ip2020", "fig3-90")
 ```
 
-
-
-## IP 1863
-
-### 1990-
+## IP 1863: top 10%
 
 ```{r}
 ig_d("insee", "ip1863", "fig3-90")
 ```
 
-### Last 10 years
+## IP 1863: top 20%
 
 ```{r}
 ig_d("insee", "ip1863", "salaires-distribution-80")
 ```
 
+## IP 1288: annual gross wages
 
+```{r}
+ig_d("insee", "ip1288", "pareto-loglog")
+```
+
+:::
+
+# Wealth
+
+Wealth is far more concentrated than income: Lorenz curves of gross wealth and living standards (Insee, early 2021).
+
+```{r}
+ig_d("insee", "FPORSOC25-E3", "FPORSOC25-E3-lorenz")
+```
 
 # Datasets
 

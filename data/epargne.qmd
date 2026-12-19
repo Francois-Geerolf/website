@@ -22,19 +22,268 @@ knitr::opts_chunk$set(echo = T)
 # sh ~/iCloud/website/website_short.sh
 ```
 
-# Info
-
-```{r, echo = F}
-## cd ~/iCloud/website/data; ./_update_data_themes.sh epargne.qmd
-## cd ~/iCloud/website/data; update saving.qmd
-## sh ~/iCloud/website/website_short.sh
-```
-
-## Définitions
-
 - L’épargne des ménages peut être utilisée soit pour l’investissement, soit pour des placements financiers ou des remboursements d’emprunt. La capacité de financement des ménages correspond au solde de l’épargne et de l’investissement. Le taux d’épargne financière est le rapport de la capacité de financement au revenu disponible. ([Source](https://www.insee.fr/fr/statistiques/5432493?sommaire=5435421))
 
-## Ordre de grandeur
+# Dernières données
+
+::: {.panel-tabset}
+
+## Taux d'épargne des ménages
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-epargne")
+```
+
+## Taux d'épargne, depuis 2017
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "taux-epargne-2017T2")
+```
+
+## Capacité de financement par secteur
+
+```{r}
+ig_d("insee", "t_recapAgent_val", "t_recapAgent_val-b9nf")
+```
+
+## Europe : taux d'épargne des ménages
+
+```{r}
+ig_d("eurostat", "nasq_10_ki", "ki-new-heatmap")
+```
+
+:::
+
+# Taux d'épargne des ménages
+
+::: {.panel-tabset}
+
+## Trimestriel, 1949-
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "taux-epargne")
+```
+
+## Épargne, investissement et capacité de financement, % du RDB
+
+```{r}
+ig_d("insee", "t_recapAgent_val", "B8-B9NF-P51-P6")
+```
+
+## Épargne, investissement et capacité de financement, % du PIB
+
+```{r}
+ig_d("insee", "t_recapAgent_val", "B8-B9NF-P51-2015")
+```
+
+## Épargne brute et nette (annuel)
+
+```{r}
+ig_d("insee", "T_7401", "B8G-B8N-P51C")
+```
+
+## Revenu disponible, % du PIB
+
+```{r}
+ig_d("insee", "t_recapAgent_val", "B6-B7")
+```
+
+## Dépréciation du capital immobilier
+
+```{r}
+ig_d("insee", "T_6461", "A10-LZ-BE")
+```
+
+:::
+
+# Capacité de financement par secteur
+
+::: {.panel-tabset}
+
+## Administrations publiques et reste du monde, sur 12 mois
+
+```{r}
+ig_d("insee", "t_recapAgent_val", "B9NF-RdM-APU-percent-PIB-12mois")
+```
+
+## Tous secteurs, depuis 2017
+
+```{r}
+ig_d("insee", "t_recapAgent_val", "B9NF-percent-PIB-2017-bis2")
+```
+
+## Tous secteurs, depuis 2000
+
+```{r}
+ig_d("insee", "t_recapAgent_val", "B9NF-percent-PIB-2000")
+```
+
+:::
+
+# Comparaisons européennes
+
+::: {.panel-tabset}
+
+## France, Allemagne, Italie, Espagne
+
+```{r}
+ig_d("eurostat", "nasq_10_ki", "SRGS14S15-FR-DE-IT-ES-EA20-2015")
+```
+
+## Revenu réel et taux d'épargne depuis 2019
+
+```{r}
+ig_d("eurostat", "nasq_10_ki", "ki-new-scatter")
+```
+
+## OCDE : épargne et investissement de la nation
+
+```{r}
+ig_d("oecd", "QNA_INC_SAV", "QNA_INC_SAV-saving-investment")
+```
+
+:::
+
+# Patrimoine financier et dette des ménages
+
+::: {.panel-tabset}
+
+## Patrimoine des ménages, par actif
+
+```{r}
+ig_d("bdf", "DWA1", "dwa-agrege")
+```
+
+## Actifs financiers, fin 2025
+
+```{r}
+ig_d("insee", "T_82XX", "T_82XX-financiers")
+```
+
+## Détail des placements, 2023T4
+
+```{r}
+ig_b("bdf", "FR_Stat_info_-_Epargne_des_menages_-_2024T2", "detail-des-placements-financiers")
+```
+
+## Épargne réglementée : collecte
+
+```{r}
+ig_d("bdf", "CER", "cer-collecte")
+```
+
+## Dette des ménages, % du PIB
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "FR-voisins-H")
+```
+
+:::
+
+# Épargne selon le revenu et l'âge
+
+::: {.panel-tabset}
+
+## Par âge
+
+```{r}
+ig_d("insee", "ip1815", "fig6-age-taux")
+```
+
+## Par âge, 2022 (taux net)
+
+```{r}
+ig_b("insee", "if338", "IF_Conso_2022_Taux_epargne_nette_en_2022")
+```
+
+## Par quintile
+
+```{r}
+ig_d("insee", "ip1815", "fig6-quintile-taux")
+```
+
+## Par décile
+
+```{r}
+ig_d("insee", "bdf2017", "EPARGNE-revenu")
+```
+
+## Selon le revenu
+
+```{r}
+ig_d("insee", "ip1815", "fig6-taux")
+```
+
+## Fonction de consommation
+
+Revenu rapporté aux Unités de Consommation (UC): 
+-- 1 UC pour le premier adulte du ménage,
+-- 0,5 UC pour les autres personnes de 14 ans ou plus,
+-- 0,3 UC pour les enfants de moins de 14 ans.
+
+Cette échelle d’équivalence (dite de l’OCDE) tient compte des économies d’échelle au sein du ménage. En effet, les besoins d'un ménage ne s'accroissent pas en stricte proportion de sa taille. Lorsque plusieurs personnes vivent ensemble, il n'est pas nécessaire de multiplier tous les biens de consommation (en particulier, les biens de consommation durables) par le nombre de personnes pour garder le même niveau de vie.
+
+```{r}
+ig_d("insee", "ip1815", "fig6")
+```
+
+## Taux d'épargne par quintile (Insee Première)
+
+```{r}
+ig_b("insee", "ip1815", "fig5")
+```
+
+## Composition de la dépense
+
+```{r}
+ig_b("insee", "ip1815", "bind")
+```
+
+## Revenu permanent
+
+```{r}
+ig_b("GarbintiLamarche2014", "graphique3")
+```
+
+## Europe : par quintile
+
+```{r}
+ig_d("eurostat", "icw_sr_03", "fg-sr03-profile")
+```
+
+:::
+
+# Grands agrégats
+
+::: {.panel-tabset}
+
+## Revenu disponible et consommation
+
+```{r}
+ig_d("insee", "T_7401", "B6g-D11")
+```
+
+## Salaires nets
+
+```{r}
+ig_d("insee", "T_7401", "D1-D11-rdb")
+```
+
+:::
+
+# Notes
+
+## Quelques « détails » institutionnels
+
+- "Taux d'épargne" exprimé usuellement est brut, c'est à dire inclut la dépréciation du capital, l'investissement des ménages, et les frais de notaire ainsi que les frais d'agence. (?)
+
+- Taux d'épargne (brute): 18% du RDB, 11.5% du PIB (brut).
+
+- Taux d'épargne (nette):  (moins la dépréciation)
+
+- Capacité de financement: 9% du RDB, 5.5% du PIB (brut).
+
+## Ordres de grandeur (2023)
 
 ### Annuel
 
@@ -77,328 +326,15 @@ scales::percent(1-356.6/439.2, acc = 0.1)
 scales::percent(1-356.6/439.2, acc = 0.1)
 ```
 
-
-# Taux d'épargne
-
-## Quelques "détails" institutionnels
-
-- "Taux d'épargne" exprimé usuellement est brut, c'est à dire inclut la dépréciation du capital, l'investissement des ménages, et les frais de notaire ainsi que les frais d'agence. (?)
-
-- Taux d'épargne (brute): 18% du RDB, 11.5% du PIB (brut).
-
-- Taux d'épargne (nette):  (moins la dépréciation)
-
-- Capacité de financement: 9% du RDB, 5.5% du PIB (brut).
-
-## Pouvoir d'achat, % du PIB
-
-Pouvoir d'achat = 63.5% du PIB.
-
-```{r}
-ig_d("insee", "t_recapAgent_val", "B6-B7")
-```
-
-
-## Trimestriel
-
-### Tous-
-
-```{r}
-ig_d("insee", "t_pouvachat_val", "taux-epargne")
-```
-
-
-### 2012-
-
-```{r}
-ig_d("insee", "t_pouvachat_val", "taux-epargne-2012")
-```
-
-
-### 2017T2-
-
-```{r}
-ig_d("insee", "t_pouvachat_val", "taux-epargne-2017T2")
-```
-
-
-## Avec investissement
-
-### % du RDB
-
-```{r}
-ig_d("insee", "t_recapAgent_val", "B8-B9NF-P51-P6")
-```
-
-
-### % du PIB
-
-#### Tous
-
-```{r}
-ig_d("insee", "t_recapAgent_val", "B8-B9NF-P51")
-```
-
-### Annuel: Epargne nette et brute
-
-#### Tous
-
-```{r}
-ig_d("insee", "T_7401", "B8G-B8N-P51C")
-```
-
-#### 1978-
-
-```{r}
-ig_d("insee", "T_7401", "B8G-B8N-P51C-1978")
-```
-
-
-
-## Dépréciation du capital immobilier total
-
-
-
-```{r}
-ig_d("insee", "T_6461", "A10-LZ-BE")
-```
-
-
-
-
-## Besoin ou capacité de financement
-
-### APU et RdM
-
-#### Trimestriel
-
-```{r}
-ig_d("insee", "t_recapAgent_val", "B9NF-RdM-APU-percent-PIB")
-```
-
-#### Sur 12 mois
-
-```{r}
-ig_d("insee", "t_recapAgent_val", "B9NF-RdM-APU-percent-PIB-12mois")
-```
-
-
-### Depuis 2017
-
-```{r}
-ig_d("insee", "t_recapAgent_val", "B9NF-percent-PIB-2018-bis2")
-```
-
-
-### Ménages, Reste du Monde
-
-```{r}
-ig_d("insee", "t_recapAgent_val", "B9NF-percent-PIB-2017-bis2")
-```
-
-
-
-
-
-### Tous secteurs
-
-#### Tous
-
-```{r}
-ig_d("insee", "t_recapAgent_val", "B9NF-percent-PIB-2000")
-```
-
-
-
-#### 2013-
-
-```{r}
-ig_d("insee", "t_recapAgent_val", "B9NF-percent-PIB-2013")
-```
-
-#### 2017-
-
-```{r}
-ig_d("insee", "t_recapAgent_val", "B9NF-percent-PIB-2017-bis")
-```
-
-
-
-
-### Cumulé sur 4 trimestres
-
-```{r}
-ig_d("bdf", "CFT", "taux-epargne")
-```
-
-
-# France, Italie, Allemagne
+# Thèmes reliés
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data/bdf; /usr/local/bin/R -e 'quarto::quarto_render("CFT.qmd")'
-# sh ~/iCloud/website/website_short.sh
+tribble(~ theme,
+        "saving",
+        "patrimoine",
+        "capitalisation") |>
+  theme_file_updates()
 ```
-
-## Taux d'épargne financière
-
-Le taux d’épargne financière est le rapport de la capacité de financement au revenu disponible.
-
-```{r}
-ig_d("bdf", "CFT", "B9Z-FR-IT-DE")
-```
-
-## Taux d'épargne
-
-```{r}
-ig_d("bdf", "CFT", "B8G-FR-IT-DE")
-```
-
-
-
-# Actifs / Passifs des ménages, Encours
-
-## Encours, actifs
-
-### Table, 2023T4
-
-```{r}
-ig_b("bdf", "FR_Stat_info_-_Epargne_des_menages_-_2024T2", "detail-des-placements-financiers")
-```
-
-### Graphique
-
-```{r}
-ig_d("bdf", "CFT", "encours-plus-gros")
-```
-
-## Produits de taux
-
-```{r}
-ig_d("bdf", "CFT", "PDTX")
-```
-
-
-## Produits de fonds propres
-
-```{r}
-ig_d("bdf", "CFT", "PDTX")
-```
-
-
-
-## Dette des ménages
-
-```{r}
-ig_d("bdf", "CFT", "dettes-france")
-```
-
-# Données Insee Première
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("ip1815.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Age
-
-### Fonction de consommation
-
-```{r}
-ig_d("insee", "ip1815", "fig6-age")
-```
-
-### Taux d'épargne
-
-```{r}
-ig_d("insee", "ip1815", "fig6-age-taux")
-```
-
-### Taux d'éparge net, plus récent
-
-```{r}
-ig_b("insee", "if338", "IF_Conso_2022_Taux_epargne_nette_en_2022")
-```
-
-## Quintile
-
-### Fonction de consommation
-
-```{r}
-ig_d("insee", "ip1815", "fig6-quintile")
-```
-
-
-### Taux d'épargne
-
-```{r}
-ig_d("insee", "ip1815", "fig6-quintile-taux")
-```
-
-## Déciles
-
-### Taux d'épargne
-
-```{r}
-ig_d("insee", "bdf2017", "EPARGNE-revenu")
-```
-
-
-
-## Tous
-
-### Fonction de consommation
-
-```{r}
-ig_d("insee", "ip1815", "fig6")
-```
-
-Revenu rapporté aux Unités de Consommation (UC): 
--- 1 UC pour le premier adulte du ménage,
--- 0,5 UC pour les autres personnes de 14 ans ou plus,
--- 0,3 UC pour les enfants de moins de 14 ans.
-
-Cette échelle d’équivalence (dite de l’OCDE) tient compte des économies d’échelle au sein du ménage. En effet, les besoins d'un ménage ne s'accroissent pas en stricte proportion de sa taille. Lorsque plusieurs personnes vivent ensemble, il n'est pas nécessaire de multiplier tous les biens de consommation (en particulier, les biens de consommation durables) par le nombre de personnes pour garder le même niveau de vie.
-
-### Taux d'épargne
-
-```{r}
-ig_d("insee", "ip1815", "fig6-taux")
-```
-
-## Composition de la dépense de consommation
-
-```{r}
-ig_b("insee", "ip1815", "bind")
-```
-
-## Taux d'épargne par quintile
-
-```{r}
-ig_b("insee", "ip1815", "fig5")
-```
-
-## Revenu permanent
-
-```{r}
-ig_b("GarbintiLamarche2014", "graphique3")
-```
-
-
-
-# Grands agrégats
-
-## RDB vs. conso
-
-```{r}
-ig_d("insee", "T_7401", "B6g-D11")
-```
-
-## Salaires nets
-
-```{r}
-ig_d("insee", "T_7401", "D1-D11-rdb")
-```
-
 
 
 

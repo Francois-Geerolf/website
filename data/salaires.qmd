@@ -15,37 +15,97 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ```
 
 
-# Salaire Moyen de Base (SMB)
+# Thèmes reliés
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R SALAIRES-ANNUELS; /usr/local/bin/R -e 'quarto::quarto_render("SALAIRES-ANNUELS.qmd")'
+tribble(~ theme,
+        "wages",
+        "pouvoir-achat",
+        "inflation-france",
+        "IPC-ou-IPCH") |>
+  theme_file_updates()
+```
+
+# Dernières données
+
+```{r, echo = F}
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R dares only=les-indices-de-salaire-de-base.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R insee only=t_salaire_val.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R bdf only=INW.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R bdf only=SI_AI.qmd
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## Salaires VS IPC VS IPCH
-
-### 2017T2-
-
-```{r}
-ig_d("dares", "les-indices-de-salaire-de-base", "bind-2017T2")
-```
-
-### 2019T4-
+## Salaire mensuel de base (SMB) et prix (IPC, IPCH) depuis fin 2019
 
 ```{r}
 ig_d("dares", "les-indices-de-salaire-de-base", "bind-2019T4")
 ```
 
-
-
-### 2020T4-
+## Salaire mensuel de base réel, déflaté par l'IPC ou l'IPCH
 
 ```{r}
-ig_d("dares", "les-indices-de-salaire-de-base", "bind")
+ig_d("dares", "les-indices-de-salaire-de-base", "reel-2019T4")
 ```
 
+## Salaire moyen par tête (SMPT), glissement annuel
 
-## Insee
+```{r}
+ig_d("insee", "t_salaire_val", "t_salaire_val-long")
+```
+
+## Salaires négociés de branche (Banque de France)
+
+```{r}
+ig_d("bdf", "INW", "inw-long")
+```
+
+## Salaires négociés moins inflation : gains ou pertes de pouvoir d'achat
+
+```{r}
+ig_d("bdf", "INW", "inw-reel")
+```
+
+## Anticipations des entreprises : hausse des salaires de base et inflation
+
+```{r}
+ig_d("bdf", "SI_AI", "siai-salaires-inflation")
+```
+
+# Salaire mensuel de base (SMB)
+
+```{r, echo = F}
+# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R SALAIRES-ACEMO-2017; /usr/local/bin/R -e 'quarto::quarto_render("SALAIRES-ACEMO-2017.qmd")'
+# sh ~/iCloud/website/website_short.sh
+```
+
+## Salaire de base réel par catégorie socioprofessionnelle, depuis 2017 T2
+
+```{r}
+ig_d("dares", "les-indices-de-salaire-de-base", "reel-csp-2017T2")
+```
+
+## Ensemble, par catégorie (nominal)
+
+### Depuis 2017
+
+```{r}
+ig_d("dares", "les-indices-de-salaire-de-base", "salaires")
+```
+
+### Depuis 2021 T3
+
+```{r}
+ig_d("dares", "les-indices-de-salaire-de-base", "salaires-2021T3")
+```
+
+## Cadres, par secteur
+
+```{r}
+ig_d("dares", "les-indices-de-salaire-de-base", "salaires-cadres")
+```
+
+## Insee : salaire mensuel de base (ISMS) et salaire horaire de base ouvrier (ITSHO)
 
 ### 1999-
 
@@ -59,54 +119,26 @@ ig_d("insee", "SALAIRES-ACEMO-2017", "ISMS-ITSHO-SALAIRES-ACEMO-2017-1999-100")
 ig_d("insee", "SALAIRES-ACEMO-2017", "ISMS-ITSHO")
 ```
 
-### 1999-2017
-
-```{r}
-ig_d("insee", "SALAIRES-ACEMO", "ISMS-ITSHO")
-```
-
-
-## Ensemble
-
-
-### Tous
-
-```{r}
-ig_d("dares", "les-indices-de-salaire-de-base", "salaires")
-```
-
-### 2021T3-
-
-```{r}
-ig_d("dares", "les-indices-de-salaire-de-base", "salaires-2021T3")
-```
-
-
-## Cadres
-
-### Tous
-
-```{r}
-ig_d("dares", "les-indices-de-salaire-de-base", "salaires-cadres")
-```
-
-### 2021T3-
-
-```{r}
-ig_d("dares", "les-indices-de-salaire-de-base", "salaires-cadres-2021T3")
-```
-
-
-
-
-# Salaire Moyen Par Tête (SMPT)
+# Salaire moyen par tête (SMPT)
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R SALAIRES-ANNUELS; /usr/local/bin/R -e 'quarto::quarto_render("SALAIRES-ANNUELS.qmd")'
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R insee only=t_salaire_val.qmd
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## TOTAL, AZ, C
+## Évolution annuelle par branche
+
+```{r}
+ig_d("insee", "t_salaire_val", "t_salaire_val-heatmap")
+```
+
+## Niveau par branche (euros bruts par mois)
+
+```{r}
+ig_d("insee", "t_salaire_val", "t_salaire_val-bars")
+```
+
+## Ensemble, agriculture, industrie manufacturière
 
 ### 1990-
 
@@ -114,99 +146,56 @@ ig_d("dares", "les-indices-de-salaire-de-base", "salaires-cadres-2021T3")
 ig_d("insee", "t_salaire_val", "TOTAL-AZ-C-valeur-1990")
 ```
 
-
-
-
-### 2021T3-
+### 2021 T3-
 
 ```{r}
 ig_d("insee", "t_salaire_val", "TOTAL-AZ-C-2021T3")
 ```
 
-## TOTAL, OQ
-
-### 2019T4-
+## Services marchands et non marchands, depuis 2019 T4
 
 ```{r}
 ig_d("insee", "t_salaire_val", "TOTAL-OQ-2019T4")
 ```
 
-### 2021T3-
-
-```{r}
-ig_d("insee", "t_salaire_val", "TOTAL-OQ-2019T4")
-```
-
-
-
-## C2, C3, C4, C5
-
-### All
-
-```{r}
-ig_d("insee", "t_salaire_val", "C2-C3-C4-C5-valeur")
-```
-
-### 1990-
+## Industrie : C2, C3, C4, C5, depuis 1990
 
 ```{r}
 ig_d("insee", "t_salaire_val", "C2-C3-C4-C5-valeur-1990")
 ```
 
-# Depuis 1996
+# Salaires annuels, depuis 1996
 
 ```{r, echo = F}
 # cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R SALAIRES-ANNUELS; /usr/local/bin/R -e 'quarto::quarto_render("SALAIRES-ANNUELS.qmd")'
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## PCS
+## Par catégorie socioprofessionnelle
+
+### Nominal
 
 ```{r}
 ig_d("insee", "SALAIRES-ANNUELS", "PCS-indice")
 ```
 
-
-## PCS, Réel
+### Réel (IPC, IPCH)
 
 ```{r}
 ig_d("insee", "SALAIRES-ANNUELS", "PCS-indice-CCE-4-6-IPC-IPCH-reel")
 ```
 
-
-
-## Pas de hausse des inégalités ?
+## Pas de hausse des inégalités ? Déciles et centiles du salaire net
 
 ```{r}
 ig_d("insee", "SALAIRES-ANNUELS", "D1-D5-D9-C95-C99-indice")
 ```
 
-
-
-# Salaires
-
-```{r, echo = F} the 
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R SALAIRES-ANNUELS; /usr/local/bin/R -e 'quarto::quarto_render("SALAIRES-ANNUELS.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Tous
+## Salaire net annuel moyen et son pouvoir d'achat
 
 ```{r}
 ig_d("insee", "SALAIRES-ANNUELS", "010752373-010752366-1996")
 ```
-
-
-
-
-## 1999-
-
-```{r}
-ig_d("insee", "SALAIRES-ANNUELS", "010752373-010752366-1999")
-```
-
-
-
 
 # Indice de traitement de la fonction publique
 
@@ -233,7 +222,6 @@ ig_d("insee", "INDICE-TRAITEMENT-FP", "A-net-brut")
 ig_d("insee", "INDICE-TRAITEMENT-FP", "B-net-brut")
 ```
 
-
 ## Catégorie C
 
 ```{r}
@@ -255,7 +243,6 @@ ig_d("insee", "T_2101", "brut-net")
 ```{r}
 ig_d("insee", "T_2101", "brut-net-rdb")
 ```
-
 
 # SMIC
 
@@ -285,26 +272,25 @@ ig_d("insee", "T_2101", "brut-net-rdb")
   gt::tab_options(table.width = "100%")
 ```
 
-## Tous
+## Montant brut et net du Smic
+
+### Depuis 2005
 
 ```{r}
 ig_d("insee", "SMIC-COTISATIONS", "SMIC-2005")
 ```
 
-
-
-## 2012-
-
-```{r}
-ig_d("insee", "SMIC-COTISATIONS", "SMIC-2012")
-```
-
-## 2020-
+### Depuis 2020
 
 ```{r}
 ig_d("insee", "SMIC-COTISATIONS", "SMIC-2020")
 ```
 
+## Comparaison internationale : salaire minimum en % du salaire médian (OCDE)
+
+```{r}
+ig_d("oecd", "MIN2AVE", "MIN2AVE-rank-median")
+```
 
 # Pour en savoir plus...
 

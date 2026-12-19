@@ -76,16 +76,91 @@ ig_b("insee", "ndc-sept-2026", "annexe1-table1")
 
 
 
-# Indicateurs macro
+# Dernières données
+
+## Croissance du PIB : contributions trimestrielles
+
+```{r}
+ig_d("insee", "CNT-2020-PIB-EQB-RF", "CNT-2020-PIB-EQB-RF-contrib")
+```
+
+## Climat des affaires et climat de l'emploi (Insee)
+
+```{r}
+ig_d("insee", "CLIMAT-AFFAIRES", "CLIMAT-EMPLOI-2017")
+```
+
+## Enquête de conjoncture de la Banque de France
+
+### Indicateurs du climat des affaires
+
+```{r}
+ig_d("bdf", "CONJ", "ICA-IN-BA-SM-5ans")
+```
+
+### Production industrielle par secteur (solde d'opinion)
+
+```{r}
+ig_d("bdf", "CONJ", "activite-heatmap-industrie")
+```
+
+### Carnets de commandes
+
+```{r}
+ig_d("bdf", "CONJ", "carnets")
+```
+
+### Taux d'utilisation des capacités de production
+
+```{r}
+ig_d("bdf", "CONJ", "TUC-long")
+```
+
+## Indicateurs de confiance de la Commission européenne, France
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "FR-confidence-indicators")
+```
+
+## Sentiment économique : France, Allemagne, Italie, Espagne
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "ESI-FR-DE-IT-ES")
+```
 
 ## Production industrielle
 
 ```{r}
-ig_d("insee", "IPI-2021", "CZ-BE-mai-2017")
+ig_d("insee", "IPI-2021", "IPI-2021-long")
 ```
 
+```{r}
+ig_d("insee", "IPI-2021", "IPI-2021-heatmap")
+```
 
+## Consommation des ménages en biens
 
+```{r}
+ig_d("insee", "CONSO-MENAGES-2020", "BIENS-ALIMENTAIRE-24months")
+```
+
+## Emploi salarié
+
+```{r}
+ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "EMPLOI-SALARIE-TRIM-NATIONAL-contrib")
+```
+
+## Taux de chômage
+
+```{r}
+ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "chomage-tous")
+```
+
+## Inflation
+
+```{r}
+ig_d("insee", "IPCH-2025", "IPC-IPCH-00-inflation-3-dernieres-annees")
+```
 
 ## Défaillances d'entreprises
 
@@ -93,23 +168,19 @@ ig_d("insee", "IPI-2021", "CZ-BE-mai-2017")
 ig_d("bdf", "DIREN", "PE-IG-TP3")
 ```
 
-
 ## Procédures collectives
 
 ```{r}
 ig_d("acoss", "procedures-collectives-france-entiere", "procedures-cvs")
 ```
 
+# Indicateurs du climat sur longue période
 
-
-# Indicateur du climat
-
-## Emploi, Affaires
+## Emploi, affaires (Insee)
 
 ```{r}
 ig_d("insee", "CLIMAT-AFFAIRES", "CLIMAT-EMPLOI")
 ```
-
 
 ## Indicateur de retournement
 
@@ -117,10 +188,10 @@ ig_d("insee", "CLIMAT-AFFAIRES", "CLIMAT-EMPLOI")
 ig_d("insee", "CLIMAT-AFFAIRES", "CLIMAT-RETOURNEMENT-2006")
 ```
 
-## Banque de France
+## Production industrielle, depuis mai 2017
 
 ```{r}
-ig_d("bdf", "CONJ", "ICA-IN-BA-SM-5ans")
+ig_d("insee", "IPI-2021", "CZ-BE-mai-2017")
 ```
 
 # Info
@@ -131,7 +202,7 @@ ig_d("bdf", "CONJ", "ICA-IN-BA-SM-5ans")
 ## Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("inflation-expectations") |>
+theme_source_datasets("conjoncture") |>
   source_dataset_file_updates()
 ```
 

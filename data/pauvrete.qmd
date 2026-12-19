@@ -15,7 +15,120 @@ knitr::opts_chunk$set(echo = T)
 ```
 
 
-# Données Insee
+Taux de pauvreté monétaire (seuil de 60 % du niveau de vie médian, sauf mention contraire), seuils de pauvreté et privation matérielle. Les dernières données de l'enquête Revenus fiscaux et sociaux (ERFS) portent sur 2024.
+
+# Dernières données
+
+::: {.panel-tabset}
+
+## Taux de pauvreté, 2017-2024
+
+```{r}
+ig_d("insee", "ip2117", "figure3")
+```
+
+## Selon le seuil, 1996-2024
+
+```{r}
+ig_d("insee", "irsocerfs2024_IG_B", "g1-erfs-ig-b")
+```
+
+## Évolution sur un an, par type de ménage
+
+```{r}
+ig_d("insee", "ip2117", "ip2117-dumbbell")
+```
+
+## Seuils de pauvreté mensuels
+
+```{r}
+ig_d("insee", "reve-pauv-seuil-mensuel", "seuils-constants")
+```
+
+:::
+
+# Qui est pauvre ?
+
+::: {.panel-tabset}
+
+## Selon l'âge, 1996-2024
+
+```{r}
+ig_d("insee", "irsocerfs2024_TPA-NPA60_06", "g1-erfs-tpa60-06")
+```
+
+## Selon l'âge, 2024
+
+```{r}
+ig_d("insee", "irsocerfs2024_tp06", "g1-erfs-tp06")
+```
+
+## Pauvreté, privation et difficultés financières
+
+```{r}
+ig_d("insee", "IA107", "figure1")
+```
+
+## Profil des personnes pauvres
+
+```{r}
+ig_d("insee", "IA107", "tc-composition")
+```
+
+:::
+
+# Long terme
+
+Séries depuis 1970, à périmètre de revenus constant mais incomplet.
+
+```{r}
+ig_d("insee", "irsocerfs2024_1970-2024_IG_B", "g1-erfs-ig-b-1970-2024")
+```
+
+# Comparaisons internationales
+
+::: {.panel-tabset}
+
+## Europe, dernière année
+
+```{r}
+ig_d("eurostat", "ilc_li02", "fg-li02-lollipop")
+```
+
+## Europe, depuis 2010
+
+```{r}
+ig_d("eurostat", "ilc_li02", "fg-li02-heat")
+```
+
+## Enfants et personnes âgées
+
+```{r}
+ig_d("eurostat", "ilc_li02", "fg-li02-age")
+```
+
+## OCDE, avant et après impôts et transferts
+
+```{r}
+ig_d("oecd", "IDD", "poverty-before-after-total")
+```
+
+:::
+
+# Pauvreté des retraités
+
+## 2024 (chiffres 2022)
+
+```{r}
+ig_b("insee", "FPS2024", "F18", "fig2")
+```
+
+
+# Tableaux de l'Insee
+
+Tableaux lus sur insee.fr à chaque compilation de la page.
+
+::: {.panel-tabset}
 
 ## Taux de pauvreté et seuils de pauvreté
 
@@ -65,7 +178,7 @@ knitr::opts_chunk$set(echo = T)
 ```
 
 
-## Configuration famiale
+## Configuration familiale
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/5759045#tableau-figure2_radio1" |>
@@ -158,7 +271,7 @@ knitr::opts_chunk$set(echo = T)
 
 ## Seuils de pauvreté
 
-- Seuils de pauvreté mensuels - Données annuelles de 1975 à 2022. [html](https://www.insee.fr/fr/statistiques/2499760)
+Source : [Insee, seuils de pauvreté mensuels](https://www.insee.fr/fr/statistiques/2499760).
 
 
 ```{r echo = F}
@@ -181,15 +294,17 @@ knitr::opts_chunk$set(echo = T)
   gt::tab_options(table.width = "100%")
 ```
 
+:::
 
-# Pauvreté des retraités
+# Thèmes reliés
 
-## 2024 (chiffres 2022)
-
-```{r}
-ig_b("insee", "FPS2024", "F18", "fig2")
+```{r, echo = F}
+tribble(~ theme,
+        "niveau-de-vie",
+        "inegalites",
+        "redistribution") |>
+  theme_file_updates()
 ```
-
 
 # Bases de données
 

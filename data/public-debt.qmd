@@ -20,329 +20,239 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # sh ~/iCloud/website/website_short.sh
 ```
 
-# Interest rates
+# Latest data
 
-## Spreads
+Latest quarter of the Eurostat quarterly government finance statistics, general government (S13), Maastricht definitions.
 
-```{r}
-ig_d("investing", "spreads", "spreads-evolution")
-```
+::: {.panel-tabset}
 
-## France vs. PIGS
+## Debt: end-2019 vs latest
 
 ```{r}
-ig_d("investing", "sovereign_yields", "index-yield-curve-france-PIGS")
+ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-dumbbell")
 ```
 
-
-# Public debt data
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/imf; /usr/local/bin/Rscript --vanilla _download_one.R FM G_XWDG_G01_GDP_PT ; /usr/local/bin/R -e 'quarto::quarto_render("G_XWDG_G01_GDP_PT.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Fiscal Monitor
+## Deficit, latest quarter
 
 ```{r}
-ig_d("imf", "G_XWDG_G01_GDP_PT", "FRA-DEU-USA-ITA-JPN")
+ig_d("eurostat", "gov_10q_ggnfa", "gov-ggnfa-lollipop")
 ```
 
-
-
-# U.S.
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/fred; /usr/local/bin/R -f "saving.R"; /usr/local/bin/R -e 'quarto::quarto_render("saving.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Public deficit
-
-### Last
+## Debt and deficit, latest year
 
 ```{r}
-ig_d("fred", "saving", "US-deficit-GDP")
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-scatter")
 ```
 
-
-### 1947-
+## Interest burden
 
 ```{r}
-ig_d("fred", "saving", "US-deficit-GDP-1947")
+ig_d("eurostat", "gov_10q_ggnfa", "gov-ggnfa-interest")
 ```
 
-### 1999-
+:::
 
-```{r}
-ig_d("fred", "saving", "US-deficit-GDP-1999")
-```
+# Public debt
 
+## Debt in years of GDP
 
+::: {.panel-tabset}
 
-# Europe
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R gov_10q_ggdebt; /usr/local/bin/R -e 'quarto::quarto_render("gov_10q_ggdebt.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R ei_mfir_m; /usr/local/bin/R -e 'quarto::quarto_render("ei_mfir_m.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Debt to GDP ratios (years)
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R gov_10q_ggdebt; /usr/local/bin/R -e 'quarto::quarto_render("gov_10q_ggdebt.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/R -e 'quarto::quarto_render("gov_10q_ggdebt.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-### Last
+### Europe, 1995-
 
 ```{r}
 ig_d("eurostat", "gov_10q_ggdebt", "GD-US-UK-FR-JP-IT")
 ```
 
-
-### 2015-
-
-```{r, out.width="100%"}
-ig_d("eurostat", "gov_10q_ggdebt", "GD-US-UK-FR-JP-IT-2015")
-```
-
-
-### 2015- (%)
-
-```{r, out.width="100%"}
-ig_d("eurostat", "gov_10q_ggdebt", "GD-US-UK-FR-JP-IT-2015-percent")
-```
-
-
-
-### Other countries
-
-```{r, out.width="100%"}
-ig_d("eurostat", "gov_10q_ggdebt", "NL-LU-DK-SE-FR")
-```
-
-## Deficits
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R gov_10dd_edpt1; /usr/local/bin/R -e 'quarto::quarto_render("gov_10dd_edpt1.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-
-### Portugal, Greece, Germany, Euro area
-
-#### All
+### Europe, 2019- (% of GDP)
 
 ```{r}
-ig_d("eurostat", "gov_10dd_edpt1", "FR-DE-IT-ES-NL-B9")
+ig_d("eurostat", "gov_10q_ggdebt", "GD-US-UK-FR-JP-IT-2019-percent")
 ```
 
-
-
-## Interest rates
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R ei_mfir_m; /usr/local/bin/R -e 'quarto::quarto_render("ei_mfir_m.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-### Germany, Italy, France, Spain
+### France and Germany
 
 ```{r}
-ig_d("eurostat", "ei_mfir_m", "MF-LTGBY-RT-FR-DE-IT-ES-2005")
+ig_d("eurostat", "gov_10q_ggdebt", "FR-DE")
 ```
 
-
-### Portugal, Greece, Germany, Euro area
+### Change by year
 
 ```{r}
-ig_d("eurostat", "ei_mfir_m", "MF-LTGBY-RT-EA-DE-PT-EL-2014")
+ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-heat")
 ```
 
-# IMF
+:::
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/imf; /usr/local/bin/Rscript --vanilla _download_one.R FM GGXCNL_G01_GDP_PT ; /usr/local/bin/R -e 'quarto::quarto_render("GGXCNL_G01_GDP_PT.qmd")'
-# cd ~/iCloud/website/data/imf; /usr/local/bin/Rscript --vanilla _download_one.R FM GGXONLB_G01_GDP_PT ; /usr/local/bin/R -e 'quarto::quarto_render("GGXONLB_G01_GDP_PT.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
+## Long run: U.S., U.K., France, Japan
 
-## Primary and Total Deficits
+::: {.panel-tabset}
 
-
-
-## Total deficit
-
-### United States, France, Europe
+### 1800-
 
 ```{r}
-ig_d("imf", "GGXCNL_G01_GDP_PT", "U2-US-FR-2010")
+ig_d("imf", "HPDD", "US-UK-FR-JP-GFD")
 ```
 
-
-### United States, France, Europe
+### World map
 
 ```{r}
-ig_d("imf", "GGXCNL_G01_GDP_PT", "U2-US-FR-2010")
+ig_d("imf", "HPDD", "debt-to-gdp-map")
 ```
 
-### Euopean countries, U.S.
+:::
 
-#### All
+## Forecast vintages (European Commission)
+
+Each thin line is one AMECO forecast vintage; the black line is the latest.
 
 ```{r}
-ig_d("imf", "GGXCNL_G01_GDP_PT", "IT-FR-DE-ES-US")
+ig_d("ameco", "vintages-public-finances", "debt-paths")
 ```
 
+# Public deficits
 
+::: {.panel-tabset}
 
-#### 2010-
+## France, U.K., U.S., euro area
+
+```{r}
+ig_d("imf", "GGXCNL_G01_GDP_PT", "FR-GB-US-U2-2008")
+```
+
+## Italy, France, Germany, Spain, U.S.
 
 ```{r}
 ig_d("imf", "GGXCNL_G01_GDP_PT", "IT-FR-DE-ES-US-2010")
 ```
 
-
-
-### France, Germany, U.S., E.U.
-
-#### All
+## Europe, by year
 
 ```{r}
-ig_d("imf", "GGXCNL_G01_GDP_PT", "FR-DE-US-U2")
+ig_d("eurostat", "gov_10q_ggnfa", "gov-ggnfa-heat")
 ```
 
-
-
-#### 2005-
+## Forecast vintages
 
 ```{r}
-ig_d("imf", "GGXCNL_G01_GDP_PT", "FR-DE-US-U2-2008")
+ig_d("ameco", "vintages-public-finances", "deficit-paths")
 ```
 
+:::
 
+# Interest burden
 
-## Primary deficit
+::: {.panel-tabset}
 
-### Euopean countries, U.S.
+## France, Germany, U.S., euro area
 
 ```{r}
-ig_d("imf", "GGXCNL_G01_GDP_PT", "IT-FR-DE-ES-US")
+ig_d("imf", "GGXONLB_G01_GDP_PT", "FR-DE-US-U2-interest")
 ```
 
-
-## Public Debt
-
-### Long Period
+## Europe, 2021 vs latest
 
 ```{r}
-ig_d("imf", "HPDD", "US-UK-FR-JP-IT")
+ig_d("ecb", "GFS", "gfs-interest")
 ```
 
-
-
-### Long Period
+## France vs. euro area
 
 ```{r}
-ig_d("imf", "HPDD", "US-UK-FR-JP-IT")
+ig_d("eurostat", "gov_10dd_edpt1", "FR-EA19-D41PAY-2005")
 ```
 
-# OECD
+:::
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_data.R QASA_TABLE7PSD; /usr/local/bin/R -e 'quarto::quarto_render("QASA_TABLE7PSD.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
+# United States
 
+::: {.panel-tabset}
 
-## France, United States
+## Deficit, recent
 
 ```{r}
-ig_d("oecd", "QASA_TABLE7PSD", "SAFGD-CXCAR-FRA-USA-log")
+ig_d("fred", "saving", "US-deficit-GDP")
 ```
 
-
-## France, UK, Italy, Canada
+## Deficit, 1947-
 
 ```{r}
-ig_d("oecd", "QASA_TABLE7PSD", "SAFGD-CXCAR-FRA-GBR-ITA-CAN")
+ig_d("fred", "saving", "US-deficit-GDP-1947")
 ```
+
+## Sectoral balances
+
+```{r}
+ig_d("bea", "T50100", "sectoral-balances")
+```
+
+:::
 
 # France
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("T_3201.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("t_compteapu_val.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
+::: {.panel-tabset}
 
-## Trajectory (Source: Oxford Economics)
+## Debt, years of GDP
 
 ```{r}
-ig_b("debt", "france-trajectory-march2024")
+ig_d("insee", "econ-gen-dette-trim-adm-pub-2", "dette-PIB-1995")
 ```
 
-
-## Charge d'intérêt
+## Gross and net debt
 
 ```{r}
-ig_d("insee", "T_3201", "line7")
+ig_d("insee", "DETTE-TRIM-APU-2020", "MAASTRICHT-NETTE")
 ```
 
-
-
-## Déficit primaire VS total
-
-### Tous
+## Primary and total deficit
 
 ```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF")
+ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-2015")
 ```
 
-
-
-### 2005-
-
-```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-2005")
-```
-
-
-
-## Charge d'intérêt
+## Interest, % of GDP
 
 ```{r}
 ig_d("insee", "t_compteapu_val", "PIB-D41")
 ```
 
-# Rating agencies
+## Non-resident holdings
 
-## Risk weights
+```{r}
+ig_d("bdf", "DET", "det-dne")
+```
+
+:::
+
+# Markets and ratings
+
+::: {.panel-tabset}
+
+## France-Germany 10-year spread
+
+```{r}
+ig_d("investing", "spreads", "spreads-fr-de-longterme")
+```
+
+## 10-year yields, euro area
+
+```{r}
+ig_d("eurostat", "ei_mfir_m", "MF-LTGBY-RT-FR-DE-IT-ES-2005")
+```
+
+## Yield curves, France vs. Southern Europe
+
+```{r}
+ig_d("investing", "sovereign_yields", "index-yield-curve-france-PIGS")
+```
+
+## Risk weights by rating
 
 ```{r}
 ig_b("bis", "CRE20", "sovereign-rating")
 ```
 
-# Détention par les non-résidents de la dette / CAC40
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/bdf; /usr/local/bin/Rscript --vanilla _download_one.R DET; /usr/local/bin/R -e 'quarto::quarto_render("DET.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-
-## Detention
-
-```{r}
-ig_d("bdf", "DET", "detention-non-residents")
-```
-
-
+:::
 
 # Datasets
 
@@ -370,8 +280,6 @@ theme_source_datasets("public-debt") |>
 {{< include ../publications/fr/Geerolf2024b.qmd >}}
 
 {{< include ../public-debate/fr/EcalleGeerolf2025.qmd >}}
-
-{{< include ../publications/fr/Geerolf2021c.qmd >}}
 
 {{< include ../publications/fr/Geerolf2021c.qmd >}}
 

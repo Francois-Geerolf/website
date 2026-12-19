@@ -7,26 +7,73 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
-invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
-invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: pologne <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("pologne"))
 ```
 
 
+# Dernières données
+
+## PIB réel depuis le Covid-19, pays européens
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
+```
+
+## Croissance trimestrielle du PIB, pays européens
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-heatmap")
+```
+
+## Inflation : ensemble et sous-jacente
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-big-countries")
+```
+
+## Taux de chômage : Pologne et autres pays vs. UE
+
+```{r}
+ig_d("eurostat", "une_rt_m", "glance-multiples")
+```
+
+## Solde public, pays de l'UE
+
+```{r}
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-lollipop")
+```
+
 # Comparaisons de PIB
 
+## PIB par habitant en SPA, pays européens
 
-## Europe
+```{r}
+ig_d("eurostat", "tec00114", "glance-ranking")
+```
 
-### Pologne
+## France, Allemagne, Grèce, Pologne
 
 ```{r}
 ig_d("eurostat", "tec00114", "FR-DE-EL-PL")
 ```
 
+## Pologne, Hongrie, Grèce
 
+```{r}
+ig_d("eurostat", "tec00114", "EL-PL-HU")
+```
 
-# Datasets
+# Investissement
+
+## Investissement par type d'actif (% du PIB)
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "fg-inv-multiples")
+```
+
+# Bases de données
 
 ```{r, echo = F}
 theme_source_datasets("pologne") |>

@@ -18,54 +18,101 @@ colors <- arrow::read_parquet(here::here("flags", "colors.parquet"))
   arrange(source, dataset)
 ```
 
-# Capitalisation
+# Rendements des marchés d'actions
 
-## S&P 500 et CAC 40
+::: {.panel-tabset}
+
+## S&P 500 et CAC 40, dividendes réinvestis, 1996-
 
 ```{r}
 ig_d("yahoo", "indices", "SP500TR-CAC40TR-1996-log-francais")
 ```
 
-## 7 magnifiques de la tech
-
-```{r}
-ig_d("yahoo", "SP500", "magnificent-7-2010-log")
-``` 
-
-
-
-
-## S&P 500 et CAC 40
-
-Rendements
+## S&P 500 et CAC 40, 1990-
 
 ```{r}
 ig_d("yahoo", "indices", "SP500TR-CAC40TR-1990-log")
 ```
 
+## Les « 7 magnifiques » de la tech
+
+```{r}
+ig_d("yahoo", "SP500", "magnificent-7-2010-log")
+```
+
+:::
+
+# La retraite en France et ailleurs
+
+::: {.panel-tabset}
+
+## D'où vient le revenu des plus de 65 ans ?
+
+En France, plus des trois quarts du revenu disponible des plus de 65 ans viennent des retraites publiques par répartition ; les retraites professionnelles par capitalisation (en orange) pèsent beaucoup plus aux Pays-Bas, au Royaume-Uni ou en Suisse.
+
+```{r}
+ig_d("oecd", "PAG", "PAG-income-sources-65")
+```
+
+## Droits à pension accumulés, % du PIB
+
+La « dette implicite » des régimes par répartition : droits à pension déjà acquis par les cotisants et les retraités.
+
+```{r}
+ig_d("eurostat", "nasa_10_pens1", "F63LE-S1P-PCGDP")
+```
+
+## Épargne financière des ménages, fin 2025
+
+```{r}
+ig_d("insee", "T_82XX", "T_82XX-financiers")
+```
+
+## Participation et intéressement
+
+```{r}
+ig_d("dares", "participation-interessement-et-epargne-salariale", "pipa-montant")
+```
+
+:::
 
 # Comment financer le passage à la capitalisation ?
 
-## Déficit public ?
+Pendant la transition, il faudrait à la fois payer les pensions en cours (financées par répartition) et constituer l'épargne des futurs retraités : c'est le problème de la « double cotisation ».
 
-Déjà à -5.8% du PIB en 2024, objectif retour au dessus de -3% du PIB à l'horizon de 2029...
+## Déficit public ?
 
 ```{r}
 ig_d("insee", "T_7301", "B9-PIB-2000")
 ```
 
-## Perte de pouvoir d'achat des salaires
-
-Double cotisation ?
+## Perte de pouvoir d'achat des salaires ?
 
 ```{r}
 ig_d("insee", "SALAIRES-ANNUELS", "PCS-indice-CCE-4-6-IPC-IPCH-reel")
 ```
 
-## Perte de pouvoir d'achat des retraites
+## Perte de pouvoir d'achat des retraites ?
 
 ```{r}
 ig_d("ipp", "revalorisation_pension", "reval-1996-reel")
+```
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "epargne",
+        "patrimoine",
+        "redistribution") |>
+  theme_file_updates()
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("capitalisation") |>
+  source_dataset_file_updates()
 ```
 
 # Bibliographie

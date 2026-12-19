@@ -37,50 +37,138 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 
 
-```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("depenses-publiques.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("themes.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
+Dépenses des administrations publiques (État, collectivités locales, sécurité sociale) : niveau, nature, fonction et comparaison européenne. Pour le déficit et la dette, voir [dette publique](dette-publique.html) ; pour les impôts, [finances publiques](finances-publiques.html).
 
+# Dernières données
 
+::: {.panel-tabset}
 
-
-## Déficit primaire VS total
-
-### Tous
+## Dépenses, % du PIB, 1978-
 
 ```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF")
+ig_d("insee", "T_3201", "3-20-1-19-9")
 ```
 
-
-
-### 2005-
+## Structure trimestrielle
 
 ```{r}
-ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-2005")
+ig_d("insee", "t_compteapu_val", "t_compteapu_val-structure")
 ```
 
+## Ce qui a changé depuis 2019
 
+```{r}
+ig_d("insee", "t_compteapu_val", "t_compteapu_val-dumbbell")
+```
 
-## Charge d'intérêt
+## Europe, dernière année
+
+```{r}
+ig_d("eurostat", "tec00023", "glance-ranking")
+```
+
+:::
+
+# Par nature
+
+::: {.panel-tabset}
+
+## Principales dépenses, 1978-
+
+```{r}
+ig_d("insee", "T_7301", "T_7301-depenses")
+```
+
+## Évolution depuis 2000
+
+```{r}
+ig_d("insee", "T_3201", "t_3201-dumbbell")
+```
+
+## Dépenses de fonctionnement
+
+```{r}
+ig_d("insee", "T_3201", "3-20-1-19")
+```
+
+## Comparaison européenne
+
+```{r}
+ig_d("eurostat", "gov_10a_main", "gov-main-spending")
+```
+
+:::
+
+# Par fonction
+
+::: {.panel-tabset}
+
+## Europe, par fonction
+
+```{r}
+ig_d("eurostat", "gov_10a_exp", "gov-exp-stack")
+```
+
+## Europe, tableau
+
+```{r}
+ig_d("eurostat", "gov_10a_exp", "gov-exp-heat")
+```
+
+## Défense, santé, éducation, protection sociale
+
+```{r}
+ig_d("eurostat", "gov_10a_exp", "gov-exp-lines")
+```
+
+## Défense, 2021 et dernière année
+
+```{r}
+ig_d("eurostat", "gov_10a_exp", "gov-exp-defence")
+```
+
+## Maladie, vieillesse, survivants (France)
+
+```{r}
+ig_d("insee", "T_3301", "GF1001-GF1002-GF1003")
+```
+
+:::
+
+# Charge d'intérêts
+
+::: {.panel-tabset}
+
+## France, % du PIB
 
 ```{r}
 ig_d("insee", "t_compteapu_val", "PIB-D41")
 ```
 
-
-
-
-## Détention par les non-résidents de la dette / CAC40
+## Europe
 
 ```{r}
-ig_d("bdf", "DET", "detention-non-residents")
+ig_d("eurostat", "gov_10q_ggnfa", "gov-ggnfa-interest")
 ```
 
+:::
 
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "finances-publiques",
+        "dette-publique",
+        "redistribution") |>
+  theme_file_updates()
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("depenses-publiques") |>
+  source_dataset_file_updates()
+```
 
 # Bibliographie
 

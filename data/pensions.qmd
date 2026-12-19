@@ -1,6 +1,6 @@
 ---
 title: "Data on pensions"
-metadata-files: 
+metadata-files:
   - _common.yml
 ---
 
@@ -12,12 +12,30 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: pensions <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("pensions"))
 ```
 
-# Germany
+```{r, echo = F}
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R eurostat only=spr_exp_pens.qmd
+# cd ~/github/website; quarto render data/pensions.qmd --quiet
+# sh ~/iCloud/website/website_short.sh
+```
 
-## BUBA data 
+# Latest data
+
+## Pension expenditure, % of GDP, latest year
 
 ```{r}
-ig_d("buba", "BBASV", "unnamed-chunk-7")
+ig_d("eurostat", "spr_exp_pens", "fx-part2")
+```
+
+## Pension expenditure since 2000
+
+```{r}
+ig_d("eurostat", "spr_exp_pens", "fx-part4")
+```
+
+## By type of pension
+
+```{r}
+ig_d("eurostat", "spr_exp_pens", "fx-part3")
 ```
 
 # France, Germany, Italy
@@ -28,24 +46,77 @@ ig_d("buba", "BBASV", "unnamed-chunk-7")
 ig_d("eurostat", "spr_exp_pens", "TOTAL-TOTAL-PC-GDP-DE-FR-IT")
 ```
 
-
-
-## Old age
+## Old-age pensions
 
 ```{r}
-ig_d("eurostat", "spr_exp_pens", "SCPOLDPEN-TOTAL-PC-GDP-DE-FR-IT")
+ig_d("eurostat", "spr_exp_pens", "OLD-TOTAL-PC-GDP-DE-FR-IT")
 ```
 
-# Germany, France, Italy, Greece, Portugal
-
-## Total spending
+## With Greece and Portugal
 
 ```{r}
 ig_d("eurostat", "spr_exp_pens", "TOTAL-TOTAL-PC-GDP-DE-FR-IT-EL-PT")
 ```
 
+# Pension systems (OECD Pensions at a Glance)
 
+## Effective exit age and expected years in retirement
 
+```{r}
+ig_d("oecd", "PAG", "PAG-exit-age-years-retirement")
+```
+
+## Normal retirement age, current and future
+
+```{r}
+ig_d("oecd", "PAG", "PAG-retirement-age-current-future")
+```
+
+## Net replacement rate
+
+```{r}
+ig_d("oecd", "PAG", "PAG-net-replacement-rate-rank")
+```
+
+## Income sources of people aged 65+
+
+```{r}
+ig_d("oecd", "PAG", "PAG-income-sources-65")
+```
+
+## Old-age income poverty
+
+```{r}
+ig_d("oecd", "PAG", "PAG-old-age-poverty-rank")
+```
+
+## Public pension spending, 2015-2050 projection
+
+```{r}
+ig_d("oecd", "PAG", "PAG-public-spending-projection")
+```
+
+# Ageing
+
+## Old-age dependency ratio, change 2020-2050
+
+```{r}
+ig_d("oecd", "POP_PROJ", "POP_PROJ-oadr-dumbbell")
+```
+
+# Funded pensions and pension entitlements
+
+## Funded pension assets, % of GDP
+
+```{r}
+ig_d("oecd", "PNNI_NEW", "PNNI_NEW-assets-lines")
+```
+
+## Pension entitlements, all schemes, % of GDP
+
+```{r}
+ig_d("oecd", "SNA_TABLE29", "SNA_TABLE29-total-ranking")
+```
 
 # Datasets
 
@@ -54,7 +125,14 @@ theme_source_datasets("pensions") |>
   source_dataset_file_updates()
 ```
 
+# Linked themes
 
+```{r, echo = F}
+tribble(~ theme,
+        "retraites",
+        "demography") |>
+  theme_file_updates()
+```
 
 
 ```{r, echo = F}

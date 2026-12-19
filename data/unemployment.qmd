@@ -1,6 +1,6 @@
 ---
 title: Insights into Unemployment Rates
-metadata-files: 
+metadata-files:
   - _common.yml
 ---
 
@@ -12,77 +12,120 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: unemployment <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("unemployment"))
 ```
 
-# Info
-
 ```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("emploi.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("unemployment.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("employment.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("industrie.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("industry.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-
-# Unemployment
-
-```{r, echo = F}
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R oecd only=IALFS_UNE_M.qmd
 # cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R une_rt_m; /usr/local/bin/R -e 'quarto::quarto_render("une_rt_m.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f STLABOUR_7.R; /usr/local/bin/R -e 'quarto::quarto_render("STLABOUR.qmd")'
+# cd ~/github/website; quarto render data/unemployment.qmd --quiet
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## France, Europe, US
+# Latest data
 
-### Annual
-
-```{r}
-ig_d("oecd", "STLABOUR", "LRHUTTTT-A-USA-EA20-FRA")
-```
-
+## Unemployment rate, latest month vs. range since 2000
 
 ```{r}
-ig_d("oecd", "STLABOUR", "LRHUTTTT-M-USA-EA20-FRA-2005")
+ig_d("oecd", "IALFS_UNE_M", "IALFS_UNE_M-history-range")
 ```
 
-
-
-
-
-## France, US, Germany
+## Change over the past year
 
 ```{r}
-ig_d("oecd", "STLABOUR", "LRHUTTTT-Q-DEU-FRA-USA")
+ig_d("oecd", "IALFS_UNE_M", "IALFS_UNE_M-change-12m")
 ```
 
-## France, Europe
+## United States, euro area and the big four, since 1999
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "USA-EA-FRA-DEU-ESP-ITA-1999")
+```
+
+# Euro area
+
+## France vs. euro area
 
 ```{r}
 ig_d("eurostat", "une_rt_m", "EA-FR-1998")
 ```
 
-## France, Germany, Italy, Spain, Netherlands
+## France, Germany, Italy, Spain, euro area
+
+```{r}
+ig_d("eurostat", "une_rt_m", "EA21-FR-DE-IT-ES-2002")
+```
+
+## Long run: France, Germany, Italy, Spain, Netherlands, Portugal
 
 ```{r}
 ig_d("eurostat", "une_rt_m", "FR-DE-IT-ES-NL-PT")
 ```
 
-
-
-## France, Germany, Italy, Spain, Europe
-
+## Southern Europe
 
 ```{r}
-ig_d("eurostat", "une_rt_m", "FR-DE-IT-ES-NL-EA20")
+ig_d("oecd", "IALFS_UNE_M", "south-europe-2000")
 ```
 
+## Nordic countries
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "nordics-1990")
+```
+
+# United States and other advanced economies
+
+## United States since 1990
+
+```{r}
+ig_d("fred", "unr", "UNRATE-1990")
+```
+
+## United States, Japan, Canada since 1955
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "USA-JPN-CAN-1955")
+```
+
+## English-speaking countries
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "anglo-1983")
+```
+
+# Youth and gender
+
+## By age and sex, latest month
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "IALFS_UNE_M-heatmap-groups")
+```
+
+## Youth unemployment: euro area, OECD, United States, France
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "youth-EA-OECD-USA-FRA-2000")
+```
+
+## Women minus men
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "IALFS_UNE_M-gender-gap")
+```
 
 # Datasets
 
 ```{r, echo = F}
 theme_source_datasets("unemployment") |>
   source_dataset_file_updates()
+```
+
+# Linked themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "chomage",
+        "employment",
+        "emploi") |>
+  theme_file_updates()
 ```
 
 

@@ -13,30 +13,39 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ```
 
 
-# Info
+# Dernières données
 
-```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("finances-publiques.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("public_debt.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("employment.qmd")'
-# sh ~/iCloud/website/website_short.sh
+::: {.panel-tabset}
+
+## Dépenses et recettes, % du PIB (annuel)
+
+```{r}
+ig_d("insee", "T_3201", "t_3201-depenses-recettes")
 ```
 
+## Dépenses et recettes, % du PIB (trimestriel)
 
-
-# Impôts
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("T_3217.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CNA-2014-PIB
-# cd ~/iCloud/website/data/insee; /usr/local/bin/R -e 'quarto::quarto_render("CNA-2014-PIB.qmd")'
-# sh ~/iCloud/website/website_short.sh
-# sh ~/iCloud/website/website_short.sh
+```{r}
+ig_d("insee", "t_compteapu_val", "t_compteapu_val-long")
 ```
 
-## Prélèvements oligatoires
+## Solde public
+
+```{r}
+ig_d("insee", "T_3201", "t_3201-solde")
+```
+
+## Dépenses et recettes en Europe
+
+```{r}
+ig_d("eurostat", "gov_10a_main", "gov-main-scatter")
+```
+
+:::
+
+# Prélèvements obligatoires
+
+## Ensemble
 
 ```{r}
 ig_d("insee", "T_3217", "ensemble")
@@ -44,69 +53,129 @@ ig_d("insee", "T_3217", "ensemble")
 
 ## Principaux impôts
 
+::: {.panel-tabset}
+
+### TVA, impôts sur les produits et la production
+
 ```{r}
 ig_d("insee", "T_3217", "TVA-produits-salaires-production-cotisations")
 ```
 
-
-## IR, TVA, CSG
+### IR, TVA, CSG
 
 ```{r}
 ig_d("insee", "T_3217", "IR-TVA-CSG")
 ```
 
-## Taxe foncière vs. taxe d'habitation
-
-```{r}
-ig_d("insee", "T_3217", "TF-TH")
-```
-
-## Taxe Foncière
-
-```{r}
-ig_d("insee", "T_3217", "TF-TH-Md")
-```
-
-
-
-## Impôt sur les sociétés, IR, TICPE
+### IS, IR, TICPE
 
 ```{r}
 ig_d("insee", "T_3217", "IS-IR-TICPE")
 ```
 
+### Taxe foncière et taxe d'habitation
+
+```{r}
+ig_d("insee", "T_3217", "TF-TH")
+```
+
+### Taxe foncière
+
+```{r}
+ig_d("insee", "T_3217", "taxe-fonciere")
+```
+
+:::
+
+## Comparaison européenne
+
+::: {.panel-tabset}
+
+### Par type d'impôt
+
+```{r}
+ig_d("eurostat", "gov_10a_taxag", "gov-taxag-mix")
+```
+
+### Grands pays, 1995-
+
+```{r}
+ig_d("eurostat", "gov_10a_taxag", "gov-taxag-lines")
+```
+
+### Recettes par source
+
+```{r}
+ig_d("eurostat", "gov_10a_main", "gov-main-revenue")
+```
+
+:::
+
 # Dépenses publiques
 
-## Frais de fonctionnement, Etat vs. Dépenses publiques
+## Par nature
 
-### Tous
+::: {.panel-tabset}
+
+### Évolution depuis 2000
+
+```{r}
+ig_d("insee", "T_3201", "t_3201-dumbbell")
+```
+
+### Principales dépenses, 1978-
+
+```{r}
+ig_d("insee", "T_7301", "T_7301-depenses")
+```
+
+### Dépenses de fonctionnement
 
 ```{r}
 ig_d("insee", "T_3201", "3-20-1-19")
 ```
 
-### 1981-
-
-```{r}
-ig_d("insee", "T_3201", "3-20-1-19-1981")
-```
-
-
-## Avec les "dépenses sociales"
-
-### Tous
+### Avec les dépenses sociales
 
 ```{r}
 ig_d("insee", "T_3201", "3-20-1-19-9")
 ```
 
-### 1981-
+:::
+
+## Comparaison européenne
+
+::: {.panel-tabset}
+
+### Par type
 
 ```{r}
-ig_d("insee", "T_3201", "3-20-1-19-9-1981")
+ig_d("eurostat", "gov_10a_main", "gov-main-spending")
 ```
 
+### Par fonction
 
+```{r}
+ig_d("eurostat", "gov_10a_exp", "gov-exp-stack")
+```
+
+### Grands pays, 1995-
+
+```{r}
+ig_d("eurostat", "gov_10a_main", "gov-main-lines")
+```
+
+:::
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "dette-publique",
+        "depenses-publiques",
+        "redistribution") |>
+  theme_file_updates()
+```
 
 # Bases de données
 

@@ -44,7 +44,11 @@ ig_d("insee", "ia119", "ia119-redistribution")
 ig_d("insee", "ia119", "ia119-s8020")
 ```
 
-# Redistribution élargie (Insee)
+# Redistribution élargie : estimations antérieures (Insee)
+
+Estimations publiées avant les comptes distribués de 2023 présentés ci-dessus (données 2018-2019).
+
+::: {.panel-tabset}
 
 ## Données Gini
 
@@ -64,11 +68,13 @@ ig_b("insee", "IA88", "fig4")
 ig_b("insee", "RPM2021", "D2", "table2")
 ```
 
-## Ménages pauvres et aisés avant et après redistribution élargie
+## Ménages pauvres et aisés
 
 ```{r}
 ig_b("insee", "IA88", "fig2")
 ```
+
+:::
 
 # Comparaisons internationales
 
@@ -116,15 +122,41 @@ ig_d("oecd", "SOCX_AGG", "SOCX_AGG-public-private")
 
 ## Dépenses sociales publiques par fonction
 
+::: {.panel-tabset}
+
+### OCDE, par branche (2022)
+
 ```{r}
 ig_d("oecd", "SOCX_AGG", "SOCX_AGG-branches-countries")
 ```
 
+### Europe, dépenses publiques par fonction (dernière année)
+
+Protection sociale (en gris), santé, éducation… : données Eurostat (COFOG), plus récentes que celles de l'OCDE.
+
+```{r}
+ig_d("eurostat", "gov_10a_exp", "gov-exp-stack")
+```
+
+:::
+
 ## Prélèvements obligatoires, par type d'impôt
+
+::: {.panel-tabset}
+
+### OCDE (2022)
 
 ```{r}
 ig_d("oecd", "REV", "REV-TAXGDP-families-countries")
 ```
+
+### Europe (dernière année)
+
+```{r}
+ig_d("eurostat", "gov_10a_taxag", "gov-taxag-mix")
+```
+
+:::
 
 # Inégalités primaires surestimées : le biais des retraites par répartition {#retraites-ocde}
 

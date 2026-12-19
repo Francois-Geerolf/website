@@ -9,77 +9,136 @@ metadata-files:
 source(here::here("_rinit.R"))
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
-inflation <- tribble(
-  ~source, ~dataset,
-  "bis",  "CPI",
-  "ecb", "CES",
-  "eurostat", "nama_10_co3_p3",
-  "eurostat",  "prc_hicp_manr",
-  "eurostat",  "prc_hicp_midx",
-  "eurostat",  "prc_hicp_mmor",
-  "eurostat",  "prc_hicp_inw",
-  "eurostat",  "prc_hicp_cow",
-  "eurostat",  "prc_ppp_ind",
-  "eurostat",  "prc_hicp_ctrb",
-  "eurostat",  "sts_inpp_m",
-  "eurostat",  "sts_inppd_m",
-  "eurostat",  "sts_inppnd_m",
-  "fred",  "cpi",
-  "fred",  "inflation",
-  "imf", "CPI",
-  "oecd",  "MEI_PRICES_PPI",
-  "oecd",  "PRICES_CPI",
-  "oecd", "PPP2017",
-  "wdi",  "NY.GDP.DEFL.KD.ZG",
-  "wdi",  "FP.CPI.TOTL.ZG") %>%
-  arrange(source, dataset)
+# (theme datasets: auto, theme_source_datasets("inflation-expectations"))
 ```
 
+# Linked themes
+
 ```{r, echo = F}
-# cd ~/iCloud/website/data/fred; /usr/local/bin/R -f "energy.R"; /usr/local/bin/R -e 'quarto::quarto_render("energy.qmd")'
-# cd ~/iCloud/website/data/ecb; /usr/local/bin/R -f "CES.R"; /usr/local/bin/R -e 'quarto::quarto_render("CES.qmd")'
+tribble(~ theme,
+        "inflation",
+        "inflation-europe",
+        "inflation-france") |>
+  theme_file_updates()
+```
+
+# Latest data
+
+```{r, echo = F}
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R ecb only=CES.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R ecb only=SPF.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R fred only=inflation.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R bdf only=SI_AI.qmd
 # sh ~/iCloud/website/website_short.sh
 ```
 
-# France: inflation
-
-## Presse
+## Euro area consumers: expected inflation 1, 3 and 5 years ahead (ECB CES)
 
 ```{r}
-ig_d("bdf", "PAI", "pai-anticipations-2015")
+ig_d("ecb", "CES", "ces-horizons")
 ```
 
-
-# Gas prices
-
-## Gas prices and Inflation expectations
-
-### 1990-
+## Euro area professional forecasters: long-term expectations (ECB SPF)
 
 ```{r}
-ig_d("fred", "energy", "GASREGW-MICH-1990")
+ig_d("ecb", "SPF", "spf-lt")
 ```
 
-### 1995-
+## United States, markets: 5-year, 5-year forward inflation expectation rate
+
+```{r}
+ig_d("fred", "inflation", "T5YIFR")
+```
+
+## United States, consumers: University of Michigan, 1 year ahead
+
+```{r}
+ig_d("fred", "inflation", "MICH-1995")
+```
+
+## France, firms: expected inflation (Banque de France survey, in French)
+
+```{r}
+ig_d("bdf", "SI_AI", "siai-inflation-mediane")
+```
+
+# Euro area consumers (ECB Consumer Expectations Survey)
+
+## Perceived vs. measured inflation
+
+```{r}
+ig_d("ecb", "CES", "ces-perceived")
+```
+
+## By country: measured, perceived and expected
+
+```{r}
+ig_d("ecb", "CES", "ces-country")
+```
+
+## By age and income
+
+```{r}
+ig_d("ecb", "CES", "ces-groups")
+```
+
+# Professional forecasters (ECB SPF)
+
+## One-year-ahead forecasts vs. outcomes
+
+```{r}
+ig_d("ecb", "SPF", "spf-fvo")
+```
+
+## Probability distribution of expected inflation
+
+```{r}
+ig_d("ecb", "SPF", "spf-prob")
+```
+
+# United States: gas prices and inflation expectations
+
+```{r, echo = F}
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R fred only=energy.qmd
+# sh ~/iCloud/website/website_short.sh
+```
 
 ```{r}
 ig_d("fred", "energy", "GASREGW-MICH-1995")
 ```
 
-## Consumer Expenditure Survey
+# France
 
-### 1-year
-
-```{r}
-ig_d("ecb", "CES", "c1020-mean")
+```{r, echo = F}
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R bdf only=PAI.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R bdf only=SI_AI.qmd
+# sh ~/iCloud/website/website_short.sh
 ```
 
-### 3-year
+## Firms: expected wage increases vs. expected inflation (in French)
 
 ```{r}
-ig_d("ecb", "CES", "c1220-mean")
+ig_d("bdf", "SI_AI", "siai-salaires-inflation")
 ```
 
+## Inflation in the press: perceptions and expectations indicator (in French)
+
+```{r}
+ig_d("bdf", "PAI", "pai-indicateur-recent")
+```
+
+## Press indicator, month by month since 2004 (in French)
+
+```{r}
+ig_d("bdf", "PAI", "pai-heatmap")
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("inflation-expectations") |>
+  source_dataset_file_updates()
+```
 
 # Bibliography
 

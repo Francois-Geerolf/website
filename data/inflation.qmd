@@ -1,6 +1,6 @@
 ---
 title: Insights into Inflation Statistics
-metadata-files: 
+metadata-files:
   - _common.yml
 ---
 
@@ -12,188 +12,142 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: inflation <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("inflation"))
 ```
 
-
-# Inflation
+# Linked themes
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f PRICES_CPI_5.R; /usr/local/bin/R -e 'quarto::quarto_render("PRICES_CPI.qmd")'
-# cd ~/iCloud/website/data/fred; /usr/local/bin/R -f "inflation.R"; /usr/local/bin/R -e 'quarto::quarto_render("inflation.qmd")'
-# cd ~/iCloud/website/data/fred; /usr/local/bin/R -f "cpi.R"; /usr/local/bin/R -e 'quarto::quarto_render("cpi.qmd")'
+tribble(~ theme,
+        "inflation-europe",
+        "inflation-france",
+        "inflation-expectations",
+        "CPI-or-HICP",
+        "wages",
+        "phillips") |>
+  theme_file_updates()
+```
+
+# Latest data
+
+```{r, echo = F}
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R bis only=CPI.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R fred only=inflation.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R ecb only=HICP.qmd
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## France, Germany, EU, US (OECD)
-
-### 2 years
+## Headline inflation: euro area, United States, United Kingdom, Japan, France, Germany
 
 ```{r}
-ig_d("oecd", "PRICES_CPI", "CPALTT01-GY-M-FRA-DEU-USA-EA20-2Y")
+ig_d("bis", "CPI", "XM-US-GB-JP-FR-DE-2019")
 ```
 
-
-
-### 1 year
+## United States vs. euro area: CPI, PCE, HICP
 
 ```{r}
-ig_d("oecd", "PRICES_CPI", "CPALTT01-GY-M-FRA-DEU-USA-EA20-1Y")
+ig_d("fred", "inflation", "CPIAUCSL-PCEPI-CP0000USM086NEST-CP00MI15EA20M086NEST-2020")
 ```
 
-
-
-## France vs. Germany
-
-### All
+## Core inflation (excluding energy and food)
 
 ```{r}
-ig_d("oecd", "PRICES_CPI", "CPALTT01-GY-M-FRA-DEU")
+ig_d("fred", "inflation", "CPILFESL-PCEPILFE-TOTNRGFOODEA20MI15XM-2020")
 ```
 
-### 1 year
+## Contributions to inflation: energy, food, rents, the rest
 
 ```{r}
-ig_d("oecd", "PRICES_CPI", "CPHPTT01-CPALTT01-GY-M-FRA-DEU-1Y")
+ig_d("fred", "inflation", "eu-us-contributions-fred")
 ```
 
-## United States
+# Euro area
 
-### Importance of shelter
+## Headline, core and services inflation since the euro
 
 ```{r}
-ig_d("fred", "inflation", "CPIAUCSL-CUUR0000SA0L2-2-years")
+ig_d("ecb", "HICP", "hicp-ea")
+```
+
+## By country: now and a year ago
+
+```{r}
+ig_d("ecb", "HICP", "hicp-dumbbell")
+```
+
+# United States
+
+## Importance of shelter: CPI with and without shelter
+
+```{r}
+ig_d("fred", "inflation", "CPIAUCSL-CUUR0000SA0L2-2017")
 ```
 
 # Inflation Expectations
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data/fred; /usr/local/bin/R -f "energy.R"; /usr/local/bin/R -e 'quarto::quarto_render("energy.qmd")'
-# cd ~/iCloud/website/data/ecb; /usr/local/bin/R -f "CES.R"; /usr/local/bin/R -e 'quarto::quarto_render("CES.qmd")'
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R ecb only=CES.qmd
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## Gas prices and Inflation expectations
-
-### 1990-
+## Market-based: 5-year, 5-year forward (United States)
 
 ```{r}
-ig_d("fred", "energy", "GASREGW-MICH-1990")
+ig_d("fred", "inflation", "T5YIFR")
 ```
 
-### 1995-
+## Consumers, euro area (ECB Consumer Expectations Survey)
 
 ```{r}
-ig_d("fred", "energy", "GASREGW-MICH-1995")
-```
-
-## Consumer Expenditure Survey
-
-### 1-year
-
-```{r}
-ig_d("ecb", "CES", "c1020-mean")
-```
-
-### 3-year
-
-```{r}
-ig_d("ecb", "CES", "c1220-mean")
+ig_d("ecb", "CES", "ces-horizons")
 ```
 
 # Measures of inflation
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R prc_hicp_midx; /usr/local/bin/R -e 'quarto::quarto_render("prc_hicp_midx.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R prc_hicp_manr; /usr/local/bin/R -e 'quarto::quarto_render("prc_hicp_manr.qmd")'
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R IPCH-2015; /usr/local/bin/R -e 'quarto::quarto_render("IPCH-2015.qmd")'
+# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R namq_10_gdp
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R insee only=IPCH-IPC-2025-ensemble.qmd
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## France VS Insee
+## France: CPI (Insee) vs. HICP (Eurostat)
 
 ```{r}
-ig_d("oecd", "PRICES_CPI", "CPALTT01-FRA-USA-DEU-JPN-1996")
+ig_d("insee", "IPCH-IPC-2025-ensemble", "IPCH-IPC-2025-ensemble-long")
 ```
 
-
-
-## Insee
-
-### 1996-
+## Price levels since 1998: France, Germany, Italy, Spain, euro area
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-1996")
+ig_d("bdf", "ICP", "icp-cumul-euro")
 ```
 
-
-## GDP Deflator
+## GDP Deflator: France vs. Germany
 
 ```{r}
 ig_d("eurostat", "namq_10_gdp", "B1GQ-NSA-PD15EUR-FR-DE-1996")
 ```
 
-## Consumption Deflator
+## Consumption Deflator: France vs. Germany
 
 ```{r}
 ig_d("eurostat", "namq_10_gdp", "P3-NSA-PD15EUR-FR-DE-1996")
 ```
 
-
-
-## OECD
-
-OECD: IPC de l'Insee
-
-```{r}
-ig_d("oecd", "PRICES_CPI", "CPALTT01-M-FRA-DEU-1996")
-```
-
-
-## Eurostat
-
-### All
-
-```{r}
-ig_d("eurostat", "prc_hicp_midx", "CP00-FR-DE")
-```
-
-
-
-### 1999-
-
-```{r}
-ig_d("eurostat", "prc_hicp_midx", "CP00-FR-DE")
-```
-
-
 # Producer price inflation
 
 ```{r, echo = F}
 # cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R sts_inpp_m; /usr/local/bin/R -e 'quarto::quarto_render("sts_inpp_m.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R sts_inppd_m; /usr/local/bin/R -e 'quarto::quarto_render("sts_inppd_m.qmd")'
 # cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R sts_inppnd_m; /usr/local/bin/R -e 'quarto::quarto_render("sts_inppnd_m.qmd")'
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## Manufacturing, All
+## Manufacturing, France, Germany, Italy (2018 = 100)
 
-### All
-
-#### Price Index
+### Total
 
 ```{r}
 ig_d("eurostat", "sts_inpp_m", "C-FR-DE-IT-2018")
 ```
 
-#### % change compared to same period in previous year
-
-```{r}
-ig_d("eurostat", "sts_inpp_m", "C-PRON-FR-DE-IT-PCHSM-2018")
-```
-
-
-
-
-
-### Non Domestic
+### Non-domestic market
 
 ```{r}
 ig_d("eurostat", "sts_inppnd_m", "C-FR-DE-IT-2018")

@@ -1,6 +1,6 @@
 ---
 title: Données Clés de la Fonction Publique
-metadata-files: 
+metadata-files:
   - _common_fr.yml
 ---
 
@@ -9,57 +9,100 @@ metadata-files:
 source(here::here("_rinit.R"))
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
-`fonction-publique` <- tribble(
-  ~source, ~dataset,
-  "dgafp", "FT12_FPE_FPH_FPT",
-  "insee",  "EMPLOI-SALARIE-TRIM-NATIONAL",
-  "insee",  "EMPLOI-BIT-TRIM") %>%
-  arrange(source, dataset)
+# (was: `fonction-publique` <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("fonction-publique"))
 ```
 
-
-# Info
-
-# Part dans la fonction publique
-
 ```{r, echo = F}
-# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R EMPLOI-SALARIE-TRIM-NATIONAL; /usr/local/bin/R -e 'quarto::quarto_render("EMPLOI-SALARIE-TRIM-NATIONAL.qmd")'
+# cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R EMPLOI-SALARIE-TRIM-NATIONAL; cd ..; Rscript --vanilla _update_qmd_folder.R insee only=EMPLOI-SALARIE-TRIM-NATIONAL.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R insee only=INDICE-TRAITEMENT-FP.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R eurostat only=gov_10a_main.qmd
+# cd ~/github/website; quarto render data/fonction-publique.qmd --quiet
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Dernières données
 
-
-
-
-## Part dans l’emploi salarié
-
-### DGAFP
-
-```{r}
-ig_d("dgafp", "FT12_FPE_FPH_FPT", "part-public")
-```
-
-### DGAFP
-
-```{r}
-ig_d("dgafp", "FT12_FPE_FPH_FPT", "secteurs")
-```
-
-
-
-## Part dans l’emploi salarié
+## Part de l'emploi public dans l'emploi salarié
 
 ```{r}
 ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "part-emploi-public")
 ```
 
-## Evolution du nombre de salariés
+## Salariés du public et du privé depuis 2017
+
+```{r}
+ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "TOTENS-TOTPRIV-TOTPUB-2017Q2")
+```
+
+## Indice de traitement brut en termes réels
+
+```{r}
+ig_d("insee", "INDICE-TRAITEMENT-FP", "INDICE-TRAITEMENT-FP-reel")
+```
+
+## Rémunération des agents publics en Europe, % du PIB
+
+```{r}
+ig_d("eurostat", "gov_10a_main", "D1PAY-FR-DE-IT-ES-EA20")
+```
+
+# Effectifs
+
+## Par versant : État, territoriale, hospitalière
+
+```{r}
+ig_d("dgafp", "calculs_coins_table", "effectifs")
+```
+
+## Évolution par versant, base 100 en 1997
+
+```{r}
+ig_d("dgafp", "FT12_FPE_FPH_FPT", "FPT-FPH-FPE-FP-emploi-total")
+```
+
+## Part de l'emploi public dans l'emploi total (DGAFP)
+
+```{r}
+ig_d("dgafp", "calculs_coins_table", "part-public")
+```
+
+## Salariés du public et du privé depuis 2010
 
 ```{r}
 ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "TOTENS-TOTPRIV-TOTPUB-2010Q4")
 ```
 
+## Taux d'administration par région
 
+```{r}
+ig_d("dgafp", "FT1.2-3-SL_Localisation_ensemble", "taux-administration")
+```
+
+# Rémunérations
+
+## Glissement annuel de l'indice de traitement et des prix
+
+```{r}
+ig_d("insee", "INDICE-TRAITEMENT-FP", "INDICE-TRAITEMENT-FP-gl")
+```
+
+## Distribution des salaires dans la fonction publique de l'État, 2023
+
+```{r}
+ig_d("dgafp", "ra_2025_remu_niveaux_donnees_comp", "figure1")
+```
+
+## Dépenses de rémunération des administrations publiques
+
+```{r}
+ig_d("dgafp", "ra_2025_remu_niveaux_donnees_comp_depenses", "figure1-montant")
+```
+
+## Part des dépenses de personnel dans le budget de l'État
+
+```{r}
+ig_d("dgafp", "ra_2025_remu_niveaux_donnees_comp_depenses", "figure2-part-budget")
+```
 
 # Pyramide des âges
 
@@ -88,9 +131,21 @@ ig_b("dgafp", "RA_2022", "figure10-FPE-fonctionnaires")
 ig_b("dgafp", "RA_2022", "figure10-FPE-contractuels")
 ```
 
+# Bases de données
 
+```{r, echo = F}
+theme_source_datasets("fonction-publique") |>
+  source_dataset_file_updates()
+```
 
+# Thèmes reliés
 
+```{r, echo = F}
+tribble(~ theme,
+        "emploi",
+        "retraites") |>
+  theme_file_updates()
+```
 
 
 ```{r, echo = F}

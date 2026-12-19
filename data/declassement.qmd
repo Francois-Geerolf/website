@@ -12,15 +12,79 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("declassement.qmd")'
 ```
 
-# PIB Par habitant
+La France recule-t-elle par rapport à ses voisins ? PIB et revenu par habitant en standards de pouvoir d'achat (SPA), en niveau et en évolution, comparés à l'Union européenne, à la zone euro et aux États-Unis.
 
-## 1996-
+# Dernières données
+
+::: {.panel-tabset}
+
+## PIB par habitant en SPA, 2025 (UE = 100)
+
+```{r}
+ig_d("eurostat", "tec00114", "glance-ranking")
+```
+
+## France, Allemagne, Italie, Royaume-Uni, Suisse, États-Unis
+
+```{r}
+ig_d("eurostat", "tec00114", "FR-DE-IT-UK-CH-US")
+```
+
+## PIB par habitant trimestriel : France, zone euro, États-Unis
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-FRA-ITA-2000")
+```
+
+## Revenu disponible ajusté par habitant (UE = 100)
+
+```{r}
+ig_d("eurostat", "tec00113", "FR-DE-IT-ES-vs-EU")
+```
+
+:::
+
+# PIB par habitant
+
+::: {.panel-tabset}
+
+## France et zone euro, 1996-
 
 ```{r}
 ig_d("eurostat", "nama_10_pc", "FR-EA20-CPEURHAB-1996")
 ```
 
+## En volume : Allemagne, France, Italie
 
+```{r}
+ig_d("eurostat", "nama_10_pc", "DE-IT-FR-CLV20EURHAB")
+```
+
+## En volume, 2000 = 100
+
+```{r}
+ig_d("eurostat", "nama_10_pc", "fg-pc-rebased")
+```
+
+## 2000 et 2025, UE = 100
+
+```{r}
+ig_d("eurostat", "nama_10_pc", "fg-pc-dumbbell")
+```
+
+## PIB et consommation par habitant
+
+```{r}
+ig_d("eurostat", "nama_10_pc", "fg-pc-scatter")
+```
+
+:::
+
+# Revenu des ménages
+
+```{r}
+ig_d("eurostat", "tec00113", "glance-ranking")
+```
 
 # Bases de données
 

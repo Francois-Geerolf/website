@@ -1,6 +1,6 @@
 ---
 title: Employment Data Analysis
-metadata-files: 
+metadata-files:
   - _common.yml
 ---
 
@@ -12,127 +12,149 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: employment <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("employment"))
 ```
 
-# Info
-
 ```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("emploi.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("employment.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("industrie.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("industry.qmd")'
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R bls only=ce.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R oecd only=IALFS_INDIC.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R ecb only=JVS.qmd
+# cd ~/github/website; quarto render data/employment.qmd --quiet
 # sh ~/iCloud/website/website_short.sh
 ```
 
-# Employment Rate
+# Latest data
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f STLABOUR_7.R
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f STLABOUR_6.R
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f STLABOUR_5.R
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f STLABOUR_4.R
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f STLABOUR_3.R
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f STLABOUR_2.R
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f STLABOUR_1.R
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_one_var2.R STLABOUR
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f STLABOUR_7.R; /usr/local/bin/R -e 'quarto::quarto_render("STLABOUR.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## France, Germany, Italy, US, Spain
-
-### 15-74
+## United States: nonfarm payrolls, monthly change
 
 ```{r}
-ig_d("oecd", "STLABOUR", "DEU-ESP-FRA-ITA-USA-LREM74TT")
+ig_d("bls", "ce", "nonfarm-payrolls-change")
 ```
 
-
-### 25-54
+## Prime-age employment rates
 
 ```{r}
-ig_d("oecd", "STLABOUR", "DEU-ESP-FRA-ITA-USA-LREM25TT")
+ig_d("oecd", "IALFS_INDIC", "IALFS_INDIC-prime-age-emp")
 ```
 
-
-## France, US
-
-### 2000-
+## United States: job openings, hires and quits
 
 ```{r}
-ig_d("oecd", "STLABOUR", "FRA-USA-2000")
+ig_d("bls", "jt", "monthly-hires-quits-openings")
 ```
 
-### 2019-
+## Euro area: job vacancy rate
 
 ```{r}
-ig_d("oecd", "STLABOUR", "FRA-USA-2019Q2-types")
+ig_d("ecb", "JVS", "jvs-ea")
 ```
 
-# Unemployment
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R une_rt_m; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f STLABOUR_7.R; /usr/local/bin/R -e 'quarto::quarto_render("STLABOUR.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## France, Europe, US
+## Unemployment rate: United States, euro area and the big four
 
 ```{r}
-ig_d("oecd", "STLABOUR", "LRHUTTTT-A-USA-EA20-FRA")
+ig_d("oecd", "IALFS_UNE_M", "USA-EA-FRA-DEU-ESP-ITA-1999")
 ```
 
+# Employment rates across countries
+
+## By age and sex
 
 ```{r}
-ig_d("oecd", "STLABOUR", "LRHUTTTT-M-USA-EA20-FRA-2005")
+ig_d("oecd", "IALFS_INDIC", "IALFS_INDIC-heatmap-groups")
 ```
 
-
-
-
-
-## France, US, Germany
+## Change since the 2008 crisis
 
 ```{r}
-ig_d("oecd", "STLABOUR", "LRHUTTTT-Q-DEU-FRA-USA")
+ig_d("oecd", "IALFS_INDIC", "IALFS_INDIC-dumbbell-emp")
 ```
 
-## France, Europe
+## Europe: employment rate of 15-64 year-olds since 2005
 
 ```{r}
-ig_d("eurostat", "une_rt_m", "EA-FR-1998")
+ig_d("eurostat", "lfsq_ergaed", "gl-lfsq_ergaed-lines")
 ```
 
-## France, Germany, Italy, Spain, Netherlands
+## Europe: latest quarter vs. five years earlier
 
 ```{r}
-ig_d("eurostat", "une_rt_m", "FR-DE-IT-ES-NL-PT")
+ig_d("eurostat", "lfsq_ergaed", "gl-lfsq_ergaed-dumbbell")
 ```
 
-
-
-## France, Germany, Italy, Spain, Europe
-
+## United States: employment-population ratio, men and women
 
 ```{r}
-ig_d("eurostat", "une_rt_m", "FR-DE-IT-ES-NL-EA20")
+ig_d("bls", "ln", "men-women-all")
 ```
 
+# Labour market tightness
+
+## Euro area Beveridge curve
+
+```{r}
+ig_d("ecb", "JVS", "jvs-beveridge")
+```
+
+## Euro area: job vacancy rate by sector
+
+```{r}
+ig_d("ecb", "JVS", "jvs-sectors")
+```
+
+## United States: job openings, layoffs and quits
+
+```{r}
+ig_d("bls", "jt", "monthly-job-openings")
+```
+
+# France
+
+## Salaried employment: change over a year, by sector
+
+```{r}
+ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "EMPLOI-SALARIE-TRIM-NATIONAL-contrib")
+```
+
+## Employment rate by age
+
+```{r}
+ig_d("insee", "EMPLOI-BIT-TRIM", "EMPLOI-BIT-TRIM-age-long")
+```
 
 # Part-time employment
 
+## Share of part-time employment, by country
+
 ```{r}
-ig_d("oecd", "FTPT_COMMON_INC", "FRA-NLD-DEU-EA20")
+ig_d("oecd", "FTPT_COMMON_INC", "FTPT_COMMON_INC-rank-countries")
 ```
 
+## Women vs. men
 
+```{r}
+ig_d("oecd", "FTPT_COMMON_INC", "FTPT_COMMON_INC-women-men")
+```
 
+# Hours worked
+
+## Annual hours per worker since 1970
+
+```{r}
+ig_d("oecd", "ANHRS", "ANHRS-long-run")
+```
 
 # Datasets
 
 ```{r, echo = F}
 theme_source_datasets("employment") |>
   source_dataset_file_updates()
+```
+
+# Linked themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "emploi",
+        "unemployment",
+        "productivity") |>
+  theme_file_updates()
 ```
 
 

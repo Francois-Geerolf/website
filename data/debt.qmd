@@ -12,44 +12,125 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: debt <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("debt"))
 ```
 
-# Debt Service Ratios
+Total credit to the non-financial sector (households, non-financial corporations, government), debt service ratios and household debt. For government debt alone, see [public debt](public-debt.html).
 
-## By country
+# Latest data
 
-### United States
+BIS credit to the non-financial sector, all lenders, % of GDP, latest quarter.
 
-```{r}
-ig_d("bis", "DSR", "USA")
-```
+::: {.panel-tabset}
 
-### France
+## Ranking by sector
 
 ```{r}
-ig_d("bis", "DSR", "FRA")
+ig_d("bis", "TOTAL_CREDIT", "tc-rank-total")
 ```
 
-### Germany
+## Change since end-2019
 
 ```{r}
-ig_d("bis", "DSR", "DEU")
+ig_d("bis", "TOTAL_CREDIT", "tc-dumbbell-2019")
 ```
 
-## By sector
+## Private vs. government debt
 
-### Households
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "tc-scatter")
+```
+
+:::
+
+# Debt by sector
+
+::: {.panel-tabset}
+
+## France
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "A-A-FR")
+```
+
+## United States
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "A-A-US")
+```
+
+## Households, France vs. neighbours
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "FR-voisins-H")
+```
+
+## Corporations, France vs. neighbours
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "FR-voisins-N")
+```
+
+## Households, all countries
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "tc-rank-H")
+```
+
+:::
+
+# Debt service ratios
+
+Interest payments plus amortisations, as a share of income (BIS).
+
+::: {.panel-tabset}
+
+## Households
 
 ```{r}
 ig_d("bis", "DSR", "FR-DE-US-H")
 ```
 
-
-
-### Households
+## Non-financial corporations
 
 ```{r}
 ig_d("bis", "DSR", "FR-DE-US-N")
 ```
 
+## Private non-financial sector
+
+```{r}
+ig_d("bis", "DSR", "FR-DE-US-P")
+```
+
+## United States, by sector
+
+```{r}
+ig_d("bis", "DSR", "USA")
+```
+
+## France, by sector
+
+```{r}
+ig_d("bis", "DSR", "FRA")
+```
+
+:::
+
+# Europe
+
+::: {.panel-tabset}
+
+## Private sector debt, % of GDP
+
+```{r}
+ig_d("eurostat", "tipspd20", "glance-ranking")
+```
+
+## Household debt-to-income ratio
+
+```{r}
+ig_d("eurostat", "tec00104", "glance-ranking")
+```
+
+:::
 
 # Datasets
 

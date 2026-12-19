@@ -13,71 +13,141 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 ```
 
 
-# Info
+Household wealth and its distribution (ECB Distributional Wealth Accounts, Federal Reserve Distributional Financial Accounts, OECD wealth surveys) and national balance sheets.
 
-```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("epargne.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("saving.qmd")'
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/epargne.html
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/saving.html
-# sh ~/iCloud/website/website_short.sh
+# Latest data
+
+::: {.panel-tabset}
+
+## Euro area: wealth shares
+
+```{r}
+ig_d("ecb", "DWA", "dwa-ea-time")
 ```
 
+## United States: wealth shares
 
-# U.S.
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/fred; /usr/local/bin/R -f "saving.R"
-# cd ~/iCloud/website/data/fred; /usr/local/bin/R -f "saving.R"; /usr/local/bin/R -e 'quarto::quarto_render("saving.qmd")'
-# sh ~/iCloud/website/website_short.sh
+```{r}
+ig_d("fred", "wealth", "shares")
 ```
+
+## Median wealth by country
+
+```{r}
+ig_d("ecb", "DWA", "dwa-median")
+```
+
+## Distribution by country
+
+```{r}
+ig_d("ecb", "DWA", "dwa-shares")
+```
+
+:::
+
+# Wealth concentration
+
+::: {.panel-tabset}
+
+## Gini, euro area countries
+
+```{r}
+ig_d("ecb", "DWA", "dwa-gini")
+```
+
+## Top 10% share, 2019 vs latest
+
+```{r}
+ig_d("ecb", "DWA", "dwa-top-change")
+```
+
+## Top 10% share, OECD surveys
+
+```{r}
+ig_d("oecd", "WEALTH", "WEALTH-top10-ranking")
+```
+
+## Distribution, OECD surveys
+
+```{r}
+ig_d("oecd", "WEALTH", "WEALTH-distribution-stacked")
+```
+
+:::
+
+# United States: balance sheets
 
 ## Net worth
+
+::: {.panel-tabset}
+
+### Net worth
 
 ```{r}
 ig_d("frb", "B1", "net-worth")
 ```
 
-
-## Book value vs. market value
+### Book value vs. market value
 
 ```{r}
 ig_r("PikettyZucman2014", "PZ-A100-US")
 ```
 
+:::
 
+## Nonfinancial corporations
 
-# Nonfinancial Corporations
+::: {.panel-tabset}
 
-## Tobin's Q for Nonfinancial Corporations
+### Tobin's Q
 
 ```{r}
 ig_d("frb", "B103", "tobin-q")
 ```
 
-
-
-## Equipment, Real estate
+### Equipment, real estate
 
 ```{r}
 ig_d("frb", "B103", "corporate-bonds-equities")
 ```
 
-# Households and non profits
+:::
 
-## Current cost VS market value housing
+## Households and nonprofits
+
+::: {.panel-tabset}
+
+### Housing: current cost vs. market value
 
 ```{r}
 ig_d("frb", "B101", "structures-real-estate")
 ```
 
-
-## Corporate Equities, Pensions, Real Estate
+### Corporate equities, pensions, real estate
 
 ```{r}
 ig_d("frb", "B101", "line-3-23-27")
 ```
+
+:::
+
+# France
+
+::: {.panel-tabset}
+
+## Top 10% and top 5% shares
+
+```{r}
+ig_d("bdf", "DWA1", "dwa-parts")
+```
+
+## Net worth by sector, % of GDP
+
+```{r}
+ig_d("insee", "T_82XX", "T_82XX-secteurs")
+```
+
+:::
 
 # Datasets
 

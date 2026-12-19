@@ -10,223 +10,327 @@ source(here::here("_rinit.R"))
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
-`CPI-or-HICP` <- tribble(
-  ~source, ~dataset,
-  "insee", "IPC-1990",
-  "insee", "IPC-1970-1980",
-  "insee", "IPC-2015",
-        "insee", "echantillon-agglomerations-IPC-2024",
-        "insee", "ponderations-elementaires-IPC-2024",
-        "insee", "liste-varietes-IPC-2024",
-  "insee", "IPC-PM-2015",
-  "insee", "IPCH-2015") %>%
-  arrange(source, dataset)
 ```
 
 {{< include ../publications/en/Geerolf2024a.qmd >}}
 
+# Linked themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "IPC-ou-IPCH",
+        "inflation",
+        "inflation-europe") |>
+  theme_file_updates()
+```
+
+# Latest CPI and HICP inflation in France
+
+## Monthly inflation
+
+Year-on-year (month / same month of the previous year)
+
+```{r, echo = F}
+c("011812231", # HICP monthly, base 2025
+  "011814630"  # CPI monthly, base 2025
+  ) |>
+  paste(i = _, collapse = "+") |>
+  paste0("https://www.bdm.insee.fr/series/sdmx/data/SERIES_BDM/", i = _) |>
+  rsdmx::readSDMX() |>
+  as_tibble() |>
+  transmute(TIME_PERIOD,
+            OBS_VALUE = as.numeric(OBS_VALUE), 
+            `CPI or HICP?` = case_when(grepl("harmonisé", TITLE_FR) ~ "HICP inflation",
+                                        T ~ "CPI inflation")) |>
+  group_by(`CPI or HICP?`) |>
+  arrange(TIME_PERIOD) |>
+  mutate(OBS_VALUE = OBS_VALUE/lag(OBS_VALUE, 12)-1) |>
+  ungroup() |>
+  arrange(desc(TIME_PERIOD)) |>
+  slice(1:8) |>
+  # pivot_wider (unlike spread) keeps the column order of the incoming
+  # rows, which are arrange(desc(TIME_PERIOD)) above -> most recent month
+  # leftmost, then anti-chronological.
+  pivot_wider(names_from = TIME_PERIOD, values_from = OBS_VALUE) |>
+  # HICP first, then CPI
+  arrange(desc(`CPI or HICP?`)) |>
+  gt::gt() |>
+  gt::fmt_percent(
+    columns = where(is.numeric),
+    decimals = 1,
+    force_sign = T
+  ) |>
+  gt::cols_align(
+    align = "center",
+    columns = everything()
+  ) |>
+  # discreetly highlight the most recent month (first data column)
+  gt::tab_style(
+    style = list(gt::cell_fill(color = "#eef3f8"),
+                 gt::cell_text(weight = "bold")),
+    locations = list(gt::cells_body(columns = 2),
+                     gt::cells_column_labels(columns = 2))
+  ) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ". Source: Insee idbanks [011812231](https://www.insee.fr/fr/statistiques/serie/011812231) (HICP), [011814630](https://www.insee.fr/fr/statistiques/serie/011814630) (CPI)"))
+  )
+```
+
+## Annual inflation
+
+Annual average (12-month average / 12-month average of the previous year)
+
+```{r, echo = F}
+c("011812233", # HICP annual, base 2025
+  "011814639") |> # CPI annual, base 2025
+  paste(i = _, collapse = "+") |>
+  paste0("https://www.bdm.insee.fr/series/sdmx/data/SERIES_BDM/", i = _) |>
+  rsdmx::readSDMX() |>
+  as_tibble() |>
+  transmute(TIME_PERIOD,
+            OBS_VALUE = as.numeric(OBS_VALUE), 
+            `CPI or HICP?` = case_when(grepl("harmonisé", TITLE_FR) ~ "HICP inflation",
+                                        T ~ "CPI inflation")) |>
+  group_by(`CPI or HICP?`) |>
+  arrange(TIME_PERIOD) |>
+  mutate(OBS_VALUE = OBS_VALUE/lag(OBS_VALUE)-1) |>
+  ungroup() |>
+  arrange(desc(TIME_PERIOD)) |>
+  slice(1:8) |>
+  # pivot_wider (unlike spread) keeps the column order of the incoming
+  # rows, which are arrange(desc(TIME_PERIOD)) above -> most recent month
+  # leftmost, then anti-chronological.
+  pivot_wider(names_from = TIME_PERIOD, values_from = OBS_VALUE) |>
+  # HICP first, then CPI
+  arrange(desc(`CPI or HICP?`)) |>
+  gt::gt() |>
+  gt::fmt_percent(
+    columns = where(is.numeric),
+    decimals = 1,
+    force_sign = T
+  ) |>
+  gt::cols_align(
+    align = "center",
+    columns = everything()
+  ) |>
+  # discreetly highlight the most recent month (first data column)
+  gt::tab_style(
+    style = list(gt::cell_fill(color = "#eef3f8"),
+                 gt::cell_text(weight = "bold")),
+    locations = list(gt::cells_body(columns = 2),
+                     gt::cells_column_labels(columns = 2))
+  ) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ". Source: Insee idbanks [011812233](https://www.insee.fr/fr/statistiques/serie/011812233) (HICP), [011814639](https://www.insee.fr/fr/statistiques/serie/011814639) (CPI)"))
+  )
+```
+
+## Year-on-year inflation, CPI and HICP, since 1996
+
+```{r}
+ig_d("insee", "IPCH-IPC-2025-ensemble", "IPCH-IPC-2025-ensemble-long")
+```
+
+## Annual inflation gap, HICP minus CPI
+
+```{r}
+ig_d("insee", "IPCH-IPC-2025-ensemble", "IPCH-IPC-2025-ensemble-gap")
+```
+
+## CPI and HICP, last two years
+
+```{r}
+ig_d("insee", "IPCH-2025", "IPC-IPCH-00-inflation-2-dernieres-annees")
+```
 
 # Comparing the French CPI vs. the HICP
 
-## Ratio IPC/IPCH
-
-### 1996-
-
-```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-1996-ratio-inverted")
+```{r, echo = F}
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R insee only=IPCH-2025.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R insee only=IPCH-IPC-2025-ensemble.qmd
+# sh ~/iCloud/website/website_short.sh
 ```
 
-
-
-### 1999-
+## CPI/HICP ratio, monthly, 1996-
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-1999-ratio-inverted")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-00-1996-ratio-inverted")
 ```
 
+## HICP/CPI ratio
 
-
-
-## Ratio IPCH/IPC
-
-### 1996-
+### Monthly, 1996-
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-1996-ratio")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-00-1996-ratio")
 ```
 
-
-
-### 1999-
+### Annual, 1996-
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-1999-ratio")
+ig_d("insee", "IPCH-IPC-2025-ensemble", "ratio-IPC-IPCH-annuel")
 ```
 
-
-## Indices de Prix
-
-### Annuel
-
-#### 1996-
+### Annual, 2008-
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-annual-1996")
+ig_d("insee", "IPCH-IPC-2025-ensemble", "ratio-IPC-IPCH-annuel-2008")
 ```
 
+## Price indices
 
-
-### Mensuel
-
-#### 1996-
+### Annual, 1996-
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-1996")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-00-annual-1996")
 ```
 
-
-
-#### 2008-
+### Annual, 2003-2022
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-2008")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-00-annual-2003-2022-labels")
 ```
 
-
-#### 2016-
+### Monthly, 1996-
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-2016")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-00-1996")
 ```
 
-## Inflation
-
-### 10 années
+## Annual inflation, last 10 years
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-10-annees")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-00-10-annees")
 ```
 
-### 15 années
+# Health
+
+## Weight of health
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-15-annees")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-ponderation-06")
 ```
 
-### 5 années
+## Health prices
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-5-annees")
-```
-
-
-
-# Effet santé
-
-## Poids santé
-
-```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-ponderation-06")
-```
-
-
-## Evolution santé
-
-```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-06")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-06")
 ```
 
 ## Figure 1
 
 ```{r}
-ig_d("insee", "IPCH-2015", "plot-sante-bind")
+ig_d("insee", "IPCH-2025", "plot-sante-bind")
 ```
 
+## Pharmaceutical products
 
-## Produits pharmaceutiques
-
-#### Tous
+### All
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-0611")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-0611")
 ```
 
-#### 2020-
+### 2020-
 
-À compter du 15 mai 2024, le montant de la participation forfaitaire passe de 1€ à 2€
+From 15 May 2024, the flat patient co-payment (participation forfaitaire) rose from €1 to €2.
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-0611-2020")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-0611-2020")
 ```
 
-# Enseignement
+# Education
 
-## Comparaison des pondérations (Figure 2)
+## Comparing weights (Figure 2)
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-ponderation-10-101-102-104")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-ponderation-10-101-102-104")
 ```
 
-## Evolutions
+## Price changes
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-10")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-10")
 ```
 
+# Other differences
 
-# Autres différences
-
-## Redevance audiovisuelle
+## TV licence fee (abolished in 2022, base 2015)
 
 ```{r}
 ig_d("insee", "IPCH-2015", "IPC-IPCH-094231")
 ```
 
+## Games of chance, scratch cards
 
+### Weight
 
-## Jeux de hasard, ticket à gratter
+```{r}
+ig_d("insee", "IPC-2025", "POND-0947")
+```
 
-### Poids
+#### Base 2015 (COICOP 2016, 09.4.3)
 
 ```{r}
 ig_d("insee", "IPC-2015", "POND-0943")
 ```
 
+### Comparison
 
-### Evolution
+```{r fig.align="center", out.width="90%"}
+ig_b("insee", "ponderations-elementaires-IPC-2024", "liste-varietes-ponderations")
+```
 
-Pour 0.9%-1% de l'indice depuis 2016. (l'IPC base 2016)
+### Price changes
+
+About 0.9%-1% of the CPI since 2016.
+
+```{r}
+ig_d("insee", "IPCH-2025", "IPC-IPCH-0947")
+```
+
+#### Since 1996 (base 2015)
 
 ```{r}
 ig_d("insee", "IPCH-2015", "IPC-IPCH-0943")
 ```
 
-### 1er quintile pour le SMIC ?
+### First quintile for the minimum wage?
 
 ```{r}
 ig_d("insee", "bdf2017", "0943")
 ```
 
+# Effects on the measurement of purchasing power
 
+## Real base wage, deflated by the CPI or the HICP (2019Q3 = 100)
 
-# Effets sur la mesure du pouvoir d'achat
+```{r}
+ig_d("dares", "les-indices-de-salaire-de-base", "reel-2019T4")
+```
 
-## Salaires annuels « en euros constants »
+## Annual wages “in constant euros”
 
 ```{r}
 ig_d("insee", "SALAIRES-ANNUELS", "PCS-indice-CCE-4-6-IPC-IPCH-reel")
 ```
 
-
-## Point d'indice net de la fonction publique
-
+## Civil service net index point, real
 
 ```{r}
 ig_d("ipp", "indicefp", "indicefp-reel-1999-cpih-percent-net-brut-mensuel")
 ```
 
+# Further reading
 
+- Insee. L'essentiel sur... l'inflation (in French). <https://www.insee.fr/fr/statistiques/4268033>
 
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("CPI-or-HICP") |>
+  source_dataset_file_updates()
+```
 
 ```{r, echo = F}
 #| output: asis

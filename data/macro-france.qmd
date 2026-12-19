@@ -14,7 +14,73 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ```
 
 
-# PIB données
+# Dernières données
+
+## Croissance du PIB : contributions trimestrielles
+
+```{r}
+ig_d("insee", "CNT-2020-PIB-EQB-RF", "CNT-2020-PIB-EQB-RF-contrib")
+```
+
+## Composantes du PIB sur un an
+
+```{r}
+ig_d("insee", "CNT-2020-PIB-EQB-RF", "CNT-2020-PIB-EQB-RF-composantes")
+```
+
+## Inflation (IPC, IPCH)
+
+```{r}
+ig_d("insee", "IPCH-2025", "IPC-IPCH-00-inflation-3-dernieres-annees")
+```
+
+## Taux de chômage
+
+```{r}
+ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "chomage-tous")
+```
+
+```{r}
+ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "CHOMAGE-TRIM-NATIONAL-dumbbell")
+```
+
+## Emploi salarié : contributions par secteur
+
+```{r}
+ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "EMPLOI-SALARIE-TRIM-NATIONAL-contrib")
+```
+
+## Production industrielle
+
+```{r}
+ig_d("insee", "IPI-2021", "IPI-2021-long")
+```
+
+## Climat des affaires et climat de l'emploi
+
+```{r}
+ig_d("insee", "CLIMAT-AFFAIRES", "CLIMAT-EMPLOI-2017")
+```
+
+## Taux d'épargne des ménages
+
+```{r}
+ig_d("insee", "CNT-2020-CSI", "CNT-2020-CSI-epargne")
+```
+
+## Capacités de financement par secteur
+
+```{r}
+ig_d("insee", "CNT-2020-CSI", "CNT-2020-CSI-financement")
+```
+
+## La France en Europe : PIB depuis le Covid-19
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
+```
+
+# Comptes trimestriels : tableaux Insee
 
 ## Evolutions trimestrielles (%)
 
@@ -151,10 +217,10 @@ ig_d("wdi", "NY.GDP.PCAP.PP.CD", "CH-FR-GDP-PPP")
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## Fabrication de boissons
+## Industrie et construction, par branche
 
 ```{r}
-ig_d("insee", "ICA-2015-IND-CONS", "11-0-01-02-05-06-07-CVS-CJO")
+ig_d("insee", "ICA-2021-IND-CONS", "ICA-2021-IND-CONS-long")
 ```
 
 
@@ -167,20 +233,11 @@ ig_d("insee", "ICA-2015-IND-CONS", "11-0-01-02-05-06-07-CVS-CJO")
 ```
 
 
-## Depuis décembre 2021
+## Alimentation, 24 derniers mois
 
 ```{r}
-ig_d("insee", "CONSO-MENAGES-2014", "BIENS-ALIMENTAIRE-ALIMENTAIRE-HORS-TABAC-dec-2021")
+ig_d("insee", "CONSO-MENAGES-2020", "BIENS-ALIMENTAIRE-24months")
 ```
-
-
-## Depuis février 2022
-
-```{r}
-ig_d("insee", "CONSO-MENAGES-2014", "BIENS-ALIMENTAIRE-feb-2022")
-```
-
-
 
 ## Alimentation, Total, Mensuelle
 
@@ -189,10 +246,10 @@ ig_d("insee", "CONSO-MENAGES-2020", "BIENS-ALIMENTAIRE")
 ```
 
 
-## Alimentation, Fabriqués, Manufacturés, Energie
+## Biens, biens fabriqués, biens manufacturés
 
 ```{r}
-ig_d("insee", "conso-mensuelle", "ALIM-ENERGIE-FABRIQUES-MANUFACTURES")
+ig_d("insee", "CONSO-MENAGES-2020", "biens-manufactures-fabriques")
 ```
 
 ## Compta nat
@@ -218,17 +275,10 @@ ig_d("insee", "t_conso_vol", "produits-agricoles")
 ig_d("insee", "CNT-2020-PIB-EQB-RF", "P51-P51B-P51G-P51M-P51P-P51S-1980")
 ```
 
-## MN, C4, C3, MB
+## Investissement par produit (% du PIB)
 
 ```{r}
-ig_d("insee", "CNA-2014-FBCF-SI", "MN-C4-C3-MB")
-```
-
-
-## NNTOTAL, BE, JZ, FZ
-
-```{r}
-ig_d("insee", "CNA-2014-FBCF-SI", "NNTOTAL-BE-JZ-FZ")
+ig_d("eurostat", "namq_10_an6", "asset-composition-FR")
 ```
 
 # Chômage
@@ -274,12 +324,6 @@ ig_d("eurostat", "une_rt_m", "FR-DE-IT-ES-NL-PT")
 
 
 
-#### 1998-
-
-```{r}
-ig_d("eurostat", "une_rt_m", "FR-DE-IT-ES-NL-PT-1998")
-```
-
 #### 2014-
 
 ```{r}
@@ -315,7 +359,7 @@ ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "BE-FZ-GU-2017-Q2")
 ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "BE-FZ-GU")
 ```
 
-# Taux d'épargne (BDF)
+# Endettement des ménages (Banque de France)
 
 ```{r, echo = F}
 # cd ~/iCloud/website/data/bdf; /usr/local/bin/Rscript --vanilla _download_one.R CFT; /usr/local/bin/R -e 'quarto::quarto_render("CFT.qmd")'
@@ -323,13 +367,7 @@ ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "BE-FZ-GU")
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## Epargne vs. épargne financière
-
-```{r}
-ig_d("bdf", "CFT", "taux-epargne")
-```
-
-## Endettement des ménages
+## France, Italie, Allemagne
 
 ### Tous
 
@@ -546,47 +584,19 @@ ig_d("bdf", "BPM6", "services-S-SXD-SC-SD-M-cumul")
 
 
 
-## Compte financier
+# Position extérieure nette
+
+## France, Allemagne, Espagne, Italie
 
 ```{r}
-ig_d("bdf", "BPM6", "biens-services-biensetservices-M-cumul")
+ig_d("eurostat", "ei_bpm6iip_q", "FR-DE-ES-IT-net-iip")
 ```
 
-
-
-# Position Extérieure Nette
-
-- Actif: 10284748.8 / Passif: 11170548.7
-
-- IIP: -885799.9 ($ 900 Mds) = 30% du PIB
-
-## Présentation simplifiée
+## Actifs financiers extérieurs de la France, par instrument
 
 ```{r}
-ig_b("imf", "france-IIP-2023Q2")
+ig_d("eurostat", "ei_bpm6iip_q", "FR-FA-instruments")
 ```
-
-## Actifs
-
-```{r}
-ig_b("imf", "france-IIP-2023T2-1")
-```
-
-
-## Passifs
-
-```{r}
-ig_b("imf", "france-IIP-2023T2-2")
-```
-
-
-## Actifs / Passifs
-
-```{r}
-ig_b("imf", "france-IIP-2023T2")
-```
-
-
 
 # Pour en savoir plus...
 

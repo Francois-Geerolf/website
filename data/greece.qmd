@@ -24,26 +24,65 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 
 
-# GDP Horse Races
+# Latest data
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/Rscript --vanilla _dl_one_value.R NY.GDP.PCAP.PP.CD
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/Rscript --vanilla _dl_one_value.R NY.GDP.PCAP.CD
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/R -e 'quarto::quarto_render("NY.GDP.PCAP.PP.CD.qmd")'
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# sh ~/iCloud/website/website_short.sh
+## Real GDP since Covid-19, European countries
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
 ```
 
+## Quarterly GDP growth, European countries
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-heatmap")
+```
+
+## Inflation: headline and core
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-big-countries")
+```
+
+## Unemployment rate
+
+```{r}
+ig_d("eurostat", "une_rt_m", "EL-sex")
+```
+
+## Public debt: 2019 vs. latest
+
+```{r}
+ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-dumbbell")
+```
+
+## Government balance, EU countries
+
+```{r}
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-lollipop")
+```
+
+## Current account: 2007, 2019, latest
+
+```{r}
+ig_d("eurostat", "bop_c6_q", "q-glance-dumbbell")
+```
+
+## Economic sentiment: latest vs. average since 2000
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "gl-dumbbell")
+```
+
+# GDP horse races
 
 ## Europe
 
-### Compare
+### GDP per capita in PPS, European countries
 
 ```{r}
-ig_d("eurostat", "nama_10_pc", "FR-EU-PL-HU-PL-EL-IT-using-groups-linear")
+ig_d("eurostat", "tec00114", "glance-ranking")
 ```
-
-
 
 ### Greece, Poland, Hungary
 
@@ -51,61 +90,82 @@ ig_d("eurostat", "nama_10_pc", "FR-EU-PL-HU-PL-EL-IT-using-groups-linear")
 ig_d("eurostat", "tec00114", "EL-PL-HU")
 ```
 
-
-
-### Poland, Hungary, Greece, Germany, France, Italy, Spain, Netherlands
+### France, Germany, Greece, Poland
 
 ```{r}
-ig_d("eurostat", "tec00114", "FR-DE-IT-ES-EL-PL-HU")
+ig_d("eurostat", "tec00114", "FR-DE-EL-PL")
 ```
-
-
-
-
 
 ## World
 
 ### US, France, Greece, Germany, Europe
 
-#### 100 = 2008
-
 ```{r}
 ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-FRA-GRC-DEU-EA-2001")
 ```
 
-
-
-#### 100 = 2001
-
-```{r}
-ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-FRA-GRC-DEU-EA-base2001")
-```
-
-
-
-### France, Germany, Greece, United States
+### Greece, euro area, United States
 
 ```{r}
 ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-GRC-2000-new-english")
 ```
 
-### Greece
+### France, Portugal, Spain, Greece, Italy
 
 ```{r}
 ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "FRA-PRT-ESP-GRC-ITA-1999")
 ```
 
+# External accounts
 
-# Balance of payments
-
-## France vs. Greece
+## Current account: France vs. Greece
 
 ```{r}
 ig_d("oecd", "BOP", "GRC-FRA-USA-1999-smoothed")
 ```
 
+## Net exports: Greece, Spain
 
+```{r}
+ig_d("oecd", "QNA_NX", "NX-VOBARSA-GRC-ESP")
+```
 
+## Net international investment position
+
+```{r}
+ig_d("eurostat", "tipsii40", "DE-BE-FR-IT-NL-ES-EL")
+```
+
+```{r}
+ig_d("eurostat", "bop_gdp6_q", "gdp6-glance-lines")
+```
+
+# Young people
+
+## Youth unemployment: Greece, Spain, Italy, Portugal
+
+```{r}
+ig_d("eurostat", "tipslm80", "EL-ES-IT-PT")
+```
+
+## NEET rate (15-29)
+
+```{r}
+ig_d("eurostat", "edat_lfse_18", "NEET-EA21-IT-ES-EL-DE")
+```
+
+## Emigration of young adults from southern Europe
+
+```{r}
+ig_d("eurostat", "migr_emi2", "emigration-young-south")
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("greece") |>
+  source_dataset_file_updates()
+```
 
 ```{r, echo = F}
 #| output: asis

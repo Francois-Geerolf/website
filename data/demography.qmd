@@ -1,6 +1,6 @@
 ---
 title: Data on demography
-metadata-files: 
+metadata-files:
   - _common.yml
 ---
 
@@ -12,58 +12,120 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: demography <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("demography"))
 ```
 
-
-# Related themes
-
 ```{r, echo = F}
-tribble(~ theme,
-        "demographie") |>
-  theme_file_updates()
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R eurostat only=demo_fmonth.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R insee only=DECES-MORTALITE.qmd
+# cd ~/github/website; quarto render data/demography.qmd --quiet
+# sh ~/iCloud/website/website_short.sh
 ```
 
+# Latest data
 
-# Births, Deaths
-
-## France, Germany, Italy
+## Births in Europe, % vs. the same month of 2019
 
 ```{r}
-ig_d("oecd", "FAMILY", "FAM1-DEU-FRA-ITA")
+ig_d("eurostat", "demo_fmonth", "fm-glance-monthly")
 ```
 
-
-## France, Germany, Italy
-
-### OECD, Eurostat, INSEE
+## France: births and deaths over the last 12 months
 
 ```{r}
-ig_d("oecd", "FAMILY", "FAM16A-DEU-FRA-ITA-log")
+ig_d("insee", "DECES-MORTALITE", "deces-naissances-FE-dernier-chiffre")
 ```
 
-### Eurostat
-
-```{r}
-ig_d("eurostat", "demo_minfind", "FR-DE-IT-ES-1996")
-```
-
-# Births
-
-## Demography
+## Germany, France, Italy: births over the last 12 months
 
 ```{r}
 ig_d("eurostat", "demo_fmonth", "DE-FR-IT-12months")
 ```
 
+## Births since 2000, 2010 = 100
+
+```{r}
+ig_d("eurostat", "demo_fmonth", "fm-glance-index")
+```
+
+# Fertility
+
+## Total fertility rate, OECD countries
+
+```{r}
+ig_d("oecd", "FAMILY", "FAMILY-FAM1-ranking")
+```
+
+## Change in the total fertility rate, 2017-2021
+
+```{r}
+ig_d("oecd", "FAMILY", "FAMILY-FAM1-change")
+```
+
+## France since 1900
+
+```{r}
+ig_d("insee", "NAISSANCES-FECONDITE", "NAISSANCES-FECONDITE-icf")
+```
+
+# Mortality and life expectancy
+
+## France: life expectancy at birth and at 60
+
+```{r}
+ig_d("insee", "DECES-MORTALITE", "DECES-MORTALITE-esperance-long")
+```
+
+## France: births and deaths since 1900
+
+```{r}
+ig_d("insee", "DECES-MORTALITE", "DECES-MORTALITE-naissances-deces-long")
+```
+
+## Infant mortality in Europe
+
+```{r}
+ig_d("eurostat", "demo_minfind", "mf-glance-lines")
+```
+
+## Infant mortality: France, Germany, Italy, Spain
+
+```{r}
+ig_d("eurostat", "demo_minfind", "FR-DE-IT-ES-1996")
+```
+
+# Ageing
+
+## Old-age dependency ratio: France, Germany, Italy, Spain
+
+```{r}
+ig_d("eurostat", "demo_pjanind", "OLDDEP1-5")
+```
+
+## Median age
+
+```{r}
+ig_d("eurostat", "demo_pjanind", "MEDAGEPOP-5")
+```
+
+## Old-age dependency ratio, projections to 2050
+
+```{r}
+ig_d("oecd", "POP_PROJ", "POP_PROJ-oadr-lines")
+```
+
+## Population change, 2020-2050 (projection)
+
+```{r}
+ig_d("oecd", "POP_PROJ", "POP_PROJ-pop-change")
+```
+
 # Population
 
-## US, China, Europe
+## US, China, Europe: share of world population
 
 ```{r}
 ig_d("wdi", "SP.POP.TOTL", "US-CN-EU")
 ```
 
-
-
-## Germany, France, Italy
+## Germany, France, Italy: share of world population
 
 ```{r}
 ig_d("wdi", "SP.POP.TOTL", "DE-FR-IT")
@@ -75,6 +137,15 @@ ig_d("wdi", "SP.POP.TOTL", "DE-FR-IT")
 ```{r, echo = F}
 theme_source_datasets("demography") |>
   source_dataset_file_updates()
+```
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "demographie",
+        "pensions") |>
+  theme_file_updates()
 ```
 
 

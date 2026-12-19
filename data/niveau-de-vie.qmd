@@ -48,27 +48,99 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ```
 
 
-# Thèmes reliés
+Niveau de vie des ménages (revenu disponible par unité de consommation) d'après l'enquête Revenus fiscaux et sociaux de l'Insee (dernière année : 2024), et pouvoir d'achat trimestriel des comptes nationaux.
 
-```{r, echo = F}
-tribble(~ theme,
-        "pouvoir-achat", 
-        "pouvoir-achat-2017",
-        "inflation-france",
-        "inflation-france-2017") |>
-  theme_file_updates()
+# Dernières données
+
+::: {.panel-tabset}
+
+## D1, médiane, D9, 1996-2024
+
+```{r}
+ig_d("insee", "ip2117", "figure1")
 ```
 
+## Seuils de décile, en euros 2024
 
+```{r}
+ig_d("insee", "irsocerfs2024", "g-deciles")
+```
 
+## Évolution sur un an, par décile
 
-# Chiffres officiels de l'Insee
+```{r}
+ig_d("insee", "ip2117", "ip2117-deciles")
+```
 
-## Selon le statut d'activité
+## Pouvoir d'achat (comptes trimestriels)
 
-### Annuel
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-ga")
+```
 
-#### Niveau de vie médian
+:::
+
+# Selon l'âge et l'activité
+
+::: {.panel-tabset}
+
+## Niveau de vie médian selon l'âge
+
+```{r}
+ig_d("insee", "irsocerfs2024_TNV06", "g1-erfs-tnv06md")
+```
+
+## Niveau de vie moyen selon l'âge
+
+```{r}
+ig_d("insee", "irsocerfs2024_TNV06", "g2-erfs-tnv06mo")
+```
+
+## Niveau de vie médian selon le statut d'activité
+
+```{r}
+ig_d("insee", "irsocerfs2024_TNV07", "g1-erfs-tnv07md")
+```
+
+## Niveau de vie moyen par décile
+
+```{r}
+ig_d("insee", "irsocerfs2024_DNV01_bis", "g1-erfs-dnv01bis")
+```
+
+:::
+
+# Long terme
+
+::: {.panel-tabset}
+
+## Éventail des déciles, 1996-2024
+
+```{r}
+ig_d("insee", "ip2117", "tc1-fan-chart")
+```
+
+## Pouvoir d'achat par unité de consommation, 1960-
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-long")
+```
+
+## Décomposition du revenu disponible
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-decomp")
+```
+
+:::
+
+# Tableaux de l'Insee
+
+Tableaux lus sur insee.fr à chaque compilation de la page (mensuel = annuel / 12).
+
+::: {.panel-tabset}
+
+## Statut d'activité, médian (annuel)
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2415628" |>
@@ -89,9 +161,7 @@ tribble(~ theme,
   gt::tab_options(table.width = "100%")
 ```
 
-
-
-#### Niveau de vie moyen
+## Statut d'activité, moyen (annuel)
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2415628" |>
@@ -112,11 +182,7 @@ tribble(~ theme,
   gt::tab_options(table.width = "100%")
 ```
 
-
-
-### Mensuel
-
-#### Niveau de vie médian
+## Statut d'activité, médian (mensuel)
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2415628" |>
@@ -139,9 +205,7 @@ tribble(~ theme,
   gt::tab_options(table.width = "100%")
 ```
 
-
-
-#### Niveau de vie moyen
+## Statut d'activité, moyen (mensuel)
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2415628" |>
@@ -164,12 +228,7 @@ tribble(~ theme,
   gt::tab_options(table.width = "100%")
 ```
 
-
-## Selon l'âge
-
-### Annuel
-
-#### Niveau de vie médian
+## Âge, médian (annuel)
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2416878" |>
@@ -190,9 +249,7 @@ tribble(~ theme,
   gt::tab_options(table.width = "100%")
 ```
 
-
-
-#### Niveau de vie moyen
+## Âge, moyen (annuel)
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2416878" |>
@@ -213,11 +270,7 @@ tribble(~ theme,
   gt::tab_options(table.width = "100%")
 ```
 
-
-
-### Mensuel
-
-#### Niveau de vie médian
+## Âge, médian (mensuel)
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2416878" |>
@@ -240,9 +293,7 @@ tribble(~ theme,
   gt::tab_options(table.width = "100%")
 ```
 
-
-
-#### Niveau de vie moyen
+## Âge, moyen (mensuel)
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2416878" |>
@@ -265,11 +316,7 @@ tribble(~ theme,
   gt::tab_options(table.width = "100%")
 ```
 
-
-
-## Selon le dixième de revenu
-
-### Annuel
+## Dixième de niveau de vie (annuel)
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2417897" |>
@@ -290,9 +337,7 @@ tribble(~ theme,
   gt::tab_options(table.width = "100%")
 ```
 
-
-
-### Mensuel
+## Dixième de niveau de vie (mensuel)
 
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2417897" |>
@@ -315,6 +360,20 @@ tribble(~ theme,
   ) |>
   gt::tab_options(table.width = "100%")
 ```
+
+:::
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "pouvoir-achat", 
+        "pouvoir-achat-2017",
+        "inflation-france",
+        "inflation-france-2017") |>
+  theme_file_updates()
+```
+
 
 
 

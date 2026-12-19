@@ -1,6 +1,6 @@
 ---
 title: Data on productivity
-metadata-files: 
+metadata-files:
   - _common.yml
 ---
 
@@ -13,17 +13,46 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: productivity <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("productivity"))
 ```
 
-
-# Info
-
 ```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("productivite.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("productivity.qmd")'
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R eurostat only=namq_10_lp_ulc.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R oecd only=PDB_LV.qmd
+# cd ~/github/website; quarto render data/productivity.qmd --quiet
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Latest data
+
+## Euro area countries: real labour productivity per hour, quarterly
+
+```{r}
+ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-productivity")
+```
+
+## Productivity vs. unit labour costs since 2019
+
+```{r}
+ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-scatter")
+```
+
+## Unit labour cost growth, year-on-year
+
+```{r}
+ig_d("eurostat", "namq_10_lp_ulc", "NULC-PER-GROWTH-EA20-FR-DE-IT-ES")
+```
+
+## France: value added per job (2019 = 100)
+
+```{r}
+ig_d("insee", "CNT-2020-CB", "CNT-2020-CB-productivite")
+```
 
 # Productivity levels
+
+## GDP per hour worked, by country
+
+```{r}
+ig_d("oecd", "PDB_LV", "PDB_LV-rank-GDPHRS")
+```
 
 ## France vs. United States: GDP per capita decomposition
 
@@ -51,33 +80,33 @@ ig_d("oecd", "PDB_LV", "PDB_LV-catchup-GDPHRS")
 ig_d("oecd", "PDB_GR", "PDB_GR-lines-GDPHRS")
 ```
 
+## Slowdown: 1995-2007 vs. 2007-2023
+
+```{r}
+ig_d("oecd", "PDB_GR", "PDB_GR-dumbbell-GDPHRS")
+```
+
 ## Growth accounting: ICT capital, other capital, MFP
 
 ```{r}
 ig_d("oecd", "PDB_GR", "PDB_GR-growth-accounting-FRA-USA")
 ```
 
+## France: annual growth of hourly labour productivity since 1950
+
+```{r}
+ig_d("insee", "T_6215", "total")
+```
+
+# Unit labour costs
+
+## Year-on-year change, EU countries
+
+```{r}
+ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-heatmap")
+```
+
 # Hours worked
-
-## Measurement problems
-
-```{r}
-ig_d("oecd", "ANHRS", "FRA-USA-DEU")
-```
-
-## Total & Dependent
-
-```{r}
-ig_d("oecd", "ANHRS", "ANHRS-employees-vs-all")
-```
-
-## Productivity levels
-
-```{r}
-ig_d("oecd", "PDB_LV", "THRSPOP-EU-PEHRS")
-```
-
-
 
 ## Annual hours per worker, long run
 
@@ -85,10 +114,22 @@ ig_d("oecd", "PDB_LV", "THRSPOP-EU-PEHRS")
 ig_d("oecd", "ANHRS", "ANHRS-long-run")
 ```
 
-## Total Employment
+## Measurement problems: total vs. dependent employment
 
 ```{r}
-ig_d("oecd", "ANHRS", "TE-DEU-FRA-ITA-USA-ESP")
+ig_d("oecd", "ANHRS", "FRA-USA-DEU")
+```
+
+## Employees vs. all workers
+
+```{r}
+ig_d("oecd", "ANHRS", "ANHRS-employees-vs-all")
+```
+
+## Hours worked per head of population
+
+```{r}
+ig_d("oecd", "PDB_LV", "THRSPOP-EU-PEHRS")
 ```
 
 ## For fun: sunshine duration / year
@@ -99,24 +140,6 @@ Number of hours per year: `r 365*24` hours/year.
 ig_b("productivity", "sunshine-duration-per-year", ext = ".jpeg")
 ```
 
-# Unit Labor Costs
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_data.R ULC_EEQ; /usr/local/bin/R -e 'quarto::quarto_render("ULC_EEQ.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-
-
-## ULC, wages, GDP per person
-
-```{r}
-ig_d("oecd", "ULC_EEQ", "EA-US-FRA-all-2019-Q4")
-```
-
-
-
-
 # Datasets
 
 ```{r, echo = F}
@@ -124,7 +147,14 @@ theme_source_datasets("productivity") |>
   source_dataset_file_updates()
 ```
 
+# Linked themes
 
+```{r, echo = F}
+tribble(~ theme,
+        "productivite",
+        "employment") |>
+  theme_file_updates()
+```
 
 
 ```{r, echo = F}

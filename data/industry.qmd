@@ -9,39 +9,77 @@ metadata-files:
 source(here::here("_rinit.R"))
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
-industry <- tribble(
-  ~source, ~dataset,
-  "ec", "INDUSTRY",
-  "eurostat", "nama_10_a64",
-  "eurostat", "nama_10_a64_e",
-  "eurostat", "namq_10_a10_e",
-  "eurostat", "htec_trd_group4",
-  "eurostat", "sts_inpr_m",
-  "eurostat", "sts_inppd_m",
-  "eurostat", "road_eqr_carmot",
-  "eurostat", "ei_isin_m",
-  "eurostat", "sts_intvnd_m",
-  "eurostat", "sts_inpp_m",
-  "fred",  "industry",
-  "oecd", "ALFS_EMP",
-  "oecd", "MEI_REAL",
-  "oecd",  "INDSERV",
-  "oecd",  "GBARD_NABS2007",
-  "oecd",  "BERD_MA_SOF",
-  "oecd", "MSTI_PUB",
-  "oecd", "SNA_TABLE4",
-  "wdi", "NV.IND.EMPL.KD",
-  "wdi", "NV.IND.MANF.ZS",
-  "wdi", "NV.IND.MANF.CD",
-  "wdi", "NV.IND.TOTL.KD",
-  "wdi", "NV.IND.TOTL.ZS",
-  "wdi", "SL.IND.EMPL.ZS",
-  "wdi", "TX.VAL.MRCH.CD.WT") %>%
-  arrange(source, dataset)
+# (was: industry <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("industry"))
 ```
 
+# Latest data
 
-# Key facts on industrial production
+## Manufacturing output since 2019, Europe
+
+```{r}
+ig_d("eurostat", "ei_isin_m", "gl-rebased")
+```
+
+## Manufacturing output, latest month vs. 2019
+
+```{r}
+ig_d("eurostat", "ei_isin_m", "gl-lollipop")
+```
+
+## EU manufacturing, year-on-year
+
+```{r}
+ig_d("eurostat", "sts_inpr_m", "EU27-yoy-bars")
+```
+
+## Energy-intensive industries, EU
+
+```{r}
+ig_d("eurostat", "sts_inpr_m", "EU27-energy-intensive")
+```
+
+## By sector: Germany, France, Italy, Spain vs. 2019
+
+```{r}
+ig_d("eurostat", "sts_inpr_m", "big4-dotplot")
+```
+
+## OECD countries: manufacturing output vs. 2019
+
+```{r}
+ig_d("oecd", "INDSERV", "INDSERV-rank-manufacturing")
+```
+
+## United States: industrial production
+
+```{r}
+ig_d("frb", "G17", "IP-B50001-GMF-2015")
+```
+
+## Capacity utilisation, French manufacturing
+
+```{r}
+ig_d("insee", "ENQ-CONJ-ACT-IND", "001586737")
+```
+
+## Industrial confidence, euro area
+
+```{r}
+ig_d("eurostat", "ei_bsin_m_r2", "gl-ea-area")
+```
+
+## Industrial confidence, latest reading vs. average
+
+```{r}
+ig_d("eurostat", "ei_bsin_m_r2", "gl-dumbbell")
+```
+
+# Industrial production
+
+```{r, echo = F}
+# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R sts_inpr_m; /usr/local/bin/R -e 'quarto::quarto_render("sts_inpr_m.qmd")'
+# sh ~/iCloud/website/website_short.sh
+```
 
 ## France vs. EU
 
@@ -49,266 +87,116 @@ industry <- tribble(
 ig_d("eurostat", "sts_inpr_m", "FR-EU2027-2000")
 ```
 
-
-
-# Percentage of manufacturing in World
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/Rscript --vanilla _dl_one_value.R NV.IND.MANF.CD; /usr/local/bin/R -e 'quarto::quarto_render("NV.IND.MANF.CD.qmd")'
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## % of World manufacturing
-
-### Germany, France, Italy, United Kingdom, Spain
+## France, Germany, Italy
 
 ```{r}
-ig_d("wdi", "NV.IND.MANF.CD", "DE-FR-IT-ES-GB")
+ig_d("eurostat", "sts_inpr_m", "FR-DE-IT-2000")
 ```
 
-### China, E.U., U.S.
+## Manufacturing output since 2000, OECD countries
 
 ```{r}
-ig_d("wdi", "NV.IND.MANF.CD", "US-CN-EU")
+ig_d("oecd", "INDSERV", "INDSERV-manufacturing-2000")
 ```
 
-## Data on R&D (from Eurostat)
+## France vs. euro area: production, retail, registrations, permits
 
 ```{r}
-i_g("data/eurostat/rd_e_gerdtot_files/figure-html/table1.png")
+ig_d("oecd", "INDSERV", "INDSERV-FRA-EA-indicators")
 ```
 
-
-
-# Value added per worker
-
-### US, UK, Spain
+## EU industrial production, by main industrial grouping
 
 ```{r}
-ig_d("wdi", "NV.IND.EMPL.KD", "US-GB-ES-log")
+ig_d("eurostat", "ei_isin_m", "gl-cat-a-multiples")
 ```
 
-# Industry (Competitive position in industry)
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_data.R SNA_TABLE3
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("SNA_TABLE3.qmd")'
-# sh ~/iCloud/website/website_short.sh
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_data.R ALFS_EMP
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("ALFS_EMP.qmd")'
-```
-
-## Competitive position according to Eurostat
+## United States, since 1972
 
 ```{r}
-ig_d("ec", "INDUSTRY", "DE-B-competitive")
+ig_d("frb", "G17", "IP-B50001-GMF-1972")
 ```
 
-
-# Employment
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_data.R SNA_TABLE3
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("SNA_TABLE3.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_data.R ALFS_EMP
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("ALFS_EMP.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## OECD
-
-
-### France, Manufacture
-
-```{r}
-ig_d("oecd", "ALFS_EMP", "FRA-manufacturing")
-```
-
-
-### U.K., Manufacture
-
-```{r}
-ig_d("oecd", "ALFS_EMP", "GBR-manufacturing")
-```
-
-
-
-
-### U.S., Manufacture
-
-```{r}
-ig_d("fred", "industry", "MANEMP-presidents")
-```
-
-
-# Production indexes
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_data.R MEI_REAL; /usr/local/bin/R -e 'quarto::quarto_render("MEI_REAL.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-
-## Retail: an idea of consumption ? (since 1997 approximately !)
-
-### 1990-
-
-```{r}
-ig_d("oecd", "MEI_REAL", "SLRTTO01-FRA-DEU-ITA-USA-1990")
-```
-
-
-### 1975-
-
-```{r}
-ig_d("oecd", "MEI_REAL", "SLRTTO01-FRA-DEU-ITA-USA-1975")
-```
-
-
-
-## Manufacturing
-
-```{r}
-ig_d("oecd", "MEI_REAL", "PRMNTO01-FRA-DEU-ITA-USA-1995")
-```
-
-## Manufacturing
-
-```{r}
-ig_d("oecd", "MEI_REAL", "PRMNTO01-FRA-DEU-ITA-USA-1998")
-```
-
-
-## Passenger registration
+## Passenger car registrations
 
 ```{r}
 ig_d("eurostat", "road_eqr_carmot", "new-registrations")
 ```
 
-
-
-# Balassa-Samuelson
+# Manufacturing share of value added
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_data.R MEI_REAL
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_one_var.R MEI_REAL
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("MEI_REAL.qmd")'
+# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R nama_10_a64; /usr/local/bin/R -e 'quarto::quarto_render("nama_10_a64.qmd")'
+# cd ~/iCloud/website/data/wdi; /usr/local/bin/Rscript --vanilla _dl_one2.R NV.IND.MANF.ZS; /usr/local/bin/R -e 'quarto::quarto_render("NV.IND.MANF.ZS.qmd")'
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## China: Development
+## Manufacturing value added relative to the euro area (quarterly)
 
 ```{r}
-ig_d("wdi", "PA.NUS.PPPC.RF", "CN-FR-DE")
+ig_d("eurostat", "namq_10_a10", "manufacturing-value-added-2000")
 ```
 
-
-
-## Japan, Switzerland, Germany, South Korea
+## Manufacturing and industry, % of GDP (quarterly)
 
 ```{r}
-ig_d("wdi", "PA.NUS.PPPC.RF", "JP-DE-CH")
+ig_d("eurostat", "namq_10_a10", "C-TOTAL-FR-DE-IT-ES-EA-1995-flags")
 ```
 
-## France, Germany, Switzerland (1960-)
-
-```{r}
-ig_d("oecd", "SNA_TABLE4", "PPPGDP-EXC-CHE-DEU-FRA")
-```
-
-## Saudi Arabia, South Africa, Colombia
-
-```{r}
-ig_d("oecd", "SNA_TABLE4", "PPPGDP-EXC-SAU-ZAF-COL")
-```
-
-
-
-# High Tech Exports
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_data.R MSTI_PUB
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_one_var.R MSTI_PUB
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("MSTI_PUB.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## China, United States
-
-```{r}
-ig_d("oecd", "MSTI_PUB", "TDEAERO-TDECOMP-TDEDRUG-CHN-USA-log")
-```
-
-
-## China, United States, Germany, France
-
-```{r}
-ig_d("oecd", "MSTI_PUB", "TDEAERO-TDECOMP-TDEDRUG-CHN-USA-DEU-FRA-log")
-```
-
-
-# Industrial production
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f "DP_LIVE_7.R"
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("DP_LIVE.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Spain, Italy, France, Germany
-
-### All
-
-```{r}
-ig_d("oecd", "DP_LIVE", "INDPROD-MFG-ESP-ITA-FRA-DEU")
-```
-
-### 1990-
-
-```{r}
-ig_d("oecd", "DP_LIVE", "INDPROD-MFG-ESP-ITA-FRA-DEU-1990")
-```
-
-
-## France
-
-```{r}
-ig_d("oecd", "DP_LIVE", "INDPROD-FRA-1990")
-```
-
-## Germany
-
-```{r}
-ig_d("oecd", "DP_LIVE", "INDPROD-DEU-1990")
-```
-
-
-# Industry
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R nama_10_a64; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Number of hours worked
-
-```{r}
-ig_d("eurostat", "nama_10_a64_e", "number-employees-industry")
-```
-
-# Manufacturing Value Added (NACE)
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R nama_10_a64; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## C
+## Manufacturing, % of GDP (annual, since 1975)
 
 ```{r}
 ig_d("eurostat", "nama_10_a64", "C-TOTAL-FR-DE-IT-ES")
 ```
+
+## France, Germany, EU, World
+
+```{r}
+ig_d("wdi", "NV.IND.MANF.ZS", "EU-1W-FR-DE")
+```
+
+## China, India, Japan, US, UK, France, Germany
+
+```{r}
+ig_d("wdi", "NV.IND.MANF.ZS", "CN-FR-DE-IN-GB-US-JP-1990")
+```
+
+## Southern Europe and France
+
+```{r}
+ig_d("wdi", "NV.IND.MANF.ZS", "IT-PT-ES-GR-FR-1995")
+```
+
+## Industry including construction (% of GDP)
+
+```{r}
+ig_d("wdi", "NV.IND.TOTL.ZS", "FR-DE-OE")
+```
+
+```{r}
+ig_d("wdi", "NV.IND.TOTL.ZS", "IT-PT-ES")
+```
+
+# Share of world manufacturing
+
+```{r, echo = F}
+# cd ~/iCloud/website/data/wdi; /usr/local/bin/Rscript --vanilla _dl_one_value.R NV.IND.MANF.CD; /usr/local/bin/R -e 'quarto::quarto_render("NV.IND.MANF.CD.qmd")'
+# sh ~/iCloud/website/website_short.sh
+```
+
+## China, E.U., U.S.
+
+```{r}
+ig_d("wdi", "NV.IND.MANF.CD", "US-CN-EU")
+```
+
+## Germany, France, Italy, United Kingdom, Spain
+
+```{r}
+ig_d("wdi", "NV.IND.MANF.CD", "DE-FR-IT-ES-GB")
+```
+
+# Manufacturing by branch (% of GDP)
 
 ## C10-C12 - Food products
 
@@ -328,10 +216,16 @@ ig_d("eurostat", "nama_10_a64", "C13-C15-TOTAL-FR-DE-IT-ES")
 ig_d("eurostat", "nama_10_a64", "C16-C18-TOTAL-FR-DE-IT-ES")
 ```
 
+## C28 - Machinery and equipment
+
+```{r}
+ig_d("eurostat", "nama_10_a64", "C28-TOTAL-FR-DE-IT-ES")
+```
+
 ## C29 - Motor vehicles
 
 ```{r}
-ig_d("eurostat", "nama_10_a64", "C29-TOTAL-FR-DE-IT-ES")
+ig_d("eurostat", "nama_10_a64", "C29-TOTAL-FR-DE-IT-ES-EA")
 ```
 
 ## C29_C30 - Motor vehicles and other transport equipment
@@ -340,394 +234,127 @@ ig_d("eurostat", "nama_10_a64", "C29-TOTAL-FR-DE-IT-ES")
 ig_d("eurostat", "nama_10_a64", "C29-C30-TOTAL-FR-DE-IT-ES")
 ```
 
-
-## C28 - Machinery and equipment
-
-```{r}
-ig_d("eurostat", "nama_10_a64", "C28-TOTAL-FR-DE-IT-ES")
-```
-
-# ILO
-
-## Industry
-
-```{r}
-ig_d("ilo", "EMP_2IND_NOC_RT_A", "industry-percent-CHE-DEU-FRA-USA")
-```
-
-# Eurostat
+# Employment
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R namq_10_gdp; /usr/local/bin/R -e 'quarto::quarto_render("namq_10_gdp.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R nama_10_gdp; /usr/local/bin/R -e 'quarto::quarto_render("nama_10_gdp.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R nama_10_a64
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data/eurostat
+# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R namq_10_a10_e; /usr/local/bin/R -e 'quarto::quarto_render("namq_10_a10_e.qmd")'
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## Net Exports (Quarterly)
+## Manufacturing and industry, % of employment
 
 ```{r}
-ig_d("eurostat", "namq_10_gdp", "P6-P7-NSA-FR-DE-EA")
+ig_d("eurostat", "namq_10_a10_e", "C-TOTAL-FR-DE-IT-ES-EA-2008-flags")
 ```
 
-
-
-## Net Exports (Annual)
+## Manufacturing employment share, selected countries
 
 ```{r}
-ig_d("eurostat", "nama_10_gdp", "P6-P7-NSA-FR-DE-EA")
+ig_d("eurostat", "namq_10_a10_e", "fg-emp-manuf")
 ```
 
-
-## Manufacturing
+## Hours worked in industry
 
 ```{r}
-ig_d("eurostat", "nama_10_a64", "C-TOTAL-FR-DE-IT")
+ig_d("eurostat", "nama_10_a64_e", "number-employees-industry")
 ```
 
-## Manufacturing C
-
-```{r}
-ig_d("eurostat", "nama_10_a64", "manufacturing-value-added-1995-2019")
-```
-
-## All countries
-
-
-# OECD - QNA
-
-## Germany, France, Japan, China, United Kingdom, India
-
-```{r}
-ig_d("oecd", "QNA_manufacturing", "B1GVC-CQR-B1-GE-DEU-FRA-JPN-CHN-GBR-IND")
-```
-
-## Germany, Italy, France
-
-```{r}
-ig_d("oecd", "QNA_manufacturing", "B1GVB-E-CQR-B1-GE-DEU-FRA-ITA-1995")
-```
-
-
-# IMF - Direction of Trade - Bilateral Surpluses
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/imf; /usr/local/bin/Rscript --vanilla _download_one.R nama_10_a64
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/R -e 'quarto::quarto_render("nama_10_a64.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Germany Bilateral
-
-```{r}
-ig_d("imf", "DOT", "DE-TBG-USD-A-GDP-CN-US-E1-FR")
-```
-
-## France Bilateral
-
-```{r}
-ig_d("imf", "DOT", "FR-TBG-US-CN-ES-FR-A-GDP")
-```
-
-
-
-## US Bilateral
-
-```{r}
-ig_d("imf", "DOT", "US-TBG-US-CN-ES-FR-A-GDP")
-```
-
-
-## China Bilateral
-
-```{r}
-ig_d("imf", "DOT", "CN-TBG-USD-A-GDP-CN-US-E1-FR")
-```
-
-# WDI - Industry, value added (including construction) (NV.IND.TOTL.ZS)
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/Rscript --vanilla _dl_one2.R NV.IND.TOTL.ZS
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/R -e 'quarto::quarto_render("NV.IND.TOTL.ZS.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## France, Germany, OECD members
-
-```{r}
-ig_d("wdi", "NV.IND.TOTL.ZS", "FR-DE-OE")
-```
-
-
-## Italy, Portugal, Spain
-
-```{r}
-ig_d("wdi", "NV.IND.TOTL.ZS", "IT-PT-ES")
-```
-
-# WDI - Employment (SL.IND.EMPL.ZS)
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/Rscript --vanilla _dl_one2.R SL.IND.EMPL.ZS
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/R -e 'quarto::quarto_render("SL.IND.EMPL.ZS.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Finland, Sweden, France
-
-```{r}
-ig_d("wdi", "SL.IND.EMPL.ZS", "FI-SE-FR")
-```
-
-## France, Germany, OECD members
-
-```{r}
-ig_d("wdi", "SL.IND.EMPL.ZS", "FR-DE-OE")
-```
-
-
-
-## China, India, France, Germany, Japan
+## Employment in industry, % of total (World Bank)
 
 ```{r}
 ig_d("wdi", "SL.IND.EMPL.ZS", "CN-FR-DE-IN-GB-US-JP")
 ```
 
-## China, France, Germany
+```{r}
+ig_d("wdi", "SL.IND.EMPL.ZS", "FR-DE-OE")
+```
+
+## U.S. manufacturing employment
 
 ```{r}
-ig_d("wdi", "SL.IND.EMPL.ZS", "CN-FR-DE")
+ig_d("fred", "industry", "MANEMP-presidents")
 ```
 
-
-
-## Spain, United Kingdom, United States
+## U.S. manufacturing, % of employment
 
 ```{r}
-ig_d("wdi", "SL.IND.EMPL.ZS", "US-GB-ES")
+ig_d("fred", "industry", "MANEMP-PAYEMS-USPRIV-share")
 ```
 
-
-## Italy, Portugal, Spain
+## Industry value added per worker: US, UK, Spain
 
 ```{r}
-ig_d("wdi", "SL.IND.EMPL.ZS", "IT-PT-ES")
+ig_d("wdi", "NV.IND.EMPL.KD", "US-GB-ES-log")
 ```
 
+# R&D and high-tech exports
 
-## Argentina, Chile, Venezuela
+## R&D expenditure (% of GDP)
 
 ```{r}
-ig_d("wdi", "SL.IND.EMPL.ZS", "AR-CL-VE")
+ig_d("eurostat", "rd_e_gerdtot", "fx-part4")
 ```
 
-
-# Value added in Manufacturing (NV.IND.MANF.ZS)
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/Rscript --vanilla _dl_one2.R NV.IND.MANF.ZS
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/R -e 'quarto::quarto_render("NV.IND.MANF.ZS.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## France, OECD, UK, US
+## R&D expenditure, latest year
 
 ```{r}
-ig_d("wdi", "NV.IND.MANF.ZS", "EU-1W-FR-US-GB-1995-2021")
+ig_d("eurostat", "rd_e_gerdtot", "fx-part2")
 ```
 
-
-
-## France, Germany, OECD members, World
+## High-tech exports: China, United States, Germany, France
 
 ```{r}
-ig_d("wdi", "NV.IND.MANF.ZS", "EU-1W-FR-DE-US-GB-1995-2021")
+ig_d("oecd", "MSTI_PUB", "TDEAERO-TDECOMP-TDEDRUG-CHN-USA-DEU-FRA-log")
 ```
 
-## France, Germany, OECD members, World
+# Net exports
+
+## Quarterly (% of GDP)
 
 ```{r}
-ig_d("wdi", "NV.IND.MANF.ZS", "EU-1W-FR-DE")
+ig_d("eurostat", "namq_10_gdp", "P6-P7-NSA-FR-DE-EA")
 ```
 
-## France, Germany, OECD members
-
-```{r}
-ig_d("wdi", "NV.IND.MANF.ZS", "CN-FR-DE-IN-GB-US-JP-1990")
-```
-
-
-
-
-## France, Germany, OECD members
-
-```{r}
-ig_d("wdi", "NV.IND.MANF.ZS", "FR-DE-OE")
-```
-
-
-## Italy, Portugal, Spain
-
-```{r}
-ig_d("wdi", "NV.IND.MANF.ZS", "IT-PT-ES")
-```
-
-
-## Italy, Portugal, Spain, Greece, France
-
-```{r}
-ig_d("wdi", "NV.IND.MANF.ZS", "IT-PT-ES-GR-FR-1995")
-```
-
-# WDI - Net exports (NE.RSB.GNFS.ZS)
-
-## Sweden
-
-```{r}
-ig_d("wdi", "NE.RSB.GNFS.ZS", "SE")
-```
-
-## Israel
-
-```{r}
-ig_d("wdi", "NE.RSB.GNFS.ZS", "IL")
-```
-
-## Germany
-
-```{r}
-ig_d("wdi", "NE.RSB.GNFS.ZS", "DE")
-```
-
-## Germany, France, Italy
+## Germany, France, Italy (World Bank)
 
 ```{r}
 ig_d("wdi", "NE.RSB.GNFS.ZS", "DE-FR-IT-flags")
 ```
 
-## Germany, France, Switzerland
+## Germany, France, Switzerland (World Bank)
 
 ```{r}
 ig_d("wdi", "NE.RSB.GNFS.ZS", "DE-FR-CH-flags")
 ```
 
+# Balassa-Samuelson
 
-# SNA_TABLE6A
-
-## Luxembourg, Cyprus, Australia
-
-```{r}
-ig_d("oecd", "SNA_TABLE6A", "LUX-CYP-AUS")
-```
-
-## Albania, Norway, Greece
+## China: Development
 
 ```{r}
-ig_d("oecd", "SNA_TABLE6A", "ALB-NOR-GRC")
+ig_d("wdi", "PA.NUS.PPPC.RF", "CN-FR-DE")
 ```
 
-## Malta, Iceland, United Kingdom
+## Japan, Switzerland, Germany
 
 ```{r}
-ig_d("oecd", "SNA_TABLE6A", "MLT-ISL-GBR")
+ig_d("wdi", "PA.NUS.PPPC.RF", "JP-DE-CH")
 ```
 
-## Chile, Canada, France
+# Datasets
 
-### All
-
-```{r}
-ig_d("oecd", "SNA_TABLE6A", "CHL-CHL-FRA")
+```{r, echo = F}
+theme_source_datasets("industry") |>
+  source_dataset_file_updates()
 ```
 
-### 2007-
+# Linked themes
 
-```{r}
-ig_d("oecd", "SNA_TABLE6A", "CHL-CHL-FRA-2007")
+```{r, echo = F}
+tribble(~ theme,
+        "industrie") |>
+  theme_file_updates()
 ```
-
-
-## New Zealand, Latvia, Brazil
-
-```{r}
-ig_d("oecd", "SNA_TABLE6A", "NZL-LVA-BRA")
-```
-
-
-## Netherlands, United States, Costa Rica
-
-```{r}
-ig_d("oecd", "SNA_TABLE6A", "NLD-USA-CRI")
-```
-
-## Spain, Colombia, Portugal
-
-```{r}
-ig_d("oecd", "SNA_TABLE6A", "ESP-COL-PRT")
-```
-
-
-
-# SNA_TABLE6A_ARCHIVE
-
-## France, Germany, US
-
-```{r}
-ig_d("oecd", "SNA_TABLE6A_ARCHIVE", "value-added-manuf-DEU-FRA-USA")
-```
-
-
-## Denmark, Switzerland, UK
-
-```{r}
-ig_d("oecd", "SNA_TABLE6A_ARCHIVE", "value-added-manuf-GBR-DNK-CHE")
-```
-
-
-## Spain, Italy, Portugal
-
-```{r}
-ig_d("oecd", "SNA_TABLE6A_ARCHIVE", "value-added-manuf-ESP-ITA-PRT")
-```
-
-
-## Finland, Sweden, Norway
-
-```{r}
-ig_d("oecd", "SNA_TABLE6A_ARCHIVE", "value-added-manuf-FIN-SWE-NOR")
-```
-
-
-## Denmark, Switzerland, UK
-
-```{r}
-ig_d("oecd", "SNA_TABLE6A_ARCHIVE", "value-added-manuf-KOR-NZL-AUS")
-```
-
-# Basic Summary Stats on Manufacturing
-
-## 
-
-```{r}
-ig_d("oecd", "SNA_TABLE1", "B1GVC-B1-GE-USA-FRA-GBR-flags")
-```
-
-
-
-# Manufacturing - WDI
-
-
-## France, Germany, OECD
-
-```{r, out.width = "95%"}
-ig_d("wdi", "NV.IND.MANF.ZS", "FR-DE-OE")
-```
-
-
-
 
 ```{r, echo = F}
 #| output: asis

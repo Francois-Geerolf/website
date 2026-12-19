@@ -9,78 +9,114 @@ metadata-files:
 source(here::here("_rinit.R"))
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
-money <- tribble(
-  ~source, ~dataset,
-  "bdf",  "FM",
-  "bdf",  "MIR",
-  "bdf",  "MIR1",
-  "bis",  "CBPOL",
-  "ecb", "BSI",
-  "ecb", "BSI_PUB",
-  "ecb",  "FM",
-  "ecb", "ILM",
-  "ecb", "ILM_PUB",
-  "ecb", "liq_daily",
-  "ecb",  "MIR",
-  "ecb", "RAI",
-  "ecb",  "SUP",
-  "ecb",  "YC",
-  "ecb",  "YC_PUB",
-  "eurostat", "ei_mfir_m",
-  "eurostat", "irt_st_m",
-  "fred",  "r",
-  "oecd",  "MEI",
-  "oecd",  "MEI_FIN") %>%
-  arrange(source, dataset)
+# (was: money <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("money"))
 ```
 
+Policy rates and central bank meetings are on the [monetary policy](monetary-policy.html) page.
 
-# ECB
+# Latest data
 
-## M1
+## Money and credit growth in the euro area
 
 ```{r}
-ig_d("ecb", "BSI", "M1-E")
+ig_d("ecb", "BSI_PUB", "bsi-pub-growth")
 ```
 
-
-## M2-M1
+## Euro-area M3 and its components
 
 ```{r}
-ig_d("ecb", "BSI", "M2-M1-E")
+ig_d("ecb", "BSI_PUB", "bsi-pub-m3-comp")
 ```
 
-## M3-M2
+## Eurosystem balance sheet
 
 ```{r}
-ig_d("ecb", "BSI", "M3-M2-E")
+ig_d("ecb", "ILM", "ilm-size")
 ```
 
+## Quantitative tightening: monthly change in securities held
 
+```{r}
+ig_d("ecb", "ILM_PUB", "ilm-pub-qt")
+```
 
+# Monetary aggregates
 
-
-## M1, M2, M3: annual growth
+## M1, M2, M3: annual growth, 1980-
 
 ```{r}
 ig_d("ecb", "BSI", "M1-M2-M3-A")
 ```
 
+## M1: currency and overnight deposits
+
+```{r}
+ig_d("ecb", "BSI", "M1-E")
+```
+
+## M2-M1: short-term deposits
+
+```{r}
+ig_d("ecb", "BSI", "M2-M1-E")
+```
+
+## M3-M2: marketable instruments
+
+```{r}
+ig_d("ecb", "BSI", "M3-M2-E")
+```
+
+## Deposits in M3 by holding sector: annual growth
+
+```{r}
+ig_d("ecb", "BSI", "breakdown-deposits-M3-growth")
+```
+
 # Credit
 
-## Loans to households
+## Loans to euro-area households, by purpose
+
+```{r}
+ig_d("ecb", "BSI_PUB", "bsi-pub-hh")
+```
+
+## Loans to euro-area non-financial corporations, by maturity
+
+```{r}
+ig_d("ecb", "BSI_PUB", "bsi-pub-nfc")
+```
+
+## Loans to households: France, Germany, Italy, euro area
 
 ```{r}
 ig_d("ecb", "BSI", "adjusted-loans-households-FR-DE-IT-U2")
 ```
 
-## Loans to non-financial corporations
+## Loans to non-financial corporations: France, Germany, Italy, euro area
 
 ```{r}
 ig_d("ecb", "BSI", "adjusted-loans-NFC-FR-DE-IT-U2")
 ```
 
+## France: growth of loans to households
+
+```{r}
+ig_d("bdf", "BSI1", "bsi1-croissance-credits")
+```
+
 # Central bank balance sheets
+
+## Eurosystem assets by type
+
+```{r}
+ig_d("ecb", "ILM", "ilm-assets")
+```
+
+## Holdings under the asset purchase programmes
+
+```{r}
+ig_d("ecb", "liq_daily", "liq-daily-app")
+```
 
 ## ECB vs. Fed
 
@@ -94,6 +130,17 @@ ig_d("fred", "money", "assets-ECB-FED")
 ig_d("ecb", "ILM", "liquidity-providing-stacked-GDP")
 ```
 
+# Linked themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "monetary-policy",
+        "interest-rates",
+        "finance",
+        "international-finance") |>
+  theme_file_updates()
+```
+
 # Datasets
 
 ```{r, echo = F}
@@ -104,12 +151,6 @@ theme_source_datasets("money") |>
 # Related papers
 
 {{< include ../publications/monetary-policy.qmd >}}
-
-
-
-
-
-
 
 
 ```{r, echo = F}

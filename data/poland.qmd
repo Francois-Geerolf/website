@@ -12,8 +12,6 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: poland <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("poland"))
 ```
 
-# Info
-
 ```{r, echo = F}
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("poland.qmd")'
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
@@ -24,40 +22,95 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Latest data
 
-# GDP Horse Races
+## Real GDP since Covid-19, European countries
 
-```{r, echo = F}
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/Rscript --vanilla _dl_one_value.R NY.GDP.PCAP.PP.CD
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/Rscript --vanilla _dl_one_value.R NY.GDP.PCAP.CD
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/R -e 'quarto::quarto_render("NY.GDP.PCAP.PP.CD.qmd")'
-# cd ~/iCloud/website/data/wdi; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f QNA_9.R
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("QNA_live.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("QNA.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f QNA_9.R
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("QNA_live.qmd")'
-# sh ~/iCloud/website/website_short.sh
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
 ```
 
+## Quarterly GDP growth, European countries
 
-## Europe
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-heatmap")
+```
 
-### poland, Poland, Hungary
+## Inflation: headline and core
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-big-countries")
+```
+
+## Unemployment rate: Poland and other countries vs. EU
+
+```{r}
+ig_d("eurostat", "une_rt_m", "glance-multiples")
+```
+
+## Manufacturing production by country
+
+```{r}
+ig_d("eurostat", "sts_inpr_m", "countries-lollipop")
+```
+
+## Government balance, EU countries
+
+```{r}
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-lollipop")
+```
+
+## Public debt: 2019 vs. latest
+
+```{r}
+ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-dumbbell")
+```
+
+# GDP horse races
+
+## GDP per capita in PPS, European countries
+
+```{r}
+ig_d("eurostat", "tec00114", "glance-ranking")
+```
+
+## Poland, Hungary, Greece
 
 ```{r}
 ig_d("eurostat", "tec00114", "EL-PL-HU")
 ```
 
-
-
-### Poland, Hungary, poland, Germany, France, Italy, Spain, Netherlands
+## France, Germany, Greece, Poland
 
 ```{r}
-ig_d("eurostat", "tec00114", "FR-DE-IT-ES-EL-PL-HU")
+ig_d("eurostat", "tec00114", "FR-DE-EL-PL")
 ```
 
+## Real GDP per capita since 2019, OECD countries
 
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "QNA_EXPENDITURE_CAPITA-growth-2019")
+```
+
+# Investment and trade
+
+## Investment by asset type (% of GDP)
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "fg-inv-multiples")
+```
+
+## Net exports: Poland, New Zealand
+
+```{r}
+ig_d("oecd", "QNA_NX", "NX-VOBARSA-POL-NZL")
+```
+
+## Goods trade balance, EU countries
+
+```{r}
+ig_d("eurostat", "ext_st_27_2020msbec", "trade-balance-dumbbell")
+```
 
 # Datasets
 
@@ -65,9 +118,6 @@ ig_d("eurostat", "tec00114", "FR-DE-IT-ES-EL-PL-HU")
 theme_source_datasets("poland") |>
   source_dataset_file_updates()
 ```
-
-
-
 
 ```{r, echo = F}
 #| output: asis

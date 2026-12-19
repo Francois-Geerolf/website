@@ -12,138 +12,165 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: saving <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("saving"))
 ```
 
-# Info
+Household saving rates, national saving and investment, and net lending by sector, for France, Europe and the United States. French version: [épargne](epargne.html).
 
-```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("epargne.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("saving.qmd")'
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/epargne.html
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/saving.html
-# sh ~/iCloud/website/website_short.sh
-```
+# Latest data
 
+::: {.panel-tabset}
 
-# U.S.
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/fred; /usr/local/bin/R -f "saving.R"
-# cd ~/iCloud/website/data/fred; /usr/local/bin/R -f "saving.R"; /usr/local/bin/R -e 'quarto::quarto_render("saving.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Public Deficit
+## Household saving rate, Europe
 
 ```{r}
-ig_d("fred", "saving", "surplus-gdp-1947-2020")
+ig_d("eurostat", "nasq_10_ki", "ki-new-heatmap")
 ```
 
-## Gross/net saving
+## Household saving rate, United States
 
 ```{r}
-ig_d("bea", "T50100", "depreciation-net-saving")
+ig_d("fred", "saving", "PSAVERT-A072RC1Q156SBEA-1999")
 ```
 
-
-## Gross/net saving
+## Gross national saving, OECD
 
 ```{r}
-ig_d("bea", "T50100", "depreciation-net-saving")
+ig_d("oecd", "QNA_INC_SAV", "QNA_INC_SAV-saving-quarterly")
 ```
 
-# Net saving rate (% of GDP)
-
-- **Disposable income.** [html] Disposable income is closest to the concept of income as generally understood in economics. Household disposable income is income available to households such as wages and salaries, income from self-employment and unincorporated enterprises, income from pensions and other social benefits, and income from financial investments (less any payments of tax, social insurance contributions and interest on financial liabilities). ‘Gross’ means that depreciation costs are not subtracted. For gross household disposable income per capita, growth rates (percentage change from previous period) are presented; these are ‘real’ growth rates adjusted to remove the effects of price changes. Information is also presented for gross household disposable income including social transfers in kind, such as health or education provided for free or at reduced prices by governments and not-for-profit organisations. This indicator is in US dollars per capita at current prices and PPPs. In the System of National Accounts, household disposable income including social transfers in kind is referred to as ‘adjusted household disposable income’. All OECD countries compile their data according to the 2008 System of National Accounts (SNA 2008).
-
-## France, Germany, United States, Japan
+## United States, saving by sector (recent quarters)
 
 ```{r}
-ig_d("oecd", "NAAG", "B8NS-FRA-USA")
+ig_d("bea", "T50100", "saving-recent-quarters-heatmap")
 ```
 
+:::
 
-## Germany, France, Spain, Italy
+# Household saving
+
+- **Disposable income.** Disposable income is closest to the concept of income as generally understood in economics. Household disposable income is income available to households such as wages and salaries, income from self-employment and unincorporated enterprises, income from pensions and other social benefits, and income from financial investments (less any payments of tax, social insurance contributions and interest on financial liabilities). ‘Gross’ means that depreciation costs are not subtracted. For gross household disposable income per capita, growth rates (percentage change from previous period) are presented; these are ‘real’ growth rates adjusted to remove the effects of price changes. Information is also presented for gross household disposable income including social transfers in kind, such as health or education provided for free or at reduced prices by governments and not-for-profit organisations. This indicator is in US dollars per capita at current prices and PPPs. In the System of National Accounts, household disposable income including social transfers in kind is referred to as ‘adjusted household disposable income’. All OECD countries compile their data according to the 2008 System of National Accounts (SNA 2008).
+
+::: {.panel-tabset}
+
+## France, Germany, Italy, Spain
 
 ```{r}
-ig_d("oecd", "NAAG", "B8NS-ITA-ESP-FRA-DEU")
+ig_d("eurostat", "nasq_10_ki", "SRGS14S15-FR-DE-IT-ES-EA20-2015")
 ```
 
-# Saving rate (%)
+## France, 1949- (Insee)
 
-## United States
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-epargne")
+```
 
-### Personal saving rate
+## Real income and saving since 2019, Europe
+
+```{r}
+ig_d("eurostat", "nasq_10_ki", "ki-new-scatter")
+```
+
+## United States, 1947-
 
 ```{r}
 ig_d("fred", "saving", "PSAVERT")
 ```
 
-
-### Net lending or borrowing
-
-```{r}
-ig_d("fred", "saving", "net-lending")
-```
-
-
-
-
-
-## France, Germany, Italy, Europe
-
-### Key indicators
-
-```{r}
-ig_d("eurostat", "nasq_10_ki", "SRGS14S15-FR-DE-IT-ES-EA20-2000")
-```
-
-### % of GDP
-
-```{r}
-ig_d("eurostat", "nasq_10_nf_tr", "B8G-FR-DE-IT-ES-2000")
-```
-
-
-### % of Disposable income
-
-```{r}
-ig_d("eurostat", "nasq_10_nf_tr", "B8G-B6G-FR-DE-IT-ES-2000")
-```
-
-## Bank of France
-
-### Saving Rate
-
-```{r}
-ig_d("bdf", "CFT", "B8G")
-```
-
-### Financial Saving Rate
-
-```{r}
-ig_d("bdf", "CFT", "B9Z")
-```
-
-# Net saving rate, % of NDI
-
-## OECD
+## Net household saving, % of net disposable income
 
 ```{r}
 ig_d("oecd", "NAAG", "B8NS14S15SB6NS14-ITA-ESP-FRA-DEU")
 ```
 
+:::
 
+# National saving and investment
 
+::: {.panel-tabset}
 
-# Investment rate (%)
+## Gross saving, OECD ranking
 
-## France, Germany, Italy, Europe
+```{r}
+ig_d("oecd", "QNA_INC_SAV", "QNA_INC_SAV-saving-ranking")
+```
+
+## Saving vs. investment, OECD
+
+```{r}
+ig_d("oecd", "QNA_INC_SAV", "QNA_INC_SAV-saving-investment")
+```
+
+## Net saving, % of GDP: France, Germany, U.S., Japan
+
+```{r}
+ig_d("oecd", "NAAG", "B8NS-FRA-USA")
+```
+
+## Net saving, % of GDP: Germany, France, Spain, Italy
+
+```{r}
+ig_d("oecd", "NAAG", "B8NS-ITA-ESP-FRA-DEU")
+```
+
+## United States: gross and net saving
+
+```{r}
+ig_d("bea", "T50100", "saving-rates-gni")
+```
+
+## United States: depreciation
+
+```{r}
+ig_d("bea", "T50100", "depreciation-net-saving")
+```
+
+## United States: net saving and net investment
+
+```{r}
+ig_d("bea", "T50100", "net-saving-net-investment")
+```
+
+## United States: net saving by sector
+
+```{r}
+ig_d("bea", "T50100", "net-saving-by-sector-facets")
+```
+
+## Investment rate of non-financial corporations, Europe
 
 ```{r}
 ig_d("eurostat", "nasq_10_ki", "IRGS11-FR-DE-IT-ES-EA20-2000")
 ```
 
+:::
 
+# Net lending and sectoral balances
+
+::: {.panel-tabset}
+
+## United States: sectoral balances
+
+```{r}
+ig_d("bea", "T50100", "sectoral-balances")
+```
+
+## United States: private net lending
+
+```{r}
+ig_d("fred", "saving", "net-lending-2000")
+```
+
+## France: net lending by sector
+
+```{r}
+ig_d("insee", "t_recapAgent_val", "t_recapAgent_val-b9nf")
+```
+
+## OECD: net lending of the nation
+
+```{r}
+ig_d("oecd", "QNA_INC_SAV", "QNA_INC_SAV-netlending-heatmap")
+```
+
+:::
 
 # Datasets
 

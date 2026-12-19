@@ -8,220 +8,149 @@ metadata-files:
 source(here::here("_rinit.R"))
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
-wages <- tribble(
-  ~source, ~dataset,
-  "eurostat",  "earn_mw_cur",
-  "eurostat", "tps00155",
-  "eurostat",  "ei_lmlc_q",
-  "eurostat",  "lc_lci_lev",
-  "eurostat",  "lc_lci_r2_q",
-  "eurostat",  "nama_10_lp_ulc",
-  "eurostat",  "namq_10_lp_ulc",
-  "fred",  "wage",
-  "ilo",  "EAR_XEES_SEX_ECO_NB_Q",
-  "ilo",  "EAR_4MTH_SEX_ECO_CUR_NB_A",
-  "oecd",  "AV_AN_WAGE",
-  "oecd",  "HH_DASH",
-  "oecd",  "EAR_MEI",
-  "oecd",  "AWCOMP",
-  "oecd",  "MIN2AVE",
-  "oecd",  "RMW",
-  "oecd",  "ULC_EEQ") %>%
-  arrange(source, dataset)
+# (theme datasets: auto, theme_source_datasets("wages"))
 ```
 
-# Info
+# Linked themes
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("wages.qmd")'
-# sh ~/iCloud/website/website_short.sh
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("salaires.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("wages.qmd")'
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/macro-france.html
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/inflation-france.html
-# sh ~/iCloud/website/website_short.sh
+tribble(~ theme,
+        "salaires",
+        "inflation",
+        "phillips") |>
+  theme_file_updates()
 ```
 
-
-
-
-
-# OECD Data
+# Latest data
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_data.R EAR_MEI; /usr/local/bin/R -e 'quarto::quarto_render("EAR_MEI.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f PRICES_CPI_5.R; /usr/local/bin/R -e 'quarto::quarto_render("PRICES_CPI.qmd")'
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R fred only=wage.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R frb only=wage-growth-data.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R ecb only=INW.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R ecb only=EWT.qmd
+# cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R eurostat only=lc_lci_r2_q.qmd
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## US, EU, UK
-
-### 1996-
+## United States: Employment Cost Index (wages and salaries) vs. CPI inflation
 
 ```{r}
-ig_d("oecd", "EAR_MEI", "LCEAPRIXOBSA-USA-EA19-GBR-1996-real")
+ig_d("fred", "wage", "ECI-CPI-2017")
 ```
 
-
-### 2015-
+## United States: Atlanta Fed wage growth tracker, job stayers vs. job switchers
 
 ```{r}
-ig_d("oecd", "EAR_MEI", "LCEAPRIXOBSA-USA-EA19-GBR-FRA-2015-real")
+ig_d("frb", "wage-growth-data", "job-stayer-job-switcher")
 ```
 
-## France, Germany, Italy, Belgium, Spain, Portugal, Austria
-
-### 2015-
+## Euro area: negotiated wages
 
 ```{r}
-ig_d("oecd", "EAR_MEI", "LCEAPRIXOBSA-FRA-DEU-ITA-BEL-ESP-PRT-AUT-2015-real")
+ig_d("ecb", "INW", "inw-q")
 ```
 
-
-
-### 2019Q4-
+## Euro area: ECB wage tracker (including agreements already signed)
 
 ```{r}
-ig_d("oecd", "EAR_MEI", "LCEAPRIXOBSA-FRA-DEU-ITA-BEL-ESP-PRT-AUT-2015-real")
+ig_d("ecb", "EWT", "ewt-monthly")
 ```
 
-# United States vs. Euro area
-
-
-
-# United States
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/fred; /usr/local/bin/R -f wage.R
-# cd ~/iCloud/website/data/fred; /usr/local/bin/R -f cpi.R
-# cd ~/iCloud/website/data/fred; /usr/local/bin/R -e 'quarto::quarto_render("wage.qmd")'
-# cd ~/iCloud/website/data/fred; /usr/local/bin/R -e 'quarto::quarto_render("cpi.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Employment cost Index
-
-### All
+## Europe: hourly labour costs by country, latest quarter vs. two years earlier
 
 ```{r}
-ig_d("fred", "wage", "ECI")
+ig_d("eurostat", "lc_lci_r2_q", "gl-lc_lci_r2_q-dumbbell")
 ```
 
+# Real wages
 
-### 2019-
+## Euro area: negotiated wages vs. HICP inflation
 
 ```{r}
-ig_d("fred", "wage", "ECI-2019")
+ig_d("ecb", "INW", "inw-real")
 ```
 
+## Euro area: cumulative wage and price growth since 2019
 
+```{r}
+ig_d("ecb", "INW", "inw-cum")
+```
 
-## U.S. Real Wages
+## United States: real average hourly earnings, private sector
 
-### All
+```{r}
+ig_d("fred", "wage", "real-CES0500000003")
+```
+
+## United States: real wages since 1947
 
 ```{r}
 ig_d("fred", "wage", "real-wages")
 ```
 
-### 1970-
+## OECD: real average annual wages (2000 = 100)
 
 ```{r}
-ig_d("fred", "wage", "real-wages-1970")
+ig_d("oecd", "AV_AN_WAGE", "AV_AN_WAGE-index-large")
 ```
 
-# Europe wages
+## OECD: average annual wage, latest year (USD PPP)
+
+```{r}
+ig_d("oecd", "AV_AN_WAGE", "AV_AN_WAGE-rank-last")
+```
+
+# United States
+
+## Employment Cost Index since 2019: private industry, construction
+
+```{r}
+ig_d("fred", "wage", "ECI-2019")
+```
+
+## Employment Cost Index, long run
+
+```{r}
+ig_d("fred", "wage", "ECI")
+```
+
+# Europe: labour costs
 
 ```{r, echo = F}
 # cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R lc_lci_r2_q; /usr/local/bin/R -e 'quarto::quarto_render("lc_lci_r2_q.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
+# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R namq_10_lp_ulc
+# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R nama_10_lp_ulc
 # sh ~/iCloud/website/website_short.sh
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_data.R EAR_MEI; /usr/local/bin/R -e 'quarto::quarto_render("EAR_MEI.qmd")'
-# sh ~/iCloud/website/website_short.sh
 ```
 
-
-
-## Negotiated wage rates, euro area
-
-Negotiated pay grew around 1.5-2% for most of 2013-2021 — well below the ~3%
-(2% inflation + ~1% productivity) that would be consistent with the target.
-
-- Definition. [pdf](https://www.ecb.europa.eu/pub/pdf/other/mb200209_focus05.en.pdf)
+## Labour cost index by country (2020 = 100)
 
 ```{r}
-ig_d("ecb", "INW", "U2-negotiated-wages")
+ig_d("eurostat", "lc_lci_r2_q", "gl-lc_lci_r2_q-index")
 ```
 
-- Another source:
+## Wages and salaries vs. non-wage costs, euro area
 
 ```{r}
-ig_d("ecb", "STS", "M-I8-N-UNEH-RTT000-4-000-2017")
+ig_d("eurostat", "lc_lci_r2_q", "gl-lc_lci_r2_q-comp")
 ```
 
-
-## ECB wage tracker
-
-The wage tracker, built from the actual collective agreements in force,
-tells the same story of a long stretch of sub-3% growth before the 2022-2024
-catch-up.
+## Labour cost growth by sector, latest quarter
 
 ```{r}
-ig_d("ecb", "EWT", "U2-wage-tracker")
+ig_d("eurostat", "lc_lci_r2_q", "gl-lc_lci_r2_q-heat")
 ```
 
-## Wages and salaries
-
-### 2017T2-2024T2
+## France: wages and salaries, non-wage costs, total (2017Q2 = 100)
 
 ```{r}
 ig_d("eurostat", "lc_lci_r2_q", "FR-B-S-SCA-D11-2017T2")
 ```
 
-
-
-### Growth
+## ECB wage tracker, annual averages
 
 ```{r}
-ig_d("eurostat", "lc_lci_r2_q", "FR-DE-ES-IT-B-S-D11-2020")
-```
-
-### Growth
-
-```{r}
-ig_d("eurostat", "lc_lci_r2_q", "FR-DE-ES-IT-B-S-D11-2020")
-```
-
-## Labour costs other than wages and salaries
-
-```{r}
-ig_d("eurostat", "lc_lci_r2_q", "FR-DE-ES-IT-B-S-D12D4MD5-2020")
-```
-
-
-## Labour costs other than wages and salaries
-
-```{r}
-ig_d("eurostat", "lc_lci_r2_q", "FR-DE-ES-IT-B-S-D12D4MD5-2020")
-```
-
-
-
-
-## Labour costs for LCI
-
-```{r}
-ig_d("eurostat", "lc_lci_r2_q", "FR-DE-ES-IT-B-S-D1D4MD5-2020")
-```
-
-
-
-## Minimum wages
-
-```{r}
-ig_d("oecd", "EAR_MEI", "LCEAPRIXOBSA-USA-EA19-GBR-FRA-2015-real")
+ig_d("ecb", "EWT", "ewt-annual")
 ```
 
 ## Nominal unit labour costs
@@ -234,86 +163,50 @@ negative in the stressed economies during the sovereign-debt crisis.
 ig_d("eurostat", "namq_10_lp_ulc", "NULC-PER-GROWTH-EA20-FR-DE-IT-ES")
 ```
 
-# Real minimum wages - OECD
+## France: compensation, nominal unit labour cost, real labour productivity
+
+```{r}
+ig_d("eurostat", "nama_10_lp_ulc", "RLPRPER-D1SALPER-NULCPER-FR-values")
+```
+
+# Minimum wages
 
 ```{r, echo = F}
+# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R earn_mw_cur
 # cd ~/iCloud/website/data/oecd; /usr/local/bin/Rscript --vanilla _download_data.R RMW; /usr/local/bin/R -e 'quarto::quarto_render("RMW.qmd")'
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -f PRICES_CPI_5.R
-# cd ~/iCloud/website/data/oecd
-# cd ~/iCloud/website/data/oecd; /usr/local/bin/R -e 'quarto::quarto_render("EAR_MEI.qmd")'
 # sh ~/iCloud/website/website_short.sh
 ```
 
-
-## US, France, Germany, Italy
+## Europe: gross monthly minimum wage, euros and PPS
 
 ```{r}
-ig_d("oecd", "RMW", "PPP-H-FRA-USA-DEU-ITA-ESP")
+ig_d("eurostat", "earn_mw_cur", "mw-dumbbell")
 ```
 
+## Europe: minimum wages over time
 
-# France Example: Differences
+```{r}
+ig_d("eurostat", "earn_mw_cur", "mw-lines")
+```
+
+## OECD: real hourly minimum wages
+
+```{r}
+ig_d("oecd", "RMW", "RMW-long-run-hourly")
+```
+
+## OECD: minimum wage relative to the median wage
+
+```{r}
+ig_d("oecd", "MIN2AVE", "MIN2AVE-long-run")
+```
+
+# Datasets
 
 ```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R nama_10_lp_ulc; /usr/local/bin/R -e 'quarto::quarto_render("nama_10_lp_ulc.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# sh ~/iCloud/website/website_short.sh
+theme_source_datasets("wages") |>
+  source_dataset_file_updates()
 ```
-
-## Compensation, Nominal unit labour cost, Real labour productivity
-
-```{r}
-ig_d("eurostat", "nama_10_lp_ulc", "RLPRPER-D1SALPER-NULCPER-FR-values")
-```
-
-
-
-## Compensation, Nominal unit labour cost, Real labour productivity
-
-```{r}
-ig_d("eurostat", "nama_10_lp_ulc", "RLPRPER-D1SALPER-NULCPER-FR-values")
-```
-
-
-
-# Wages in the Long Run
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R namq_10_lp_ulc
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _metadata_one.R direct
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R nama_10_lp_ulc; /usr/local/bin/R -e 'quarto::quarto_render("nasq_10_nf_tr.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/R -e 'quarto::quarto_render("nama_10_lp_ulc.qmd")'
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/R -e 'quarto::quarto_render("namq_10_lp_ulc.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## France
-
-```{r}
-ig_d("eurostat", "nama_10_lp_ulc", "D1-SAL-HW-FR")
-```
-
-
-
-## Poland, Hungary, Croatia
-
-```{r}
-ig_d("eurostat", "nama_10_lp_ulc", "D1-SAL-HW-HR-PL-HU-NAC-index")
-```
-
-
-
-
-
-## Poland, Hungary, Croatia
-
-```{r}
-ig_d("eurostat", "nama_10_lp_ulc", "D1-SAL-HW-HR-PL-HU-NAC-index")
-```
-
-
-
 
 ```{r, echo = F}
 #| output: asis

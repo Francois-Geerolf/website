@@ -9,54 +9,123 @@ metadata-files:
 source(here::here("_rinit.R"))
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
-
-`international-finance` <- tribble(
-  ~source, ~dataset,
-  "imf",  "BGS_BP6_USD",
-  "imf", "BCA_BP6_USD",
-  "imf",  "IFR_BP6_USD",
-  "oecd", "BOP") %>%
-  arrange(source, dataset)
+# (was: international-finance <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("international-finance"))
 ```
 
-# Info
+# Latest data
 
-```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("international-finance.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("saving.qmd")'
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/international-finance.html
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/saving.html
-# sh ~/iCloud/website/website_short.sh
+## Current account balances in the EU, latest four quarters
+
+```{r}
+ig_d("eurostat", "ei_bpm6ca_q", "bpca-q-lollipop")
 ```
 
+## Current account balances in OECD countries, 2025
 
+```{r}
+ig_d("oecd", "BOP", "BOP-CA-ranking")
+```
 
+## Net international investment positions, 2025
 
-# Current Account
+```{r}
+ig_d("eurostat", "tipsii10", "glance-ranking")
+```
 
-## US vs. EU
+## TARGET balances by national central bank
+
+```{r}
+ig_d("ecb", "TGB", "tgb-now")
+```
+
+# Current accounts
+
+## United States vs. European Union
 
 ```{r}
 ig_d("oecd", "BOP", "CA-EU27-USA-1999")
 ```
 
+## United States, China, Germany, Japan, France
 
-# International Investment Position
+```{r}
+ig_d("oecd", "BOP", "BOP-CA-big5-lines")
+```
 
-## IMF
+## Change since 2007
+
+```{r}
+ig_d("oecd", "BOP", "BOP-CA-2007-last")
+```
+
+## France, Germany, Italy, Spain
+
+```{r}
+ig_d("eurostat", "ei_bpm6ca_q", "CA-BAL-FR-DE-IT-ES")
+```
+
+## France, Germany, Italy, Spain: by component
+
+```{r}
+ig_d("eurostat", "ei_bpm6ca_q", "bpca-q-big4")
+```
+
+## Euro area: by component
+
+```{r}
+ig_d("ecb", "BPS", "bps-comp")
+```
+
+## Euro area: by partner
+
+```{r}
+ig_d("ecb", "BP6", "bp6-partners")
+```
+
+# International investment positions
+
+## United States, Spain, Italy, Germany, France, Greece (IMF)
 
 ```{r}
 ig_d("imf", "IFR_BP6_USD", "US-ES-IT-DE-FR-GR")
 ```
 
-## Eurostat
+## France, Germany, Spain, Italy (Eurostat)
 
 ```{r}
 ig_d("eurostat", "ei_bpm6iip_q", "FR-DE-ES-IT-net-iip")
 ```
 
+## Euro-area countries: 2013 vs. today
 
+```{r}
+ig_d("ecb", "BPS", "bps-iip")
+```
+
+# TARGET balances
+
+## Germany, France, Italy, Spain
+
+```{r}
+ig_d("ecb", "TGB", "tgb-big4")
+```
+
+# Linked themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "trade",
+        "xrates",
+        "money") |>
+  theme_file_updates()
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("international-finance") |>
+  source_dataset_file_updates()
+```
 
 
 ```{r, echo = F}
