@@ -51,54 +51,150 @@ Ces graphiques illustrent l'article [*Échelles logarithmiques en économie*](ht
 
 # Graphiques de l'article
 
-Chaque graphique est reconstruit dans la page source de ses données (lien sous le graphique).
+Les graphiques suivent l'ordre de l'article. Chacun est reconstruit dans la page source de ses données (lien sous le graphique) ; ceux dont les données ont été rassemblées pour l'article sont dans [Log : graphiques de l'article](https://fgeerolf.com/data/log/echelles-log-article.html). Les graphiques publiés par l'Insee et par d'autres auteurs sont reproduits tels quels.
 
-## Loi de Moore
+## Le principe
+
+### Une même croissance de 3 % par an
+
+```{r}
+ig_d("log", "echelles-log-article", "stylise-echelles-log-both")
+```
+
+### Loi de Moore
 
 ```{r}
 ig_d("log", "microprocessor-trend-data", "transistors-echelles-log-both")
 ```
 
-## Prix à la consommation aux États-Unis
+## L'échelle linéaire exagère les hausses récentes
+
+### Prix à la consommation aux États-Unis
 
 ```{r}
 ig_d("fred", "cpi", "CPIAUCNS-echelles-log-both")
 ```
 
-## Nasdaq
+### Nasdaq
 
 ```{r}
 ig_d("fred", "log", "NASDAQCOM-echelles-log-both")
 ```
 
-## Pouvoir d'achat par unité de consommation
+## L'échelle linéaire masque les ruptures de pente
+
+### Pouvoir d'achat par unité de consommation
+
+Graphique publié par l'Insee (*France, portrait social*, édition 2022, fiche 2.9, figure 3), en échelle linéaire :
+
+```{r}
+ig_b("log", "echelles-log", file = "insee-fps-2022-rdb-uc", ext = ".jpeg")
+```
+
+Mêmes données, en échelle linéaire et logarithmique :
 
 ```{r}
 ig_d("insee", "reve-niv-vie-pouv-achat-trim", "pouvoir-achat-UC-tendances-echelles-log-both")
 ```
 
-## PIB par habitant en volume
+### PIB par habitant en volume
 
 ```{r}
 ig_d("insee", "CNA-2020-PIB", "PIB-habitant-tendances-echelles-log-both")
 ```
 
-## PIB et consommation des ménages en valeur
+### Intensité carbone du PIB
+
+```{r}
+ig_d("log", "echelles-log-article", "carbone-echelles-log-both")
+```
+
+### Prix des services mobiles
+
+```{r}
+ig_d("log", "echelles-log-article", "mobile-echelles-log-both")
+```
+
+## Deux grandeurs qui croissent au même rythme semblent diverger
+
+### PIB et consommation des ménages en valeur
 
 ```{r}
 ig_d("insee", "CNA-2020-PIB", "PIB-conso-valeur-echelles-log-both")
 ```
 
-## Smic horaire brut et prix depuis 1990
+### Smic horaire brut et prix depuis 1990
+
+Graphique publié par l'Insee (*Tableau de bord de l'économie française*, consulté en décembre 2022), en échelle linéaire :
+
+```{r}
+ig_b("log", "echelles-log", file = "insee-tableau-de-bord-smic")
+```
+
+Mêmes données, prolongées, en échelle linéaire et logarithmique :
 
 ```{r}
 ig_d("insee", "SMIC-COTISATIONS", "SMIC-IPC-1990-echelles-log-both")
 ```
 
-## PIB par habitant : États-Unis, France, Japon, Chine
+### Coût du travail et salaire net
+
+D'après le graphique 1 de Sylvain Catherine (*Retraites. Réconcilier les générations*, PUF, 2027) :
+
+```{r}
+ig_d("log", "echelles-log-article", "catherine-echelles-log-both")
+```
+
+### PIB par habitant en dollars courants : États-Unis, France, Japon, Chine
 
 ```{r}
 ig_d("wdi", "NY.GDP.PCAP.CD", "US-FR-JP-CN-echelles-log-both")
+```
+
+### PIB par habitant en parité de pouvoir d'achat : France et Suisse
+
+```{r}
+ig_d("log", "echelles-log-article", "suisse-echelles-log-both")
+```
+
+## L'échelle logarithmique à l'Insee, hier et aujourd'hui
+
+### Indice des prix à la consommation, 1976
+
+Insee, *Pour comprendre l'indice des prix*, 1976 (graphique extrait de *Tendances de la conjoncture*), en échelle logarithmique :
+
+```{r}
+ig_b("log", "echelles-log", file = "insee-1976")
+```
+
+### Prix des matières premières, Séries longues macroéconomiques
+
+Insee, *Séries longues macroéconomiques*, p. 222 : indice HWWA des prix des matières premières, base 100 en 1970, en échelle logarithmique. Dans l'original, la ligne étiquetée « 200 » du graphique du bas est placée à la hauteur de 250.
+
+```{r}
+ig_b("log", "echelles-log", file = "insee-series-longues-hwwa")
+```
+
+### Pouvoir d'achat d'un capital placé en 1914
+
+Denis Kessler et Dominique Strauss-Kahn, 1982, p. 17, d'après Robert Fabre (*Économie et Statistique*, 1981) : échelle logarithmique avec droites de taux de croissance constants.
+
+```{r}
+ig_b("log", "echelles-log", file = "kessler-strauss-kahn-1982")
+```
+
+### Prix de l'électricité et du gaz, Note de conjoncture de décembre 2022
+
+Graphique publié par l'Insee (*Note de conjoncture*, décembre 2022, p. 9, figure 1), en échelle linéaire :
+
+```{r}
+ig_b("log", "echelles-log", file = "insee-ndc-dec-2022-fig1")
+```
+
+Mêmes données, en échelle logarithmique :
+
+```{r}
+ig_d("log", "echelles-log-article", "ndc2022-echelles-log")
 ```
 
 # Pouvoir d'achat
