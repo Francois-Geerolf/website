@@ -125,6 +125,15 @@ si_css <- function() {
 </script>\n')
 }
 
+# ig_d() de _rinit.R ; certaines pages (init_fred.R, …) ne chargent pas
+# _rinit.R : on le charge alors à part, sans toucher à l'environnement de la page.
+si_ig_d <- function() {
+  if (exists("ig_d", mode = "function")) return(get("ig_d", mode = "function"))
+  e <- new.env(parent = globalenv())
+  suppressMessages(sys.source(here::here("_rinit.R"), envir = e))
+  e$ig_d
+}
+
 # tiles : tibble(titre, dataset, chunk, page) ; page = NA -> pas de lien.
 si_tiles <- function(source_name, tiles) {
   cat('<div class="si-grid">\n')
@@ -132,7 +141,7 @@ si_tiles <- function(source_name, tiles) {
     t <- tiles[i, ]
     h <- if (is.na(t$page)) t$titre else sprintf('<a href="%s">%s</a>', t$page, t$titre)
     cat(sprintf('<div class="si-tile"><h4>%s</h4>\n', h))
-    cat(as.character(ig_d(source_name, t$dataset, t$chunk)))
+    cat(as.character(si_ig_d()(source_name, t$dataset, t$chunk)))
     cat('</div>\n')
   }
   cat('</div>\n')
@@ -426,3 +435,119 @@ si_info$ecb <- list(
                                                 d = "National and sector accounts, labour market, wage tracker, government finance, wealth distribution."),
   "Payments and market infrastructure"   = list(c = "#ADB5BD", pages = c(),
                                                 d = "Payment statistics, settlement and clearing."))
+
+# ---------------------------------------------------------------------------
+# « Best of » automatique (sources sans tuiles choisies à la main)
+# ---------------------------------------------------------------------------
+
+# Choisit n graphiques parmi les pages de la source déjà compilées (PNG dans
+# data/<source>/<page>_files/figure-html/<chunk>-1.png) : les pages les plus
+# consultées d'abord (GoatCounter, 365 jours), puis les plus récemment mises à
+# jour ; un graphique par page (le premier de la page), un deuxième si la
+# source a peu de pages. Titre de la tuile : le titre de section qui précède le
+# chunk dans la page, sinon l'intitulé du jeu de données.
+si_bestof_pick <- function(source_name, n = 8, dir = here::here("data", source_name),
+                           catalog = si_catalog(), min_kb = 12) {
+  pngs <- Sys.glob(file.path(dir, "*_files", "figure-html", "*-1.png"))
+  if (!length(pngs)) return(NULL)
+  cand <- tibble::tibble(
+    png = pngs,
+    dataset = sub("_files$", "", basename(dirname(dirname(pngs)))),
+    chunk = sub("-1[.]png$", "", basename(pngs)),
+    kb = file.size(pngs) / 1024) |>
+    dplyr::filter(kb >= min_kb, !grepl("_(en|fr)$", dataset), !grepl("coverage|diagnos|check|debug|test", chunk))
+  cat_s <- catalog[catalog$source == source_name, ]
+  cand <- cand[cand$dataset %in% cat_s$dataset, ]
+  if (!nrow(cand)) return(NULL)
+  # Ordre et titre des chunks d'après le texte de la page : position du chunk
+  # (nommé, ou n-ième chunk sans nom pour « unnamed-chunk-n »), titre de la
+  # dernière section qui le précède (hors blocs de code).
+  info <- lapply(split(cand, cand$dataset), function(g) {
+    q <- file.path(dir, paste0(g$dataset[1], c(".qmd", "_body.qmd")))   # pages bilingues : corps inclus
+    q <- q[file.exists(q)]
+    if (!length(q)) return(NULL)
+    txt <- unlist(lapply(q, readLines, warn = FALSE))
+    fence <- grepl("^\\s*```", txt)
+    in_code <- (cumsum(fence) %% 2 == 1) & !fence
+    starts <- which(grepl("^```\\{r", txt))
+    lab <- vapply(starts, function(k) {
+      h <- sub("^```\\{r[ ,]*([^ ,}]*).*", "\\1", txt[k])
+      if (nzchar(h) && !grepl("=", h)) return(h)
+      nx <- txt[seq(k + 1, min(k + 12, length(txt)))]
+      l <- grep("^#\\| *label: *", nx, value = TRUE)
+      if (length(l)) trimws(sub("^#\\| *label: *", "", l[1])) else NA_character_
+    }, "")
+    un <- starts[is.na(lab)]
+    head_i <- which(grepl("^#{1,4} ", txt) & !in_code)
+    pos <- vapply(g$chunk, function(ch) {
+      if (grepl("^unnamed-chunk-[0-9]+$", ch)) {
+        n <- as.integer(sub("unnamed-chunk-", "", ch))
+        return(if (n <= length(un)) un[n] else NA_integer_)
+      }
+      k <- starts[!is.na(lab) & lab == ch]
+      if (length(k)) k[1] else NA_integer_ }, 1L)
+    ttl <- vapply(pos, function(p) {
+      if (is.na(p)) return(NA_character_)
+      h <- head_i[head_i < p]
+      if (!length(h)) return(NA_character_)
+      x <- sub("^#{1,4} +", "", txt[max(h)])
+      x <- gsub('`r tr\\("([^"]*)"[^`]*`', "\\1", x)       # `r tr("fr", "en")` -> fr
+      x <- gsub("`r [^`]*`", "", x)                          # autre R en ligne : retiré
+      x <- gsub("<[^>]+>", "", x)                            # balises HTML (icônes)
+      x <- trimws(gsub("\\{[^}]*\\}|[*_`]", "", x))
+      generic <- "^(graphiques?|charts?|figures?|data|données|code|structure|info|plots?|tableaux?|tables?|tous|toutes|ensemble|total|production|overview|at a glance|en un coup d.(œ|oe)il|derni.res? donn.es|latest data|par ann.e|annual|% of gdp|% du pib)$"
+      if (nchar(x) < 12 || length(strsplit(x, "\\s+")[[1]]) < 3 || grepl(generic, x, ignore.case = TRUE, perl = TRUE)) NA_character_ else x
+    }, "")
+    dplyr::mutate(g, pos = pos, titre = ttl)
+  })
+  cand <- dplyr::bind_rows(info) |> dplyr::filter(!is.na(pos)) |> dplyr::arrange(dataset, pos)
+  if (!nrow(cand)) return(NULL)
+  # Classement des pages : audience, puis fraîcheur.
+  pv <- tryCatch({ e <- new.env(); load(path.expand("~/github/website/data/_pageviews.RData"), envir = e)
+                   e$pageviews[e$pageviews$source == source_name, c("dataset", "pageviews_365d")] },
+                 error = function(e) data.frame(dataset = character(), pageviews_365d = numeric()))
+  rk <- cat_s |> dplyr::select(dataset, Title, data_updated) |>
+    dplyr::left_join(pv, by = "dataset") |>
+    dplyr::mutate(pv = dplyr::coalesce(pageviews_365d, 0), up = as.Date(data_updated)) |>
+    dplyr::arrange(dplyr::desc(pv), dplyr::desc(up))
+  # Intitulé sans le suffixe « - <identifiant> » ; famille = 4 premiers mots
+  # (sans chiffres) : une seule page par famille (ex. une enquête annuelle).
+  rk <- rk |> dplyr::mutate(
+    Title = trimws(sub(paste0("\\s+-\\s+", "[^-]*$"), "", dplyr::coalesce(Title, dataset))),
+    fam = vapply(strsplit(tolower(gsub("[0-9]+|[[:punct:]]", " ", Title)), "\\s+"),
+                 function(w) paste(utils::head(w[nchar(w) > 0], 4), collapse = " "), "")) |>
+    dplyr::filter(!duplicated(fam))
+  cand <- cand[cand$dataset %in% rk$dataset, ]
+  # Titre de section trop maigre (liste de pays, période) : intitulé, + section si liste.
+  is_list <- grepl("^[[:upper:]][^,]{1,25}(, [[:upper:]][^,]{1,25})+$", cand$titre)
+  is_period <- grepl("^(1er|[0-9])", cand$titre)
+  cand <- cand |> dplyr::left_join(rk |> dplyr::select(dataset, Title), by = "dataset") |>
+    dplyr::mutate(titre = dplyr::case_when(is_list ~ paste0(Title, " : ", titre), is_period ~ NA_character_, TRUE ~ titre),
+                  titre = dplyr::coalesce(titre, Title), rank = match(dataset, rk$dataset)) |>
+    dplyr::group_by(dataset) |>
+    dplyr::filter(!(dplyr::row_number() > 1 & (startsWith(chunk, chunk[1]) | startsWith(chunk[1], chunk) |
+                     sub("-[^-]*$", "", chunk) == sub("-[^-]*$", "", chunk[1]) | titre == titre[1] & grepl("[0-9]", chunk)))) |>
+    dplyr::mutate(k = dplyr::row_number()) |> dplyr::ungroup()
+  per <- if (dplyr::n_distinct(cand$dataset) >= n) 1 else 2
+  # Graphiques vides (titre seul) écartés : part de pixels non blancs < 1 %.
+  ink <- function(f) {
+    if (!requireNamespace("png", quietly = TRUE)) return(1)
+    m <- tryCatch(png::readPNG(f), error = function(e) NULL)
+    if (is.null(m) || length(dim(m)) < 3) return(1)
+    m <- m[seq(1, dim(m)[1], 4), seq(1, dim(m)[2], 4), 1:3, drop = FALSE]
+    mean(pmin(m[, , 1], m[, , 2], m[, , 3]) < .8)
+  }
+  out <- cand |> dplyr::filter(k <= per + 1) |> dplyr::arrange(k, rank) |> utils::head(4 * n)
+  out <- out[vapply(out$png, ink, 1) >= .01, ]
+  out <- out |> dplyr::group_by(dataset) |> dplyr::filter(dplyr::row_number() <= per) |> dplyr::ungroup() |>
+    dplyr::arrange(k, rank) |> utils::head(n) |> dplyr::arrange(rank, k)
+  out |> dplyr::transmute(titre, dataset, chunk, page = paste0(dataset, ".html"))
+}
+
+# Bloc complet (CSS + tuiles), rien si moins de 2 graphiques.
+si_bestof <- function(source_name, n = 8, ...) {
+  t <- si_bestof_pick(source_name, n = n, ...)
+  if (is.null(t) || nrow(t) < 2) return(invisible(NULL))
+  si_css()
+  si_tiles(source_name, t)
+}
