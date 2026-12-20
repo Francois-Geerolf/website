@@ -96,7 +96,33 @@ si_css <- function() {
 .si-card details { margin-top: .4rem; font-size: .82rem; }
 .si-card details summary { cursor: pointer; color: #7A57FF; }
 .si-card details ul { max-height: 22rem; overflow-y: auto; margin-top: .3rem; }
-</style>\n')
+.si-tile img.figure-img { cursor: zoom-in; }
+.si-zoom { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center;
+           background: rgba(20, 22, 26, .82); cursor: zoom-out; padding: 2vh 2vw; }
+.si-zoom.on { display: flex; }
+.si-zoom img { max-width: 96vw; max-height: 92vh; background: #fff; border-radius: 4px; box-shadow: 0 8px 40px rgba(0,0,0,.45); }
+.si-zoom .cap { position: absolute; top: .8rem; left: 1rem; right: 3rem; color: #fff; font-size: 1rem; }
+.si-zoom .x { position: absolute; top: .4rem; right: 1rem; color: #fff; font-size: 2rem; line-height: 1; }
+</style>
+<div class="si-zoom" role="dialog" aria-modal="true" aria-label="Chart"><div class="cap"></div><span class="x" aria-hidden="true">&times;</span><img alt=""></div>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling;
+  document.body.appendChild(box);
+  var big = box.querySelector("img"), cap = box.querySelector(".cap");
+  function close() { box.classList.remove("on"); big.removeAttribute("src"); document.body.style.overflow = ""; }
+  document.addEventListener("click", function (e) {
+    var img = e.target.closest && e.target.closest(".si-tile img.figure-img");
+    if (img) {
+      var h = img.closest(".si-tile").querySelector("h4");
+      big.src = img.currentSrc || img.src;
+      cap.textContent = h ? h.textContent.trim() : "";
+      box.classList.add("on"); document.body.style.overflow = "hidden";
+    } else if (box.classList.contains("on") && box.contains(e.target)) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && box.classList.contains("on")) close(); });
+})();
+</script>\n')
 }
 
 # tiles : tibble(titre, dataset, chunk, page) ; page = NA -> pas de lien.
