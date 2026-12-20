@@ -489,13 +489,13 @@ ig_b("sdes", "statistiques_sdes_datalab_143_rapport_compte_logement_2024_novembr
 ## Taxe foncière + taxe d'habitation
 
 ```{r}
-ig_d("insee", "T_3217", "TF-TH")
+ig_d("insee", "t_3217", "TF-TH")
 ```
 
 ## Droits de mutation à titre gratuit
 
 ```{r}
-ig_d("insee", "T_3217", "droits-de-mutation")
+ig_d("insee", "t_3217", "droits-de-mutation")
 ```
 
 ## Taxe foncière
@@ -503,7 +503,7 @@ ig_d("insee", "T_3217", "droits-de-mutation")
 ### Montant
 
 ```{r}
-ig_d("insee", "T_3217", "taxe-fonciere")
+ig_d("insee", "t_3217", "taxe-fonciere")
 ```
 
 ### Par centile

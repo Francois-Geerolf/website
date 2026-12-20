@@ -374,7 +374,7 @@ ig_d("insee", "t_compteapu_val", "PIB-D41-B9NF-interet")
 ### Intérêts, comptes annuels
 
 ```{r}
-ig_d("insee", "T_3201", "line7")
+ig_d("insee", "t_3201", "line7")
 ```
 
 :::

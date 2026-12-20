@@ -138,20 +138,20 @@ ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "demographie-2017")
 ## Masse salariale brute et nette
 
 ```{r}
-ig_d("insee", "T_2101", "brut-net-base-100-2017")
+ig_d("insee", "t_2101", "brut-net-base-100-2017")
 ```
 
 ## Prestations sociales, EBE
 
 ```{r}
-ig_d("insee", "T_2101", "EBE-prestations-sociales-base-100-2017")
+ig_d("insee", "t_2101", "EBE-prestations-sociales-base-100-2017")
 ```
 
 
 ## Assurances, % du RDB
 
 ```{r}
-ig_d("insee", "T_2103", "ASSUR-2017")
+ig_d("insee", "t_2103", "ASSUR-2017")
 ```
 
 

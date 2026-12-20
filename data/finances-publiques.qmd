@@ -20,7 +20,7 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ## Dépenses et recettes, % du PIB (annuel)
 
 ```{r}
-ig_d("insee", "T_3201", "t_3201-depenses-recettes")
+ig_d("insee", "t_3201", "t_3201-depenses-recettes")
 ```
 
 ## Dépenses et recettes, % du PIB (trimestriel)
@@ -32,7 +32,7 @@ ig_d("insee", "t_compteapu_val", "t_compteapu_val-long")
 ## Solde public
 
 ```{r}
-ig_d("insee", "T_3201", "t_3201-solde")
+ig_d("insee", "t_3201", "t_3201-solde")
 ```
 
 ## Dépenses et recettes en Europe
@@ -48,7 +48,7 @@ ig_d("eurostat", "gov_10a_main", "gov-main-scatter")
 ## Ensemble
 
 ```{r}
-ig_d("insee", "T_3217", "ensemble")
+ig_d("insee", "t_3217", "ensemble")
 ```
 
 ## Principaux impôts
@@ -58,31 +58,31 @@ ig_d("insee", "T_3217", "ensemble")
 ### TVA, impôts sur les produits et la production
 
 ```{r}
-ig_d("insee", "T_3217", "TVA-produits-salaires-production-cotisations")
+ig_d("insee", "t_3217", "TVA-produits-salaires-production-cotisations")
 ```
 
 ### IR, TVA, CSG
 
 ```{r}
-ig_d("insee", "T_3217", "IR-TVA-CSG")
+ig_d("insee", "t_3217", "IR-TVA-CSG")
 ```
 
 ### IS, IR, TICPE
 
 ```{r}
-ig_d("insee", "T_3217", "IS-IR-TICPE")
+ig_d("insee", "t_3217", "IS-IR-TICPE")
 ```
 
 ### Taxe foncière et taxe d'habitation
 
 ```{r}
-ig_d("insee", "T_3217", "TF-TH")
+ig_d("insee", "t_3217", "TF-TH")
 ```
 
 ### Taxe foncière
 
 ```{r}
-ig_d("insee", "T_3217", "taxe-fonciere")
+ig_d("insee", "t_3217", "taxe-fonciere")
 ```
 
 :::
@@ -120,7 +120,7 @@ ig_d("eurostat", "gov_10a_main", "gov-main-revenue")
 ### Évolution depuis 2000
 
 ```{r}
-ig_d("insee", "T_3201", "t_3201-dumbbell")
+ig_d("insee", "t_3201", "t_3201-dumbbell")
 ```
 
 ### Principales dépenses, 1978-
@@ -132,13 +132,13 @@ ig_d("insee", "T_7301", "T_7301-depenses")
 ### Dépenses de fonctionnement
 
 ```{r}
-ig_d("insee", "T_3201", "3-20-1-19")
+ig_d("insee", "t_3201", "3-20-1-19")
 ```
 
 ### Avec les dépenses sociales
 
 ```{r}
-ig_d("insee", "T_3201", "3-20-1-19-9")
+ig_d("insee", "t_3201", "3-20-1-19-9")
 ```
 
 :::

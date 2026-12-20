@@ -235,13 +235,13 @@ ig_d("insee", "INDICE-TRAITEMENT-FP", "C-net-brut")
 ### % du PIB
 
 ```{r}
-ig_d("insee", "T_2101", "brut-net")
+ig_d("insee", "t_2101", "brut-net")
 ```
 
 ### % du RDB
 
 ```{r}
-ig_d("insee", "T_2101", "brut-net-rdb")
+ig_d("insee", "t_2101", "brut-net-rdb")
 ```
 
 # SMIC

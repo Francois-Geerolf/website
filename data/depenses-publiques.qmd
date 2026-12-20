@@ -46,7 +46,7 @@ Dépenses des administrations publiques (État, collectivités locales, sécurit
 ## Dépenses, % du PIB, 1978-
 
 ```{r}
-ig_d("insee", "T_3201", "3-20-1-19-9")
+ig_d("insee", "t_3201", "3-20-1-19-9")
 ```
 
 ## Structure trimestrielle
@@ -82,13 +82,13 @@ ig_d("insee", "T_7301", "T_7301-depenses")
 ## Évolution depuis 2000
 
 ```{r}
-ig_d("insee", "T_3201", "t_3201-dumbbell")
+ig_d("insee", "t_3201", "t_3201-dumbbell")
 ```
 
 ## Dépenses de fonctionnement
 
 ```{r}
-ig_d("insee", "T_3201", "3-20-1-19")
+ig_d("insee", "t_3201", "3-20-1-19")
 ```
 
 ## Comparaison européenne

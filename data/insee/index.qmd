@@ -21,52 +21,167 @@ calendar_teaser(insee_evenements(as.Date(format(Sys.time(), "%Y-%m-%d", tz = "Eu
 
 # Données de l'Insee
 
-## Toutes les données
+```{r, echo = F}
+source(here::here("data", "insee", "_insee_themes.R"))
+.ins <- datasets |>
+  dplyr::filter(source == "insee") |>
+  dplyr::mutate(
+    theme   = insee_theme(dataset, Title),
+    titre   = dplyr::coalesce(Title, dataset),
+    titre   = ifelse(endsWith(titre, paste0(" - ", dataset)),
+                     substr(titre, 1, nchar(titre) - nchar(dataset) - 3), titre),
+    titre   = trimws(gsub("\\s+", " ", titre)),
+    titre   = ifelse(titre %in% c("", "NA") | titre == dataset, dataset, titre),
+    updated = pmin(as.Date(data_updated), as.Date(.html), na.rm = TRUE),
+    .rank   = dplyr::coalesce(rank_score, -Inf)) |>
+  dplyr::arrange(dplyr::desc(.rank), dplyr::desc(updated))
+.n_th <- sum(levels(.ins$theme) %in% unique(as.character(.ins$theme[.ins$theme != "Autres"])))
+```
+
+`r format(nrow(.ins), big.mark = " ")` jeux de données de l'Insee, classés en `r .n_th` thèmes. Les graphiques ci-dessous se mettent à jour à chaque nouvelle publication ; les tableaux sont triés par audience.
 
 ```{r, echo = F, output = "asis"}
 source_search("insee")
 ```
 
+```{=html}
+<style>
+.insee-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.4rem 1.6rem; margin: 1rem 0 2rem; }
+.insee-tile h4 { font-size: 1rem; margin: 0 0 .3rem; font-weight: 600; }
+.insee-tile h4 a { text-decoration: none; }
+.insee-tile .fg-fig { margin: 0; }
+.insee-tile .fg-fig figcaption, .insee-tile .fg-cap { font-size: .72rem; }
+.insee-themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+.insee-card { border: 1px solid #e3e6ea; border-left: 4px solid var(--c, #7A57FF); border-radius: 8px; padding: .75rem 1rem .6rem; background: #fff; }
+.insee-card h3 { font-size: 1.02rem; margin: 0 0 .15rem; border: 0; padding: 0; }
+.insee-card .meta { font-size: .78rem; color: #6c757d; margin-bottom: .45rem; }
+.insee-card .meta a { color: inherit; text-decoration: underline; text-decoration-color: #c9ced4; }
+.insee-card ul { list-style: none; padding: 0; margin: 0; font-size: .86rem; line-height: 1.35; }
+.insee-card li { padding: .18rem 0; border-top: 1px dotted #eceef1; }
+.insee-card li:first-child { border-top: 0; }
+.insee-card li code { font-size: .72rem; color: #8a929b; background: none; padding: 0; margin-left: .25rem; }
+.insee-card details { margin-top: .4rem; font-size: .82rem; }
+.insee-card details summary { cursor: pointer; color: #7A57FF; }
+.insee-card details ul { max-height: 22rem; overflow-y: auto; margin-top: .3rem; }
+</style>
+```
+
+## L'essentiel
+
+```{r, echo = F, output = "asis"}
+# Un graphique par grand sujet, tiré des pages de données (PNG pré-calculés).
+.tiles <- tibble::tribble(
+  ~titre,                                       ~dataset,                         ~chunk,                                  ~page,
+  "Croissance du PIB : contributions",          "CNT-2020-PIB-EQB-RF",            "CNT-2020-PIB-EQB-RF-contrib",           "../conjoncture.html",
+  "Inflation : contributions des grands postes", "IPC-2025",                      "IPC-2025-contrib",                      "../inflation-france.html",
+  "Emploi salarié : variation sur un an",        "EMPLOI-SALARIE-TRIM-NATIONAL",  "EMPLOI-SALARIE-TRIM-NATIONAL-contrib",  "../emploi.html",
+  "Taux de chômage (BIT)",                       "CHOMAGE-TRIM-NATIONAL",         "chomage-tous",                          "../emploi.html",
+  "Climat des affaires et de l'emploi",          "CLIMAT-AFFAIRES",               "CLIMAT-EMPLOI-2017",                    "../conjoncture.html",
+  "Production industrielle",                     "IPI-2021",                      "IPI-2021-long",                         "../industrie.html",
+  "Salaire moyen par tête, sur un an",           "t_salaire_val",                 "t_salaire_val-long",                    "../salaires.html",
+  "Revenu, prix et pouvoir d'achat",             "t_pouvachat_val",               "t_pouvachat_val-ga",                    "../pouvoir-achat.html",
+  "Taux d'épargne des ménages",                  "t_pouvachat_val",               "t_pouvachat_val-epargne",               "../epargne.html",
+  "Prix des logements anciens",                  "IPLA-IPLNA-2015",               "IPLA-paris-france-2014",                "../immobilier.html",
+  "Solde public (% du PIB)",                     "t_3201",                        "t_3201-solde",                          "../finances-publiques.html",
+  "Naissances et décès sur 12 mois",             "DECES-MORTALITE",               "deces-naissances-FE-dernier-chiffre",   "../demographie.html",
+  "Inégalités de niveau de vie (Gini)",          "ip2117",                        "ip2117-gini",                           "../inegalites.html",
+  "Solde commercial de l'industrie",             "CNT-2020-OPERATIONS",           "NX-DIM-DI-1990",                        "../macro-france.html"
+)
+cat('<div class="insee-grid">\n')
+for (i in seq_len(nrow(.tiles))) {
+  t <- .tiles[i, ]
+  cat(sprintf('<div class="insee-tile"><h4><a href="%s">%s</a></h4>\n', t$page, t$titre))
+  cat(as.character(ig_d("insee", t$dataset, t$chunk)))
+  cat('</div>\n')
+}
+cat('</div>\n')
+```
+
+## Par thème
+
+```{r, echo = F, output = "asis"}
+.th_info <- list(
+  "Conjoncture"                          = list(c = "#E4572E", pages = c("Conjoncture" = "../conjoncture.html"),
+                                                d = "Enquêtes de conjoncture, climat des affaires, production, chiffre d'affaires, défaillances."),
+  "Croissance et comptes nationaux"      = list(c = "#7A57FF", pages = c("Macro France" = "../macro-france.html"),
+                                                d = "PIB, comptes trimestriels et annuels, secteurs institutionnels, patrimoine."),
+  "Prix et inflation"                    = list(c = "#F0A202", pages = c("Inflation" = "../inflation-france.html", "IPC ou IPCH" = "../IPC-ou-IPCH.html"),
+                                                d = "IPC, IPCH, prix de production, matières premières, prix moyens."),
+  "Emploi et chômage"                    = list(c = "#1B998B", pages = c("Emploi" = "../emploi.html"),
+                                                d = "Chômage BIT, emploi salarié, taux d'emploi, chômage localisé."),
+  "Salaires et coût du travail"          = list(c = "#2E86AB", pages = c("Salaires" = "../salaires.html"),
+                                                d = "SMPT, Acemo, Smic, salaires annuels, séries longues, fonction publique."),
+  "Revenus, niveau de vie et inégalités" = list(c = "#A23B72", pages = c("Inégalités" = "../inegalites.html", "Pouvoir d'achat" = "../pouvoir-achat.html"),
+                                                d = "Revenu disponible, pouvoir d'achat, niveau de vie, pauvreté, patrimoine."),
+  "Consommation et épargne des ménages"  = list(c = "#C73E1D", pages = c("Épargne" = "../epargne.html"),
+                                                d = "Consommation par fonction et par produit, dépenses pré-engagées, budget de famille."),
+  "Logement, loyers et construction"     = list(c = "#3B8EA5", pages = c("Immobilier" = "../immobilier.html", "Loyers" = "../loyers.html"),
+                                                d = "Prix des logements, IRL, indices de loyers, construction, index BT."),
+  "Entreprises, industrie et services"   = list(c = "#5C6F7B", pages = c("Industrie" = "../industrie.html"),
+                                                d = "Comptes des sociétés, taux de marge, production et investissement par branche."),
+  "Finances publiques"                   = list(c = "#D1495B", pages = c("Finances publiques" = "../finances-publiques.html", "Dette" = "../dette-publique.html"),
+                                                d = "Dépenses, recettes, déficit et dette des administrations publiques."),
+  "Commerce extérieur et tourisme"       = list(c = "#00798C", pages = c(),
+                                                d = "Exportations et importations par produit et par zone, fréquentation touristique."),
+  "Population, santé et environnement"   = list(c = "#66A182", pages = c("Démographie" = "../demographie.html"),
+                                                d = "Naissances, décès, population, ménages, élections, objectifs de développement durable."),
+  "Territoires"                          = list(c = "#8D6A9F", pages = c(),
+                                                d = "Zones d'emploi, communes, circonscriptions, découpages géographiques."),
+  "Publications de l'Insee"              = list(c = "#6C757D", pages = c(),
+                                                d = "Insee Première, Focus, Références : données des figures publiées."),
+  "Nomenclatures et références"          = list(c = "#ADB5BD", pages = c(),
+                                                d = "NAF, regroupements A10 à A129, variétés et pondérations de l'IPC.")
+)
+.esc <- htmltools::htmlEscape
+.li <- function(x) sprintf('<li><a href="%s.html">%s</a><code>%s</code></li>',
+                           x$dataset, .esc(x$titre), .esc(x$dataset))
+cat('<div class="insee-themes">\n')
+for (th in names(.th_info)) {
+  x <- dplyr::filter(.ins, theme == th)
+  if (nrow(x) == 0) next
+  inf <- .th_info[[th]]
+  pg  <- if (length(inf$pages)) paste0(" · ", paste(sprintf('<a href="%s">%s</a>', inf$pages, names(inf$pages)), collapse = ", ")) else ""
+  # Diversité : une seule base/millésime par famille dans les 6 premiers
+  # (IPC-2025, IPC-2015, IPC-1990… -> IPC ; TEE_2025, TEE_2023 -> TEE).
+  fam <- toupper(gsub("[-_]?(19|20)[0-9]{2}(T[1-4])?", "", x$dataset))
+  first <- !duplicated(fam)
+  top  <- head(x[first, ], 6)
+  rest <- x[!x$dataset %in% top$dataset, ]
+  cat(sprintf('<div class="insee-card" style="--c:%s"><h3>%s</h3><div class="meta">%s jeux de données%s</div>',
+              inf$c, .esc(th), nrow(x), pg))
+  cat(sprintf('<div class="meta">%s</div>', .esc(inf$d)))
+  cat('<ul>', paste(vapply(seq_len(nrow(top)), function(i) .li(top[i, ]), ""), collapse = ""), '</ul>')
+  if (nrow(rest)) cat(sprintf('<details><summary>Voir les %s autres</summary><ul>%s</ul></details>',
+                              nrow(rest), paste(vapply(seq_len(nrow(rest)), function(i) .li(rest[i, ]), ""), collapse = "")))
+  cat('</div>\n')
+}
+cat('</div>\n')
+```
+
+## Toutes les données
+
 ```{r, echo = F}
-datasets |>
-  dplyr::filter(source == "insee") |>
-  dplyr::mutate(
-    updated = pmin(as.Date(data_updated), as.Date(.html), na.rm = TRUE),
-    # Popularité (visiteurs uniques 90 j + pages vues, cf. data/_pageviews.R) :
-    # sert seulement à trier, pas affiché. Même critère que data/index.qmd.
-    .rank = dplyr::coalesce(rank_score, -Inf)
-  ) |>
-  dplyr::arrange(dplyr::desc(.rank), dplyr::desc(updated)) |>
+.ins |>
   dplyr::transmute(
-    dataset = sprintf(
-      '<a href="https://fgeerolf.com/data/%s/%s.html">%s</a>', source, dataset, dataset
-    ),
-    Title,
+    Thème = as.character(theme),
+    dataset = sprintf('<a href="https://fgeerolf.com/data/insee/%s.html">%s</a>', dataset, dataset),
+    Title = titre,
     updated,
-    Nobs
-  ) |>
+    Nobs) |>
   reactable::reactable(
-    searchable = TRUE,
-    pagination = TRUE,
-    defaultPageSize = 10,
-    showPageSizeOptions = TRUE,
-    pageSizeOptions = c(5, 10, 15, 20),
-    compact = TRUE,
-    resizable = TRUE,
-    highlight = TRUE,
-    wrap = TRUE,
+    searchable = TRUE, filterable = TRUE,
+    pagination = TRUE, defaultPageSize = 10,
+    showPageSizeOptions = TRUE, pageSizeOptions = c(10, 25, 50, 100),
+    compact = TRUE, resizable = TRUE, highlight = TRUE, wrap = TRUE,
     defaultColDef = reactable::colDef(
-      align = "left",
-      headerStyle = list(fontWeight = "bold"),
-      style = list(whiteSpace = "normal", wordBreak = "break-word")
-    ),
+      align = "left", headerStyle = list(fontWeight = "bold"),
+      style = list(whiteSpace = "normal", wordBreak = "break-word")),
     columns = list(
+      Thème   = reactable::colDef(minWidth = 110, maxWidth = 170),
       dataset = reactable::colDef(html = TRUE, minWidth = 80, maxWidth = 160),
-      Title   = reactable::colDef(minWidth = 160),
-      updated = reactable::colDef(minWidth = 80, maxWidth = 120),
-      Nobs    = reactable::colDef(minWidth = 45, maxWidth = 75, align = "right")
-    )
-  )
+      Title   = reactable::colDef(name = "Intitulé", minWidth = 160),
+      updated = reactable::colDef(name = "Mise à jour", minWidth = 80, maxWidth = 110, filterable = FALSE),
+      Nobs    = reactable::colDef(minWidth = 45, maxWidth = 75, align = "right", filterable = FALSE)))
 ```
 
 
@@ -130,7 +245,7 @@ datasets |>
 ```
 
 
-## Autre info
+## Ressources
 
 - Agenda de diffusion des indicateurs économiques. [[html](https://www.insee.fr/fr/information/1405540?debut=0)]
 - INSEE Idbanks. [[html](idbank_list.html)]
@@ -138,374 +253,6 @@ datasets |>
 - Liste des indicateurs statistiques. [[html](https://www.insee.fr/fr/metadonnees/indicateurs)]
 - Nomenclature d'Activités Française NAF rév. 2. [[pdf](https://www.insee.fr/fr/statistiques/fichier/2120875/Nomenclatures_NAF_Reedition_2020.pdf)]
 - Nomenclatures d'activités et de produits françaises NAF et CPF. [[pdf](https://www.insee.fr/fr/statistiques/fichier/2406147/Nomenclatures_NAF_et_CPF_Reedition_2020.pdf)]
-
-
-
-
-# Indicateur de Chiffre d'Affaires
-
-## Fabrication de boissons
-
-```{r}
-ig_d("insee", "ICA-2015-IND-CONS", "11-0-01-02-05-06-07-CVS-CJO")
-```
-
-
-# Consommation Mensuelle
-
-
-## Depuis décembre 2021
-
-```{r}
-ig_d("insee", "CONSO-MENAGES-2020", "BIENS-ALIMENTAIRE-ALIMENTAIRE-HORS-TABAC-dec-2021")
-```
-
-
-## Depuis février 2022
-
-```{r}
-ig_d("insee", "CONSO-MENAGES-2020", "BIENS-ALIMENTAIRE-feb-2022")
-```
-
-
-
-## Alimentation, Total, Mensuelle
-
-```{r}
-ig_d("insee", "CONSO-MENAGES-2020", "BIENS-ALIMENTAIRE")
-```
-
-
-## Alimentation, Fabriqués, Manufacturés, Energie
-
-```{r}
-ig_d("insee", "conso-mensuelle", "ALIM-ENERGIE-FABRIQUES-MANUFACTURES")
-```
-
-
-# Investissement
-
-```{r, echo = F}
-# cd ../../data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CNA-2020-FBCF-BRANCHE; /usr/local/bin/R -e 'quarto::quarto_render("CNA-2020-FBCF-BRANCHE.qmd")'
-# cd ../../data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CNA-2020-FBCF-SI; /usr/local/bin/R -e 'quarto::quarto_render("CNA-2020-FBCF-SI.qmd")'
-# cd ../../data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CNT-2020-PIB-EQB-RF; /usr/local/bin/R -e 'quarto::quarto_render("CNT-2020-PIB-EQB-RF.qmd")'
-# sh ../../website_short.sh
-```
-
-## Secteur institutionnels
-
-```{r}
-ig_d("insee", "CNT-2020-PIB-EQB-RF", "P51-P51B-P51G-P51M-P51P-P51S-1980")
-```
-
-## MN, C4, C3, MB
-
-```{r}
-ig_d("insee", "CNA-2014-FBCF-SI", "MN-C4-C3-MB")
-```
-
-
-## NNTOTAL, BE, JZ, FZ
-
-```{r}
-ig_d("insee", "CNA-2014-FBCF-SI", "NNTOTAL-BE-JZ-FZ")
-```
-
-
-
-
-
-
-# Taux de marge
-
-```{r, echo = F}
-# cd ../../data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CNT-2020-CSI; /usr/local/bin/R -e 'quarto::quarto_render("CNT-2020-CSI.qmd")'
-# cd ../../data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CNT-2020-CB; /usr/local/bin/R -e 'quarto::quarto_render("CNT-2020-CB.qmd")'
-# sh ../../website_short.sh
-```
-
-## Excédent brut
-
-```{r}
-ig_d("insee", "CNT-2014-CSI", "B2-B1G-S11")
-```
-
-## Taux de marge et investissement
-
-### Investissement total
-
-```{r}
-ig_d("insee", "CNT-2020-CSI", "investissement-taux-marge")
-```
-
-
-### Investissement des SNF
-
-```{r}
-ig_d("insee", "CNT-2020-CSI", "investissement-taux-marge-SNF")
-```
-
-
-## Agro-alimentaire, Energie, Ensemble
-
-### Avec 0
-
-```{r}
-ig_d("insee", "CNT-2020-CB", "B2-B1-DE-C1-CNT-2010")
-```
-
-### Sans 0
-
-```{r}
-ig_d("insee", "CNT-2020-CB", "B2-B1-DE-C1-CNT-2010-sans-0")
-```
-
-
-
-
-## EBE
-
-### C1, C2, DE, HZ
-
-```{r}
-ig_d("insee", "CNT-2020-CB", "B2-gdp-C1-DE-HZ-C2-2000")
-```
-
-
-
-### Services, Industrie, Tertiaire marchand
-
-```{r}
-ig_d("insee", "CNT-2020-CB", "B2-gdp-DI-DIM-DS-DSM")
-```
-
-
-
-
-# Commerce Extérieur
-
-```{r, echo = F}
-# cd ../../data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CNT-2020-OPERATIONS; /usr/local/bin/R -e 'quarto::quarto_render("CNT-2020-OPERATIONS.qmd")'
-# sh ../../website_short.sh
-```
-
-## Exports et imports
-
-```{r}
-ig_d("insee", "CNT-2020-PIB-EQB-RF", "P6-P7-PIB")
-```
-
-## Solde commercial
-
-```{r}
-ig_d("insee", "CNT-2020-PIB-EQB-RF", "SOLDE-PIB")
-```
-
-## Balance commerciale
-
-### Biens, Services, B&S (manque tourisme)
-
-```{r}
-ig_d("insee", "CNT-2020-OPERATIONS", "NX-DS-DB-D")
-```
-
-
-
-
-### Tous
-
-```{r}
-ig_d("insee", "CNT-2020-OPERATIONS", "NX-DIM-DI")
-```
-
-### 1990-
-
-```{r}
-ig_d("insee", "CNT-2020-OPERATIONS", "NX-DIM-DI-1990")
-```
-
-## Exportations
-
-### 2017-
-
-```{r}
-ig_d("insee", "CNT-2020-OPERATIONS", "DIM-DI-DB-P6-2017")
-```
-
-## Importations
-
-### 2017-
-
-```{r}
-ig_d("insee", "CNT-2020-OPERATIONS", "DIM-DI-DB-P7-2017")
-```
-
-
-
-
-
-
-# Indicateur du climat
-
-```{r, echo = F}
-# cd ../../data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CLIMAT-AFFAIRES; /usr/local/bin/R -e 'quarto::quarto_render("CLIMAT-AFFAIRES.qmd")'
-# sh ../../website_short.sh
-```
-
-## Tous
-
-```{r}
-ig_d("insee", "CLIMAT-AFFAIRES", "CLIMAT-EMPLOI")
-```
-
-
-
-
-
-# Inflation annuelle
-
-```{r, echo = F}
-# cd ../../data/insee; /usr/local/bin/Rscript --vanilla _download_one_pieces.R IPC-2015; /usr/local/bin/R -e 'quarto::quarto_render("IPC-2015.qmd")'
-# cd ../../data/insee; /usr/local/bin/Rscript --vanilla _download_one.R IPCH-2015; /usr/local/bin/R -e 'quarto::quarto_render("IPCH-2015.qmd")'
-# sh ../../website_short.sh
-```
-
-## 3 dernières années
-
-```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-inflation-3-dernieres-annees")
-```
-
-
-
-## 2 dernières années
-
-```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-inflation-2-dernieres-annees")
-```
-
-
-
-## Inflation
-
-```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-annual-1996")
-```
-
-## Inflation
-
-```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-annual-1996-labels")
-```
-
-
-
-
-## 5 dernières années
-
-```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-5-annees")
-```
-
-## 10 dernières années
-
-```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-10-annees")
-```
-
-## 15 dernières années
-
-```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-15-annees")
-```
-
-## Cadre, ouvrier, retraité, actif
-
-```{r}
-ig_d("insee", "IPC-2015", "CADRE-OUVRIER-RETRAITE")
-```
-
-# Indice de Production
-
-```{r, echo = F}
-# cd ../../data/insee; /usr/local/bin/Rscript --vanilla _download_one_pieces.R IPPI-2015; /usr/local/bin/R -e 'quarto::quarto_render("IPPI-2015.qmd")'
-# sh ../../website_short.sh
-```
-
-## 10-12
-
-```{r}
-ig_d("insee", "IPPI-2015", "10-12-importation-2017")
-```
-
-# Pondérations Importantes
-
-```{r, echo = F}
-# cd ../../data/insee; /usr/local/bin/Rscript --vanilla _download_one.R IPCH-2015; /usr/local/bin/R -e 'quarto::quarto_render("IPCH-2015.qmd")'
-# sh ../../website_short.sh
-```
-
-## Alimentation
-
-```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-ponderation-01")
-```
-
-## Logement
-
-```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-ponderation-04")
-```
-
-## Loyers
-
-```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-ponderation-041")
-```
-
-
-# Prix des biens
-
-```{r, echo = F}
-# cd ../../data/insee; /usr/local/bin/Rscript --vanilla _download_one.R IPC-PM-2015; /usr/local/bin/R -e 'quarto::quarto_render("IPC-PM-2015.qmd")'
-# sh ../../website_short.sh
-```
-
-## Energie: Pétrole, Fioul
-
-```{r}
-ig_d("insee", "IPC-PM-2015", "essence-gazole-fioul-linear")
-```
-
-
-# Pouvoir d'achat
-
-```{r, echo = F}
-# cd ../../data/insee; /usr/local/bin/Rscript --vanilla _download_one.R CNA-2020-RDB; /usr/local/bin/R -e 'quarto::quarto_render("CNA-2020-RDB.qmd")'
-# sh ../../website_short.sh
-```
-
-## Personne > UC > Ménage (Cotis)
-
-```{r}
-ig_d("insee", "CNA-2014-RDB", "menage-personne-UC-arbitrable-1996")
-```
-
-# Cartes / Géographies
-
-## Revenu médian
-
-```{r}
-ig_d("insee", "filosofi2015", "MED15-france")
-```
-
-## Taux de chômage localisé
-
-
-```{r}
-ig_d("insee", "TAUX-CHOMAGE", "carte-chomage-2019Q4")
-```
-
 
 
 
