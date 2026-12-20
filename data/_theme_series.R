@@ -31,9 +31,26 @@ write_series <- function(name, df) {
               df$date[1], df$date[nrow(df)], ncol(df) - 1))
 }
 
-export <- function(name, f) {
+# Date de mise à jour de chaque série : date de modification la plus récente
+# des parquets sources (repérés dans le code de f), dans data/_series/_meta.csv,
+# affichée sous les graphiques (« données mises à jour le ... »).
+meta <- list()
+export_sources <- function(f) {
+  txt <- paste(deparse(body(f)), collapse = " ")
+  files <- unique(regmatches(txt, gregexpr("[A-Za-z0-9_.-]+[.]parquet", txt))[[1]])
+  dirs <- unique(c(sub('.*"([a-z0-9-]+)"$', "\\1", regmatches(txt, gregexpr('file[.]path[(]src,\\s*"[a-z0-9-]+"', txt))[[1]]), "insee"))
+  p <- unlist(lapply(files, function(x) { c <- file.path(src, dirs, x); c[file.exists(c)][1] }))
+  p[!is.na(p)]
+}
+export <- function(name, f, sources = NULL) {
   r <- tryCatch(f(), error = function(e) { message(name, " : ", conditionMessage(e)); NULL })
-  if (!is.null(r) && nrow(r)) write_series(name, r)
+  if (!is.null(r) && nrow(r)) {
+    write_series(name, r)
+    p <- if (is.null(sources)) export_sources(f) else file.path(src, sources)
+    meta[[name]] <<- data.frame(name = name,
+                                updated = if (length(p)) format(max(file.mtime(p)), "%Y-%m-%d") else NA,
+                                sources = paste(sub(paste0(src, "/"), "", p, fixed = TRUE), collapse = " "))
+  }
 }
 
 insee_idbanks <- function(file, ids) {
@@ -87,7 +104,7 @@ export("ipch-pays", function() {
     transmute(date, series = REF_AREA, value) |>
     distinct(date, series, .keep_all = TRUE) |> wide() |>
     select(date, any_of(c("FR", "U2", "DE", "IT", "ES")))
-})
+}, sources = "ecb/HICP.parquet")
 
 # --- chomage, emploi, conjoncture, macro-france -----------------------------
 
@@ -232,7 +249,7 @@ export("ipch-zone-euro", function() {
   it <- c(total = "000000", core = "XEF000", services = "SERV00", energy = "NRGY00", food = "FOOD00")
   ecb_hicp("U2", it) |> transmute(date, series = names(it)[match(ICP_ITEM, it)], value) |>
     distinct(date, series, .keep_all = TRUE) |> wide()
-})
+}, sources = "ecb/HICP.parquet")
 
 # Inflation des prix à la consommation (%, sur un an), BRI : zone euro (XM),
 # États-Unis, Royaume-Uni, Japon, France, Allemagne.
@@ -336,3 +353,12 @@ export("salaires-negocies", function() {
               value = OBS_VALUE) |>
     filter(!is.na(value)) |> distinct(date, series, .keep_all = TRUE) |> wide()
 })
+
+# --- métadonnées --------------------------------------------------------------
+m <- do.call(rbind, meta)
+f_meta <- file.path(out, "_meta.csv")
+if (file.exists(f_meta)) {  # garder les séries non réexportées cette fois-ci
+  old <- read.csv(f_meta, colClasses = "character")
+  m <- rbind(m, old[!old$name %in% m$name, ])
+}
+write.csv(m[order(m$name), ], f_meta, row.names = FALSE, na = "")

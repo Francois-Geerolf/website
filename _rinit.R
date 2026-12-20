@@ -693,9 +693,11 @@ source_search <- function(source_name) {
 # par run_all_silent.sh avant _datasets.R) et versionnés : la CI n'a ni les
 # parquets ni accès à toutes les sources. Renvoie un tibble large (date + une
 # colonne par série), ou NULL avec un avertissement si le fichier manque.
+theme_series_seen <- new.env()  # séries lues depuis le dernier graphique (dates de mise à jour)
 theme_series <- function(name) {
   f <- here::here("data", "_series", paste0(name, ".csv"))
   if (!file.exists(f)) { warning("theme_series: ", f, " absent"); return(NULL) }
+  theme_series_seen$names <- unique(c(theme_series_seen$names, name))
   readr::read_csv(f, show_col_types = FALSE,
                   col_types = readr::cols(date = readr::col_date(), .default = readr::col_double()))
 }

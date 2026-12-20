@@ -15,6 +15,9 @@
 hover_en <- function() identical(getOption("hc.lang", "fr"), "en")
 
 hover_girafe <- function(p, width = 9, height = 4.8) {
+  if (exists("theme_series_seen") && length(theme_series_seen$names)) {
+    theme_series_seen$last <- theme_series_seen$names; theme_series_seen$names <- NULL
+  }
   if (!knitr::is_html_output()) return(p)
   ggiraph::girafe(
     ggobj = p, width_svg = width, height_svg = height,
@@ -75,10 +78,49 @@ hover_tips <- function(df, colors, digits, unit, sign) {
     dplyr::mutate(xmin = date - step / 2, xmax = date + step / 2)
 }
 
+# Date du jour au format court (« 18 déc. 2026 » / « 18 Dec 2026 »).
+hover_day <- function(d) paste(as.integer(format(d, "%d")), hover_month(d))
+
+# Ligne d'information sous le titre : dernier point (par série si les dates
+# diffèrent) et date de mise à jour des données (data/_series/_meta.csv, pour
+# les séries lues par theme_series() depuis le graphique précédent).
+hover_info <- function(df) {
+  step <- hover_step(df$date)
+  last <- df |> dplyr::group_by(series) |> dplyr::summarise(d = max(date), .groups = "drop")
+  dmax <- max(last$d)
+  late <- last[last$d < dmax, ]
+  txt <- paste0(if (hover_en()) "Latest: " else "Dernier point : ", hover_period(dmax, step))
+  if (nrow(late)) {
+    and <- if (hover_en()) " and " else " et "
+    g <- split(as.character(late$series), late$d)
+    parts <- vapply(names(g), function(d) paste0(hover_period(as.Date(d), step), if (hover_en()) " for " else " pour ",
+                                                 paste(g[[d]], collapse = and)), "")
+    txt <- paste0(txt, " (", paste(parts, collapse = "; "), ")")
+  }
+  seen <- if (exists("theme_series_seen")) (if (length(theme_series_seen$names)) theme_series_seen$names else theme_series_seen$last)
+  f <- here::here("data", "_series", "_meta.csv")
+  if (length(seen) && file.exists(f)) {
+    m <- utils::read.csv(f, colClasses = "character")
+    u <- suppressWarnings(max(as.Date(m$updated[m$name %in% seen]), na.rm = TRUE))
+    if (is.finite(u)) txt <- paste0(txt, if (hover_en()) " · data updated " else " · données mises à jour le ", hover_day(u))
+  }
+  txt
+}
+
+# Étiquettes des dernières valeurs, au bout des courbes (écartées si elles se chevauchent).
+hover_end_labels <- function(last, digits, unit, sign, colors) {
+  xr <- as.numeric(max(last$date))
+  ggrepel::geom_text_repel(
+    data = last, ggplot2::aes(date, value, label = hover_num(value, digits, unit, sign), color = series),
+    hjust = 0, direction = "y", nudge_x = 0, xlim = c(xr, NA), size = 4, fontface = "bold",
+    segment.color = NA, box.padding = .15, min.segment.length = Inf, seed = 1, show.legend = FALSE)
+}
+
 hover_theme <- function()
   ggplot2::theme_minimal(base_size = 14) +
   ggplot2::theme(legend.position = "top", legend.justification = "left",
                  panel.grid.minor = ggplot2::element_blank(),
+                 plot.subtitle = ggplot2::element_text(color = "#2c3e50", size = 11.5, margin = ggplot2::margin(b = 4)),
                  plot.caption = ggplot2::element_text(color = "#6c757d", size = 10))
 
 # Courbes (mensuelles, trimestrielles ou annuelles). colors : vecteur nommé (libellé -> couleur), dans l'ordre
@@ -89,8 +131,13 @@ hover_lines <- function(df, colors, ylab = NULL, unit = "%", digits = 1, sign = 
   df <- df |>
     dplyr::filter(!is.na(value), series %in% names(colors)) |>
     dplyr::mutate(series = factor(series, levels = names(colors)))
+  info <- hover_info(df)
   tips <- hover_tips(df, colors, digits, unit, sign)
   last <- df |> dplyr::group_by(series) |> dplyr::filter(date == max(date)) |> dplyr::ungroup()
+  # Place à droite pour les étiquettes : ~12 % de la période affichée.
+  span <- as.numeric(diff(range(df$date)))
+  lab_x <- max(df$date) + span * .012
+  last_lab <- dplyr::mutate(last, date = lab_x)
   p <- ggplot2::ggplot(df) +
     { if (!is.null(ref)) ggplot2::geom_hline(yintercept = ref, linetype = "dashed", color = "#9aa5b1", linewidth = .4) } +
     { if (zero) ggplot2::geom_hline(yintercept = if (log) 1 else 0, color = "#7f8c8d", linewidth = .3) } +
@@ -102,11 +149,14 @@ hover_lines <- function(df, colors, ylab = NULL, unit = "%", digits = 1, sign = 
       ggplot2::aes(date, value, color = series, data_id = series, tooltip = series),
       linewidth = .9) +
     ggplot2::geom_point(data = last, ggplot2::aes(date, value, color = series), size = 1.6) +
+    hover_end_labels(last_lab, digits, unit, sign, colors) +
     ggplot2::scale_color_manual(values = colors, name = NULL) +
-    ggplot2::scale_x_date(expand = ggplot2::expansion(mult = c(.01, .02))) +
+    ggplot2::scale_x_date(expand = ggplot2::expansion(mult = c(.01, .13)),
+                          breaks = function(l) { b <- scales::breaks_pretty()(l); b[b <= max(df$date) + 31] },
+                          date_labels = "%Y") +
     { if (log) ggplot2::scale_y_log10(labels = hover_axis(unit, axis_digits))
       else ggplot2::scale_y_continuous(labels = hover_axis(unit, axis_digits)) } +
-    ggplot2::labs(x = NULL, y = ylab, caption = caption) +
+    ggplot2::labs(x = NULL, y = ylab, subtitle = info, caption = caption) +
     hover_theme()
   if (!is.null(ref) && !is.null(ref_label))
     p <- p + ggplot2::annotate("text", x = min(df$date), y = ref, label = ref_label,
@@ -129,7 +179,10 @@ hover_bars <- function(df, colors, total = NULL, ylab = NULL, unit = if (hover_e
              stats::setNames(rep(unit, length(colors)), names(colors)))
   df <- df |> dplyr::filter(!is.na(value), series %in% names(all_cols)) |>
     dplyr::mutate(series = factor(series, levels = names(all_cols)))
+  info <- hover_info(df)
   tips <- hover_tips(df, all_cols, digits, units, sign)
+  lab_s <- if (!is.null(total)) total else names(colors)[1]
+  lab_d <- df |> dplyr::filter(series == lab_s) |> dplyr::filter(date == max(date))
   comp <- df |> dplyr::filter(series %in% names(colors)) |>
     dplyr::mutate(series = factor(as.character(series), levels = rev(names(colors))))
   step <- hover_step(df$date)
@@ -146,10 +199,13 @@ hover_bars <- function(df, colors, total = NULL, ylab = NULL, unit = if (hover_e
       data = tips, ggplot2::aes(xmin = xmin, xmax = xmax, ymin = -Inf, ymax = Inf,
                                 tooltip = tip, data_id = as.character(date)),
       fill = "white", alpha = 0, inherit.aes = FALSE) +
+    ggplot2::geom_text(data = lab_d, ggplot2::aes(date, value, label = hover_num(value, digits, units[[lab_s]], sign)),
+                       vjust = ifelse(lab_d$value >= 0, -.6, 1.6), size = 4, fontface = "bold",
+                       color = all_cols[[lab_s]]) +
     ggplot2::scale_fill_manual(values = colors, breaks = names(colors), name = NULL) +
-    ggplot2::scale_x_date(expand = ggplot2::expansion(mult = c(.01, .02))) +
-    ggplot2::scale_y_continuous(labels = hover_axis(unit)) +
-    ggplot2::labs(x = NULL, y = ylab, caption = caption) +
+    ggplot2::scale_x_date(expand = ggplot2::expansion(mult = c(.01, .03))) +
+    ggplot2::scale_y_continuous(labels = hover_axis(unit), expand = ggplot2::expansion(mult = c(.06, .1))) +
+    ggplot2::labs(x = NULL, y = ylab, subtitle = info, caption = caption) +
     hover_theme()
   hover_girafe(p, width, height)
 }
