@@ -7,6 +7,8 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+options(hc.lang = "en")
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: demography <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("demography"))
@@ -21,6 +23,8 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 # Latest data
 
+Hover over the interactive charts to read the figures for each period.
+
 ## Births in Europe, % vs. the same month of 2019
 
 ```{r}
@@ -30,7 +34,7 @@ ig_d("eurostat", "demo_fmonth", "fm-glance-monthly")
 ## France: births and deaths over the last 12 months
 
 ```{r}
-ig_d("insee", "DECES-MORTALITE", "deces-naissances-FE-dernier-chiffre")
+hc_naissances_deces()
 ```
 
 ## Germany, France, Italy: births over the last 12 months

@@ -21,6 +21,8 @@ out <- file.path(path.expand("~/github/website/data"), "_series")
 dir.create(out, showWarnings = FALSE)
 
 write_series <- function(name, df) {
+  # Colonnes en ordre alphabétique : ordre stable d'un export à l'autre (diffs git).
+  df <- df[, c("date", sort(setdiff(names(df), "date")))]
   df <- df |> filter(if_any(-date, ~ !is.na(.x))) |> arrange(date) |>
     mutate(date = format(date, "%Y-%m-%d"))
   df <- mutate(df, across(where(is.numeric), ~ signif(.x, 7)))
@@ -189,6 +191,29 @@ export("finances-publiques", function() {
   insee_idbanks("DETTE-TRIM-APU-2020.parquet", c(dette_pib = "010777608", dette_mds = "010777616")) |>
     mutate(value = ifelse(series == "dette_mds", value / 1000, value)) |>
     bind_rows(apu) |> wide()
+})
+
+# --- industrie, fonction-publique ------------------------------------------
+
+# Production industrielle par branche (CVS-CJO, base 100 en 2021) et climat des
+# affaires dans l'industrie manufacturière, mensuel.
+export("industrie", function() {
+  bind_rows(
+    insee_idbanks("IPI-2021.parquet",
+                  c(ensemble = "010768261", manufacturiere = "010768307", agroalimentaire = "010768267",
+                    raffinage = "010768269", equipements = "010768271", transport = "010768273",
+                    autres = "010768275", energie_eau = "010768311")),
+    insee_idbanks("ENQ-CONJ-ACT-IND.parquet", c(climat_industrie = "001585934"))) |> wide()
+})
+
+# Trimestriel : taux d'utilisation des capacités (%, enquête Insee) ; indice
+# de traitement brut de la fonction publique (base 100 en 2000), ensemble et
+# catégories A, B, C.
+export("industrie-fp-trim", function() {
+  bind_rows(
+    insee_idbanks("ENQ-CONJ-ACT-IND.parquet", c(tuc = "001586737")),
+    insee_idbanks("INDICE-TRAITEMENT-FP.parquet",
+                  c(itb = "001572130", itb_a = "001572131", itb_b = "001572132", itb_c = "001572133"))) |> wide()
 })
 
 # --- demographie -------------------------------------------------------------

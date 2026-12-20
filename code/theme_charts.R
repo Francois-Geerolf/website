@@ -217,13 +217,15 @@ hc_apu <- function(since = "1980-01-01") {
 # --- Démographie -------------------------------------------------------------
 
 hc_naissances_deces <- function(since = "1995-01-01") {
+  lab <- c(naissances = tr("Naissances", "Births"), deces = tr("Décès", "Deaths"))
   theme_series("naissances-deces") |> dplyr::arrange(date) |>
     dplyr::mutate(naissances = roll_sum(naissances, 12) / 1000, deces = roll_sum(deces, 12) / 1000) |>
-    hc_since(since) |>
-    hc_long(c(naissances = "Naissances", deces = "Décès")) |>
-    hover_lines(c(Naissances = "#1B998B", `Décès` = "#2c3e50"), ylab = "Milliers, cumul sur 12 mois",
+    hc_since(since) |> hc_long(lab) |>
+    hover_lines(stats::setNames(c("#1B998B", "#2c3e50"), lab),
+                ylab = tr("Milliers, cumul sur 12 mois", "Thousands, last 12 months"),
                 unit = "", digits = 1, sign = FALSE, zero = FALSE,
-                caption = "France (y c. Mayotte depuis 2014), derniers mois provisoires. Source : Insee, état civil.")
+                caption = tr("France (y c. Mayotte depuis 2014), derniers mois provisoires. Source : Insee, état civil.",
+                             "France (incl. Mayotte since 2014), latest months provisional. Source: Insee, civil registration."))
 }
 
 # --- Europe et international -------------------------------------------------
@@ -392,4 +394,76 @@ hc_ea_salaires <- function(since = "2005-01-01") {
   theme_series("salaires-negocies") |> dplyr::left_join(hicp, by = "date") |> hc_since(since) |> hc_long(lab) |>
     hover_lines(stats::setNames(c("#2c3e50", "#3B8EA5", "#D1495B"), lab), ylab = hc_yoy_lab(),
                 caption = tr("Trimestriel. Source : BCE (salaires négociés, IPCH).", "Quarterly. Source: ECB (negotiated wages, HICP)."))
+}
+
+# --- Industrie ---------------------------------------------------------------
+
+hc_ipi_covid <- function(since = "2018-01-01", base = "2020-02-01") {
+  theme_series("industrie") |> hc_since(since) |>
+    dplyr::transmute(date, ensemble = rebase(ensemble, date, base), manufacturiere = rebase(manufacturiere, date, base)) |>
+    hc_long(c(ensemble = "Industrie", manufacturiere = "Industrie manufacturière")) |>
+    hover_lines(c(Industrie = "#2c3e50", `Industrie manufacturière` = "#3B8EA5"),
+                ylab = "Base 100 en février 2020", unit = "", sign = FALSE, zero = FALSE, ref = 100,
+                caption = "Indice CVS-CJO. Source : Insee, indice de la production industrielle.")
+}
+
+hc_ipi_branches <- function(since = "2019-01-01") {
+  lab <- c(agroalimentaire = "Agroalimentaire", equipements = "Équipements électriques",
+           transport = "Matériels de transport", autres = "Autres produits",
+           energie_eau = "Énergie, eau")
+  theme_series("industrie") |> hc_since(since) |>
+    dplyr::mutate(dplyr::across(-date, ~ 100 * .x / mean(.x[format(date, "%Y") == "2019"]))) |>
+    hc_long(lab) |>
+    hover_lines(stats::setNames(c("#1B998B", "#3B8EA5", "#D1495B", "#F0A202", "#7A57FF"), lab),
+                ylab = "Base 100 en 2019", unit = "", sign = FALSE, zero = FALSE, ref = 100,
+                caption = "Indice CVS-CJO, branches NAF A17. Source : Insee, indice de la production industrielle.")
+}
+
+hc_tuc <- function(since = "1990-01-01") {
+  theme_series("industrie-fp-trim") |> hc_since(since) |>
+    hc_long(c(tuc = "Taux d'utilisation des capacités")) |>
+    hover_lines(c(`Taux d'utilisation des capacités` = "#2c3e50"), ylab = "%", sign = FALSE, zero = FALSE,
+                caption = "Industrie manufacturière, données CVS. Source : Insee, enquête trimestrielle de conjoncture.")
+}
+
+hc_climat_industrie <- function(since = "2010-01-01") {
+  theme_series("industrie") |> dplyr::select(date, climat_industrie) |>
+    dplyr::full_join(theme_series("conjoncture") |> dplyr::select(date, climat_affaires), by = "date") |>
+    dplyr::arrange(date) |> hc_since(since) |>
+    hc_long(c(climat_industrie = "Industrie manufacturière", climat_affaires = "Tous secteurs")) |>
+    hover_lines(c(`Industrie manufacturière` = "#3B8EA5", `Tous secteurs` = "#2c3e50"),
+                ylab = "Indicateur", unit = "", digits = 0, sign = FALSE, zero = FALSE,
+                ref = 100, ref_label = "Moyenne de long terme",
+                caption = "Climat des affaires, données CVS. Source : Insee, enquêtes de conjoncture.")
+}
+
+# --- Fonction publique -------------------------------------------------------
+
+hc_part_public <- function(since = "2010-10-01") {
+  theme_series("emploi-salarie") |> hc_since(since) |> dplyr::filter(!is.na(total)) |>
+    dplyr::transmute(date, part = 100 * public / total) |>
+    hc_long(c(part = "Part de l'emploi public")) |>
+    hover_lines(c(`Part de l'emploi public` = "#D1495B"), ylab = "% de l'emploi salarié", sign = FALSE,
+                zero = FALSE, digits = 2, caption = hc_src[["emploi"]])
+}
+
+hc_traitement_reel <- function(base = "2000-10-01") {
+  lab <- c(itb = "Toutes catégories", itb_a = "Catégorie A", itb_b = "Catégorie B", itb_c = "Catégorie C")
+  theme_series("industrie-fp-trim") |> dplyr::left_join(hc_ipc_q(), by = "date") |>
+    hc_since(base) |> dplyr::filter(!is.na(itb), !is.na(ipc)) |>
+    dplyr::mutate(dplyr::across(c(itb, itb_a, itb_b, itb_c), ~ rebase(.x / ipc, date, base))) |>
+    hc_long(lab) |>
+    hover_lines(stats::setNames(c("#191919", "#3B8EA5", "#F0A202", "#1B998B"), lab),
+                ylab = paste("Déflaté par l'IPC, base 100 au", hover_period(as.Date(base), 91)), unit = "",
+                sign = FALSE, zero = FALSE, ref = 100,
+                caption = "Indice de traitement brut (grille indiciaire) / IPC (moyenne trimestrielle). Source : Insee.")
+}
+
+hc_traitement_gl <- function(since = "2005-01-01") {
+  theme_series("industrie-fp-trim") |> dplyr::left_join(hc_ipc_q(), by = "date") |> dplyr::arrange(date) |>
+    dplyr::filter(!is.na(itb)) |>
+    dplyr::transmute(date, itb = yoy_q(itb), ipc = yoy_q(ipc)) |> hc_since(since) |>
+    hc_long(c(itb = "Indice de traitement brut", ipc = "Prix (IPC)")) |>
+    hover_lines(c(`Indice de traitement brut` = "#2c3e50", `Prix (IPC)` = "#D1495B"),
+                ylab = "Glissement sur un an", caption = "Source : Insee (indice de traitement, IPC en moyenne trimestrielle).")
 }

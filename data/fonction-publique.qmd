@@ -7,6 +7,7 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: `fonction-publique` <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("fonction-publique"))
@@ -22,22 +23,24 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 # Dernières données
 
+Survolez les graphiques interactifs pour lire les chiffres de chaque période.
+
 ## Part de l'emploi public dans l'emploi salarié
 
 ```{r}
-ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "part-emploi-public")
+hc_part_public()
 ```
 
-## Salariés du public et du privé depuis 2017
+## Salariés du public et du privé (base 100 au T4 2019)
 
 ```{r}
-ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "TOTENS-TOTPRIV-TOTPUB-2017Q2")
+hc_emploi()
 ```
 
 ## Indice de traitement brut en termes réels
 
 ```{r}
-ig_d("insee", "INDICE-TRAITEMENT-FP", "INDICE-TRAITEMENT-FP-reel")
+hc_traitement_reel()
 ```
 
 ## Rémunération des agents publics en Europe, % du PIB
@@ -83,7 +86,7 @@ ig_d("dgafp", "FT1.2-3-SL_Localisation_ensemble", "taux-administration")
 ## Glissement annuel de l'indice de traitement et des prix
 
 ```{r}
-ig_d("insee", "INDICE-TRAITEMENT-FP", "INDICE-TRAITEMENT-FP-gl")
+hc_traitement_gl()
 ```
 
 ## Distribution des salaires dans la fonction publique de l'État, 2023
