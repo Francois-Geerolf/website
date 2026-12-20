@@ -5,6 +5,24 @@ source(here::here("_packages.R"))
 load(here::here("data", "_datasets.RData"))
 load(here::here("data", "_themes.RData"))
 
+# Style commun des tableaux reactable du site (bandeau gris foncé, lignes
+# zébrées, chiffres alignés) : thème par défaut de tout reactable() qui ne
+# passe pas son propre `theme =`. Même rendu que data/imf/_imf_visual.R.
+fg_reactable_theme <- function() {
+  reactable::reactableTheme(
+    color = "#2c3e50",
+    borderColor = "#e5e8ec",
+    stripedColor = "#f7f9fb",
+    highlightColor = "#eef4fa",
+    cellPadding = "5px 8px",
+    style = list(fontSize = "0.88rem", fontVariantNumeric = "tabular-nums"),
+    headerStyle = list(background = "#2c3e50", color = "#fff", fontWeight = 600,
+                       fontSize = "0.82rem", borderBottom = "none"),
+    searchInputStyle = list(width = "100%", marginBottom = "6px"),
+    filterInputStyle = list(fontSize = "0.8rem"))
+}
+if (requireNamespace("reactable", quietly = TRUE)) options(reactable.theme = fg_reactable_theme())
+
 # # Install any missing packages
 # installed <- packages %in% rownames(installed.packages())
 # if (any(!installed)) {
