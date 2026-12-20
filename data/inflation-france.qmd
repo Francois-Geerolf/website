@@ -9,23 +9,18 @@ metadata-files:
 source(here::here("_rinit.R"))
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
+source(here::here("code", "theme_hover.R"))
+# Séries exportées en local par data/_theme_series.R (la CI n'a pas les parquets).
+ipc <- theme_series("insee-ipc") |> arrange(date)
+ipch_pays <- theme_series("ipch-pays")
+src_insee <- "Source : Insee, indices des prix à la consommation, base 2025."
 ```
 
 
-
-# Thèmes reliés
-
-```{r, echo = F}
-tribble(~ theme,
-        "IPC-ou-IPCH",
-        "pouvoir-achat",
-        "salaires",
-        "inflation-europe",
-        "inflation") |>
-  theme_file_updates()
-```
 
 # Derniers chiffres de l'inflation
+
+Survolez les graphiques interactifs pour lire les chiffres de chaque mois.
 
 ## Inflation mensuelle
 
@@ -138,14 +133,42 @@ Glissement annuel de l'indice des prix à la consommation (IPC) d'ensemble et de
 # sh ~/iCloud/website/website_short.sh
 ```
 
-```{r}
-ig_d("insee", "IPC-2025", "IPC-2025-long")
+```{r, echo = F}
+ipc |>
+  transmute(date, IPCH = yoy(ipch), IPC = yoy(ipc), `Sous-jacente` = yoy(sous_jacent)) |>
+  pivot_longer(-date, names_to = "series") |>
+  filter(date >= as.Date("2000-01-01")) |>
+  hover_lines(c(IPCH = "#7A57FF", IPC = "#2c3e50", `Sous-jacente` = "#F0A202"),
+              ylab = "Glissement annuel", ref = 2, ref_label = "Cible de 2 % (IPCH)",
+              caption = paste(src_insee, "Sous-jacente : France métropolitaine, CVS, hors mesures fiscales."))
 ```
 
-## IPC et IPCH, deux dernières années
+# Par grands postes
 
-```{r}
-ig_d("insee", "IPCH-2025", "IPC-IPCH-00-inflation-2-dernieres-annees")
+## Glissement annuel depuis 2019
+
+```{r, echo = F}
+postes <- c(Ensemble = "#2c3e50", Alimentation = "#1B998B", `Énergie` = "#D1495B",
+            `Produits manufacturés` = "#3B8EA5", Services = "#7A57FF", Tabac = "#8D6A9F")
+ipc_postes <- ipc |>
+  transmute(date, Ensemble = ipc, Alimentation = alimentation, `Énergie` = energie,
+            `Produits manufacturés` = manufactures, Services = services, Tabac = tabac) |>
+  pivot_longer(-date, names_to = "series")
+ipc_postes |>
+  group_by(series) |> mutate(value = yoy(value)) |> ungroup() |>
+  filter(date >= as.Date("2019-01-01")) |>
+  hover_lines(postes, ylab = "Glissement annuel", caption = src_insee)
+```
+
+## Hausse des prix depuis décembre 2019
+
+```{r, echo = F}
+ipc_postes |>
+  group_by(series) |>
+  mutate(value = 100 * (value / value[date == as.Date("2019-12-01")] - 1)) |>
+  ungroup() |>
+  filter(date >= as.Date("2019-12-01")) |>
+  hover_lines(postes, ylab = "Variation depuis décembre 2019", caption = src_insee)
 ```
 
 ## Contributions des grands postes à l'inflation
@@ -168,10 +191,17 @@ ig_d("insee", "IPC-2025", "IPC-2025-bars")
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## France, Allemagne, Italie, Espagne, zone euro depuis 2020 (IPCH)
+## France, Allemagne, Italie, Espagne, zone euro depuis 2019 (IPCH)
 
-```{r}
-ig_d("bdf", "HICP", "hicp-big5-2020")
+```{r, echo = F}
+ipch_pays |>
+  transmute(date, France = FR, `Zone euro` = U2, Allemagne = DE, Italie = IT, Espagne = ES) |>
+  pivot_longer(-date, names_to = "series") |>
+  filter(date >= as.Date("2019-01-01")) |>
+  hover_lines(c(France = "#0055A4", `Zone euro` = "#2c3e50", Allemagne = "#F0A202",
+                Italie = "#1B998B", Espagne = "#D1495B"),
+              ylab = "Glissement annuel", ref = 2, ref_label = "Cible de 2 %",
+              caption = "Source : Banque de France (Webstat), IPCH, glissement annuel.")
 ```
 
 ## Contributions à l'inflation, France et zone euro
@@ -346,6 +376,18 @@ ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-ga")
 
 - Insee. L'essentiel sur... l'inflation. <https://www.insee.fr/fr/statistiques/4268033>
 
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "IPC-ou-IPCH",
+        "pouvoir-achat",
+        "salaires",
+        "inflation-europe",
+        "inflation") |>
+  theme_file_updates()
+```
 
 # Bases de données
 

@@ -2,7 +2,7 @@
 
 packages <- c(
   "ggimage", "countrycode", "httr", "gt", "gtExtras",
-  "ggplot2", "dplyr", "tidyr", "readr", "DT",
+  "ggplot2", "dplyr", "tidyr", "readr", "DT", "ggiraph",
   "purrr", "tibble", "stringr", "forcats", "glue",
   "quarto", "readxl", "rsdmx", "tools", "kableExtra",
   "knitr", "scales", "viridis", "zoo", "lubridate",
