@@ -6,22 +6,16 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+options(hc.lang = "en")
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (theme datasets: auto, theme_source_datasets("wages"))
 ```
 
-# Linked themes
-
-```{r, echo = F}
-tribble(~ theme,
-        "salaires",
-        "inflation",
-        "phillips") |>
-  theme_file_updates()
-```
-
 # Latest data
+
+Hover over the interactive charts to read the figures for each period.
 
 ```{r, echo = F}
 # cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R fred only=wage.qmd
@@ -32,10 +26,10 @@ tribble(~ theme,
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## United States: Employment Cost Index (wages and salaries) vs. CPI inflation
+## United States: wages (ECI, average hourly earnings) vs. CPI inflation
 
 ```{r}
-ig_d("fred", "wage", "ECI-CPI-2017")
+hc_us_salaires()
 ```
 
 ## United States: Atlanta Fed wage growth tracker, job stayers vs. job switchers
@@ -44,10 +38,10 @@ ig_d("fred", "wage", "ECI-CPI-2017")
 ig_d("frb", "wage-growth-data", "job-stayer-job-switcher")
 ```
 
-## Euro area: negotiated wages
+## Euro area: negotiated wages vs. HICP inflation
 
 ```{r}
-ig_d("ecb", "INW", "inw-q")
+hc_ea_salaires()
 ```
 
 ## Euro area: ECB wage tracker (including agreements already signed)
@@ -199,6 +193,16 @@ ig_d("oecd", "RMW", "RMW-long-run-hourly")
 
 ```{r}
 ig_d("oecd", "MIN2AVE", "MIN2AVE-long-run")
+```
+
+# Linked themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "salaires",
+        "inflation",
+        "phillips") |>
+  theme_file_updates()
 ```
 
 # Datasets

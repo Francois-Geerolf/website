@@ -7,6 +7,7 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
 
@@ -14,17 +15,9 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 {{< include ../publications/fr/Geerolf2024a.qmd >}}
 
-# Thèmes reliés
-
-```{r, echo = F}
-tribble(~ theme,
-        "CPI-or-HICP",
-        "inflation-france",
-        "pouvoir-achat") |>
-  theme_file_updates()
-```
-
 # Derniers chiffres de l'inflation IPC et IPCH
+
+Survolez les graphiques interactifs pour lire les chiffres de chaque période.
 
 ## Inflation mensuelle
 
@@ -128,19 +121,19 @@ c("011812233", # IPCH annuel, base 2025
 ## Glissement annuel, IPC et IPCH, depuis 1996
 
 ```{r}
-ig_d("insee", "IPCH-IPC-2025-ensemble", "IPCH-IPC-2025-ensemble-long")
+hc_inflation("1997-01-01", core = FALSE)
 ```
 
 ## Écart d'inflation annuelle IPCH - IPC
 
 ```{r}
-ig_d("insee", "IPCH-IPC-2025-ensemble", "IPCH-IPC-2025-ensemble-gap")
+hc_ipch_ipc_gap()
 ```
 
 ## IPC et IPCH, deux dernières années
 
 ```{r}
-ig_d("insee", "IPCH-2025", "IPC-IPCH-00-inflation-2-dernieres-annees")
+hc_inflation(Sys.Date() - 760, core = FALSE)
 ```
 
 # Comparatif IPC vs. IPCH
@@ -326,6 +319,16 @@ ig_d("ipp", "indicefp", "indicefp-reel-1999-cpih-percent-net-brut-mensuel")
 ## Info
 
 - Insee. L'essentiel sur... l'inflation. <https://www.insee.fr/fr/statistiques/4268033>
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "CPI-or-HICP",
+        "inflation-france",
+        "pouvoir-achat") |>
+  theme_file_updates()
+```
 
 # Bases de données
 

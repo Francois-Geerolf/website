@@ -7,22 +7,15 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+options(hc.lang = "en")
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 ```
 
-# Linked themes
-
-```{r, echo = F}
-tribble(~ theme,
-        "inflation",
-        "inflation-france",
-        "inflation-expectations",
-        "wages") |>
-  theme_file_updates()
-```
-
 # Latest inflation data
+
+Hover over the interactive charts to read the figures for each period.
 
 ```{r, echo = F}
 # cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R ecb only=HICP.qmd
@@ -33,7 +26,7 @@ tribble(~ theme,
 ## Euro area: headline, core and services inflation
 
 ```{r}
-ig_d("ecb", "HICP", "hicp-ea")
+hc_ipch_zone_euro()
 ```
 
 ## What drives inflation: contributions by component
@@ -102,7 +95,13 @@ ig_d("eurostat", "prc_hicp_mv12r", "FR-DE-IT-ES-NL")
 ## Flavors of inflation: CPI, PCE, HICP
 
 ```{r}
-ig_d("fred", "inflation", "CPIAUCSL-PCEPI-CP0000USM086NEST-CP00MI15EA20M086NEST-2020")
+hc_us_ea()
+```
+
+## Core inflation: United States vs. euro area
+
+```{r}
+hc_us_ea(core = TRUE)
 ```
 
 ## Flavors of CPI: price levels
@@ -167,6 +166,17 @@ ig_d("eurostat", "nama_10_co3_p3", "FR-CP04-CP07-CP01-CPMEUR")
 ```
 
 
+
+# Linked themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "inflation",
+        "inflation-france",
+        "inflation-expectations",
+        "wages") |>
+  theme_file_updates()
+```
 
 # Datasets
 

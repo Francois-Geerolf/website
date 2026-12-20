@@ -8,6 +8,11 @@
 #   # df : date, series (libellé), value ; mensuel, trimestriel ou annuel
 #
 # En sortie non HTML (PDF), renvoie le ggplot statique.
+#
+# Langue : options(hc.lang = "en") dans le chunk de configuration d'une page en
+# anglais (mois, trimestres « Q3 2026 », point décimal).
+
+hover_en <- function() identical(getOption("hc.lang", "fr"), "en")
 
 hover_girafe <- function(p, width = 9, height = 4.8) {
   if (!knitr::is_html_output()) return(p)
@@ -26,14 +31,15 @@ hover_girafe <- function(p, width = 9, height = 4.8) {
 
 hover_num <- function(x, digits = 1, unit = "", sign = FALSE) {
   x <- round(x, digits) + 0  # + 0 : pas de « -0,0 »
-  s <- formatC(x, format = "f", digits = digits, decimal.mark = ",", big.mark = " ")
+  s <- formatC(x, format = "f", digits = digits, decimal.mark = if (hover_en()) "." else ",",
+               big.mark = if (hover_en()) "," else " ")
   if (sign) s <- ifelse(!is.na(x) & x > 0, paste0("+", s), s)
   ifelse(is.na(x), "–", paste0(s, unit))
 }
 
 hover_month <- function(d) {
-  m <- c("janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août",
-         "sept.", "oct.", "nov.", "déc.")
+  m <- if (hover_en()) month.abb else c("janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août",
+                                         "sept.", "oct.", "nov.", "déc.")
   paste(m[as.integer(format(d, "%m"))], format(d, "%Y"))
 }
 
@@ -48,11 +54,11 @@ hover_axis <- function(unit, digits = NULL) function(x) {
 # Libellé de la période selon la fréquence (pas en jours entre deux dates).
 hover_period <- function(d, step = 30) {
   if (step > 300) return(format(d, "%Y"))
-  if (step > 80) return(paste0("T", (as.integer(format(d, "%m")) + 2) %/% 3, " ", format(d, "%Y")))
+  if (step > 80) return(paste0(if (hover_en()) "Q" else "T", (as.integer(format(d, "%m")) + 2) %/% 3, " ", format(d, "%Y")))
   hover_month(d)
 }
 
-hover_step <- function(dates) as.numeric(stats::median(diff(sort(unique(dates)))))
+hover_step <- function(dates) { s <- as.numeric(stats::median(diff(sort(unique(dates))))); if (is.na(s)) 30 else s }
 
 # Une bande verticale invisible par période : survol -> bulle avec tous les chiffres.
 hover_tips <- function(df, colors, digits, unit, sign) {
@@ -63,7 +69,7 @@ hover_tips <- function(df, colors, digits, unit, sign) {
     dplyr::summarise(tip = paste0(
       "<b>", hover_period(date[1], step), "</b><br>",
       paste0('<span style="color:', colors[as.character(series)], '">&#9644;</span> ',
-             series, " : <b>", hover_num(value, digits, if (length(unit) > 1) unit[as.character(series)] else unit, sign),
+             series, if (hover_en()) ": <b>" else " : <b>", hover_num(value, digits, if (length(unit) > 1) unit[as.character(series)] else unit, sign),
              "</b>", collapse = "<br>")),
       .groups = "drop") |>
     dplyr::mutate(xmin = date - step / 2, xmax = date + step / 2)
@@ -114,7 +120,8 @@ yoy <- function(x, lag = 12) 100 * (x / dplyr::lag(x, lag) - 1)
 # Barres empilées (contributions) et, si total est donné, le total en points
 # noirs reliés. colors : composantes (libellé -> couleur) ; total : libellé de
 # la série totale dans df (en tête de bulle).
-hover_bars <- function(df, colors, total = NULL, ylab = NULL, unit = " pt", total_unit = " %", digits = 1,
+hover_bars <- function(df, colors, total = NULL, ylab = NULL, unit = if (hover_en()) " pp" else " pt",
+                       total_unit = if (hover_en()) "%" else " %", digits = 1,
                        sign = TRUE, caption = NULL, total_color = "#191919",
                        width = 9, height = 4.8) {
   all_cols <- c(if (!is.null(total)) stats::setNames(total_color, total), colors)

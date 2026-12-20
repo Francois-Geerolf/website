@@ -7,25 +7,16 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+options(hc.lang = "en")
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: inflation <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("inflation"))
 ```
 
-# Linked themes
-
-```{r, echo = F}
-tribble(~ theme,
-        "inflation-europe",
-        "inflation-france",
-        "inflation-expectations",
-        "CPI-or-HICP",
-        "wages",
-        "phillips") |>
-  theme_file_updates()
-```
-
 # Latest data
+
+Hover over the interactive charts to read the figures for each period.
 
 ```{r, echo = F}
 # cd ~/iCloud/website/data; Rscript --vanilla _update_qmd_folder.R bis only=CPI.qmd
@@ -37,19 +28,19 @@ tribble(~ theme,
 ## Headline inflation: euro area, United States, United Kingdom, Japan, France, Germany
 
 ```{r}
-ig_d("bis", "CPI", "XM-US-GB-JP-FR-DE-2019")
+hc_inflation_monde()
 ```
 
 ## United States vs. euro area: CPI, PCE, HICP
 
 ```{r}
-ig_d("fred", "inflation", "CPIAUCSL-PCEPI-CP0000USM086NEST-CP00MI15EA20M086NEST-2020")
+hc_us_ea()
 ```
 
 ## Core inflation (excluding energy and food)
 
 ```{r}
-ig_d("fred", "inflation", "CPILFESL-PCEPILFE-TOTNRGFOODEA20MI15XM-2020")
+hc_us_ea(core = TRUE)
 ```
 
 ## Contributions to inflation: energy, food, rents, the rest
@@ -63,7 +54,7 @@ ig_d("fred", "inflation", "eu-us-contributions-fred")
 ## Headline, core and services inflation since the euro
 
 ```{r}
-ig_d("ecb", "HICP", "hicp-ea")
+hc_ipch_zone_euro("1999-01-01")
 ```
 
 ## By country: now and a year ago
@@ -87,16 +78,16 @@ ig_d("fred", "inflation", "CPIAUCSL-CUUR0000SA0L2-2017")
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## Market-based: 5-year, 5-year forward (United States)
+## United States: markets (5-year, 5-year forward) and consumers (Michigan, 1 year ahead)
 
 ```{r}
-ig_d("fred", "inflation", "T5YIFR")
+hc_us_anticipations()
 ```
 
 ## Consumers, euro area (ECB Consumer Expectations Survey)
 
 ```{r}
-ig_d("ecb", "CES", "ces-horizons")
+hc_anticipations()
 ```
 
 # Measures of inflation
@@ -110,7 +101,7 @@ ig_d("ecb", "CES", "ces-horizons")
 ## France: CPI (Insee) vs. HICP (Eurostat)
 
 ```{r}
-ig_d("insee", "IPCH-IPC-2025-ensemble", "IPCH-IPC-2025-ensemble-long")
+hc_inflation("1997-01-01", core = FALSE)
 ```
 
 ## Price levels since 1998: France, Germany, Italy, Spain, euro area
@@ -153,6 +144,19 @@ ig_d("eurostat", "sts_inpp_m", "C-FR-DE-IT-2018")
 ig_d("eurostat", "sts_inppnd_m", "C-FR-DE-IT-2018")
 ```
 
+
+# Linked themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "inflation-europe",
+        "inflation-france",
+        "inflation-expectations",
+        "CPI-or-HICP",
+        "wages",
+        "phillips") |>
+  theme_file_updates()
+```
 
 # Datasets
 

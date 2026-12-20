@@ -7,30 +7,17 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+options(hc.lang = "en")
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: europe <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("europe"))
 ```
 
 
-# Related themes
-
-```{r, echo = F}
-tribble(~ theme,
-        "us-eu",
-        "europe-slack",
-        "euro",
-        "germany",
-        "poland",
-        "greece",
-        "italy",
-        "france", 
-        "inflation-europe",
-        "monetary-policy") |>
-  theme_file_updates()
-```
-
 # Latest data
+
+Hover over the interactive charts to read the figures for each period.
 
 ## Real GDP since Covid-19, European countries
 
@@ -38,10 +25,10 @@ tribble(~ theme,
 ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
 ```
 
-## Real GDP since 2008: Europe and the big four
+## Real GDP since 2015: euro area and the big four
 
 ```{r}
-ig_d("eurostat", "namq_10_gdp", "gdp-new-rebased")
+hc_pib_pays()
 ```
 
 ## Quarterly GDP growth by country
@@ -59,13 +46,19 @@ ig_d("eurostat", "prc_hicp_minr", "nw-ranking")
 ## Inflation in the large economies since 2021
 
 ```{r}
-ig_d("eurostat", "prc_hicp_minr", "nw-big-countries")
+hc_ipch_pays("2021-01-01")
 ```
 
 ## Unemployment rate: latest vs. 10 years ago
 
 ```{r}
 ig_d("eurostat", "une_rt_m", "glance-ranking")
+```
+
+## Unemployment rate since 2000: euro area, big four, United States
+
+```{r}
+hc_chomage_pays()
 ```
 
 ## Economic sentiment, euro area
@@ -337,6 +330,23 @@ ig_d("eurostat", "tipsbp20", "mean-sd-EU27-FR-DE")
 
 ```{r}
 ig_d("eurostat", "ext_st_easitc", "easitc-balance-dumbbell")
+```
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "us-eu",
+        "europe-slack",
+        "euro",
+        "germany",
+        "poland",
+        "greece",
+        "italy",
+        "france", 
+        "inflation-europe",
+        "monetary-policy") |>
+  theme_file_updates()
 ```
 
 # Datasets

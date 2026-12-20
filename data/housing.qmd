@@ -6,6 +6,8 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+options(hc.lang = "en")
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: housing <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("housing"))
@@ -13,10 +15,12 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 # Latest data
 
+Hover over the interactive charts to read the figures for each period.
+
 ## House prices, year-on-year growth
 
 ```{r}
-ig_d("eurostat", "ei_hppi_q", "FR-DE-ES-NL-IT-yoy")
+hc_logement_pays()
 ```
 
 ## House prices, latest annual change by country
@@ -25,10 +29,10 @@ ig_d("eurostat", "ei_hppi_q", "FR-DE-ES-NL-IT-yoy")
 ig_d("ecb", "RESR", "resr-yoy")
 ```
 
-## Mortgage rates, euro area
+## Mortgage rates: euro area countries and United States
 
 ```{r}
-ig_d("ecb", "MIR", "A2C-2010")
+hc_taux_immo()
 ```
 
 ## Mortgage rates, United States

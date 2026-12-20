@@ -9,6 +9,8 @@
 
 source(here::here("code", "theme_hover.R"))
 
+tr <- function(fr, en) if (hover_en()) en else fr
+
 hc_long <- function(df, labels) {
   df <- df[, c("date", names(labels))]
   names(df) <- c("date", unname(labels))
@@ -95,10 +97,22 @@ hc_ipi <- function(since = "2015-01-01") {
 hc_inflation <- function(since = "2000-01-01", core = TRUE) {
   d <- theme_series("insee-ipc") |> dplyr::arrange(date) |>
     dplyr::transmute(date, ipch = yoy(ipch), ipc = yoy(ipc), sj = yoy(sous_jacent)) |> hc_since(since)
-  lab <- c(ipch = "IPCH", ipc = "IPC", sj = "Sous-jacente")
+  lab <- c(ipch = tr("IPCH", "HICP"), ipc = tr("IPC", "CPI"), sj = tr("Sous-jacente", "Core"))
   if (!core) lab <- lab[1:2]
-  hover_lines(hc_long(d, lab), c(IPCH = "#7A57FF", IPC = "#2c3e50", `Sous-jacente` = "#F0A202")[unname(lab)],
-              ylab = "Glissement annuel", ref = 2, ref_label = "Cible de 2 % (IPCH)", caption = hc_src[["ipc"]])
+  hover_lines(hc_long(d, lab), stats::setNames(c("#7A57FF", "#2c3e50", "#F0A202"), c(lab, tr("Sous-jacente", "Core"))[1:3])[unname(lab)],
+              ylab = tr("Glissement annuel", "Year-on-year"), ref = 2,
+              ref_label = tr("Cible de 2 % (IPCH)", "2% target (HICP)"),
+              caption = tr(hc_src[["ipc"]], "Source: Insee, consumer price indices, base 2025."))
+}
+
+# Écart IPCH - IPC (points de glissement annuel).
+hc_ipch_ipc_gap <- function(since = "1997-01-01") {
+  lab <- tr("Écart IPCH - IPC", "HICP minus CPI")
+  theme_series("insee-ipc") |> dplyr::arrange(date) |>
+    dplyr::transmute(date, gap = yoy(ipch) - yoy(ipc)) |> hc_since(since) |>
+    hc_long(stats::setNames(lab, "gap")) |>
+    hover_lines(stats::setNames("#7A57FF", lab), ylab = tr("Points de pourcentage", "Percentage points"),
+                unit = tr(" pt", " pp"), caption = tr(hc_src[["ipc"]], "Source: Insee, consumer price indices, base 2025."))
 }
 
 # --- Salaires, pouvoir d'achat, épargne --------------------------------------
@@ -210,4 +224,172 @@ hc_naissances_deces <- function(since = "1995-01-01") {
     hover_lines(c(Naissances = "#1B998B", `Décès` = "#2c3e50"), ylab = "Milliers, cumul sur 12 mois",
                 unit = "", digits = 1, sign = FALSE, zero = FALSE,
                 caption = "France (y c. Mayotte depuis 2014), derniers mois provisoires. Source : Insee, état civil.")
+}
+
+# --- Europe et international -------------------------------------------------
+
+# Libellés et couleurs des pays.
+hc_geo <- function(codes) {
+  fr <- c(U2 = "Zone euro", XM = "Zone euro", EA21 = "Zone euro", FR = "France", DE = "Allemagne", IT = "Italie",
+          ES = "Espagne", NL = "Pays-Bas", US = "États-Unis", GB = "Royaume-Uni", JP = "Japon")
+  en <- c(U2 = "Euro area", XM = "Euro area", EA21 = "Euro area", FR = "France", DE = "Germany", IT = "Italy",
+          ES = "Spain", NL = "Netherlands", US = "United States", GB = "United Kingdom", JP = "Japan")
+  unname((if (hover_en()) en else fr)[codes])
+}
+hc_geo_col <- c(U2 = "#2c3e50", XM = "#2c3e50", EA21 = "#2c3e50", FR = "#0055A4", DE = "#F0A202", IT = "#1B998B",
+                ES = "#D1495B", NL = "#FF7F0E", US = "#7A57FF", GB = "#8D6A9F", JP = "#E377C2")
+hc_geo_lines <- function(df, codes, ...) {
+  lab <- stats::setNames(hc_geo(codes), codes)
+  hover_lines(hc_long(df, lab), stats::setNames(hc_geo_col[codes], lab), ...)
+}
+hc_yoy_lab <- function() tr("Glissement annuel", "Year-on-year")
+hc_q_mean <- function(df) df |> dplyr::mutate(date = quarter_start(date)) |> dplyr::group_by(date) |>
+  dplyr::summarise(dplyr::across(dplyr::everything(), ~ if (sum(!is.na(.x)) == 3) mean(.x) else NA_real_), .groups = "drop")
+
+# IPCH, glissement annuel : France, zone euro, Allemagne, Italie, Espagne.
+hc_ipch_pays <- function(since = "2019-01-01") {
+  theme_series("ipch-pays") |> hc_since(since) |>
+    hc_geo_lines(c("FR", "U2", "DE", "IT", "ES"), ylab = hc_yoy_lab(), ref = 2,
+                 ref_label = tr("Cible de 2 %", "2% target"),
+                 caption = tr("Source : BCE, IPCH, glissement annuel.", "Source: ECB, HICP, year-on-year."))
+}
+
+# Zone euro : ensemble, sous-jacente, services, alimentation.
+hc_ipch_zone_euro <- function(since = "2015-01-01") {
+  lab <- c(total = tr("Ensemble", "Headline"), core = tr("Sous-jacente", "Core"),
+           services = "Services", food = tr("Alimentation", "Food"), energy = tr("Énergie", "Energy"))
+  theme_series("ipch-zone-euro") |> hc_since(since) |> hc_long(lab[1:4]) |>
+    hover_lines(stats::setNames(c("#2c3e50", "#F0A202", "#7A57FF", "#1B998B"), lab[1:4]),
+                ylab = hc_yoy_lab(), ref = 2, ref_label = tr("Cible de 2 %", "2% target"),
+                caption = tr("Sous-jacente : hors énergie, alimentation, alcool et tabac. Source : BCE, IPCH.",
+                             "Core: excluding energy, food, alcohol and tobacco. Source: ECB, HICP."))
+}
+
+# États-Unis (CPI, PCE) et zone euro (IPCH), ensemble ou hors énergie et alimentation.
+hc_us_ea <- function(since = "2015-01-01", core = FALSE) {
+  us <- theme_series("us-mensuel") |> dplyr::arrange(date) |>
+    dplyr::transmute(date, cpi = yoy(if (core) cpi_core else cpi), pce = yoy(if (core) pce_core else pce))
+  ea <- if (core) theme_series("ipch-zone-euro") |> dplyr::transmute(date, ea = core)
+        else theme_series("ipch-pays") |> dplyr::transmute(date, ea = U2)
+  lab <- c(cpi = tr("États-Unis, CPI", "United States, CPI"), pce = tr("États-Unis, PCE", "United States, PCE"),
+           ea = tr("Zone euro, IPCH", "Euro area, HICP"))
+  if (core) lab <- c(cpi = tr("États-Unis, CPI sous-jacent", "United States, core CPI"),
+                     pce = tr("États-Unis, PCE sous-jacent", "United States, core PCE"),
+                     ea = tr("Zone euro, IPCH sous-jacent", "Euro area, core HICP"))
+  dplyr::full_join(us, ea, by = "date") |> dplyr::arrange(date) |> hc_since(since) |> hc_long(lab) |>
+    hover_lines(stats::setNames(c("#7A57FF", "#D1495B", "#2c3e50"), lab), ylab = hc_yoy_lab(), ref = 2,
+                caption = tr(paste(if (core) "Hors énergie et alimentation (zone euro : aussi hors alcool et tabac)." else "",
+                                   "Sources : BEA, BLS (via FRED), BCE."),
+                             paste(if (core) "Excluding energy and food (euro area: also alcohol and tobacco)." else "",
+                                   "Sources: BEA, BLS (via FRED), ECB.")))
+}
+
+# Inflation dans les grandes économies (BRI).
+hc_inflation_monde <- function(since = "2019-01-01") {
+  theme_series("inflation-monde") |> hc_since(since) |>
+    hc_geo_lines(c("XM", "US", "GB", "JP", "FR", "DE"), ylab = hc_yoy_lab(), ref = 2,
+                 caption = tr("Prix à la consommation. Source : BRI.", "Consumer prices. Source: BIS."))
+}
+
+# Taux de chômage par pays (Eurostat).
+hc_chomage_pays <- function(since = "2000-01-01", codes = c("EA21", "FR", "DE", "IT", "ES", "US")) {
+  theme_series("chomage-pays") |> hc_since(since) |>
+    hc_geo_lines(codes, ylab = tr("% de la population active", "% of labour force"), sign = FALSE,
+                 caption = tr("Données CVS. Source : Eurostat.", "Seasonally adjusted. Source: Eurostat."))
+}
+
+# PIB en volume, base 100 au T4 2019.
+hc_pib_pays <- function(since = "2015-01-01", base = "2019-10-01") {
+  d <- theme_series("pib-pays") |> hc_since(since)
+  d <- dplyr::mutate(d, dplyr::across(-date, ~ rebase(.x, date, base)))
+  hc_geo_lines(d, c("EA21", "FR", "DE", "IT", "ES"),
+               ylab = tr(paste("Base 100 au", hover_period(as.Date(base), 91)), paste(hover_period(as.Date(base), 91), "= 100")),
+               unit = "", sign = FALSE, zero = FALSE, ref = 100,
+               caption = tr("PIB en volume, CVS-CJO. Source : Eurostat.", "Real GDP, seasonally and calendar adjusted. Source: Eurostat."))
+}
+
+# Prix des logements, glissement annuel.
+hc_logement_pays <- function(since = "2010-01-01") {
+  theme_series("prix-logements-pays") |> hc_since(since) |>
+    hc_geo_lines(c("EA21", "FR", "DE", "IT", "ES", "NL"), ylab = hc_yoy_lab(),
+                 caption = tr("Indice des prix des logements. Source : Eurostat.", "House price index. Source: Eurostat."))
+}
+
+# Taux des crédits immobiliers : zone euro, grands pays, États-Unis (30 ans fixe).
+hc_taux_immo <- function(since = "2010-01-01") {
+  d <- theme_series("taux-immobiliers-pays") |>
+    dplyr::full_join(theme_series("us-mensuel") |> dplyr::select(date, US = mortgage30), by = "date") |>
+    dplyr::arrange(date) |> hc_since(since)
+  hc_geo_lines(d, c("U2", "FR", "DE", "IT", "ES", "US"), ylab = "%", sign = FALSE, digits = 2,
+               caption = tr("Europe : crédits nouveaux à l'habitat (BCE). États-Unis : taux fixe à 30 ans (Freddie Mac, via FRED).",
+                            "Europe: new housing loans (ECB). United States: 30-year fixed rate (Freddie Mac, via FRED)."))
+}
+
+# Anticipations d'inflation des consommateurs, zone euro (BCE CES).
+hc_anticipations <- function() {
+  lab <- c(y1 = tr("Dans 12 mois", "12 months ahead"), y3 = tr("Dans 3 ans", "3 years ahead"),
+           y5 = tr("Dans 5 ans", "5 years ahead"))
+  theme_series("anticipations-inflation") |> hc_long(lab) |>
+    hover_lines(stats::setNames(c("#D1495B", "#2c3e50", "#1B998B"), lab), ylab = tr("Médiane, %", "Median, %"),
+                ref = 2, sign = FALSE,
+                caption = tr("Médiane pondérée. Source : BCE, enquête sur les anticipations des consommateurs (CES).",
+                             "Weighted median. Source: ECB Consumer Expectations Survey (CES)."))
+}
+
+# États-Unis : anticipations de marché (5 ans dans 5 ans) et des ménages (Michigan, 1 an).
+hc_us_anticipations <- function(since = "2010-01-01") {
+  lab <- c(t5yifr = tr("Marchés : 5 ans dans 5 ans", "Markets: 5-year, 5-year forward"),
+           mich = tr("Ménages (Michigan) : 1 an", "Consumers (Michigan): 1 year ahead"))
+  theme_series("us-mensuel") |> hc_since(since) |> hc_long(lab) |>
+    hover_lines(stats::setNames(c("#2c3e50", "#D1495B"), lab), ylab = "%", sign = FALSE, digits = 2, ref = 2,
+                caption = tr("Moyenne mensuelle. Sources : Fed de St. Louis, université du Michigan (via FRED).",
+                             "Monthly average. Sources: St. Louis Fed, University of Michigan (via FRED)."))
+}
+
+# États-Unis : croissance du PIB réel (rythme annualisé).
+hc_us_pib <- function(since = "2015-01-01") {
+  lab <- tr("PIB réel", "Real GDP")
+  theme_series("us-trimestriel") |> hc_since(since) |> hc_long(stats::setNames(lab, "gdp")) |>
+    hover_bars(stats::setNames("#3B8EA5", lab), ylab = tr("% en rythme annualisé", "% annualized"), unit = tr(" %", "%"),
+               caption = tr("Évolution trimestrielle en rythme annualisé. Source : BEA, NIPA 1.1.1.",
+                            "Quarter-on-quarter, annualized. Source: BEA, NIPA table 1.1.1."))
+}
+
+hc_us_chomage <- function(since = "2000-01-01") {
+  lab <- tr("Taux de chômage", "Unemployment rate")
+  theme_series("us-mensuel") |> hc_since(since) |> hc_long(stats::setNames(lab, "unrate")) |>
+    hover_lines(stats::setNames("#7A57FF", lab), ylab = tr("% de la population active", "% of labour force"),
+                sign = FALSE, caption = tr("Source : BLS (via FRED).", "Source: BLS (via FRED)."))
+}
+
+hc_us_inflation <- function(since = "2017-01-01") {
+  lab <- c(cpi = "CPI", cpi_core = tr("CPI sous-jacent", "Core CPI"), pce = "PCE", pce_core = tr("PCE sous-jacent", "Core PCE"))
+  theme_series("us-mensuel") |> dplyr::arrange(date) |>
+    dplyr::mutate(dplyr::across(c(cpi, cpi_core, pce, pce_core), yoy)) |> hc_since(since) |> hc_long(lab) |>
+    hover_lines(stats::setNames(c("#2c3e50", "#F0A202", "#D1495B", "#1B998B"), lab), ylab = hc_yoy_lab(), ref = 2,
+                caption = tr("Sous-jacent : hors énergie et alimentation. Sources : BLS, BEA (via FRED).",
+                             "Core: excluding food and energy. Sources: BLS, BEA (via FRED)."))
+}
+
+# États-Unis : salaires (ECI, salaire horaire moyen) et prix (CPI), sur un an.
+hc_us_salaires <- function(since = "2010-01-01") {
+  m <- theme_series("us-mensuel") |> dplyr::arrange(date) |> dplyr::transmute(date, ahe = yoy(ahe), cpi = yoy(cpi))
+  q <- theme_series("us-trimestriel") |> dplyr::arrange(date) |> dplyr::transmute(date, eci = yoy_q(eci))
+  lab <- c(eci = tr("Indice du coût de l'emploi, salaires", "Employment Cost Index, wages"),
+           ahe = tr("Salaire horaire moyen, privé", "Average hourly earnings, private"), cpi = tr("Prix (CPI)", "Prices (CPI)"))
+  dplyr::full_join(m, q, by = "date") |> dplyr::arrange(date) |> hc_since(since) |> hc_long(lab) |>
+    hover_lines(stats::setNames(c("#2c3e50", "#1B998B", "#D1495B"), lab), ylab = hc_yoy_lab(),
+                caption = tr("ECI trimestriel ; autres séries mensuelles. Source : BLS (via FRED).",
+                             "ECI quarterly; other series monthly. Source: BLS (via FRED)."))
+}
+
+# Zone euro : salaires négociés et IPCH (moyenne trimestrielle), sur un an.
+hc_ea_salaires <- function(since = "2005-01-01") {
+  hicp <- theme_series("ipch-pays") |> dplyr::select(date, hicp = U2) |> hc_q_mean()
+  lab <- c(total = tr("Salaires négociés", "Negotiated wages"),
+           excl_oneoff = tr("Salaires négociés, hors primes exceptionnelles", "Negotiated wages, excl. one-off payments"),
+           hicp = tr("Prix (IPCH)", "Prices (HICP)"))
+  theme_series("salaires-negocies") |> dplyr::left_join(hicp, by = "date") |> hc_since(since) |> hc_long(lab) |>
+    hover_lines(stats::setNames(c("#2c3e50", "#3B8EA5", "#D1495B"), lab), ylab = hc_yoy_lab(),
+                caption = tr("Trimestriel. Source : BCE (salaires négociés, IPCH).", "Quarterly. Source: ECB (negotiated wages, HICP)."))
 }

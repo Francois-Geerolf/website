@@ -7,6 +7,8 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+options(hc.lang = "en")
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
@@ -14,17 +16,9 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 {{< include ../publications/en/Geerolf2024a.qmd >}}
 
-# Linked themes
-
-```{r, echo = F}
-tribble(~ theme,
-        "IPC-ou-IPCH",
-        "inflation",
-        "inflation-europe") |>
-  theme_file_updates()
-```
-
 # Latest CPI and HICP inflation in France
+
+Hover over the interactive charts to read the figures for each period.
 
 ## Monthly inflation
 
@@ -128,19 +122,19 @@ c("011812233", # HICP annual, base 2025
 ## Year-on-year inflation, CPI and HICP, since 1996
 
 ```{r}
-ig_d("insee", "IPCH-IPC-2025-ensemble", "IPCH-IPC-2025-ensemble-long")
+hc_inflation("1997-01-01", core = FALSE)
 ```
 
 ## Annual inflation gap, HICP minus CPI
 
 ```{r}
-ig_d("insee", "IPCH-IPC-2025-ensemble", "IPCH-IPC-2025-ensemble-gap")
+hc_ipch_ipc_gap()
 ```
 
 ## CPI and HICP, last two years
 
 ```{r}
-ig_d("insee", "IPCH-2025", "IPC-IPCH-00-inflation-2-dernieres-annees")
+hc_inflation(Sys.Date() - 760, core = FALSE)
 ```
 
 # Comparing the French CPI vs. the HICP
@@ -324,6 +318,16 @@ ig_d("ipp", "indicefp", "indicefp-reel-1999-cpih-percent-net-brut-mensuel")
 # Further reading
 
 - Insee. L'essentiel sur... l'inflation (in French). <https://www.insee.fr/fr/statistiques/4268033>
+
+# Linked themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "IPC-ou-IPCH",
+        "inflation",
+        "inflation-europe") |>
+  theme_file_updates()
+```
 
 # Datasets
 

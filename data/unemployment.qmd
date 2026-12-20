@@ -7,6 +7,8 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+options(hc.lang = "en")
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: unemployment <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("unemployment"))
@@ -20,6 +22,8 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 ```
 
 # Latest data
+
+Hover over the interactive charts to read the figures for each period.
 
 ## Unemployment rate, latest month vs. range since 2000
 
@@ -36,7 +40,7 @@ ig_d("oecd", "IALFS_UNE_M", "IALFS_UNE_M-change-12m")
 ## United States, euro area and the big four, since 1999
 
 ```{r}
-ig_d("oecd", "IALFS_UNE_M", "USA-EA-FRA-DEU-ESP-ITA-1999")
+hc_chomage_pays("1999-01-01")
 ```
 
 # Euro area
@@ -76,7 +80,7 @@ ig_d("oecd", "IALFS_UNE_M", "nordics-1990")
 ## United States since 1990
 
 ```{r}
-ig_d("fred", "unr", "UNRATE-1990")
+hc_us_chomage("1990-01-01")
 ```
 
 ## United States, Japan, Canada since 1955
@@ -111,13 +115,6 @@ ig_d("oecd", "IALFS_UNE_M", "youth-EA-OECD-USA-FRA-2000")
 ig_d("oecd", "IALFS_UNE_M", "IALFS_UNE_M-gender-gap")
 ```
 
-# Datasets
-
-```{r, echo = F}
-theme_source_datasets("unemployment") |>
-  source_dataset_file_updates()
-```
-
 # Linked themes
 
 ```{r, echo = F}
@@ -133,3 +130,10 @@ tribble(~ theme,
 #| output: asis
 page_compile_line()
 ```
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("unemployment") |>
+  source_dataset_file_updates()
+```
+

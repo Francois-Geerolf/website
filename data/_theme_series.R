@@ -71,15 +71,19 @@ export("insee-ipc", function() {
     pivot_wider(names_from = series, values_from = value)
 })
 
-# IPCH, glissement annuel (%), grands pays de la zone euro (Banque de France).
+# IPCH, glissement annuel (%), grands pays de la zone euro (BCE, ecb/HICP :
+# plus récent d'un mois que bdf/HICP).
+ecb_hicp <- function(areas, items) {
+  arrow::open_dataset(file.path(src, "ecb", "HICP.parquet")) |>
+    filter(FREQ == "M", ICP_SUFFIX == "ANR", ADJUSTMENT == "N", REF_AREA %in% areas, ICP_ITEM %in% items) |>
+    select(REF_AREA, ICP_ITEM, TIME_PERIOD, OBS_VALUE) |> collect() |>
+    filter(!is.na(OBS_VALUE)) |>
+    transmute(date = period_date(TIME_PERIOD), REF_AREA, ICP_ITEM, value = OBS_VALUE)
+}
 export("ipch-pays", function() {
-  arrow::read_parquet(file.path(src, "bdf", "HICP.parquet"),
-                      col_select = c("variable", "date", "value")) |>
-    filter(variable %in% sprintf("HICP.M.%s.N.000000.4D0.ANR", c("FR", "DE", "IT", "ES", "U2"))) |>
-    transmute(date = as.Date(format(date, "%Y-%m-01")),
-              series = sub("HICP.M.(..).*", "\\1", variable), value) |>
-    distinct(date, series, .keep_all = TRUE) |>
-    pivot_wider(names_from = series, values_from = value) |>
+  ecb_hicp(c("FR", "DE", "IT", "ES", "U2"), "000000") |>
+    transmute(date, series = REF_AREA, value) |>
+    distinct(date, series, .keep_all = TRUE) |> wide() |>
     select(date, any_of(c("FR", "U2", "DE", "IT", "ES")))
 })
 
@@ -193,4 +197,117 @@ export("finances-publiques", function() {
 export("naissances-deces", function() {
   bind_rows(insee_idbanks("NAISSANCES-FECONDITE.parquet", c(naissances = "001641601")),
             insee_idbanks("DECES-MORTALITE.parquet", c(deces = "001641603"))) |> wide()
+})
+
+# --- Europe et international (pages en anglais pour la plupart) ---------------
+
+# IPCH zone euro par composante, glissement annuel (%) : ensemble, sous-jacente
+# (hors énergie, alimentation, alcool, tabac), services, énergie, alimentation.
+export("ipch-zone-euro", function() {
+  it <- c(total = "000000", core = "XEF000", services = "SERV00", energy = "NRGY00", food = "FOOD00")
+  ecb_hicp("U2", it) |> transmute(date, series = names(it)[match(ICP_ITEM, it)], value) |>
+    distinct(date, series, .keep_all = TRUE) |> wide()
+})
+
+# Inflation des prix à la consommation (%, sur un an), BRI : zone euro (XM),
+# États-Unis, Royaume-Uni, Japon, France, Allemagne.
+export("inflation-monde", function() {
+  arrow::read_parquet(file.path(src, "bis", "CPI.parquet"),
+                      col_select = c("date", "iso2c", "FREQ", "UNIT_MEASURE", "value")) |>
+    filter(FREQ == "M", UNIT_MEASURE == "771", iso2c %in% c("XM", "US", "GB", "JP", "FR", "DE")) |>
+    transmute(date = as.Date(format(date, "%Y-%m-01")), series = iso2c, value) |>
+    distinct(date, series, .keep_all = TRUE) |> wide() |> filter(date >= as.Date("1990-01-01"))
+})
+
+# États-Unis, mensuel (FRED) : indices de prix CPI/PCE (et hors énergie et
+# alimentation), anticipations (5y5y de marché, Michigan à 1 an), taux
+# hypothécaire à 30 ans et taux des fed funds (moyennes mensuelles), taux de
+# chômage, salaire horaire moyen du privé.
+export("us-mensuel", function() {
+  rd <- function(f, v) arrow::read_parquet(file.path(src, "fred", f), col_select = c("date", "variable", "value")) |>
+    filter(variable %in% v) |>
+    transmute(date = as.Date(format(date, "%Y-%m-01")), series = names(v)[match(variable, v)], value) |>
+    filter(!is.na(value)) |> group_by(date, series) |> summarise(value = mean(value), .groups = "drop")
+  bind_rows(
+    rd("inflation.parquet", c(cpi = "CPIAUCSL", cpi_core = "CPILFESL", pce = "PCEPI", pce_core = "PCEPILFE",
+                              t5yifr = "T5YIFR", mich = "MICH")),
+    rd("r.parquet", c(mortgage30 = "MORTGAGE30US", fedfunds = "FEDFUNDS")),
+    rd("unr.parquet", c(unrate = "UNRATE")),
+    rd("wage.parquet", c(ahe = "CES0500000003"))) |>
+    wide() |> filter(date >= as.Date("1960-01-01"))
+})
+
+# États-Unis, trimestriel : croissance du PIB réel (% en rythme annualisé, BEA
+# NIPA 1.1.1) et indice du coût de l'emploi, salaires (ECI, FRED).
+export("us-trimestriel", function() {
+  gdp <- arrow::read_parquet(file.path(src, "bea", "T10101_Q.parquet")) |>
+    filter(LineNumber == 1) |> transmute(date = period_date(TimePeriod), series = "gdp", value = DataValue)
+  eci <- arrow::read_parquet(file.path(src, "fred", "wage.parquet"), col_select = c("date", "variable", "value")) |>
+    filter(variable == "ECIWAG") |> transmute(date, series = "eci", value)
+  bind_rows(gdp, eci) |> distinct(date, series, .keep_all = TRUE) |> wide()
+})
+
+# Taux de chômage (%), Eurostat, CVS, mensuel : zone euro, grands pays, USA, Japon.
+export("chomage-pays", function() {
+  arrow::open_dataset(file.path(src, "eurostat", "une_rt_m.parquet")) |>
+    filter(geo %in% c("EA21", "FR", "DE", "IT", "ES", "US", "JP"), s_adj == "SA", age == "TOTAL",
+           sex == "T", unit == "PC_ACT") |>
+    select(geo, time, values) |> collect() |>
+    transmute(date = as.Date(paste0(sub("M", "-", time), "-01")), series = geo, value = values) |>
+    distinct(date, series, .keep_all = TRUE) |> wide() |> filter(date >= as.Date("1995-01-01"))
+})
+
+# PIB en volume (millions d'euros chaînés 2020, CVS-CJO), trimestriel, Eurostat.
+export("pib-pays", function() {
+  arrow::open_dataset(file.path(src, "eurostat", "namq_10_gdp.parquet")) |>
+    filter(geo %in% c("EA21", "FR", "DE", "IT", "ES"), na_item == "B1GQ", unit == "CLV20_MEUR", s_adj == "SCA") |>
+    select(geo, time, values) |> collect() |>
+    transmute(date = period_date(time), series = geo, value = values) |>
+    distinct(date, series, .keep_all = TRUE) |> wide() |> filter(date >= as.Date("1995-01-01"))
+})
+
+# Prix des logements, glissement annuel (%), Eurostat (ei_hppi_q, RT4).
+export("prix-logements-pays", function() {
+  arrow::open_dataset(file.path(src, "eurostat", "ei_hppi_q.parquet")) |>
+    filter(unit == "RT4", geo %in% c("EA21", "FR", "DE", "IT", "ES", "NL")) |>
+    select(geo, time, values) |> collect() |>
+    transmute(date = period_date(time), series = geo, value = values) |>
+    distinct(date, series, .keep_all = TRUE) |> wide()
+})
+
+# Taux des crédits nouveaux à l'habitat (%), BCE (MIR, A2C), mensuel.
+export("taux-immobiliers-pays", function() {
+  arrow::open_dataset(file.path(src, "ecb", "MIR.parquet")) |>
+    filter(FREQ == "M", REF_AREA %in% c("U2", "FR", "DE", "IT", "ES"), BS_ITEM == "A2C",
+           MATURITY_NOT_IRATE == "A", DATA_TYPE_MIR == "R", IR_BUS_COV == "N") |>
+    select(REF_AREA, TIME_PERIOD, OBS_VALUE) |> collect() |>
+    transmute(date = period_date(TIME_PERIOD), series = REF_AREA, value = OBS_VALUE) |>
+    filter(!is.na(value)) |> distinct(date, series, .keep_all = TRUE) |> wide()
+})
+
+# Anticipations d'inflation des consommateurs de la zone euro (médiane
+# pondérée, %), BCE CES : 12 mois, 3 ans, 5 ans. EA6 (Z17) jusqu'au début de
+# l'agrégat EA11 (Z18), puis Z18.
+export("anticipations-inflation", function() {
+  v <- c(y1 = "C1120", y3 = "C1220", y5 = "E2020")
+  d <- arrow::open_dataset(file.path(src, "ecb", "CES.parquet")) |>
+    filter(FREQ == "M", CES_DENOM == "WM", CES_BREAKDOWN == "ALL", CES_VARIABLE %in% v,
+           REF_AREA %in% c("Z17", "Z18")) |>
+    select(REF_AREA, CES_VARIABLE, TIME_PERIOD, OBS_VALUE) |> collect() |>
+    filter(!is.na(OBS_VALUE)) |> mutate(date = period_date(TIME_PERIOD))
+  z18 <- min(d$date[d$REF_AREA == "Z18"])
+  d |> filter((REF_AREA == "Z17" & date < z18) | REF_AREA == "Z18") |>
+    transmute(date, series = names(v)[match(CES_VARIABLE, v)], value = OBS_VALUE) |>
+    distinct(date, series, .keep_all = TRUE) |> wide()
+})
+
+# Salaires négociés, zone euro (%, sur un an), BCE INW : total et hors
+# paiements exceptionnels ; trimestriel.
+export("salaires-negocies", function() {
+  arrow::open_dataset(file.path(src, "ecb", "INW.parquet")) |>
+    filter(REF_AREA == "U2", FREQ == "Q", BCS_CONCEPT %in% c("INWR", "INWX")) |>
+    select(BCS_CONCEPT, TIME_PERIOD, OBS_VALUE) |> collect() |>
+    transmute(date = period_date(TIME_PERIOD), series = c(INWR = "total", INWX = "excl_oneoff")[BCS_CONCEPT],
+              value = OBS_VALUE) |>
+    filter(!is.na(value)) |> distinct(date, series, .keep_all = TRUE) |> wide()
 })

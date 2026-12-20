@@ -6,6 +6,8 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+options(hc.lang = "en")
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 knitr::opts_chunk$set(echo = T)
@@ -46,12 +48,20 @@ by theme.
 
 # Where things stand now
 
+Hover over the interactive charts to read the figures for each period.
+
 The latest readings, before the longer-run evidence below.
 
 ## Unemployment rate: latest vs. 10 years ago
 
 ```{r}
 ig_d("eurostat", "une_rt_m", "glance-ranking")
+```
+
+## Unemployment rate since 2000: euro area and the big four
+
+```{r}
+hc_chomage_pays(codes = c("EA21", "FR", "DE", "IT", "ES"))
 ```
 
 ## Youth unemployment: 2025 vs. 2015
@@ -64,6 +74,12 @@ ig_d("eurostat", "tipslm80", "glance-ranking")
 
 ```{r}
 ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
+```
+
+## Real GDP since 2015: euro area and the big four
+
+```{r}
+hc_pib_pays()
 ```
 
 ## Economic sentiment in the euro area

@@ -7,6 +7,8 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+options(hc.lang = "en")
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: macro-us <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("macro-us"))
@@ -25,10 +27,12 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 # Latest data
 
+Hover over the interactive charts to read the figures for each period.
+
 ## Real GDP growth by quarter
 
 ```{r}
-ig_d("bea", "T10101", "quarterly-gdp-growth")
+hc_us_pib()
 ```
 
 ## GDP components, recent quarters
@@ -43,16 +47,16 @@ ig_d("bea", "T10101", "recent-quarters-heatmap")
 ig_d("bea", "T10101", "components-since-covid")
 ```
 
-## Unemployment rate since 2017
+## Unemployment rate since 2000
 
 ```{r}
-ig_d("fred", "unr", "UNRATE-17")
+hc_us_chomage("2000-01-01")
 ```
 
 ## Inflation: CPI and PCE, headline and core
 
 ```{r}
-ig_d("fred", "inflation", "CPIAUCSL-PCEPI-PCEPILFE-CPILFESL-2020")
+hc_us_inflation()
 ```
 
 ## United States vs. euro area: policy rates
