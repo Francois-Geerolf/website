@@ -337,3 +337,92 @@ si_info$fred <- list(
                                                     d = "Oil and natural gas prices, gasoline."),
   "International"                            = list(c = "#5C6F7B", pages = c(),
                                                     d = "Japan: interventions, rates and stock market."))
+
+# --- IMF --------------------------------------------------------------------
+si_rules$imf <- list(
+  levels = c("World Economic Outlook", "Public finance and debt", "Balance of payments and trade",
+             "Prices", "Money, finance and exchange rates", "National accounts and labour", "Other"),
+  rules = list(
+    c("Public finance and debt", "^(FM|GG|G_XWDG|HPD|GDD|Mauro|GFS)", "debt|fiscal|government|lending/borrowing|balance \\(% of"),
+    c("World Economic Outlook", "^(WEO|NGDP)", "World Economic Outlook"),
+    c("Balance of payments and trade", "^(BOP|BCA|BGS|IFR|DOT)", "balance of payments|current account|trade|investment position"),
+    c("Money, finance and exchange rates", "^(IFS|MFS|ER|EER|COFER)", "financial|exchange rate|reserves|monetary"),
+    c("Prices", "^(CPI|PCPI)", "consumer price"),
+    c("National accounts and labour", "^(QNEA|NA_MAIN|SNA|NAMAIN|ICSD|LS)$|^NAMAIN", "national accounts|labor|capital stock")))
+
+si_info$imf <- list(
+  "World Economic Outlook"            = list(c = "#7A57FF", pages = c("Macro" = "../macro.html"),
+                                             d = "Growth, output gaps, unemployment, deficits and current accounts, with projections; past vintages kept for comparison."),
+  "Public finance and debt"           = list(c = "#D1495B", pages = c("Public debt" = "../public-debt.html", "Debt" = "../debt.html"),
+                                             d = "Fiscal Monitor balances, two centuries of public debt, global private and public debt."),
+  "Balance of payments and trade"     = list(c = "#00798C", pages = c("Trade" = "../trade.html", "International finance" = "../international-finance.html"),
+                                             d = "Current accounts, international investment positions, bilateral trade (Direction of Trade)."),
+  "Prices"                            = list(c = "#F0A202", pages = c("Inflation" = "../inflation.html"),
+                                             d = "Consumer price indices and their weights."),
+  "Money, finance and exchange rates" = list(c = "#3B8EA5", pages = c("Exchange rates" = "../xrates.html"),
+                                             d = "International Financial Statistics, interest rates, effective exchange rates, reserve currencies."),
+  "National accounts and labour"      = list(c = "#1B998B", pages = c(),
+                                             d = "National accounts, investment and capital stocks, labour statistics."))
+
+# --- BIS --------------------------------------------------------------------
+si_rules$bis <- list(
+  levels = c("Credit and debt", "International banking", "Consumer and property prices",
+             "Exchange rates", "Central banks", "Derivatives", "Other"),
+  rules = list(
+    c("Credit and debt", "^(TOTAL_CREDIT|CREDIT_GAP|DSR|GLI|DEBTSEC)", "credit|debt"),
+    c("International banking", "^(LBS|CBS)", "banking"),
+    c("Consumer and property prices", "^(CPI|LONG_CPI|LONG_PP|SELECTED_PP|SPP)", "price"),
+    c("Exchange rates", "^(XRU|EER)", "exchange rate"),
+    c("Central banks", "^(CBPOL|CBTA)", "policy rate|central bank"),
+    c("Derivatives", "^(OTC|XTD|DER)", "derivative|turnover")))
+
+si_info$bis <- list(
+  "Credit and debt"              = list(c = "#257de0", pages = c("Debt" = "../debt.html", "Finance" = "../finance.html"),
+                                        d = "Credit to the non-financial sector, credit-to-GDP gaps, debt service ratios, global liquidity."),
+  "International banking"        = list(c = "#2C3E50", pages = c("International finance" = "../international-finance.html"),
+                                        d = "Locational and consolidated banking statistics."),
+  "Consumer and property prices" = list(c = "#00b894", pages = c("Housing" = "../housing.html", "Inflation" = "../inflation.html"),
+                                        d = "Long consumer price series, residential property prices."),
+  "Exchange rates"               = list(c = "#f47230", pages = c("Exchange rates" = "../xrates.html"),
+                                        d = "Bilateral and effective exchange rates, daily and monthly."),
+  "Central banks"                = list(c = "#6a4ce2", pages = c("Monetary policy" = "../monetary-policy.html"),
+                                        d = "Policy rates of 40 central banks, central bank total assets."),
+  "Derivatives"                  = list(c = "#ec4647", pages = c(),
+                                        d = "OTC and exchange-traded derivatives, Triennial Survey turnover."))
+
+# --- ECB --------------------------------------------------------------------
+si_rules$ecb <- list(
+  levels = c("Monetary policy and liquidity", "Prices and inflation", "Interest rates and financial markets",
+             "Money, credit and banks", "Funds, insurers and pensions", "Real estate",
+             "Exchange rates and external accounts", "Economy, labour and public finance",
+             "Payments and market infrastructure", "Other"),
+  rules = list(
+    c("Payments and market infrastructure", "^(PAY|PLB|PSS|SSP|BSP|SST|CCP|SEE|PCN|PCP|PCT|PDD|PEM|PIS|PMC|PPC|PSN|PTN|PTT|JDF_PSS)", "payments and settlement|settlement statistics|clearing|fraud"),
+    c("Monetary policy and liquidity", "^(OMO|ILM|liq_daily|meetings|EST|EON|MMSR|MMS|EMMS|RA|RA6|RAS|TGB|BKN|BNT|EFS)($|_)", "liquidity|banknote|Target|open market|short-term rate|money market|reserves of the Eurosystem"),
+    c("Prices and inflation", "^(ICP|ICP_PUB|HICP|MOBILE_ICP|MOBILE_KEY_1|SPF|CES|CES_EA6|MPD|phillips)$|^JDF_ICP_", "HICP|inflation|forecasters|expectations survey|projection"),
+    c("Real estate", "^(RPP|RES[CRVH]|SHI|CPP|RPV)", "property|real estate|housing"),
+    c("Funds, insurers and pensions", "^(IVF|ICB|ICO|ICPF|PFB|OFI|FVC|LIG|JDF_IVF|JDF_ICPF|JDF_PUB_IVF)", "investment fund|insurance|pension|financial vehicle|financial intermediaries"),
+    c("Interest rates and financial markets", "^(FM|YC|IRS|MIR|RIR|MOBILE_MIR|JDF_MIR|JDF_PUB_MIR|MOBILE_KEY_8|STP|DCM|SEC|SHS|JDF_SEC|CISS|CLIFS|IFI|SESFOD)", "interest rate|yield|securities|stress|financial market"),
+    c("Money, credit and banks", "^(BSI|MOBILE_BSI|MOBILE_KEY_2|JDF_BSI|JDF_PUB_BSI|BLS|SAFE|CBD|SSI|SUP|KRI|RAI|RDE|RDF|MFI|JDF_MFI)", "balance sheet|bank|monetary aggregate|lending|MFI"),
+    c("Exchange rates and external accounts", "^(EXR|MOBILE_EXR|MOBILE_KEY_6|JDF_EXR|FXI|WTS|BOP|BP6|BPS|ST1|ST3|ESB|TRD|JDF_RA6)", "exchange rate|balance of payments|trade|competitiveness"),
+    c("Economy, labour and public finance", "^(AME|MNA|ENA|ESA|IDC|IEA|QSA|DWA|STS|STBS|LFSI|IESS|JV[SC]|LCI|INW|EWT|GFS|GST|EDP|E09|E11|RTD|SUR|AGR)", "national accounts|employment|labour|wage|government|sector accounts|wealth")))
+
+si_info$ecb <- list(
+  "Monetary policy and liquidity"        = list(c = "#7A57FF", pages = c("Monetary policy" = "../monetary-policy.html", "Money" = "../money.html"),
+                                                d = "Policy rates and €STR, open market operations, excess liquidity, TARGET balances, banknotes, reserves."),
+  "Prices and inflation"                 = list(c = "#F0A202", pages = c("Inflation in Europe" = "../inflation-europe.html", "Expectations" = "../inflation-expectations.html"),
+                                                d = "HICP and its components, professional forecasters, consumer expectations, projections."),
+  "Interest rates and financial markets" = list(c = "#3B8EA5", pages = c("Interest rates" = "../interest-rates.html", "Finance" = "../finance.html"),
+                                                d = "Yield curves, long-term rates, bank lending rates, securities, systemic stress."),
+  "Money, credit and banks"              = list(c = "#2E86AB", pages = c("Money" = "../money.html"),
+                                                d = "M3 and bank balance sheets, Bank Lending Survey, SME access to finance, supervisory data."),
+  "Funds, insurers and pensions"         = list(c = "#5C6F7B", pages = c("Pensions" = "../pensions.html"),
+                                                d = "Investment funds, insurance corporations, pension funds, other financial intermediaries."),
+  "Real estate"                          = list(c = "#A23B72", pages = c("Housing" = "../housing.html"),
+                                                d = "Residential and commercial property prices, housing indicators."),
+  "Exchange rates and external accounts" = list(c = "#00798C", pages = c("Exchange rates" = "../xrates.html", "Trade" = "../trade.html"),
+                                                d = "Euro reference rates, competitiveness indicators, balance of payments, external trade."),
+  "Economy, labour and public finance"   = list(c = "#1B998B", pages = c("Europe" = "../europe.html", "Wages" = "../wages.html"),
+                                                d = "National and sector accounts, labour market, wage tracker, government finance, wealth distribution."),
+  "Payments and market infrastructure"   = list(c = "#ADB5BD", pages = c(),
+                                                d = "Payment statistics, settlement and clearing."))
