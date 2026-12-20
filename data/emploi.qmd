@@ -7,6 +7,7 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
 knitr::opts_chunk$set(echo = T)
@@ -24,16 +25,24 @@ knitr::opts_chunk$set(echo = T)
 
 # Dernières données
 
+Survolez les graphiques interactifs pour lire les chiffres de chaque période.
+
+## Emploi salarié, privé et public
+
+```{r}
+hc_emploi()
+```
+
+## Emploi salarié par grand secteur
+
+```{r}
+hc_emploi_secteurs()
+```
+
 ## Emploi salarié : variation sur un an, par secteur
 
 ```{r}
 ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "EMPLOI-SALARIE-TRIM-NATIONAL-contrib")
-```
-
-## Salariés du privé et du public depuis 2017
-
-```{r}
-ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "TOTENS-TOTPRIV-TOTPUB-2017Q2")
 ```
 
 ## Taux d'emploi par âge

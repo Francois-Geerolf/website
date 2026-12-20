@@ -7,6 +7,7 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: finances-publiques <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("finances-publiques"))
@@ -14,6 +15,8 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 
 # Dernières données
+
+Survolez les graphiques interactifs pour lire les chiffres de chaque période.
 
 ::: {.panel-tabset}
 
@@ -26,7 +29,7 @@ ig_d("insee", "t_3201", "t_3201-depenses-recettes")
 ## Dépenses et recettes, % du PIB (trimestriel)
 
 ```{r}
-ig_d("insee", "t_compteapu_val", "t_compteapu_val-long")
+hc_apu()
 ```
 
 ## Solde public

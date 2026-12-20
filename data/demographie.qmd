@@ -7,6 +7,7 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: demographie <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("demographie"))
@@ -21,10 +22,12 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 # Dernières données
 
+Survolez les graphiques interactifs pour lire les chiffres de chaque période.
+
 ## Naissances et décès sur 12 mois, France entière
 
 ```{r}
-ig_d("insee", "DECES-MORTALITE", "deces-naissances-FE-dernier-chiffre")
+hc_naissances_deces()
 ```
 
 ## Zoom sur la dernière année

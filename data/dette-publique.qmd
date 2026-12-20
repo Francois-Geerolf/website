@@ -6,6 +6,7 @@ metadata-files:
 
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
 invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
 
@@ -208,7 +209,7 @@ La dette est un **stock** (un encours, mesuré à une date donnée) ; le PIB est
 ### France, 1995-
 
 ```{r}
-ig_d("insee", "econ-gen-dette-trim-adm-pub-2", "dette-PIB-1995")
+hc_dette()
 ```
 
 ### France, depuis 2020
@@ -338,7 +339,7 @@ ig_d("insee", "T_7301", "T_7301-solde")
 ### Dépenses et recettes, % du PIB
 
 ```{r}
-ig_d("insee", "t_compteapu_val", "t_compteapu_val-long")
+hc_apu()
 ```
 
 ### Ce qui a changé depuis 2019
