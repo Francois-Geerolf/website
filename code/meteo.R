@@ -846,30 +846,98 @@ meteo_extremes_md <- function(d) {
 }
 
 # Enneigement (Météo-France, données climatologiques horaires) --------
-# Fichier horaire par département (data.gouv.fr, « Données climatologiques de base
-# - horaires », mis à jour chaque jour, ~18 Mo gz) : hauteur de neige au sol
-# NEIGETOT (cm) et neige fraîche HNEIGEF. Mis en cache 1 h dans le dossier temporaire
-# du système, pour qu'un même build (index, neige, samoens) ne le télécharge qu'une fois.
+# Fichiers horaires par département (data.gouv.fr, « Données climatologiques de base
+# - horaires », republiés chaque jour, 3 à 21 Mo gz chacun). On n'en garde que les
+# lignes avec une hauteur de neige au sol (NEIGETOT) dans un petit parquet par
+# département, rafraîchi quand il est plus vieux que `max_age_h`. En CI, le dossier
+# est conservé d'un build à l'autre par actions/cache (.github/workflows/themes.yml).
 
-meteo_snow_hourly <- function(dept = "74") {
-  url <- sprintf("https://meteofrance.s3.sbg.io.cloud.ovh.net/data/synchro_ftp/BASE/HOR/H_%s_latest-%d-%d.csv.gz",
-                 dept, lubridate::year(Sys.Date()) - 1, lubridate::year(Sys.Date()))
-  f <- file.path(dirname(tempdir()), paste0("meteo_neige_", basename(url)))
-  if (!file.exists(f) || difftime(Sys.time(), file.mtime(f), units = "mins") > 60)
-    curl::curl_download(url, f, quiet = TRUE)
-  data.table::fread(f, select = c("NUM_POSTE", "NOM_USUEL", "LAT", "LON", "ALTI",
-                                  "AAAAMMJJHH", "NEIGETOT", "HNEIGEF", "T"),
-                    colClasses = list(character = c("NUM_POSTE", "AAAAMMJJHH"))) |>
-    tibble::as_tibble() |>
+meteo_snow_massifs <- tibble::tribble(
+  ~dept, ~massif,
+  "74", "Alpes du Nord", "73", "Alpes du Nord", "38", "Alpes du Nord",
+  "05", "Alpes du Sud",  "04", "Alpes du Sud",  "06", "Alpes du Sud", "26", "Alpes du Sud",
+  "64", "Pyrénées", "65", "Pyrénées", "31", "Pyrénées", "09", "Pyrénées", "11", "Pyrénées", "66", "Pyrénées",
+  "01", "Jura", "39", "Jura", "25", "Jura",
+  "88", "Vosges", "68", "Vosges", "67", "Vosges", "90", "Vosges",
+  "63", "Massif central", "15", "Massif central", "43", "Massif central",
+  "48", "Massif central", "07", "Massif central", "42", "Massif central",
+  "20", "Corse"
+)
+
+meteo_snow_dir <- function() {
+  d <- Sys.getenv("METEO_NEIGE_DIR", file.path(tools::R_user_dir("fgeerolf", "cache"), "neige"))
+  dir.create(d, recursive = TRUE, showWarnings = FALSE)
+  d
+}
+
+# URL du fichier « latest » d'un département, lue dans le catalogue data.gouv
+# (le nom change chaque année : H_74_latest-2025-2026.csv.gz, ...)
+meteo_snow_urls <- function(freq = c("H", "Q")) {
+  freq <- match.arg(freq)
+  id <- c(H = "6569b4473bedf2e7abad3b72", Q = "6569b51ae64326786e4e8e1a")[[freq]]
+  r <- jsonlite::fromJSON(paste0("https://www.data.gouv.fr/api/1/datasets/", id, "/"))$resources
+  u <- r$url[grepl(paste0("/", freq, "_[0-9AB]+_latest-"), r$url) &
+               (freq == "H" | grepl("autres-parametres", r$url))]
+  stats::setNames(u, sub(paste0("^.*/", freq, "_([0-9AB]+)_latest.*$"), "\\1", u))
+}
+
+meteo_snow_update <- function(depts = meteo_snow_massifs$dept, max_age_h = c("74" = 1, .default = 6)) {
+  dir <- meteo_snow_dir()
+  age <- \(d) { f <- file.path(dir, paste0("H_", d, ".parquet"))
+                if (!file.exists(f)) Inf else as.numeric(difftime(Sys.time(), file.mtime(f), units = "hours")) }
+  lim <- \(d) if (d %in% names(max_age_h)) max_age_h[[d]] else max_age_h[[".default"]]
+  todo <- Filter(\(d) age(d) > lim(d), depts)
+  if (!length(todo)) return(invisible(character()))
+  urls <- meteo_snow_urls("H")
+  for (d in intersect(todo, names(urls))) {
+    tmp <- tempfile(fileext = ".csv.gz")
+    ok <- tryCatch({ curl::curl_download(urls[[d]], tmp, quiet = TRUE); TRUE },
+                   error = \(e) { message("❄️ ", d, " : ", conditionMessage(e)); FALSE })
+    if (!ok) next
+    x <- data.table::fread(tmp, select = c("NUM_POSTE", "NOM_USUEL", "LAT", "LON", "ALTI",
+                                           "AAAAMMJJHH", "NEIGETOT", "HNEIGEF", "T"),
+                           colClasses = list(character = c("NUM_POSTE", "AAAAMMJJHH")))
+    x <- x[!is.na(NEIGETOT)]
+    arrow::write_parquet(x, file.path(dir, paste0("H_", d, ".parquet")))
+    unlink(tmp)
+  }
+  invisible(todo)
+}
+
+meteo_snow_despike <- function(x, saut = 80) {
+  ok <- rep(TRUE, length(x))
+  if (length(x) < 2 || all(abs(diff(x)) <= saut)) return(ok)
+  ref <- x[1]
+  for (i in seq_along(x)[-1]) {
+    if (x[i] - ref > saut) ok[i] <- FALSE else ref <- x[i]
+  }
+  ok
+}
+
+# meteo_snow_hourly : relevés horaires de neige des départements demandés
+meteo_snow_hourly <- function(depts = "74", update = TRUE) {
+  if (update) meteo_snow_update(depts)
+  files <- file.path(meteo_snow_dir(), paste0("H_", depts, ".parquet"))
+  files <- files[file.exists(files)]
+  if (!length(files)) stop("aucune donnée d'enneigement")
+  purrr::map_dfr(files, \(f) tibble::as_tibble(arrow::read_parquet(f)) |>
+                   dplyr::mutate(dept = sub("^H_(.*)\\.parquet$", "\\1", basename(f)))) |>
     # relevés occasionnels (« -S- », « OCCAS ») : recopient le poste nivo voisin
-    dplyr::filter(!is.na(NEIGETOT), !grepl("-S-$|^OCCAS ", NOM_USUEL)) |>
+    dplyr::filter(!grepl("-S-$|^OCCAS ", NOM_USUEL)) |>
     dplyr::transmute(
-      poste = NUM_POSTE,
+      poste = NUM_POSTE, dept,
       nom = meteo_snow_name(NOM_USUEL),
       lat = LAT, lon = LON, alti = ALTI,
       t = lubridate::with_tz(as.POSIXct(AAAAMMJJHH, format = "%Y%m%d%H", tz = "UTC"), "Europe/Paris"),
       neige = NEIGETOT, fraiche = HNEIGEF, temp = T
-    )
+    ) |>
+    # pics de capteur (ex. 134 -> 540 cm en une heure, pendant une journée) :
+    # on écarte tout relevé à plus de 80 cm au-dessus du dernier relevé retenu
+    dplyr::group_by(poste) |>
+    dplyr::arrange(t, .by_group = TRUE) |>
+    dplyr::filter(meteo_snow_despike(neige)) |>
+    dplyr::ungroup() |>
+    dplyr::left_join(meteo_snow_massifs, by = "dept")
 }
 
 # « LES CARROZ KEDEUSAZ » -> « Les Carroz Kedeusaz » ; retire _SAPC, -S-, NIVO...
@@ -883,14 +951,45 @@ meteo_snow_name <- function(x) {
     gsub("\\bMj\\b", "Mont-Joie", x = _)
 }
 
+# meteo_snow_normals / meteo_snow_seasons : parquets produits par data/meteo/_neige_normales.R --------
+
+meteo_snow_normals <- function(min_years = 15) {
+  tibble::as_tibble(arrow::read_parquet(here::here("data", "meteo", "neige_normales.parquet"))) |>
+    dplyr::filter(n >= min_years)
+}
+
+meteo_snow_seasons <- function() {
+  tibble::as_tibble(arrow::read_parquet(here::here("data", "meteo", "neige_saisons.parquet"))) |>
+    dplyr::left_join(meteo_snow_massifs, by = "dept")
+}
+
+meteo_snow_season_start <- function(d = Sys.Date()) {
+  as.Date(paste0(lubridate::year(d) - (lubridate::month(d) < 8), "-11-01"))
+}
+
+# Normale d'un poste ; à défaut, celle d'un poste du même nom (ex. Flaine automatique
+# 74014004, sans historique, et Flaine nivo 74014400, mesuré depuis 1973)
+meteo_snow_normal_of <- function(poste, nom, normals) {
+  n <- normals[normals$poste == poste, ]
+  if (!nrow(n) && !is.na(nom)) {
+    alt <- normals[normals$nom == nom, ]
+    if (nrow(alt)) n <- alt[alt$poste == alt$poste[1], ]
+  }
+  n
+}
+
 # meteo_snow_latest : dernière hauteur de neige de chaque station (< max_age_h),
-# évolution sur 24 h ; les postes doublons (même site, ex. Flaine auto + nivo)
-# sont fusionnés en gardant la mesure la plus récente.
-meteo_snow_latest <- function(sh, max_age_h = 72) {
-  sh |>
+# évolution sur 24 h, neige fraîche sur 72 h, normale du jour ; les postes doublons
+# (même nom, même altitude à 50 m près) sont fusionnés en gardant le plus récent.
+meteo_snow_latest <- function(sh, max_age_h = 72, normals = meteo_snow_normals()) {
+  j0 <- meteo_snow_season_start()
+  l <- sh |>
     dplyr::group_by(poste) |>
     dplyr::arrange(t, .by_group = TRUE) |>
-    dplyr::mutate(neige_24h = neige - neige[match(TRUE, t >= dplyr::last(t) - 24 * 3600)]) |>
+    dplyr::mutate(
+      neige_24h = neige - neige[match(TRUE, t >= dplyr::last(t) - 24 * 3600)],
+      fraiche_72h = if (all(is.na(fraiche[t > dplyr::last(t) - 72 * 3600]))) NA_real_
+                    else sum(fraiche[t > dplyr::last(t) - 72 * 3600], na.rm = TRUE)) |>
     dplyr::slice_tail(n = 1) |>
     dplyr::ungroup() |>
     dplyr::filter(t >= Sys.time() - max_age_h * 3600) |>
@@ -898,11 +997,17 @@ meteo_snow_latest <- function(sh, max_age_h = 72) {
     dplyr::group_by(site) |>
     dplyr::slice_max(t, n = 1, with_ties = FALSE) |>
     dplyr::ungroup() |>
-    dplyr::select(-site) |>
-    dplyr::arrange(dplyr::desc(neige))
+    dplyr::select(-site)
+  jour <- as.numeric(as.Date(l$t, tz = "Europe/Paris") - j0)
+  l$normale <- purrr::pmap_dbl(list(l$poste, l$nom, jour), \(p, nm, j) {
+    n <- meteo_snow_normal_of(p, nm, normals)
+    v <- n$q50[n$jour == j]
+    if (length(v)) v[1] else NA_real_
+  })
+  dplyr::arrange(l, dplyr::desc(neige))
 }
 
-# meteo_snow_map : carte de la Haute-Savoie, une pastille par station --------
+# --- cartes ----------------------------------------------------------------------
 
 # GeoJSON -> data.frame de polygones pour geom_polygon (sans dépendre de sf/GDAL)
 meteo_geojson_df <- function(url) {
@@ -912,39 +1017,52 @@ meteo_geojson_df <- function(url) {
     polys <- if (f$geometry$type == "Polygon") list(f$geometry$coordinates) else f$geometry$coordinates
     purrr::imap_dfr(polys, \(p, j) {
       ring <- p[[1]]   # contour extérieur
-      tibble::tibble(lon = vapply(ring, \(x) x[[1]], 0), lat = vapply(ring, \(x) x[[2]], 0),
+      tibble::tibble(code = f$properties$code %||% NA_character_,
+                     lon = vapply(ring, \(x) x[[1]], 0), lat = vapply(ring, \(x) x[[2]], 0),
                      group = paste(i, j, sep = "."))
     })
   })
 }
 
-meteo_snow_map <- function(latest, highlight = character(),
-                           geo = "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/departements/74-haute-savoie/") {
-  communes <- meteo_geojson_df(paste0(geo, "communes-74-haute-savoie.geojson"))
-  contour <- meteo_geojson_df(paste0(geo, "departement-74-haute-savoie.geojson"))
+meteo_geo_base <- "https://raw.githubusercontent.com/gregoiredavid/france-geojson/master/"
+
+meteo_departements_df <- function(depts) {
+  codes <- unlist(lapply(depts, \(d) if (d == "20") c("2A", "2B") else d))
+  meteo_geojson_df(paste0(meteo_geo_base, "departements-version-simplifiee.geojson")) |>
+    dplyr::filter(code %in% codes)
+}
+
+meteo_snow_fill <- function(...) {
+  scale_fill_gradientn(colours = c("#e0ecf4", "#9ebcda", "#6a8fc7", "#3f5fae", "#2b2d84", "#1b0f4f"),
+                       limits = c(0, 150), oob = scales::squish, name = "Neige (cm)", ...)
+}
+
+# meteo_snow_map : une pastille par station sur fond de communes (Haute-Savoie)
+# ou de départements (massifs) ; stations sous min_alti m sans neige omises.
+meteo_snow_map <- function(latest, outlines, communes = NULL, highlight = character(),
+                           title = "Hauteur de neige", min_alti = 600, label_min = 1) {
   pts <- latest |>
-    dplyr::mutate(label = paste0(nom, "\n", neige, " cm"),
-                  gm = nom %in% highlight) |>
+    dplyr::filter(alti >= min_alti | neige > 0) |>
+    dplyr::mutate(label = paste0(nom, "\n", neige, " cm"), gm = nom %in% highlight) |>
     dplyr::arrange(neige)
   ggplot() +
-    geom_polygon(data = communes, aes(lon, lat, group = group),
-                 fill = "grey97", color = "grey88", linewidth = 0.15) +
-    geom_polygon(data = contour, aes(lon, lat, group = group),
-                 fill = NA, color = "grey45", linewidth = 0.5) +
+    { if (!is.null(communes)) geom_polygon(data = communes, aes(lon, lat, group = group),
+                                           fill = "grey97", color = "grey88", linewidth = 0.15) } +
+    geom_polygon(data = outlines, aes(lon, lat, group = group),
+                 fill = if (is.null(communes)) "grey97" else NA, color = "grey45", linewidth = 0.4) +
     geom_point(data = pts, aes(lon, lat, size = pmax(neige, 1), fill = neige),
                shape = 21, color = "white", stroke = 0.6) +
     ggrepel::geom_text_repel(
-      data = dplyr::filter(pts, neige > 0 | gm), aes(lon, lat, label = label,
-                                                     fontface = ifelse(gm, "bold", "plain")),
-      size = 2.5, lineheight = 0.85, min.segment.length = 0.2, segment.color = "grey60",
-      segment.size = 0.25, max.overlaps = Inf, box.padding = 0.25, seed = 1) +
-    scale_fill_gradientn(colours = c("#e0ecf4", "#9ebcda", "#6a8fc7", "#3f5fae", "#2b2d84", "#1b0f4f"),
-                         limits = c(0, 150), oob = scales::squish, name = "Neige (cm)") +
+      data = dplyr::filter(pts, neige >= label_min | gm),
+      aes(lon, lat, label = label, fontface = ifelse(gm, "bold", "plain")),
+      size = 2.4, lineheight = 0.85, min.segment.length = 0.2, segment.color = "grey60",
+      segment.size = 0.25, max.overlaps = 25, box.padding = 0.2, seed = 1) +
+    meteo_snow_fill() +
     scale_size_area(max_size = 7, guide = "none") +
     coord_quickmap(expand = FALSE) +
-    labs(title = "Hauteur de neige en Haute-Savoie",
-         subtitle = paste0("Dernière mesure de chaque station Météo-France\n",
-                           "jusqu'au ", format(max(latest$t), "%A %d %B, %Hh")),
+    labs(title = title,
+         subtitle = paste0("Dernière mesure de chaque station Météo-France\njusqu'au ",
+                           format(max(latest$t), "%A %d %B, %Hh")),
          x = NULL, y = NULL) +
     meteo_theme() +
     theme(axis.text = element_blank(), panel.grid = element_blank(),
@@ -952,75 +1070,200 @@ meteo_snow_map <- function(latest, highlight = character(),
           legend.title = element_text(size = 10))
 }
 
-# meteo_snow_normals : normales 1991-2020 (data/meteo/_neige_normales.R) --------
-
-meteo_snow_normals <- function(min_years = 15) {
-  readr::read_csv(here::here("data", "meteo", "neige_normales.csv"),
-                  col_types = readr::cols(poste = "c", nom = "c", .default = "d")) |>
-    dplyr::filter(n >= min_years)
+meteo_snow_map_74 <- function(latest, highlight = c("Flaine", "Les Carroz Kedeusaz")) {
+  g <- paste0(meteo_geo_base, "departements/74-haute-savoie/")
+  meteo_snow_map(dplyr::filter(latest, dept == "74"),
+                 outlines = meteo_geojson_df(paste0(g, "departement-74-haute-savoie.geojson")),
+                 communes = meteo_geojson_df(paste0(g, "communes-74-haute-savoie.geojson")),
+                 highlight = highlight, title = "Hauteur de neige en Haute-Savoie", min_alti = 0)
 }
 
-# meteo_plot_snow_season : hauteur de neige depuis le 1er novembre, quelques stations,
-# avec la normale 1991-2020 de Flaine et l'hiver dernier en pointillés --------
-
-meteo_snow_season_start <- function(d = Sys.Date()) {
-  as.Date(paste0(lubridate::year(d) - (lubridate::month(d) < 8), "-11-01"))
+meteo_snow_map_massif <- function(latest, massif) {
+  l <- dplyr::filter(latest, massif == !!massif)
+  meteo_snow_map(l, outlines = meteo_departements_df(unique(meteo_snow_massifs$dept[meteo_snow_massifs$massif == massif])),
+                 title = paste("Hauteur de neige —", massif))
 }
 
-meteo_plot_snow_season <- function(sh, poste = "74014004", normals = meteo_snow_normals(),
-                                   title = NULL) {
+# --- graphiques ------------------------------------------------------------------
+
+meteo_massif_colors <- c("Alpes du Nord" = "#1f4e9c", "Alpes du Sud" = "#e8743b", "Pyrénées" = "#c0392b",
+                         "Jura" = "#2ca58d", "Vosges" = "#7b5ea7", "Massif central" = "#8c6d31",
+                         "Corse" = "#e7b10a")
+
+# Hauteur de neige selon l'altitude, une couleur par massif
+meteo_plot_snow_altitude <- function(latest, title = "Hauteur de neige selon l'altitude") {
+  l <- dplyr::filter(latest, alti >= 400)
+  lab <- l |> dplyr::group_by(massif) |> dplyr::slice_max(neige, n = 2, with_ties = FALSE) |>
+    dplyr::ungroup() |> dplyr::filter(neige > 0)
+  ggplot(l, aes(alti, neige, color = massif)) +
+    geom_point(size = 2, alpha = 0.8) +
+    ggrepel::geom_text_repel(data = lab, aes(label = nom), size = 2.7, show.legend = FALSE,
+                             min.segment.length = 0.2, seed = 1) +
+    scale_color_manual(values = meteo_massif_colors, name = NULL) +
+    scale_x_continuous(labels = \(x) paste(scales::label_number(big.mark = " ")(x), "m")) +
+    scale_y_continuous(labels = \(x) paste(x, "cm")) +
+    labs(title = title, subtitle = format(max(latest$t), "Dernières mesures jusqu'au %d/%m, %Hh"),
+         x = NULL, y = NULL) +
+    meteo_theme() + theme(legend.position = "top") +
+    guides(color = guide_legend(nrow = 2, override.aes = list(size = 3)))
+}
+
+# Courbes de saison : une facette par station (normale, hiver dernier, cette saison)
+meteo_plot_snow_season <- function(sh, postes = "74014004", normals = meteo_snow_normals(),
+                                   title = NULL, ncol = 1) {
   debut <- meteo_snow_season_start()
   d <- sh |>
-    dplyr::filter(poste == !!poste) |>
+    dplyr::filter(poste %in% postes) |>
     dplyr::mutate(jour = as.Date(t, tz = "Europe/Paris")) |>
     dplyr::filter(jour >= debut - 365) |>
-    dplyr::group_by(nom, alti, jour) |>
+    dplyr::group_by(poste, nom, alti, jour) |>
     dplyr::summarise(neige = max(neige, na.rm = TRUE), .groups = "drop") |>
     dplyr::mutate(saison = dplyr::if_else(jour >= debut, "cette saison", "hiver dernier"),
-                  x = dplyr::if_else(jour >= debut, jour, jour + 365))
+                  x = dplyr::if_else(jour >= debut, jour, jour + 365),
+                  station = factor(paste0(nom, " (", alti, " m)")))
   cur <- dplyr::filter(d, saison == "cette saison")
+  if (!nrow(cur)) return(NULL)
+  ord <- cur |> dplyr::group_by(station) |> dplyr::summarise(a = dplyr::first(alti)) |>
+    dplyr::arrange(dplyr::desc(a)) |> dplyr::pull(station)
+  d$station <- factor(d$station, ord); cur$station <- factor(cur$station, ord)
   fin <- max(cur$x) + 45
   prev <- dplyr::filter(d, saison == "hiver dernier", x <= fin)
-  nm <- dplyr::mutate(normals, x = debut + jour) |> dplyr::filter(x <= fin)
-  last <- dplyr::slice_max(cur, jour, n = 1)
+  nm <- cur |> dplyr::distinct(poste, nom, station) |>
+    purrr::pmap_dfr(\(poste, nom, station) meteo_snow_normal_of(poste, nom, normals) |>
+                      dplyr::mutate(station = station)) |>
+    dplyr::mutate(x = debut + jour, station = factor(station, ord)) |>
+    dplyr::filter(x <= fin)
+  last <- cur |> dplyr::group_by(station) |> dplyr::slice_max(jour, n = 1, with_ties = FALSE)
+  one <- length(ord) == 1
   ggplot() +
-    geom_ribbon(data = nm, aes(x, ymin = q10, ymax = q90), fill = "#9ebcda", alpha = 0.35) +
-    geom_line(data = nm, aes(x, q50), color = "#6a8fc7", linewidth = 0.7, linetype = "22") +
-    geom_line(data = prev, aes(x, neige), color = "grey55", linewidth = 0.6, linetype = "13") +
-    geom_line(data = cur, aes(x, neige), color = "#1f4e9c", linewidth = 1.2) +
-    geom_point(data = last, aes(x, neige), color = "#1f4e9c", size = 2.2) +
+    { if (nrow(nm)) geom_ribbon(data = nm, aes(x, ymin = q10, ymax = q90), fill = "#9ebcda", alpha = 0.35) } +
+    { if (nrow(nm)) geom_line(data = nm, aes(x, q50), color = "#6a8fc7", linewidth = 0.6, linetype = "22") } +
+    geom_line(data = prev, aes(x, neige, group = poste), color = "grey55", linewidth = 0.5, linetype = "13") +
+    geom_line(data = cur, aes(x, neige, group = poste), color = "#1f4e9c", linewidth = if (one) 1.2 else 0.9) +
+    geom_point(data = last, aes(x, neige), color = "#1f4e9c", size = 1.8) +
     geom_text(data = last, aes(x, neige, label = paste(neige, "cm")), color = "#1f4e9c",
-              hjust = -0.25, size = 3.6, fontface = "bold") +
+              hjust = -0.2, size = if (one) 3.6 else 2.8, fontface = "bold") +
+    { if (!one) facet_wrap(~station, ncol = ncol, scales = "free_y", labeller = label_wrap_gen(22)) } +
     scale_x_date(date_labels = "%d/%m", limits = c(debut, fin), expand = c(0.01, 0)) +
     scale_y_continuous(labels = \(x) paste(x, "cm"), limits = c(0, NA)) +
-    labs(title = title %||% paste0(cur$nom[1], " (", cur$alti[1], " m) — hauteur de neige"),
+    labs(title = title %||% (if (one) paste0(as.character(ord), " — hauteur de neige") else NULL),
          subtitle = paste("Trait plein : saison", format(debut, "%Y"), "-", format(debut + 365, "%Y"),
                           "\nBande bleue : normale 1991-2020 (10 %–90 %, médiane en tirets)",
                           "\nPointillés gris : hiver dernier"),
          x = NULL, y = NULL) +
-    meteo_theme() + theme(plot.subtitle = element_text(size = 10))
+    meteo_theme() +
+    theme(plot.subtitle = element_text(size = 10), strip.text = element_text(face = "bold", hjust = 0, size = 9.5))
 }
 
-# meteo_snow_md : une ligne pour une station (dernière mesure, 24 h, normale) --------
+# Neige fraîche (72 h) par station
+meteo_plot_snow_fresh <- function(latest, title = "Neige fraîche sur 72 heures") {
+  d <- latest |> dplyr::filter(!is.na(fraiche_72h), fraiche_72h > 0) |>
+    dplyr::mutate(station = forcats::fct_reorder(paste0(nom, " (", alti, " m)"), fraiche_72h))
+  if (!nrow(d)) return(NULL)
+  ggplot(d, aes(fraiche_72h, station)) +
+    geom_col(fill = "#6a8fc7", width = 0.7) +
+    geom_text(aes(label = paste(fraiche_72h, "cm")), hjust = -0.15, size = 3) +
+    scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
+    labs(title = title, subtitle = "Postes nivologiques (relevé de 6h)", x = NULL, y = NULL) +
+    meteo_theme() + theme(axis.text.x = element_blank(), panel.grid = element_blank())
+}
 
-meteo_snow_md <- function(latest, poste, normals = meteo_snow_normals()) {
+# --- historique ----------------------------------------------------------------
+
+# Un poste : hauteur max et jours enneigés de chaque hiver, avec tendance
+meteo_plot_snow_history <- function(saisons, poste, sh = NULL) {
+  d <- dplyr::filter(saisons, poste == !!poste, complet)
+  nom <- paste0(d$nom[1], " (", d$alti[1], " m)")
+  dl <- d |> tidyr::pivot_longer(c(max, jours_1cm, moy_hiver)) |>
+    dplyr::mutate(name = factor(dplyr::recode(name, max = "Hauteur maximale (cm)",
+                                              moy_hiver = "Hauteur moyenne déc.-mars (cm)",
+                                              jours_1cm = "Jours enneigés déc.-mars (sur 121)"),
+                                c("Hauteur maximale (cm)", "Hauteur moyenne déc.-mars (cm)",
+                                  "Jours enneigés déc.-mars (sur 121)")))
+  ggplot(dl, aes(saison, value)) +
+    geom_col(aes(fill = name), width = 0.8, show.legend = FALSE) +
+    geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "grey25",
+                linewidth = 0.6, linetype = "22") +
+    facet_wrap(~name, ncol = 1, scales = "free_y") +
+    scale_fill_manual(values = c("#3f5fae", "#6a8fc7", "#9ebcda")) +
+    scale_x_continuous(breaks = seq(1970, 2030, 10), labels = \(x) paste0(x, "-", substr(x + 1, 3, 4))) +
+    labs(title = paste(nom, "— tous les hivers"),
+         subtitle = paste0("Hivers ", min(d$saison), "-", max(d$saison) + 1,
+                           " complets (≥ 100 jours mesurés de décembre à mars)\nTirets : tendance linéaire"),
+         x = NULL, y = NULL) +
+    meteo_theme() + theme(strip.text = element_text(face = "bold", hjust = 0),
+                          plot.subtitle = element_text(size = 9.5))
+}
+
+# Tous les postes à long historique : hauteur moyenne décembre-mars, poste x hiver
+meteo_snow_long_records <- function(saisons, min_seasons = 35, min_alti = 1100) {
+  saisons |>
+    dplyr::filter(complet, alti >= min_alti) |>
+    dplyr::group_by(poste) |>
+    dplyr::filter(dplyr::n() >= min_seasons, max(max) > 0) |>
+    dplyr::ungroup()
+}
+
+meteo_plot_snow_history_heatmap <- function(saisons, min_seasons = 35, min_alti = 1100) {
+  d <- meteo_snow_long_records(saisons, min_seasons, min_alti) |>
+    dplyr::mutate(station = paste0(nom, " (", alti, " m)"))
+  ord <- d |> dplyr::distinct(massif, station, alti) |> dplyr::arrange(massif, alti)
+  d$station <- factor(d$station, ord$station)
+  ggplot(d, aes(saison, station, fill = moy_hiver)) +
+    geom_tile(color = "white", linewidth = 0.2) +
+    facet_grid(massif ~ ., scales = "free_y", space = "free_y") +
+    scale_fill_gradientn(colours = c("#f7f7f7", "#c6dbef", "#6a8fc7", "#3f5fae", "#2b2d84", "#1b0f4f"),
+                         values = scales::rescale(c(0, 10, 40, 80, 150, 250)),
+                         limits = c(0, 250), oob = scales::squish, name = "cm") +
+    scale_x_continuous(breaks = seq(1960, 2030, 10), expand = c(0, 0), position = "top") +
+    labs(title = "Hauteur de neige moyenne de décembre à mars",
+         subtitle = paste0("Postes Météo-France ≥ ", min_alti, " m avec au moins ", min_seasons,
+                           " hivers complets\nTriés par altitude dans chaque massif"),
+         x = NULL, y = NULL) +
+    meteo_theme() +
+    theme(panel.grid = element_blank(), axis.text.y = element_text(size = 7.5),
+          strip.text.y = element_text(angle = 0, face = "bold", hjust = 0),
+          legend.position = "top", legend.key.width = grid::unit(1.2, "cm"))
+}
+
+# Cette saison vs historique pour tous les postes : rang de l'enneigement actuel
+meteo_snow_md <- function(latest, poste) {
   l <- latest[latest$poste == poste, ]
   if (!nrow(l)) return("Pas de mesure récente.")
-  j <- as.numeric(as.Date(l$t, tz = "Europe/Paris") - meteo_snow_season_start())
-  q50 <- normals$q50[normals$jour == j][1]
   paste0("**", l$nom, " (", l$alti, " m)** : **", l$neige, " cm** de neige au sol (",
          format(l$t, "%A %d %B, %Hh"), ")",
          if (!is.na(l$neige_24h)) sprintf(", %+d cm en 24 h", as.integer(l$neige_24h)) else "",
-         if (length(q50) && !is.na(q50)) sprintf(" · normale du jour à Flaine : %d cm", as.integer(q50)) else "")
+         if (!is.na(l$normale)) sprintf(" · normale du jour : %d cm", as.integer(l$normale)) else "")
 }
 
-# meteo_snow_table : tableau de toutes les stations --------
+meteo_snow_summary_md <- function(latest) {
+  l <- dplyr::filter(latest, neige > 0)
+  paste0(nrow(latest), " stations de montagne ont mesuré la neige depuis 3 jours (", nrow(l),
+         " avec de la neige au sol), dernières mesures jusqu'au ",
+         format(max(latest$t), "%A %d %B, %Hh"), ".")
+}
 
-meteo_snow_table <- function(latest) {
-  latest |>
-    dplyr::transmute(Station = nom, `Altitude m` = alti, `Neige cm` = neige,
-                     `24 h` = neige_24h, Mesure = format(t, "%d/%m %Hh")) |>
+# Tableaux --------------------------------------------------------------------
+
+meteo_snow_table <- function(latest, with_massif = TRUE) {
+  d <- latest |>
+    dplyr::transmute(Massif = massif, Dépt = dept, Station = nom, `Alt. m` = alti, `Neige cm` = neige,
+                     `24 h` = neige_24h, `Fraîche 72 h` = fraiche_72h, Normale = normale,
+                     `% normale` = ifelse(normale > 0, round(100 * neige / normale), NA),
+                     Mesure = format(t, "%d/%m %Hh"))
+  if (!with_massif) d <- dplyr::select(d, -Massif, -Dépt)
+  d |>
     meteo_reactable(page_size = 25, columns = list(
       Station = reactable::colDef(minWidth = 130),
       `24 h` = reactable::colDef(cell = \(v) if (is.na(v)) "" else sprintf("%+d", as.integer(v)))))
+}
+
+meteo_snow_seasons_table <- function(saisons) {
+  saisons |>
+    dplyr::filter(complet) |>
+    dplyr::arrange(dplyr::desc(saison), massif, nom) |>
+    dplyr::transmute(Hiver = paste0(saison, "-", substr(saison + 1, 3, 4)), Massif = massif,
+                     Station = nom, `Alt. m` = alti, `Max cm` = max, `Date max` = format(date_max, "%d/%m/%Y"),
+                     `Moy. déc.-mars` = moy_hiver, `Jours ≥ 1 cm` = jours_1cm, `Jours ≥ 50 cm` = jours_50cm) |>
+    meteo_reactable(page_size = 25, columns = list(Station = reactable::colDef(minWidth = 130)))
 }

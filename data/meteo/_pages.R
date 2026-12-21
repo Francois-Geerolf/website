@@ -87,7 +87,8 @@ snow <- if (!is.null(sh)) meteo_snow_latest(sh) else NULL'
 snow_gm <- paste0(
   chunk('if (!is.null(snow)) cat(meteo_snow_md(snow, "74014004"), "\\n") else cat("Données d\'enneigement indisponibles.\\n")', asis = TRUE),
   chunk('if (!is.null(sh)) meteo_plot_snow_season(sh, "74014004")', 5, 4.2))
-snow_map <- chunk('if (!is.null(snow)) meteo_snow_map(snow, highlight = c("Flaine", "Les Carroz Kedeusaz"))', 5, 6.5)
+snow_map <- chunk('if (!is.null(snow)) meteo_snow_map_74(snow)', 5, 6.5)
+snow_links <- "[**France →**](neige.html) · [**Haute-Savoie →**](neige-haute-savoie.html) · [**Historique →**](neige-historique.html)\n"
 
 # --- index.qmd ---------------------------------------------------------------
 idx <- paste0(
@@ -102,7 +103,7 @@ hs <- meteo_hourly_all(Sys.Date() - 2)', snow_setup)),
   chunk('meteo_plot_heatmap(daily, "tmax")', 5, 9.5),
   "\n## Température moyenne\n",
   chunk('meteo_plot_lines(daily, "tmoy")', 5, 4),
-  "\n# Enneigement en Haute-Savoie\n\n[**Page enneigement →**](neige.html)\n", snow_map,
+  "\n# Enneigement en Haute-Savoie\n\n", snow_links, snow_map,
   paste0(purrr::pmap_chr(meteo_stations, \(id, slug, court, nom, ...) paste0(
     "\n# ", nom, "\n",
     chunk(sprintf('cat(meteo_stations$lieu[meteo_stations$slug == "%s"], " · [**Page détaillée →**](%s.html)\\n")', slug, slug), asis = TRUE),
@@ -122,7 +123,7 @@ daily <- meteo_daily(setNames(st$court, st$id), 400)
 last30 <- dplyr::filter(daily, date > Sys.Date() - 30)', slug), if (slug == "samoens") snow_setup)),
   chunk('cat(st$lieu, " · station ", st$id, "\\n\\n", meteo_now_md(h7), "\\n", sep = "")', asis = TRUE),
   if (slug == "samoens") paste0(
-    "\n# Enneigement du Grand Massif\n\nLa station de Samoëns ne mesure pas la neige : relevés de Flaine (1611 m). [**Toute la Haute-Savoie →**](neige.html)\n",
+    "\n# Enneigement du Grand Massif\n\nLa station de Samoëns ne mesure pas la neige : relevés de Flaine (1611 m). [**Toute la Haute-Savoie →**](neige-haute-savoie.html)\n",
     snow_gm),
   "\n# 7 derniers jours, heure par heure\n",
   chunk(sprintf('meteo_plot_hours(h = h7, title = "%s — 7 derniers jours", detail = TRUE)', nom), 5, 9.5),
@@ -139,17 +140,66 @@ last30 <- dplyr::filter(daily, date > Sys.Date() - 30)', slug), if (slug == "sam
   ":::\n\n[← Toutes les stations](index.html)\n",
   footer)))
 
-# --- neige.qmd : enneigement de toutes les stations de Haute-Savoie --------------
+# --- neige.qmd : toutes les stations de montagne de France ----------------------
+massifs <- unique(meteo_snow_massifs$massif)
 write_qmd("neige", paste0(
-  yaml("Météo — Enneigement en Haute-Savoie"),
-  setup(snow_setup),
+  yaml("Météo — Enneigement en France"),
+  setup('sh <- tryCatch(meteo_snow_hourly(meteo_snow_massifs$dept), error = \\(e) NULL)
+snow <- if (!is.null(sh)) meteo_snow_latest(sh) else NULL'),
   '
-Hauteur de neige au sol mesurée par les stations Météo-France de Haute-Savoie (automatiques et postes nivologiques des stations de ski), mise à jour chaque jour. Les stations sans mesure depuis 3 jours ne sont pas affichées.
-',
-  "\n# Carte\n", snow_map,
-  "\n# Grand Massif (Flaine, Samoëns)\n", snow_gm,
+Hauteur de neige au sol mesurée par toutes les stations Météo-France des départements de montagne (stations automatiques et postes nivologiques des stations de ski). Données horaires publiées chaque jour par Météo-France ; les stations sans mesure depuis 3 jours ne sont pas affichées.
+', "\n", snow_links,
+  chunk('if (!is.null(snow)) cat(meteo_snow_summary_md(snow), "\\n")', asis = TRUE),
+  "\n# Selon l'altitude\n",
+  chunk("if (!is.null(snow)) meteo_plot_snow_altitude(snow)", 5, 5),
+  "\n# Cartes par massif\n",
+  paste0(purrr::map_chr(massifs, \(m) paste0(
+    "\n## ", m, "\n",
+    chunk(sprintf('if (!is.null(snow)) meteo_snow_map_massif(snow, "%s")', m), 5, 6))), collapse = ""),
+  "\n# Neige fraîche\n",
+  chunk("if (!is.null(snow)) meteo_plot_snow_fresh(dplyr::slice_max(snow, fraiche_72h, n = 25, with_ties = FALSE))", 5, 6),
   "\n# Toutes les stations\n",
   chunk("if (!is.null(snow)) meteo_snow_table(snow)"),
+  footer))
+
+# --- neige-haute-savoie.qmd : détail Haute-Savoie ---------------------------------
+write_qmd("neige-haute-savoie", paste0(
+  yaml("Météo — Enneigement en Haute-Savoie"),
+  setup(paste0(snow_setup, '
+debut <- meteo_snow_season_start()
+postes_saison <- sh |> dplyr::filter(t >= as.POSIXct(debut), neige > 0) |>
+  dplyr::distinct(poste) |> dplyr::pull()
+# Les Carroz Kedeusaz (74014402) alterne entre deux capteurs : courbe illisible
+postes_saison <- setdiff(dplyr::filter(snow, poste %in% postes_saison)$poste, "74014402")')),
+  "\n", snow_links,
+  "\n# Carte\n", snow_map,
+  "\n# Grand Massif (Flaine, Samoëns)\n", snow_gm,
+  "\n# Selon l'altitude\n",
+  chunk('if (!is.null(snow)) meteo_plot_snow_altitude(snow, "Haute-Savoie : hauteur de neige selon l\'altitude")', 5, 4.5),
+  "\n# Neige fraîche\n",
+  chunk("if (!is.null(snow)) meteo_plot_snow_fresh(snow)", 5, 4.5),
+  "\n# Saison en cours, station par station\n",
+  chunk("if (!is.null(sh) && length(postes_saison)) meteo_plot_snow_season(sh, postes_saison, ncol = 2)",
+        5, "max(4, 1.9 * ceiling(length(postes_saison) / 2) + 1.5)"),
+  "\n# Toutes les stations\n",
+  chunk("if (!is.null(snow)) meteo_snow_table(snow, with_massif = FALSE)"),
+  footer))
+
+# --- neige-historique.qmd : tous les hivers -------------------------------------
+write_qmd("neige-historique", paste0(
+  yaml("Météo — Enneigement : historique"),
+  setup("saisons <- meteo_snow_seasons()"),
+  '
+Résumé de chaque hiver pour les postes Météo-France de montagne, à partir des données quotidiennes depuis 1950 (hauteur de neige au sol à 6h). Un hiver est retenu s\'il a au moins 100 jours mesurés du 1er décembre au 31 mars. Mis à jour une fois par an (`data/meteo/_neige_normales.R`).
+', "\n", snow_links,
+  "\n# Flaine depuis 1973\n",
+  chunk('meteo_plot_snow_history(saisons, "74014400")', 5, 7),
+  "\n# Chamonix\n",
+  chunk('meteo_plot_snow_history(saisons, "74056001")', 5, 7),
+  "\n# Tous les postes, hiver par hiver\n",
+  chunk("meteo_plot_snow_history_heatmap(saisons)", 6, "0.14 * dplyr::n_distinct(meteo_snow_long_records(saisons)$poste) + 2.5"),
+  "\n# Tableau\n",
+  chunk("meteo_snow_seasons_table(saisons)"),
   footer))
 
 # --- stations.qmd : toutes les stations meteo60, hier ---------------------------

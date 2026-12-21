@@ -50,7 +50,7 @@ cat(st$lieu, " · station ", st$id, "\n\n", meteo_now_md(h7), "\n", sep = "")
 
 # Enneigement du Grand Massif
 
-La station de Samoëns ne mesure pas la neige : relevés de Flaine (1611 m). [**Toute la Haute-Savoie →**](neige.html)
+La station de Samoëns ne mesure pas la neige : relevés de Flaine (1611 m). [**Toute la Haute-Savoie →**](neige-haute-savoie.html)
 
 ```{r}
 #| output: asis

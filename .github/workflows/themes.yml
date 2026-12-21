@@ -51,6 +51,16 @@ jobs:
           sudo locale-gen fr_FR.UTF-8
           sudo update-locale
 
+      # Enneigement Météo-France (code/meteo.R, meteo_snow_update) : ~330 Mo de
+      # fichiers horaires réduits à quelques Mo de parquets, gardés d'un build à
+      # l'autre ; la Haute-Savoie est rafraîchie à chaque build, le reste toutes les 6 h.
+      - name: ❄️ Cache enneigement Météo-France
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/R/fgeerolf/neige
+          key: neige-${{ github.run_id }}
+          restore-keys: neige-
+
       - name: ▶️ Run data/_build.R
         working-directory: ${{ github.workspace }}
         run: Rscript data/_build.R

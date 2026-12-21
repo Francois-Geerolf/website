@@ -69,10 +69,10 @@ meteo_plot_lines(daily, "tmoy")
 
 # Enneigement en Haute-Savoie
 
-[**Page enneigement →**](neige.html)
+[**France →**](neige.html) · [**Haute-Savoie →**](neige-haute-savoie.html) · [**Historique →**](neige-historique.html)
 
 ```{r, fig.width = 5, fig.height = 6.5}
-if (!is.null(snow)) meteo_snow_map(snow, highlight = c("Flaine", "Les Carroz Kedeusaz"))
+if (!is.null(snow)) meteo_snow_map_74(snow)
 ```
 
 # Paris-Montsouris

@@ -1,5 +1,5 @@
 ---
-title: "Météo — Enneigement en Haute-Savoie"
+title: "Météo — Enneigement en France"
 lang: fr
 filters:
   - ../../code/genderize-fr.lua
@@ -35,28 +35,73 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 source(here::here("code", "meteo.R"))
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
                       dpi = 150, fig.align = "center", out.width = "560px")
-
-sh <- tryCatch(meteo_snow_hourly("74"), error = \(e) NULL)
+sh <- tryCatch(meteo_snow_hourly(meteo_snow_massifs$dept), error = \(e) NULL)
 snow <- if (!is.null(sh)) meteo_snow_latest(sh) else NULL
 ```
 
-Hauteur de neige au sol mesurée par les stations Météo-France de Haute-Savoie (automatiques et postes nivologiques des stations de ski), mise à jour chaque jour. Les stations sans mesure depuis 3 jours ne sont pas affichées.
+Hauteur de neige au sol mesurée par toutes les stations Météo-France des départements de montagne (stations automatiques et postes nivologiques des stations de ski). Données horaires publiées chaque jour par Météo-France ; les stations sans mesure depuis 3 jours ne sont pas affichées.
 
-# Carte
-
-```{r, fig.width = 5, fig.height = 6.5}
-if (!is.null(snow)) meteo_snow_map(snow, highlight = c("Flaine", "Les Carroz Kedeusaz"))
-```
-
-# Grand Massif (Flaine, Samoëns)
+[**France →**](neige.html) · [**Haute-Savoie →**](neige-haute-savoie.html) · [**Historique →**](neige-historique.html)
 
 ```{r}
 #| output: asis
-if (!is.null(snow)) cat(meteo_snow_md(snow, "74014004"), "\n") else cat("Données d'enneigement indisponibles.\n")
+if (!is.null(snow)) cat(meteo_snow_summary_md(snow), "\n")
 ```
 
-```{r, fig.width = 5, fig.height = 4.2}
-if (!is.null(sh)) meteo_plot_snow_season(sh, "74014004")
+# Selon l'altitude
+
+```{r, fig.width = 5, fig.height = 5}
+if (!is.null(snow)) meteo_plot_snow_altitude(snow)
+```
+
+# Cartes par massif
+
+## Alpes du Nord
+
+```{r, fig.width = 5, fig.height = 6}
+if (!is.null(snow)) meteo_snow_map_massif(snow, "Alpes du Nord")
+```
+
+## Alpes du Sud
+
+```{r, fig.width = 5, fig.height = 6}
+if (!is.null(snow)) meteo_snow_map_massif(snow, "Alpes du Sud")
+```
+
+## Pyrénées
+
+```{r, fig.width = 5, fig.height = 6}
+if (!is.null(snow)) meteo_snow_map_massif(snow, "Pyrénées")
+```
+
+## Jura
+
+```{r, fig.width = 5, fig.height = 6}
+if (!is.null(snow)) meteo_snow_map_massif(snow, "Jura")
+```
+
+## Vosges
+
+```{r, fig.width = 5, fig.height = 6}
+if (!is.null(snow)) meteo_snow_map_massif(snow, "Vosges")
+```
+
+## Massif central
+
+```{r, fig.width = 5, fig.height = 6}
+if (!is.null(snow)) meteo_snow_map_massif(snow, "Massif central")
+```
+
+## Corse
+
+```{r, fig.width = 5, fig.height = 6}
+if (!is.null(snow)) meteo_snow_map_massif(snow, "Corse")
+```
+
+# Neige fraîche
+
+```{r, fig.width = 5, fig.height = 6}
+if (!is.null(snow)) meteo_plot_snow_fresh(dplyr::slice_max(snow, fraiche_72h, n = 25, with_ties = FALSE))
 ```
 
 # Toutes les stations

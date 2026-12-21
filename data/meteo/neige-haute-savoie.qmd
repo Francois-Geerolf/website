@@ -1,0 +1,97 @@
+---
+title: "Météo — Enneigement en Haute-Savoie"
+lang: fr
+filters:
+  - ../../code/genderize-fr.lua
+subtitle: '<img src="https://fgeerolf.com/data/logos/meteo.png" alt="" style="height:1em;width:1em;object-fit:contain;vertical-align:-0.15em;margin-right:.35em">Données - Météo'
+author:
+  - name: François Geerolf
+    url: https://fgeerolf.com
+format:
+  html:
+    code-fold: true
+    toc: true
+    theme: [flatly, ../_fgeerolf.scss]
+    embed-resources: false
+    other-links:
+      - text: "Toutes les stations"
+        href: "https://fgeerolf.com/data/meteo/"
+      - text: "Autres données"
+        href: "https://fgeerolf.com/data/"
+        icon: layers
+      - href: "https://fgeerolf.com/"
+        text: "Accueil"
+        icon: house
+    include-after-body: ../../statcounter.html
+editor: source
+---
+
+<!-- Généré par data/meteo/_pages.R : modifier le générateur, pas ce fichier. -->
+
+```{r, echo = FALSE, message = FALSE, warning = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+source(here::here("code", "meteo.R"))
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
+                      dpi = 150, fig.align = "center", out.width = "560px")
+
+sh <- tryCatch(meteo_snow_hourly("74"), error = \(e) NULL)
+snow <- if (!is.null(sh)) meteo_snow_latest(sh) else NULL
+debut <- meteo_snow_season_start()
+postes_saison <- sh |> dplyr::filter(t >= as.POSIXct(debut), neige > 0) |>
+  dplyr::distinct(poste) |> dplyr::pull()
+# Les Carroz Kedeusaz (74014402) alterne entre deux capteurs : courbe illisible
+postes_saison <- setdiff(dplyr::filter(snow, poste %in% postes_saison)$poste, "74014402")
+```
+
+[**France →**](neige.html) · [**Haute-Savoie →**](neige-haute-savoie.html) · [**Historique →**](neige-historique.html)
+
+# Carte
+
+```{r, fig.width = 5, fig.height = 6.5}
+if (!is.null(snow)) meteo_snow_map_74(snow)
+```
+
+# Grand Massif (Flaine, Samoëns)
+
+```{r}
+#| output: asis
+if (!is.null(snow)) cat(meteo_snow_md(snow, "74014004"), "\n") else cat("Données d'enneigement indisponibles.\n")
+```
+
+```{r, fig.width = 5, fig.height = 4.2}
+if (!is.null(sh)) meteo_plot_snow_season(sh, "74014004")
+```
+
+# Selon l'altitude
+
+```{r, fig.width = 5, fig.height = 4.5}
+if (!is.null(snow)) meteo_plot_snow_altitude(snow, "Haute-Savoie : hauteur de neige selon l'altitude")
+```
+
+# Neige fraîche
+
+```{r, fig.width = 5, fig.height = 4.5}
+if (!is.null(snow)) meteo_plot_snow_fresh(snow)
+```
+
+# Saison en cours, station par station
+
+```{r, fig.width = 5, fig.height = max(4, 1.9 * ceiling(length(postes_saison) / 2) + 1.5)}
+if (!is.null(sh) && length(postes_saison)) meteo_plot_snow_season(sh, postes_saison, ncol = 2)
+```
+
+# Toutes les stations
+
+```{r}
+if (!is.null(snow)) meteo_snow_table(snow, with_massif = FALSE)
+```
+
+Sources : [meteo60.fr](https://www.meteo60.fr/stations-releves/) (stations Météo-France) ; [Météo-France, données climatologiques horaires](https://www.data.gouv.fr/fr/datasets/donnees-climatologiques-de-base-horaires/) (enneigement) ; [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) (stations ASOS/METAR hors de France).
+
+```{r}
+#| output: asis
+page_compile_line()
+```
+
