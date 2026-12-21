@@ -150,6 +150,8 @@ snow <- if (!is.null(sh)) meteo_snow_latest(sh) else NULL'),
 Hauteur de neige au sol mesurée par toutes les stations Météo-France des départements de montagne (stations automatiques et postes nivologiques des stations de ski). Données horaires publiées chaque jour par Météo-France ; les stations sans mesure depuis 3 jours ne sont pas affichées.
 ', "\n", snow_links,
   chunk('if (!is.null(snow)) cat(meteo_snow_summary_md(snow), "\\n")', asis = TRUE),
+  "\n# Par massif\n\n% normale : médiane, sur les postes ayant une normale 1991-2020, du rapport entre la neige actuelle et la normale du jour.\n",
+  chunk("if (!is.null(snow)) meteo_snow_massif_table(snow)"),
   "\n# Selon l'altitude\n",
   chunk("if (!is.null(snow)) meteo_plot_snow_altitude(snow)", 5, 5),
   "\n# Cartes par massif\n",

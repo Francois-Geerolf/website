@@ -1258,6 +1258,26 @@ meteo_snow_table <- function(latest, with_massif = TRUE) {
       `24 h` = reactable::colDef(cell = \(v) if (is.na(v)) "" else sprintf("%+d", as.integer(v)))))
 }
 
+# Résumé par massif : une ligne par massif
+meteo_snow_massif_table <- function(latest) {
+  latest |>
+    dplyr::group_by(Massif = massif) |>
+    dplyr::summarise(
+      Stations = dplyr::n(),
+      `Enneigées` = sum(neige > 0),
+      `Médiane ≥ 1500 m` = if (any(alti >= 1500)) stats::median(neige[alti >= 1500]) else NA_real_,
+      `Max cm` = max(neige),
+      `Station max` = paste0(nom[which.max(neige)], " (", alti[which.max(neige)], " m)"),
+      `% normale` = if (any(normale > 0, na.rm = TRUE))
+        round(100 * stats::median((neige / normale)[normale > 0], na.rm = TRUE)) else NA_real_,
+      `Fraîche 72 h max` = if (all(is.na(fraiche_72h))) NA_real_ else max(fraiche_72h, na.rm = TRUE),
+      .groups = "drop") |>
+    dplyr::arrange(dplyr::desc(`Max cm`)) |>
+    meteo_reactable(page_size = 10, columns = list(
+      `Station max` = reactable::colDef(minWidth = 150),
+      `% normale` = reactable::colDef(cell = \(v) if (is.na(v)) "" else paste0(v, " %"))))
+}
+
 meteo_snow_seasons_table <- function(saisons) {
   saisons |>
     dplyr::filter(complet) |>

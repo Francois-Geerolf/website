@@ -48,6 +48,14 @@ Hauteur de neige au sol mesurée par toutes les stations Météo-France des dép
 if (!is.null(snow)) cat(meteo_snow_summary_md(snow), "\n")
 ```
 
+# Par massif
+
+% normale : médiane, sur les postes ayant une normale 1991-2020, du rapport entre la neige actuelle et la normale du jour.
+
+```{r}
+if (!is.null(snow)) meteo_snow_massif_table(snow)
+```
+
 # Selon l'altitude
 
 ```{r, fig.width = 5, fig.height = 5}
