@@ -95,10 +95,14 @@ idx <- paste0(
   yaml("Météo", back = "Données Météo"),
   setup(paste0('stations <- setNames(meteo_stations$court, meteo_stations$id)
 daily <- meteo_daily(stations, 30)
-hs <- meteo_hourly_all(Sys.Date() - 2)', snow_setup)),
+hs <- meteo_hourly_all(Sys.Date() - 2)
+hiver <- meteo_snow_winter()', sub('meteo_snow_hourly("74")', 'meteo_snow_hourly(if (meteo_snow_winter()) meteo_snow_massifs$dept else "74")', snow_setup, fixed = TRUE))),
   "\n# En ce moment\n",
   chunk("cat(meteo_freshness_md(hs), \"\\n\")", asis = TRUE),
   chunk("meteo_now_table(hs)"),
+  # carte de France de la neige, de novembre à mai seulement
+  chunk(paste0('if (hiver && !is.null(snow)) cat("\\n# Enneigement\\n\\n", "', sub("\n$", "", snow_links), '", "\\n\\n", meteo_snow_summary_md(snow), "\\n")'), asis = TRUE),
+  "\n```{r, fig.width = 6, fig.height = 7.2}\n#| eval: !expr hiver\nif (!is.null(snow)) meteo_snow_map_france(snow)\n```\n",
   "\n# Comparaison par jour\n\n## Températures maximales, 30 derniers jours\n",
   chunk('meteo_plot_heatmap(daily, "tmax")', 5, 9.5),
   "\n## Température moyenne\n",

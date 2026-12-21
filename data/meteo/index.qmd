@@ -38,7 +38,8 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
 stations <- setNames(meteo_stations$court, meteo_stations$id)
 daily <- meteo_daily(stations, 30)
 hs <- meteo_hourly_all(Sys.Date() - 2)
-sh <- tryCatch(meteo_snow_hourly("74"), error = \(e) NULL)
+hiver <- meteo_snow_winter()
+sh <- tryCatch(meteo_snow_hourly(if (meteo_snow_winter()) meteo_snow_massifs$dept else "74"), error = \(e) NULL)
 snow <- if (!is.null(sh)) meteo_snow_latest(sh) else NULL
 ```
 
@@ -51,6 +52,16 @@ cat(meteo_freshness_md(hs), "\n")
 
 ```{r}
 meteo_now_table(hs)
+```
+
+```{r}
+#| output: asis
+if (hiver && !is.null(snow)) cat("\n# Enneigement\n\n", "[**France →**](neige.html) · [**Haute-Savoie →**](neige-haute-savoie.html) · [**Historique →**](neige-historique.html)", "\n\n", meteo_snow_summary_md(snow), "\n")
+```
+
+```{r, fig.width = 6, fig.height = 7.2}
+#| eval: !expr hiver
+if (!is.null(snow)) meteo_snow_map_france(snow)
 ```
 
 # Comparaison par jour

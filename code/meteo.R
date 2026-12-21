@@ -321,7 +321,10 @@ meteo_num <- function(x) {
 meteo_daily <- function(stations = c("07156" = "Paris"), n_days = 30) {
   purrr::imap_dfr(stations, \(nm, id) {
     src <- meteo_stations$source[meteo_stations$id == id]
-    d <- if (length(src) && src == "iem") meteo_daily_iem(id, n_days) else meteo_daily_meteo60(id, n_days)
+    # une source en panne ne doit pas faire tomber toute la page
+    d <- tryCatch(if (length(src) && src == "iem") meteo_daily_iem(id, n_days) else meteo_daily_meteo60(id, n_days),
+                  error = \(e) { message("meteo_daily ", id, " : ", conditionMessage(e)); NULL })
+    if (is.null(d) || !nrow(d)) return(NULL)
     d |>
       dplyr::filter(date >= Sys.Date() - n_days + 1, date <= Sys.Date(), !is.na(tmax)) |>
       dplyr::mutate(station = nm, .before = 1)
@@ -530,6 +533,9 @@ meteo_hourly_iem <- function(station_id, from, to) {
 meteo_plot_hours <- function(station_id = "07156", title = NULL, from = Sys.Date() - 2,
                              detail = FALSE, h = NULL) {
   if (is.null(h)) h <- meteo_hourly(station_id, from = from)
+  if (is.null(h) || !nrow(h) || all(is.na(h$temp))) {
+    message("meteo_plot_hours : pas de données"); return(invisible(NULL))
+  }
   tz <- attr(h$t, "tzone") %||% "Europe/Paris"
   ndays <- as.numeric(difftime(max(h$t), min(h$t), units = "days"))
   nights <- tibble::tibble(d = seq(as.Date(min(h$t), tz = tz) - 1, as.Date(max(h$t), tz = tz), by = "day")) |>
@@ -1060,7 +1066,8 @@ meteo_snow_fill <- function(...) {
 # meteo_snow_map : une pastille par station sur fond de communes (Haute-Savoie)
 # ou de départements (massifs) ; stations sous min_alti m sans neige omises.
 meteo_snow_map <- function(latest, outlines, communes = NULL, highlight = character(),
-                           title = "Hauteur de neige", min_alti = 600, label_top = 10) {
+                           title = "Hauteur de neige", min_alti = 600, label_top = 10,
+                           label_by = NULL, max_size = 7, outline_col = "grey45") {
   num <- \(v, fmt) ifelse(is.na(v), "–", sprintf(fmt, v))
   pts <- latest |>
     dplyr::filter(alti >= min_alti | neige > 0) |>
@@ -1074,14 +1081,15 @@ meteo_snow_map <- function(latest, outlines, communes = NULL, highlight = charac
                    "<span style='color:#777'>", format(t, "%d/%m %Hh"), "</span>")) |>
     dplyr::arrange(neige)
   # étiquettes : seulement les plus fortes hauteurs (et les stations mises en avant)
-  lab <- pts |> dplyr::filter(neige > 0) |> dplyr::slice_max(neige, n = label_top, with_ties = FALSE) |>
+  lab <- pts |> dplyr::filter(neige > 0) |> dplyr::group_by(dplyr::across(dplyr::all_of(label_by))) |>
+    dplyr::slice_max(neige, n = label_top, with_ties = FALSE) |> dplyr::ungroup() |>
     dplyr::bind_rows(dplyr::filter(pts, gm)) |> dplyr::distinct(poste, .keep_all = TRUE) |>
     dplyr::mutate(label = paste0(nom, " ", neige, " cm"))
   p <- ggplot() +
     { if (!is.null(communes)) geom_polygon(data = communes, aes(lon, lat, group = group),
                                            fill = "grey97", color = "grey88", linewidth = 0.15) } +
     geom_polygon(data = outlines, aes(lon, lat, group = group),
-                 fill = if (is.null(communes)) "grey97" else NA, color = "grey45", linewidth = 0.4) +
+                 fill = if (is.null(communes)) "grey97" else NA, color = outline_col, linewidth = 0.4) +
     ggiraph::geom_point_interactive(
       data = pts, aes(lon, lat, size = pmax(neige, 1), fill = neige, tooltip = tip, data_id = poste),
       shape = 21, color = "white", stroke = 0.6) +
@@ -1091,7 +1099,7 @@ meteo_snow_map <- function(latest, outlines, communes = NULL, highlight = charac
       max.overlaps = Inf, box.padding = 0.35, point.padding = 0.25,
       bg.color = "white", bg.r = 0.12, seed = 1) +
     meteo_snow_fill() +
-    scale_size_area(max_size = 7, guide = "none") +
+    scale_size_area(max_size = max_size, guide = "none") +
     coord_quickmap(expand = FALSE) +
     labs(title = title,
          subtitle = paste0("Dernière mesure de chaque station Météo-France jusqu'au ",
@@ -1102,7 +1110,9 @@ meteo_snow_map <- function(latest, outlines, communes = NULL, highlight = charac
     theme(axis.text = element_blank(), panel.grid = element_blank(),
           legend.position = "bottom", legend.key.width = grid::unit(1.2, "cm"),
           legend.title = element_text(size = 10), plot.subtitle = element_text(size = 10))
-  meteo_girafe(p)
+  # hauteur selon la forme de la zone (coord_quickmap) + titre et légende
+  ratio <- diff(range(outlines$lat)) / (diff(range(outlines$lon)) * cos(mean(range(outlines$lat)) * pi / 180))
+  meteo_girafe(p, width = 6, height = min(9, max(3.5, 5.6 * ratio + 2)))
 }
 
 # ggplot -> ggiraph (HTML) ; ggplot statique ailleurs
@@ -1118,6 +1128,18 @@ meteo_girafe <- function(p, width = 6, height = 7.2) {
       ggiraph::opts_hover(css = "stroke:#191919; stroke-width:1.5px;"),
       ggiraph::opts_toolbar(saveaspng = FALSE),
       ggiraph::opts_sizing(rescale = TRUE)))
+}
+
+# Hiver (novembre à mai) : période où les cartes de neige ont un sens
+meteo_snow_winter <- function(d = Sys.Date()) lubridate::month(d) %in% c(11:12, 1:5)
+
+# Carte de France : toutes les stations enneigées, départements en fond
+meteo_snow_map_france <- function(latest) {
+  fr <- meteo_geojson_df(paste0(meteo_geo_base, "departements-version-simplifiee.geojson"))
+  # une étiquette par massif : la station la plus enneigée
+  meteo_snow_map(dplyr::filter(latest, neige > 0), outlines = fr, min_alti = 0,
+                 title = "Hauteur de neige en France", label_top = 1, label_by = "massif",
+                 max_size = 5, outline_col = "grey70")
 }
 
 meteo_snow_map_74 <- function(latest, highlight = c("Flaine", "Les Carroz Kedeusaz")) {
