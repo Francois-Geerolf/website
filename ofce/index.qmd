@@ -178,6 +178,9 @@ editor: source
 <!-- Not All Energy Shocks Are Created Equal -->
 {{< include ../publications/en/Blot2026a.qmd >}}
 
+<!-- Markets, Experts, and Democracy: Economics and the Risk of “Soft Despotism” -->
+{{< include ../publications/en/Geerolf2026a.qmd >}}
+
 <!-- Paradigm shift after the inflation shock? -->
 {{< include ../publications/en/Creel2025.qmd >}}
 
