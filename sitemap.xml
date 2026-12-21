@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://fgeerolf.com/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/2026-07-01-CfM.pdf</loc>
@@ -1892,6 +1892,58 @@
     <lastmod>2026-12-21</lastmod>
   </url>
   <url>
+    <loc>https://fgeerolf.com/data/deps/</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/deps/basilic-lieux-equipements-culturels.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/deps/depenses-culturelles-collectivites.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/deps/depenses-culturelles-communes.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/deps/depenses-culturelles-departements.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/deps/depenses-culturelles-intercommunalites.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/deps/depenses-culturelles-regions.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/deps/depenses-ministere-culture.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/deps/emploi-culturel-departements.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/deps/festivals.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/deps/frequentation-monuments-nationaux.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/deps/frequentation-musees-de-france.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/deps/sibil-declarations-billetterie.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
     <loc>https://fgeerolf.com/data/desf/</loc>
     <lastmod>2026-09-24</lastmod>
   </url>
@@ -1985,31 +2037,31 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/destatis/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/destatis/51000BJ002.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/destatis/51000BM002.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/destatis/61111B5001.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/destatis/61111B5002.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/destatis/61111B5003.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/destatis/61111B5004.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/dette-publique.html</loc>
@@ -2113,39 +2165,39 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/dgfip/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/dgfip/ifi.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/dgfip/ir-communes.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/dgfip/ir-deciles-rfr.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/dgfip/ir-regions-departements.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/dgfip/ir-revenus-categoriels.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/dgfip/ir-taux-marginal.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/dgfip/isf.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/dgfip/rei-communes.html</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/dgfip/rei.html</loc>
@@ -3727,7 +3779,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/eurostat/lfsi_long_q.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/eurostat/lfsi_sla_q.html</loc>
@@ -12232,19 +12284,19 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/statjp/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/statjp/CPIa.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/statjp/CPIm.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/statjp/MIm.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/stocks.html</loc>
@@ -12928,43 +12980,43 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/friedman-et-keynes-handouts.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/friedman-et-keynes-slides.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/friedman-et-keynes-slides.pdf</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/friedman-et-keynes.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/friedman-et-keynes.pdf</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/friedman-vs-keynes-handouts.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/friedman-vs-keynes-slides.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/friedman-vs-keynes-slides.pdf</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/friedman-vs-keynes.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/friedman-vs-keynes.pdf</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/geerolf-cv.pdf</loc>
@@ -13279,6 +13331,10 @@
     <lastmod>2025-10-29</lastmod>
   </url>
   <url>
+    <loc>https://fgeerolf.com/markets-experts-democracy.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
     <loc>https://fgeerolf.com/measuring-the-purchasing-power.html</loc>
     <lastmod>2026-08-30</lastmod>
   </url>
@@ -13367,6 +13423,14 @@
     <lastmod>2026-11-19</lastmod>
   </url>
   <url>
+    <loc>https://fgeerolf.com/mises-au-point-rapport-mission-information.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/mises-au-point-rapport-mission-information.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
     <loc>https://fgeerolf.com/mundell.html</loc>
     <lastmod>2019-08-31</lastmod>
   </url>
@@ -13376,7 +13440,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/ofce/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/ofce/20231218_FG.fr.pdf</loc>
@@ -13745,6 +13809,14 @@
   <url>
     <loc>https://fgeerolf.com/reindustrialisation.pdf</loc>
     <lastmod>2026-08-28</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/reply-to-hazell.html</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/reply-to-hazell.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/reponse-a-herlin-handouts.html</loc>
