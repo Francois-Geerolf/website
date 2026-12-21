@@ -145,6 +145,10 @@ theme_source_datasets("phillips") |>
 
 ## English
 
+{{< include ../working-papers/en/Geerolf2022.qmd >}}
+
+{{< include ../working-papers/en/Geerolf2019d.qmd >}}
+
 {{< include ../publications/en/Geerolf2021b.qmd >}}
 
 {{< include ../publications/en/Geerolf2021a.qmd >}}
@@ -152,6 +156,8 @@ theme_source_datasets("phillips") |>
 {{< include ../working-papers/en/Geerolf2020.qmd >}}
 
 ## French
+
+{{< include ../working-papers/fr/Geerolf2019b.qmd >}}
 
 {{< include ../publications/fr/Geerolf2021b.qmd >}}
 
