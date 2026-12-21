@@ -61,7 +61,7 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
 ')
 
 footer <- '
-Sources : [meteo60.fr](https://www.meteo60.fr/stations-releves/) (stations Météo-France) ; [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) (stations ASOS/METAR hors de France).
+Sources : [meteo60.fr](https://www.meteo60.fr/stations-releves/) (stations Météo-France) ; [Météo-France, données climatologiques horaires](https://www.data.gouv.fr/fr/datasets/donnees-climatologiques-de-base-horaires/) (enneigement) ; [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) (stations ASOS/METAR hors de France).
 
 ```{r}
 #| output: asis
@@ -79,12 +79,22 @@ write_qmd <- function(name, txt) {
   message("✅ ", name, ".qmd")
 }
 
+# Enneigement : chargé avec tryCatch pour qu'une panne du fichier Météo-France
+# n'empêche pas le reste de la page de se compiler.
+snow_setup <- '
+sh <- tryCatch(meteo_snow_hourly("74"), error = \\(e) NULL)
+snow <- if (!is.null(sh)) meteo_snow_latest(sh) else NULL'
+snow_gm <- paste0(
+  chunk('if (!is.null(snow)) cat(meteo_snow_md(snow, "74014004"), "\\n") else cat("Données d\'enneigement indisponibles.\\n")', asis = TRUE),
+  chunk('if (!is.null(sh)) meteo_plot_snow_season(sh, "74014004")', 5, 4.2))
+snow_map <- chunk('if (!is.null(snow)) meteo_snow_map(snow, highlight = c("Flaine", "Les Carroz Kedeusaz"))', 5, 6.5)
+
 # --- index.qmd ---------------------------------------------------------------
 idx <- paste0(
   yaml("Météo", back = "Données Météo"),
-  setup('stations <- setNames(meteo_stations$court, meteo_stations$id)
+  setup(paste0('stations <- setNames(meteo_stations$court, meteo_stations$id)
 daily <- meteo_daily(stations, 30)
-hs <- meteo_hourly_all(Sys.Date() - 2)'),
+hs <- meteo_hourly_all(Sys.Date() - 2)', snow_setup)),
   "\n# En ce moment\n",
   chunk("cat(meteo_freshness_md(hs), \"\\n\")", asis = TRUE),
   chunk("meteo_now_table(hs)"),
@@ -92,6 +102,7 @@ hs <- meteo_hourly_all(Sys.Date() - 2)'),
   chunk('meteo_plot_heatmap(daily, "tmax")', 5, 9.5),
   "\n## Température moyenne\n",
   chunk('meteo_plot_lines(daily, "tmoy")', 5, 4),
+  "\n# Enneigement en Haute-Savoie\n\n[**Page enneigement →**](neige.html)\n", snow_map,
   paste0(purrr::pmap_chr(meteo_stations, \(id, slug, court, nom, ...) paste0(
     "\n# ", nom, "\n",
     chunk(sprintf('cat(meteo_stations$lieu[meteo_stations$slug == "%s"], " · [**Page détaillée →**](%s.html)\\n")', slug, slug), asis = TRUE),
@@ -105,11 +116,14 @@ write_qmd("index", idx)
 # --- une page par station ------------------------------------------------------
 purrr::pwalk(meteo_stations, \(id, slug, court, nom, ...) write_qmd(slug, paste0(
   yaml(paste("Météo —", nom)),
-  setup(sprintf('st <- meteo_station_info("%s")
+  setup(paste0(sprintf('st <- meteo_station_info("%s")
 h7 <- meteo_hourly(st$id, from = Sys.Date() - 7)
 daily <- meteo_daily(setNames(st$court, st$id), 400)
-last30 <- dplyr::filter(daily, date > Sys.Date() - 30)', slug)),
+last30 <- dplyr::filter(daily, date > Sys.Date() - 30)', slug), if (slug == "samoens") snow_setup)),
   chunk('cat(st$lieu, " · station ", st$id, "\\n\\n", meteo_now_md(h7), "\\n", sep = "")', asis = TRUE),
+  if (slug == "samoens") paste0(
+    "\n# Enneigement du Grand Massif\n\nLa station de Samoëns ne mesure pas la neige : relevés de Flaine (1611 m). [**Toute la Haute-Savoie →**](neige.html)\n",
+    snow_gm),
   "\n# 7 derniers jours, heure par heure\n",
   chunk(sprintf('meteo_plot_hours(h = h7, title = "%s — 7 derniers jours", detail = TRUE)', nom), 5, 9.5),
   "\n# 30 derniers jours\n",
@@ -124,6 +138,19 @@ last30 <- dplyr::filter(daily, date > Sys.Date() - 30)', slug)),
   chunk("meteo_table_days(last30)"),
   ":::\n\n[← Toutes les stations](index.html)\n",
   footer)))
+
+# --- neige.qmd : enneigement de toutes les stations de Haute-Savoie --------------
+write_qmd("neige", paste0(
+  yaml("Météo — Enneigement en Haute-Savoie"),
+  setup(snow_setup),
+  '
+Hauteur de neige au sol mesurée par les stations Météo-France de Haute-Savoie (automatiques et postes nivologiques des stations de ski), mise à jour chaque jour. Les stations sans mesure depuis 3 jours ne sont pas affichées.
+',
+  "\n# Carte\n", snow_map,
+  "\n# Grand Massif (Flaine, Samoëns)\n", snow_gm,
+  "\n# Toutes les stations\n",
+  chunk("if (!is.null(snow)) meteo_snow_table(snow)"),
+  footer))
 
 # --- stations.qmd : toutes les stations meteo60, hier ---------------------------
 write_qmd("stations", paste0(

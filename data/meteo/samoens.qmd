@@ -39,11 +39,26 @@ st <- meteo_station_info("samoens")
 h7 <- meteo_hourly(st$id, from = Sys.Date() - 7)
 daily <- meteo_daily(setNames(st$court, st$id), 400)
 last30 <- dplyr::filter(daily, date > Sys.Date() - 30)
+sh <- tryCatch(meteo_snow_hourly("74"), error = \(e) NULL)
+snow <- if (!is.null(sh)) meteo_snow_latest(sh) else NULL
 ```
 
 ```{r}
 #| output: asis
 cat(st$lieu, " · station ", st$id, "\n\n", meteo_now_md(h7), "\n", sep = "")
+```
+
+# Enneigement du Grand Massif
+
+La station de Samoëns ne mesure pas la neige : relevés de Flaine (1611 m). [**Toute la Haute-Savoie →**](neige.html)
+
+```{r}
+#| output: asis
+if (!is.null(snow)) cat(meteo_snow_md(snow, "74014004"), "\n") else cat("Données d'enneigement indisponibles.\n")
+```
+
+```{r, fig.width = 5, fig.height = 4.2}
+if (!is.null(sh)) meteo_plot_snow_season(sh, "74014004")
 ```
 
 # 7 derniers jours, heure par heure
@@ -90,7 +105,7 @@ meteo_table_days(last30)
 
 [← Toutes les stations](index.html)
 
-Sources : [meteo60.fr](https://www.meteo60.fr/stations-releves/) (stations Météo-France) ; [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) (stations ASOS/METAR hors de France).
+Sources : [meteo60.fr](https://www.meteo60.fr/stations-releves/) (stations Météo-France) ; [Météo-France, données climatologiques horaires](https://www.data.gouv.fr/fr/datasets/donnees-climatologiques-de-base-horaires/) (enneigement) ; [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) (stations ASOS/METAR hors de France).
 
 ```{r}
 #| output: asis

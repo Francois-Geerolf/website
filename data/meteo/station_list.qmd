@@ -69,7 +69,7 @@ meteo_reactable(dplyr::filter(sl, !is.na(`Id OMM`)), page_size = 25)
 meteo_reactable(sl, page_size = 25)
 ```
 
-Sources : [meteo60.fr](https://www.meteo60.fr/stations-releves/) (stations Météo-France) ; [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) (stations ASOS/METAR hors de France).
+Sources : [meteo60.fr](https://www.meteo60.fr/stations-releves/) (stations Météo-France) ; [Météo-France, données climatologiques horaires](https://www.data.gouv.fr/fr/datasets/donnees-climatologiques-de-base-horaires/) (enneigement) ; [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) (stations ASOS/METAR hors de France).
 
 ```{r}
 #| output: asis

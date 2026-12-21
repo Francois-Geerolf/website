@@ -38,6 +38,8 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE,
 stations <- setNames(meteo_stations$court, meteo_stations$id)
 daily <- meteo_daily(stations, 30)
 hs <- meteo_hourly_all(Sys.Date() - 2)
+sh <- tryCatch(meteo_snow_hourly("74"), error = \(e) NULL)
+snow <- if (!is.null(sh)) meteo_snow_latest(sh) else NULL
 ```
 
 # En ce moment
@@ -63,6 +65,14 @@ meteo_plot_heatmap(daily, "tmax")
 
 ```{r, fig.width = 5, fig.height = 4}
 meteo_plot_lines(daily, "tmoy")
+```
+
+# Enneigement en Haute-Savoie
+
+[**Page enneigement →**](neige.html)
+
+```{r, fig.width = 5, fig.height = 6.5}
+if (!is.null(snow)) meteo_snow_map(snow, highlight = c("Flaine", "Les Carroz Kedeusaz"))
 ```
 
 # Paris-Montsouris
@@ -146,7 +156,7 @@ meteo_plot_days(dplyr::filter(daily, station == "Los Angeles"), "Los Angeles (LA
 meteo_pages_reactable()
 ```
 
-Sources : [meteo60.fr](https://www.meteo60.fr/stations-releves/) (stations Météo-France) ; [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) (stations ASOS/METAR hors de France).
+Sources : [meteo60.fr](https://www.meteo60.fr/stations-releves/) (stations Météo-France) ; [Météo-France, données climatologiques horaires](https://www.data.gouv.fr/fr/datasets/donnees-climatologiques-de-base-horaires/) (enneigement) ; [Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/) (stations ASOS/METAR hors de France).
 
 ```{r}
 #| output: asis
