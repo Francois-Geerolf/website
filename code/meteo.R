@@ -1136,9 +1136,12 @@ meteo_snow_winter <- function(d = Sys.Date()) lubridate::month(d) %in% c(11:12, 
 # Carte de France : toutes les stations enneigées, départements en fond
 meteo_snow_map_france <- function(latest) {
   fr <- meteo_geojson_df(paste0(meteo_geo_base, "departements-version-simplifiee.geojson"))
-  # une étiquette par massif : la station la plus enneigée
-  meteo_snow_map(dplyr::filter(latest, neige > 0), outlines = fr, min_alti = 0,
-                 title = "Hauteur de neige en France", label_top = 1, label_by = "massif",
+  # une étiquette par massif (la station la plus enneigée) ; dans les Pyrénées,
+  # étirées d'ouest en est, une par département
+  l <- latest |> dplyr::filter(neige > 0) |>
+    dplyr::mutate(grp = ifelse(massif == "Pyrénées", paste(massif, dept), massif))
+  meteo_snow_map(l, outlines = fr, min_alti = 0,
+                 title = "Hauteur de neige en France", label_top = 1, label_by = "grp",
                  max_size = 5, outline_col = "grey70")
 }
 
