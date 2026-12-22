@@ -376,11 +376,12 @@ si_info$imf <- list(
 # --- BIS --------------------------------------------------------------------
 si_rules$bis <- list(
   levels = c("Credit and debt", "International banking", "Consumer and property prices",
-             "Exchange rates", "Central banks", "Derivatives", "Other"),
+             "Exchange rates", "Central banks", "Derivatives", "Payments", "Other"),
   rules = list(
-    c("Credit and debt", "^(TOTAL_CREDIT|CREDIT_GAP|DSR|GLI|DEBTSEC)", "credit|debt"),
+    c("Payments", "^CPMI", "payment"),
+    c("Credit and debt", "^(TOTAL_CREDIT|CREDIT_GAP|DSR|GLI|DEBTSEC|NA_SEC_DSS)", "credit|debt"),
     c("International banking", "^(LBS|CBS)", "banking"),
-    c("Consumer and property prices", "^(CPI|LONG_CPI|LONG_PP|SELECTED_PP|SPP)", "price"),
+    c("Consumer and property prices", "^(CPI|LONG_CPI|LONG_PP|SELECTED_PP|SPP|DPP|CPP)", "price"),
     c("Exchange rates", "^(XRU|EER)", "exchange rate"),
     c("Central banks", "^(CBPOL|CBTA)", "policy rate|central bank"),
     c("Derivatives", "^(OTC|XTD|DER)", "derivative|turnover")))
@@ -397,7 +398,9 @@ si_info$bis <- list(
   "Central banks"                = list(c = "#6a4ce2", pages = c("Monetary policy" = "../monetary-policy.html"),
                                         d = "Policy rates of 40 central banks, central bank total assets."),
   "Derivatives"                  = list(c = "#ec4647", pages = c(),
-                                        d = "OTC and exchange-traded derivatives, Triennial Survey turnover."))
+                                        d = "OTC and exchange-traded derivatives, Triennial Survey turnover."),
+  "Payments"                     = list(c = "#e0a100", pages = c(),
+                                        d = "Cards, transfers, cash, payment and settlement systems (CPMI Red Book)."))
 
 # --- ECB --------------------------------------------------------------------
 si_rules$ecb <- list(

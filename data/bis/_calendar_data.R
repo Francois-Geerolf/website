@@ -14,7 +14,8 @@ bis_theme_of <- c(CBPOL = "Policy rates and central banks", CBTA = "Policy rates
 # Local page of each domain on this site (data/bis/*.qmd)
 bis_page_of <- c(CBPOL = "CBPOL", CBTA = "CBTA", CPI = "CPI", EER = "EER", XRU = "XRU", CBS = "CBS", LBS = "LBS_D",
                  GLI = "GLI", TOTAL_CREDIT = "TOTAL_CREDIT", CREDIT_GAPS = "CREDIT_GAP", DSR = "DSR", IDS = "DEBTSEC",
-                 DSS = "DEBTSEC", XTD_DER = "XTD", OTC_DER = "OTC", DER = "DER", RPP = "SELECTED_PP")
+                 DSS = "NA_SEC_DSS", XTD_DER = "XTD", OTC_DER = "OTC", DER = "DER", RPP = "SELECTED_PP",
+                 CPP = "CPP", CPMI_CT = "CPMI_CT1", CPMI_FMI = "CPMI_CT2")
 
 # Data frame with Date, Theme, page and the API columns (category_id, category_name,
 # release_type, time_period); NULL if the API stays unreachable after `tries` attempts.
@@ -35,7 +36,7 @@ bis_calendar <- function(tries = 4) {
     dplyr::mutate(Date = as.Date(release_date, format = "%Y/%m/%d"),
                   Theme = dplyr::coalesce(unname(bis_theme_of[category_id]), "Other"),
                   page = unname(bis_page_of[category_id]),
-                  page = ifelse(category_id == "RPP" & grepl("^Detailed", release_type), "LONG_PP", page)) |>
+                  page = ifelse(category_id == "RPP" & grepl("^Detailed", release_type), "DPP", page)) |>
     dplyr::filter(!is.na(Date)) |>
     dplyr::arrange(Date)
 }
