@@ -11,7 +11,7 @@ format:
     embed-resources: false
     other-links:
       - text: "Themes"
-        href: "https://fgeerolf.com/data/themes.html"
+        href: "https://fgeerolf.com/en/data/themes.html"
         icon: layers
       - href: "https://fgeerolf.com/"
         text: "Home"

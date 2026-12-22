@@ -52,7 +52,8 @@ fichiers <- list.files(
 fichiers <- c(setdiff(fichiers, "data/calendrier.qmd"), "data/calendrier.qmd")
 
 # Move "./themes.qmd" to last
-fichiers <- c(setdiff(fichiers, "data/themes.qmd"), "data/themes.qmd")
+fichiers <- c(setdiff(fichiers, c("data/themes.qmd", "data/themes_en.qmd")),
+              "data/themes.qmd", "data/themes_en.qmd")
 fichiers <- c(setdiff(fichiers, c("data/index.qmd", "data/index_en.qmd")),
               "data/index.qmd", "data/index_en.qmd")
 
@@ -67,18 +68,20 @@ debut_total <- Sys.time()
 resultats <- lapply(fichiers, compiler_qmd)
 fin_total <- Sys.time()
 
-# Version anglaise de /data/ : data/index_en.html -> en/data/index.html, soit
-# https://fgeerolf.com/en/data/ (même rangement que data/bdf, cf. _split_lang.sh
+# Versions anglaises de /data/ et /data/themes.html : data/X_en.html -> en/data/X.html,
+# soit https://fgeerolf.com/en/data/ (même rangement que data/bdf, cf. _split_lang.sh
 # sur iCloud). en/ n'est pas versionné : il part avec le reste au déploiement.
-if (file.exists("data/index_en.html")) {
+for (p in c("index", "themes")) {
+  de <- sprintf("data/%s_en", p)
+  if (!file.exists(paste0(de, ".html"))) next
   dir.create("en/data", recursive = TRUE, showWarnings = FALSE)
-  unlink("en/data/index_files", recursive = TRUE)
-  if (dir.exists("data/index_en_files")) file.rename("data/index_en_files", "en/data/index_files")
-  html <- readLines("data/index_en.html", warn = FALSE, encoding = "UTF-8")
-  writeLines(gsub("index_en_files/", "index_files/", html, fixed = TRUE),
-             "en/data/index.html", useBytes = TRUE)
-  unlink("data/index_en.html")
-  message("🌐 data/index_en.html -> en/data/index.html")
+  unlink(sprintf("en/data/%s_files", p), recursive = TRUE)
+  if (dir.exists(paste0(de, "_files"))) file.rename(paste0(de, "_files"), sprintf("en/data/%s_files", p))
+  html <- readLines(paste0(de, ".html"), warn = FALSE, encoding = "UTF-8")
+  writeLines(gsub(paste0(p, "_en_files/"), paste0(p, "_files/"), html, fixed = TRUE),
+             sprintf("en/data/%s.html", p), useBytes = TRUE)
+  unlink(paste0(de, ".html"))
+  message("🌐 ", de, ".html -> en/data/", p, ".html")
 }
 
 # Calcul du temps total

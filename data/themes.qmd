@@ -1,69 +1,10 @@
 ---
-title: Themes
-metadata-files: 
-  - _common.yml
+title: Thèmes
+lang: fr
+metadata-files:
+  - _themes_fr.yml
 ---
 
+<!-- Version française, https://fgeerolf.com/data/themes.html. Contenu : themes_body.qmd (commun avec themes_en.qmd). -->
 
-```{r, echo = FALSE, message = FALSE}
-# Load standard init
-source(here::here("_rinit.R"))
-
-# Scope locale & timezone just for this script
-invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
-invisible(Sys.setenv(TZ = "America/Los_Angeles"))
-```
-
-
-
-# All
-
-## Javascript
-
-```{r, echo = F}
-# Nom du thème cliquable vers sa page (comme la table datasets de data/index),
-# au lieu d'une colonne "Link" séparée.
-themes %>%
-  dplyr::transmute(
-    theme = sprintf(
-      '%s<a href="https://fgeerolf.com/data/%s.html">%s</a>',
-      theme_icon_md(theme), theme, theme
-    ),
-    Title
-  ) %>%
-  reactable::reactable(
-    searchable = TRUE,
-    pagination = TRUE,
-    defaultPageSize = 20,
-    showPageSizeOptions = TRUE,
-    pageSizeOptions = c(5, 10, 15, 20),
-    compact = TRUE,
-    resizable = TRUE,
-    highlight = TRUE,
-    wrap = TRUE,
-    defaultColDef = reactable::colDef(
-      align = "left",
-      headerStyle = list(fontWeight = "bold"),
-      style = list(whiteSpace = "normal", wordBreak = "break-word")
-    ),
-    columns = list(
-      theme = reactable::colDef(html = TRUE, minWidth = 90, maxWidth = 200),
-      Title = reactable::colDef(minWidth = 160)
-    )
-  )
-```
-
-## Flat
-
-```{r, echo = F}
-themes %>%
-  dplyr::transmute(
-    theme = sprintf(
-      '%s[%s](https://fgeerolf.com/data/%s.html)', theme_icon_md(theme), theme, theme
-    ),
-    Title
-  ) %>%
-  gt() |>
-  gt::fmt_markdown(columns = "theme")
-```
-
+{{< include themes_body.qmd >}}

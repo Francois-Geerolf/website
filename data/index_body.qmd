@@ -442,7 +442,7 @@ datasets %>%
 ```{r, echo = FALSE, child = if (!FR) "_index_france.qmd"}
 ```
 
-# [`r tr("Thèmes", "Themes")`](https://fgeerolf.com/data/themes.html){style="color: inherit; text-decoration: none;"} {#themes}
+# [`r tr("Thèmes", "Themes")`](https://fgeerolf.com/`r tr("", "en/")`data/themes.html){style="color: inherit; text-decoration: none;"} {#themes}
 
 ```{r, echo = F}
 # Nom du thème cliquable vers sa page (comme la colonne dataset ci-dessous),

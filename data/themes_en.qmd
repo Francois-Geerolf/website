@@ -1,0 +1,10 @@
+---
+title: Themes
+lang: en
+metadata-files:
+  - _themes_en.yml
+---
+
+<!-- English version, https://fgeerolf.com/en/data/themes.html. Content: themes_body.qmd (shared with themes.qmd). -->
+
+{{< include themes_body.qmd >}}

@@ -1,0 +1,185 @@
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+# Page bilingue (même principe que data/index_body.qmd) :
+#   themes.qmd    (fr) -> https://fgeerolf.com/data/themes.html
+#   themes_en.qmd (en) -> https://fgeerolf.com/en/data/themes.html (data/_build.R)
+# Rubriques, noms et descriptions : data/_themes_catalogue.csv. Une ligne = un
+# sujet ; fr / en = page dans chaque langue ; var_* = variante « depuis 2017 ».
+FR <- identical(rmarkdown::metadata$lang, "fr")
+tr <- function(fr, en) if (FR) fr else en
+invisible(Sys.setlocale("LC_TIME", tr("fr_FR.UTF-8", "en_US.UTF-8")))
+esc <- function(x) htmltools::htmlEscape(x, attribute = TRUE)
+page_url <- function(x) sprintf("https://fgeerolf.com/data/%s.html", x)
+cat_themes <- readr::read_csv(here::here("data", "_themes_catalogue.csv"),
+                              show_col_types = FALSE, na = "", col_types = readr::cols(.default = "c"))
+```
+
+```{r, echo = FALSE}
+#| output: asis
+cat(tr("Les données économiques par sujet : les derniers chiffres d'abord, puis le détail en graphiques.",
+       "Economic data by topic: the latest figures first, then the detail in charts."))
+```
+
+```{r, echo = FALSE}
+#| output: asis
+cat('```{=html}
+<style>
+.th-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .8rem; margin: 1.2rem 0 .5rem; }
+.th-note { font-size: .76rem; color: #75808a; margin: 0 0 1.6rem; }
+.th-kpi { position: relative; display: block; border: 1px solid #e3e8ef; border-radius: 12px; padding: .75rem .9rem .5rem; background: #fff; color: inherit; text-decoration: none; overflow: hidden; }
+.th-kpi, .th-card { transition: border-color .15s, box-shadow .15s, transform .15s; }
+.th-kpi:hover, .th-kpi:focus-visible, .th-card:hover, .th-card:focus-within { border-color: #b9c6d6; box-shadow: 0 6px 18px rgba(44, 62, 80, .10); transform: translateY(-2px); }
+.th-kpi .l { font-size: .8rem; color: #5f6b76; line-height: 1.25; min-height: 2.5em; }
+.th-kpi .v { font-size: 1.6rem; font-weight: 700; color: #2c3e50; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.th-kpi .s { font-size: .74rem; color: #75808a; }
+.th-kpi svg { display: block; width: 100%; height: auto; margin-top: .3rem; }
+.th-filtre { width: 100%; box-sizing: border-box; padding: .6rem .8rem; font-size: 1rem; border: 1px solid #ccd3da; border-radius: .5rem; background: #fff; }
+.th-filtre:focus { outline: 2px solid #2c7fb8; outline-offset: 1px; }
+.th-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: .75rem; margin: .8rem 0 1.4rem; }
+.th-card { position: relative; display: flex; gap: .75rem; border: 1px solid #e3e8ef; border-radius: 12px; padding: .8rem .85rem; background: #fff; }
+.th-ic { flex: 0 0 auto; width: 2.3rem; height: 2.3rem; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; color: var(--c); background: color-mix(in srgb, var(--c) 12%, #fff); }
+.th-tx { min-width: 0; }
+.th-tx a.n { font-weight: 700; color: #2c3e50; text-decoration: none; line-height: 1.25; }
+.th-tx a.n::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.th-tx a.n:focus-visible { outline: none; }
+.th-card:focus-within { outline: 2px solid #2c7fb8; }
+.th-tx p { font-size: .84rem; line-height: 1.35; color: #5f6b76; margin: .15rem 0 0; }
+.th-tag { display: inline-block; font-size: .64rem; font-weight: 600; color: #5f6b76; border: 1px solid #ccd3da; border-radius: 4px; padding: 0 .25rem; vertical-align: .1em; }
+.th-tx a.x { position: relative; z-index: 1; display: inline-block; font-size: .78rem; margin-top: .25rem; }
+.th-vide { color: #5f6b76; }
+@media (max-width: 575.98px) {
+  .th-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .th-kpi { padding: .6rem .7rem .4rem; } .th-kpi .v { font-size: 1.35rem; }
+  .th-grid { grid-template-columns: 1fr; gap: .55rem; }
+}
+</style>
+```\n')
+```
+
+```{r, echo = FALSE}
+#| output: asis
+# --- Derniers chiffres : séries exportées par data/_theme_series.R ----------
+serie <- function(f, col) {
+  d <- theme_series(f)
+  if (is.null(d) || !col %in% names(d)) return(NULL)
+  d <- d[!is.na(d[[col]]), c("date", col)]
+  names(d) <- c("date", "v")
+  d[order(d$date), ]
+}
+glissement <- function(d, k) { d$v <- 100 * (d$v / dplyr::lag(d$v, k) - 1); d[!is.na(d$v), ] }
+# Mini-courbe SVG des dix dernières années (échelle propre à chaque série).
+courbe <- function(d, ans = 10) {
+  d <- d[d$date >= max(d$date) - 365.25 * ans, ]
+  w <- 200; h <- 46; m <- 4
+  r <- range(d$v); if (diff(r) == 0) r <- r + c(-1, 1)
+  x <- m + (w - 2 * m) * as.numeric(d$date - min(d$date)) / as.numeric(diff(range(d$date)))
+  y <- h - m - (h - 2 * m) * (d$v - r[1]) / diff(r)
+  p <- paste(sprintf("%.1f,%.1f", x, y), collapse = " L")
+  n <- length(x)
+  sprintf(paste0('<svg viewBox="0 0 %d %d" aria-hidden="true"><path d="M%s L%.1f,%d L%.1f,%d Z" fill="#2c7fb8" fill-opacity=".10"/>',
+                 '<path d="M%s" fill="none" stroke="#2c7fb8" stroke-width="1.8" stroke-linejoin="round"/>',
+                 '<circle cx="%.1f" cy="%.1f" r="3" fill="#2c7fb8" stroke="#fff" stroke-width="1.2"/></svg>'),
+          w, h, p, x[n], h, x[1], h, p, x[n], y[n])
+}
+quand <- function(d, freq) {
+  a <- format(d, "%Y")
+  if (freq == "T") return(paste0(tr("T", "Q"), (as.integer(format(d, "%m")) + 2) %/% 3, " ", a))
+  format(d, "%B %Y")
+}
+nombre <- function(v, dec, signe) {
+  x <- formatC(abs(v), format = "f", digits = dec, big.mark = tr("\u202f", ","), decimal.mark = tr(",", "."))
+  s <- if (round(v, dec) < 0) "\u2212" else if (signe && round(v, dec) > 0) "+" else ""
+  paste0(s, x)
+}
+# valeur : série du chiffre affiché ; trace : série dessinée (la même par défaut)
+kpi <- function(label, page, valeur, freq, unite, dec = 1, signe = FALSE, trace = valeur) {
+  if (is.null(valeur) || !nrow(valeur) || is.null(trace)) return("")
+  z <- valeur[nrow(valeur), ]
+  sprintf('<a class="th-kpi" href="%s"><div class="l">%s</div><div class="v">%s%s</div><div class="s">%s</div>%s</a>',
+          page_url(page), esc(label), nombre(z$v, dec, signe), unite, quand(z$date, freq), courbe(trace))
+}
+pc <- tr("\u00a0%", "%")
+tuiles <- if (FR) {
+  pa <- serie("pouvoir-achat", "pouvoir_achat_uc")
+  pa_niv <- pa; if (!is.null(pa)) pa_niv$v <- cumprod(1 + pa$v / 100)
+  c(kpi("Inflation sur un an (IPC)", "inflation-france", glissement(serie("insee-ipc", "ipc"), 12), "M", pc),
+    kpi("Taux de chômage", "chomage", serie("chomage", "ensemble"), "T", pc),
+    kpi("Croissance du PIB, sur un trimestre", "macro-france", serie("pib", "pib"), "T", pc, signe = TRUE, trace = serie("pib-pays", "FR")),
+    kpi("Pouvoir d'achat par UC, sur un trimestre", "pouvoir-achat", pa, "T", pc, signe = TRUE, trace = pa_niv),
+    kpi("Dette publique, en % du PIB", "dette-publique", serie("finances-publiques", "dette_pib"), "T", pc),
+    kpi("Taux d'épargne des ménages", "epargne", serie("pouvoir-achat", "taux_epargne"), "T", pc),
+    kpi("Prix des logements anciens, sur un an", "immobilier", glissement(serie("logement-prix-loyers", "prix_france"), 4), "T", pc, signe = TRUE),
+    kpi("Climat des affaires (moyenne : 100)", "conjoncture", serie("conjoncture", "climat_affaires"), "M", ""))
+} else {
+  c(kpi("Inflation, euro area", "inflation-europe", serie("ipch-pays", "U2"), "M", pc),
+    kpi("Inflation, United States (CPI)", "inflation", glissement(serie("us-mensuel", "cpi"), 12), "M", pc),
+    kpi("Unemployment rate, euro area", "unemployment", serie("chomage-pays", "EA21"), "M", pc),
+    kpi("Real GDP, euro area, quarterly growth", "europe", glissement(serie("pib-pays", "EA21"), 1), "T", pc, signe = TRUE, trace = serie("pib-pays", "EA21")),
+    kpi("ECB deposit rate", "monetary-policy", serie("credit-habitat", "taux_depot_bce"), "M", pc, dec = 2),
+    kpi("Public debt, France, % of GDP", "public-debt", serie("finances-publiques", "dette_pib"), "T", pc),
+    kpi("House prices, euro area, annual change", "housing", serie("prix-logements-pays", "EA21"), "T", pc, signe = TRUE),
+    kpi("Wages, United States, annual change", "wages", glissement(serie("us-mensuel", "ahe"), 12), "M", pc, signe = TRUE))
+}
+cat(sprintf("# %s {#%s}\n\n", tr("Derniers chiffres", "Latest figures"), "chiffres"))
+cat("```{=html}\n<div class=\"th-kpis\">\n", paste(tuiles, collapse = "\n"), "\n</div>\n<p class=\"th-note\">",
+    tr("Courbes : dix dernières années, chacune à son échelle. PIB et pouvoir d'achat : la courbe montre le niveau, le chiffre la variation.",
+       "Lines: last ten years, each on its own scale. GDP: the line shows the level, the figure the change."),
+    "</p>\n```\n\n", sep = "")
+cat("# ", tr("Tous les thèmes", "All themes"), " {#themes}\n\n", sep = "")
+cat(sprintf('```{=html}\n<input id="th-filtre" class="th-filtre" type="search" autocomplete="off" placeholder="%s" aria-label="%s">\n<p id="th-vide" class="th-vide" hidden>%s</p>\n```\n\n',
+            tr("Filtrer les thèmes : inflation, loyers, Allemagne…", "Filter themes: inflation, housing, Germany…"),
+            tr("Filtrer les thèmes", "Filter themes"), tr("Aucun thème ne correspond.", "No matching theme.")))
+
+# --- Thèmes par rubrique ----------------------------------------------------
+# Filet de sécurité : un thème publié mais absent du CSV apparaît sous « Autres ».
+connus <- unlist(cat_themes[c("fr", "en", "var_fr", "var_en")])
+reste <- themes[!themes$theme %in% c(connus, "themes_en"), ]
+if (nrow(reste)) cat_themes <- dplyr::bind_rows(cat_themes, tibble::tibble(
+  section_fr = "Autres", section_en = "Other", id = "autres", couleur = "#5f6b76",
+  fr = reste$theme, en = reste$theme, nom_fr = reste$Title, nom_en = reste$Title))
+
+icone <- readr::read_csv(here::here("data", "_theme_icons.csv"), show_col_types = FALSE)
+carte <- function(r) {
+  ici <- if (FR) r$fr else r$en; ailleurs <- if (FR) r$en else r$fr
+  p <- dplyr::coalesce(ici, ailleurs)
+  ic <- icone$icon[match(p, icone$theme)]; if (is.na(ic)) ic <- "layers"
+  tag <- if (is.na(ici)) sprintf('<span class="th-tag" title="%s">%s</span>',
+                                 tr("Page en anglais", "Page in French"), tr("EN", "FR")) else ""
+  v <- dplyr::coalesce(if (FR) r$var_fr else r$var_en, if (is.na(ici)) (if (FR) r$var_en else r$var_fr) else NA_character_)
+  var <- if (is.na(v)) "" else sprintf('<a class="x" href="%s">%s</a>', page_url(v),
+    if (grepl("2017$", v)) tr("Depuis 2017", "Since 2017") else tr("Autres exemples", "More examples"))
+  desc <- dplyr::coalesce(if (FR) r$desc_fr else r$desc_en, "")
+  cle <- paste(r$nom_fr, r$nom_en, r$desc_fr, r$desc_en, r$fr, r$en, r$section_fr, r$section_en)
+  sprintf('<div class="th-card" style="--c:%s" data-k="%s"><span class="th-ic"><i class="bi bi-%s" aria-hidden="true"></i></span><div class="th-tx"><a class="n" href="%s">%s</a> %s<p>%s</p>%s</div></div>',
+          r$couleur, esc(cle), ic, page_url(p), esc(if (FR) r$nom_fr else r$nom_en), tag, esc(desc), var)
+}
+for (s in unique(cat_themes$id)) {
+  d <- cat_themes[cat_themes$id == s, ]
+  cartes <- vapply(seq_len(nrow(d)), function(i) carte(d[i, ]), "")
+  cat(sprintf("## %s {#%s .th-sec}\n\n```{=html}\n<div class=\"th-grid\">\n%s\n</div>\n```\n\n",
+              if (FR) d$section_fr[1] else d$section_en[1], s, paste(cartes, collapse = "\n")))
+}
+```
+
+```{=html}
+<script>
+(function () {
+  var f = document.getElementById("th-filtre"), vide = document.getElementById("th-vide");
+  if (!f) return;
+  var norm = function (s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+  var cartes = [].map.call(document.querySelectorAll(".th-card"), function (c) { return [c, norm(c.dataset.k)]; });
+  f.addEventListener("input", function () {
+    var mots = norm(f.value).split(/\s+/).filter(Boolean), n = 0;
+    cartes.forEach(function (c) {
+      var ok = mots.every(function (m) { return c[1].indexOf(m) >= 0; });
+      c[0].style.display = ok ? "" : "none"; if (ok) n++;
+    });
+    document.querySelectorAll(".th-grid").forEach(function (g) {
+      var on = [].some.call(g.children, function (c) { return c.style.display !== "none"; });
+      (g.closest("section") || g).style.display = on ? "" : "none";
+    });
+    vide.hidden = n > 0;
+  });
+})();
+</script>
+```
