@@ -146,10 +146,11 @@
 figure.fg-fig {
   margin: .6rem 0 1.6rem;
 }
-figure.fg-fig img {
+figure.fg-fig > img {
   display: block;
   margin: 0 auto;
 }
+.fg-figcap img { display: inline-block; margin-bottom: 0 !important; }   /* logo sur la ligne de légende */
 .fg-figcap {
   margin-top: .35rem;
   padding-top: .35rem;

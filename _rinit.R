@@ -107,10 +107,15 @@ ig_d <- function(source, dataset, file, root = "data"){
   # (e.g. https://fgeerolf.com/en/data/bdf/EXR.html).
   path_base <- paste0(root, "/", source, "/", dataset, "_files/figure-html/", file, "-1")
   img_path <- paste0(path_base, ".png")
-  # Caption language: the page's own `lang:` (Quarto passes it to knitr),
-  # else the session's LC_TIME locale.
-  lg <- tryCatch(rmarkdown::metadata$lang, error = function(e) NULL)
-  fr <- if (length(lg) == 1) grepl("^fr", lg) else grepl("^fr", Sys.getlocale("LC_TIME"))
+  # Langue de la légende = `lang:` de la page, lu dans les informations que
+  # Quarto (>= 1.8) passe à R ; rmarkdown::metadata$lang y est toujours vide.
+  # Page sans `lang:` -> anglais, comme Quarto. Quarto plus ancien -> LC_TIME.
+  qinfo <- Sys.getenv("QUARTO_EXECUTE_INFO")
+  fr <- if (nzchar(qinfo) && file.exists(qinfo)) {
+    lg <- tryCatch(jsonlite::fromJSON(qinfo, simplifyVector = FALSE)$format$metadata$lang,
+                   error = function(e) NULL)
+    length(lg) == 1 && grepl("^fr", lg)
+  } else grepl("^fr", Sys.getlocale("LC_TIME"))
 
   # The chart shown below is a static PNG baked in at the dataset's last
   # render -- it's only as fresh as the OLDER of "when the underlying data
@@ -145,6 +150,10 @@ ig_d <- function(source, dataset, file, root = "data"){
     # through knitr::asis_output() so it is inserted verbatim.
     esc <- function(x) htmltools::htmlEscape(x)
     sep <- '<span class="fg-sep">·</span>'
+    # Pas de lien PDF vers un fichier absent : certaines pages ne produisent que
+    # des PNG. Sans copie locale de l'image (CI), on garde le lien.
+    loc <- path.expand(paste0("~/iCloud/website/", path_base))
+    has_pdf <- file.exists(paste0(loc, ".pdf")) || !file.exists(paste0(loc, ".png"))
     cap <- paste0(
       source_logo_md(source),
       '<a href="https://fgeerolf.com/', root, '/', source, '/">', esc(source), '</a>', sep,
@@ -153,7 +162,7 @@ ig_d <- function(source, dataset, file, root = "data"){
       if (!is.na(updated)) paste0(sep, '<span class="fg-date">',
                                   if (fr) "Mis à jour le " else "Updated ", updated, '</span>') else "",
       sep, '<a href="https://fgeerolf.com/', path_base, '.png">PNG</a>',
-      ' <a href="https://fgeerolf.com/', path_base, '.pdf">PDF</a>')
+      if (has_pdf) paste0(' <a href="https://fgeerolf.com/', path_base, '.pdf">PDF</a>') else "")
     html <- sprintf(paste0('<figure class="fg-fig"><img src="https://fgeerolf.com/%s" ',
                            'class="img-fluid figure-img" loading="lazy" alt="%s">',
                            '<figcaption class="fg-figcap">%s</figcaption></figure>'),

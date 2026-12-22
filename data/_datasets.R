@@ -150,6 +150,32 @@ df <- tibble(path = files) %>%
   }
 }
 
+# --- Pages dont les donnees portent un autre nom ----------------------------
+# Plusieurs pages lisent un meme fichier (ou celui d'un autre dossier de la
+# source) : aucune regle de nom ne les rattrape. On declare ici leur fichier.
+shared_data <- tibble::tribble(
+  ~page,                              ~file,
+  "ameco/vintages-gdp",               "ameco/ameco_vintages.parquet",
+  "ameco/vintages-labour",            "ameco/ameco_vintages.parquet",
+  "ameco/vintages-output-gap",        "ameco/ameco_vintages.parquet",
+  "ameco/vintages-public-finances",   "ameco/ameco_vintages.parquet",
+  "ademe/dpe_all",                    "ademe/dpe_all/version_DPE_par_mois.RData",
+  "dallas-fed/revisions",             "dallas-fed/dallas_fed.parquet",
+  "frb-ny/household-debt-delinquency","frb-ny/household-debt.parquet",
+  "wid/wid-revisions",                "wid/_edition_data_to_2022.parquet",
+  "r-g/companiesmarketcap",           "r-g/companies.parquet",
+  "r-g/country",                      "r-g/companies.parquet",
+  "pareto/france",                    "pareto/top_500_wealth.parquet",
+  "pareto/us",                        "us/forbes_wealth.parquet"
+) %>%
+  mutate(path = file.path(normalizePath(root_dir), file)) %>%
+  filter(file.exists(path), page %in% df$basepath,
+         !page %in% df$basepath[df$ext %in% targets_data]) %>%
+  transmute(path, rel_dir = dirname(page), fname = basename(path),
+            ext_raw = tools::file_ext(path), ext = tolower(ext_raw),
+            stem = basename(page), basepath = page)
+df <- bind_rows(df, shared_data)
+
 # Identify basenames that have BOTH core files and AT LEAST ONE data file
 complete_bases <- df %>%
   group_by(basepath) %>%

@@ -96,12 +96,16 @@ gc_hits <- function(start, end) {
       break
     }
     j  <- httr::content(r, "parsed", encoding = "UTF-8")
-    st <- j$hits %||% list()
+    # Chaque hit arrive avec `stats` : une case par jour de la plage, détail
+    # horaire compris (~10 Mo par page sur 11 ans). On ne garde que le total,
+    # sinon les pages s'accumulent et saturent la mémoire (> 7,5 Go le 22/12/2026).
+    st <- lapply(j$hits %||% list(), function(h) h[c("path", "path_id", "count")])
+    more <- isTRUE(j$more); rm(j, r)
     if (length(st) == 0) break
     out  <- c(out, st)
     seen <- c(seen, map_int(st, ~ as.integer(.x$path_id %||% NA_integer_)))
     seen <- seen[!is.na(seen)]
-    if (!isTRUE(j$more)) break
+    if (!more) break
     Sys.sleep(4)   # rate limit GoatCounter (hébergé) : 4 req / 16 s
   }
   if (length(out) == 0) return(tibble(path = character(), count = integer(),
@@ -116,10 +120,27 @@ gc_hits <- function(start, end) {
 if (!nzchar(gc_site) || !nzchar(gc_token))
   empty_pageviews("GoatCounter non configuré (GOATCOUNTER_SITE / GOATCOUNTER_TOKEN)")
 
+# Premier jour où le site a des visites (GET /api/v0/stats/total, réponse légère) :
+# inutile de demander les années vides qui précèdent, l'API renvoie une case par
+# jour pour chaque page. En cas d'échec : 2015-01-01, comme avant.
+gc_first_day <- function(default = as.Date("2015-01-01")) {
+  if (!requireNamespace("httr", quietly = TRUE)) return(default)
+  u <- sprintf("https://%s.goatcounter.com/api/v0/stats/total?start=%sT00:00:00Z&end=%sT00:00:00Z",
+               gc_site, default, Sys.Date() + 1)
+  r <- try(httr::GET(u, httr::add_headers(Authorization = paste("Bearer", gc_token)),
+                     httr::config(http_version = 2)), silent = TRUE)
+  Sys.sleep(1)
+  if (inherits(r, "try-error") || httr::status_code(r) != 200) return(default)
+  st   <- httr::content(r, "parsed", encoding = "UTF-8")$stats %||% list()
+  days <- unlist(lapply(st, function(d) if (isTRUE(d$daily > 0)) d$day))
+  if (length(days)) min(as.Date(days)) else default
+}
+
 today <- Sys.Date()
+first_day <- gc_first_day()
 h90  <- gc_hits(today - 90,   today)
-h365 <- gc_hits(today - 365,  today)
-hall <- gc_hits(as.Date("2015-01-01"), today)
+h365 <- gc_hits(max(today - 365, first_day), today)
+hall <- gc_hits(first_day, today)
 if (is.null(h90)) empty_pageviews("package httr absent")
 
 # --- logs serveur archivés (optionnel) ------------------------------------
