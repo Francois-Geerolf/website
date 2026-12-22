@@ -34,7 +34,8 @@ qmd <- dplyr::bind_rows(
   collect_qmd(path.expand("~/github/website/data"))
 ) |>
   dplyr::filter(
-    !theme %in% c("api", "index", "themes"),
+    !theme %in% c("api", "index", "index_en", "themes"),
+    !grepl("^_|_body$", theme),          # morceaux inclus, pas des pages
     !grepl("_update", theme, perl = TRUE)
   ) |>
   dplyr::distinct(theme, .keep_all = TRUE) |>

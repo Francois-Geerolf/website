@@ -14,6 +14,8 @@ _pageviews.RData
 *.html
 *_files/
 data/**/*.html
+# ... sauf le bouton FR | EN, inclus par data/_index_fr.yml et _index_en.yml
+!data/_lang_switch.html
 data/**/*_files/
 data/**/*.rmarkdown
 

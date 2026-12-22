@@ -1,0 +1,67 @@
+<!-- Section France de index_body.qmd : en tête de la page française, après « Datasets » sur la page anglaise. -->
+
+# `r tr("France : la statistique publique", "France")` {#france}
+
+```{r, echo = FALSE}
+#| output: asis
+cat(tr(
+  r"---(L'Insee et les services statistiques ministériels (SSM) forment le service statistique public. Cliquez sur un logo pour ouvrir ses données sur ce site.)---",
+  r"---(French official statistics: Insee and the ministerial statistical offices. Click a logo to open its data on this site.)---"))
+```
+
+```{r ssp-map, echo = FALSE}
+#| output: asis
+# Planche des services statistiques ministériels (blog Insee, août 2025), avec
+# une zone cliquable par service dont le dossier data/<source> a des pages.
+# Coordonnées en pourcentage de l'image (2560 x 1707) : elle peut changer de taille.
+.ssp <- tibble::tribble(
+  ~name, ~name_fr, ~src, ~x, ~y, ~w, ~h,
+  "S2E (defence)", "S2E (armées)", "s2e", 27.50, 2.81, 10.94, 10.78,
+  "SSMSI (internal security)", "SSMSI (sécurité intérieure)", "ssmsi", 59.06, 2.81, 16.25, 10.78,
+  "Dares (labour)", "Dares (travail)", "dares", 11.25, 15.00, 15.31, 10.31,
+  "Agreste (agriculture)", "Agreste (agriculture)", "agreste", 40.31, 16.87, 19.69, 14.53,
+  "DESL (local authorities)", "DESL (collectivités locales)", "desl", 75.31, 15.00, 13.75, 10.78,
+  "MEDES (youth and sports)", "MEDES (jeunesse et sports)", "medes", 17.19, 29.05, 18.12, 12.65,
+  "SSER (justice)", "SSER (justice)", "sser", 69.38, 29.05, 14.06, 10.78,
+  "Drees (health and social affairs)", "Drees (santé et solidarités)", "drees", 1.88, 44.24, 15.31, 10.59,
+  "Insee", "Insee", "insee", 39.25, 43.30, 22.00, 12.00,
+  "DSED (immigration)", "DSED (immigration)", "dsed", 82.81, 44.24, 15.31, 11.06,
+  "SDES (energy, transport, housing, environment)", "SDES (énergie, transports, logement, environnement)", "sdes", 17.38, 57.36, 17.31, 12.75,
+  "SDessi (civil service)", "SDessi (fonction publique)", "dgafp", 66.12, 57.17, 17.31, 10.50,
+  "DEPS (culture)", "DEPS (culture)", "deps", 11.25, 73.29, 14.69, 11.06,
+  "DESF (taxation)", "DESF (fiscalité)", "desf", 43.00, 70.48, 14.19, 11.06,
+  "DSECE (foreign trade)", "DSECE (commerce extérieur)", "douanes", 71.56, 73.29, 17.50, 10.87,
+  "DEPP (education)", "DEPP (éducation)", "depp", 27.69, 86.41, 14.50, 12.18,
+  "SIES (higher education and research)", "SIES (enseignement supérieur et recherche)", "sies", 59.88, 86.41, 14.19, 12.18
+)
+.ssp_n <- table(datasets$source)
+cat('<style>
+.ssp-map { position: relative; max-width: 960px; margin: .5rem auto 1.5rem; }
+.ssp-map img { width: 100%; height: auto; display: block; }
+.ssp-map a, .ssp-map span { position: absolute; border-radius: 8px; }
+.ssp-map a { transition: background .15s, box-shadow .15s; }
+.ssp-map a:hover, .ssp-map a:focus { background: rgba(122, 87, 255, .08); box-shadow: 0 0 0 2px #7A57FF; outline: none; }
+.ssp-map span { background: rgba(255, 255, 255, .72); cursor: default; }
+</style>
+<div class="ssp-map">
+<img src="https://fgeerolf.com/bib/insee/blogInsee_2025_08_l_insee_et_les_services_statistiques_ministeriels_fig1-1-scaled.png" alt="', tr("L\'Insee et les services statistiques ministériels", "Insee and the French ministerial statistical offices"), '">\n', sep = "")
+for (i in seq_len(nrow(.ssp))) {
+  r <- .ssp[i, ]
+  nom <- tr(r$name_fr, r$name)
+  pos <- sprintf("left:%.2f%%;top:%.2f%%;width:%.2f%%;height:%.2f%%", r$x, r$y, r$w, r$h)
+  n <- if (!is.na(r$src) && r$src %in% names(.ssp_n)) .ssp_n[[r$src]] else 0
+  if (n > 0) {
+    lab <- sprintf(tr("%s : %s pages de données", "%s: %s dataset pages"), nom, n)
+    cat(sprintf('<a href="%s%s/" style="%s" title="%s" aria-label="%s"></a>\n', DATA_URL, r$src, pos, lab, lab))
+  } else {
+    cat(sprintf('<span style="%s" title="%s"></span>\n', pos,
+                sprintf(tr("%s : pas encore de page", "%s: no pages yet"), nom)))
+  }
+}
+cat('</div>\n')
+```
+
+```{r, echo = FALSE}
+france %>%
+  source_table()
+```

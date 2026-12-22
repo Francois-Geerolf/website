@@ -24,11 +24,11 @@ seo_clean_title <- function(title, slug) {
   t
 }
 
-# The hand-kept tibble(id=, label=) blocks in data/index.qmd — sources the
+# The hand-kept tibble(id=, label=) blocks in data/index_body.qmd — sources the
 # auto-catalog misses (wid, crsp, maddison, wrds, uk, ...) plus a label to
 # search / describe them by. Returns data.frame(id, label); never errors.
 seo_curated_sources <- function(data_dir) {
-  f <- file.path(data_dir, "index.qmd")
+  f <- file.path(data_dir, "index_body.qmd")
   empty <- data.frame(id = character(), label = character(), stringsAsFactors = FALSE)
   if (!file.exists(f)) return(empty)
   qtxt <- paste(readLines(f, warn = FALSE, encoding = "UTF-8"), collapse = "\n")

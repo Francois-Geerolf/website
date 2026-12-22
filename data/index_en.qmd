@@ -1,0 +1,10 @@
+---
+title: List of Datasets - Data
+lang: en
+metadata-files:
+  - _index_en.yml
+---
+
+<!-- English version, https://fgeerolf.com/en/data/. Content: index_body.qmd (shared with index.qmd). -->
+
+{{< include index_body.qmd >}}

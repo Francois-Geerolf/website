@@ -32,6 +32,7 @@ add  <- function(loc, lastmod = NA) urls[[length(urls) + 1L]] <<- c(loc, lastmod
 
 # --- /data/ from the catalog --------------------------------------------
 add(paste0(BASE, "/data/"), today)
+add(paste0(BASE, "/en/data/"), today)   # version anglaise (data/index_en.qmd)
 
 if (exists("datasets") && nrow(datasets)) {
   d <- datasets %>%

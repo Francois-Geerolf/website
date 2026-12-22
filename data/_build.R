@@ -53,7 +53,11 @@ fichiers <- c(setdiff(fichiers, "data/calendrier.qmd"), "data/calendrier.qmd")
 
 # Move "./themes.qmd" to last
 fichiers <- c(setdiff(fichiers, "data/themes.qmd"), "data/themes.qmd")
-fichiers <- c(setdiff(fichiers, "data/index.qmd"), "data/index.qmd")
+fichiers <- c(setdiff(fichiers, c("data/index.qmd", "data/index_en.qmd")),
+              "data/index.qmd", "data/index_en.qmd")
+
+# Morceaux inclus dans d'autres pages (X_body.qmd, _X.qmd) : pas des pages
+fichiers <- fichiers[!str_detect(basename(fichiers), "^_|_body\\.qmd$")]
 
 # Remove oecd
 fichiers <- fichiers[!str_detect(fichiers, "^data/oecd")]
@@ -62,6 +66,20 @@ fichiers <- fichiers[!str_detect(fichiers, "^data/oecd")]
 debut_total <- Sys.time()
 resultats <- lapply(fichiers, compiler_qmd)
 fin_total <- Sys.time()
+
+# Version anglaise de /data/ : data/index_en.html -> en/data/index.html, soit
+# https://fgeerolf.com/en/data/ (même rangement que data/bdf, cf. _split_lang.sh
+# sur iCloud). en/ n'est pas versionné : il part avec le reste au déploiement.
+if (file.exists("data/index_en.html")) {
+  dir.create("en/data", recursive = TRUE, showWarnings = FALSE)
+  unlink("en/data/index_files", recursive = TRUE)
+  if (dir.exists("data/index_en_files")) file.rename("data/index_en_files", "en/data/index_files")
+  html <- readLines("data/index_en.html", warn = FALSE, encoding = "UTF-8")
+  writeLines(gsub("index_en_files/", "index_files/", html, fixed = TRUE),
+             "en/data/index.html", useBytes = TRUE)
+  unlink("data/index_en.html")
+  message("🌐 data/index_en.html -> en/data/index.html")
+}
 
 # Calcul du temps total
 temps_total_sec <- as.numeric(difftime(fin_total, debut_total, units = "secs"))

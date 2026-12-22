@@ -1,0 +1,100 @@
+<!--
+  Sélecteur de langue FR | EN pour les pages data/ qui existent en deux langues.
+  Inclus dans le corps de la page (cf. data/wb/CMO_body.qmd, chunk lang-switch).
+  Générique : il lit les <link rel="alternate" hreflang="xx" href="..."> de
+  l'en-tête -- une page sans ces balises n'affiche rien.
+
+  Comportement :
+  - bouton FR | EN sous le titre ; un clic mémorise le choix (localStorage
+    "fg-lang") ;
+  - choix mémorisé différent de la langue de la page -> redirection vers
+    l'autre version (seulement après un choix explicite : les robots
+    d'indexation n'ont pas de localStorage, donc jamais redirigés) ;
+  - pas de choix mémorisé et navigateur dans l'autre langue -> bandeau
+    discret « Cette page existe en français » / « This page is available in
+    English », refermable (le refus est mémorisé aussi).
+  L'ancre (#section) est conservée : les identifiants de section sont les
+  mêmes dans les deux versions.
+-->
+<style>
+.fg-lang-switch { display: inline-flex; border: 1px solid #cfd6dd; border-radius: 999px;
+  overflow: hidden; font-size: .78rem; margin: .5rem 0 .2rem; vertical-align: middle; }
+.fg-lang-switch a { padding: .12rem .7rem; color: #5a6570; text-decoration: none; }
+.fg-lang-switch a:hover { background: #eef2f5; }
+.fg-lang-switch a.active { background: #2c3e50; color: #fff; pointer-events: none; }
+.fg-lang-banner { display: flex; align-items: center; gap: .8rem; margin: .8rem 0 1rem;
+  padding: .55rem .9rem; border: 1px solid #d9e3ec; border-left: 4px solid #2c3e50;
+  border-radius: 6px; background: #f5f8fb; font-size: .9rem; }
+.fg-lang-banner a.go { font-weight: 600; }
+.fg-lang-banner button { margin-left: auto; border: 0; background: none; font-size: 1.1rem;
+  line-height: 1; color: #889; cursor: pointer; }
+</style>
+<script>
+(function () {
+  var KEY = "fg-lang";
+  var alt = {};
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+    var h = l.getAttribute("hreflang");
+    if (h && h !== "x-default") alt[h.slice(0, 2).toLowerCase()] = l.href;
+  });
+  if (Object.keys(alt).length < 2) return;
+  var cur = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+  var store = {
+    get: function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
+    set: function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  };
+  var go = function (lang) { return alt[lang] + location.hash; };
+
+  // 1. Choix explicite mémorisé -> bonne version tout de suite.
+  var pref = store.get();
+  if (pref && pref !== cur && alt[pref]) { location.replace(go(pref)); return; }
+
+  var names = { fr: "FR", en: "EN" };
+  var msg = {
+    fr: { text: "Cette page existe en français.", link: "Lire en français", close: "Fermer" },
+    en: { text: "This page is available in English.", link: "Read in English", close: "Close" }
+  };
+
+  function ui() {
+    // 2. Bouton FR | EN sous le titre.
+    var sw = document.createElement("div");
+    sw.className = "fg-lang-switch";
+    sw.setAttribute("aria-label", cur === "fr" ? "Langue" : "Language");
+    ["fr", "en"].forEach(function (l) {
+      if (!alt[l]) return;
+      var a = document.createElement("a");
+      a.textContent = names[l];
+      a.href = alt[l];
+      a.hreflang = l;
+      a.lang = l;
+      if (l === cur) { a.className = "active"; a.setAttribute("aria-current", "true"); }
+      a.addEventListener("click", function (ev) { store.set(l); a.href = go(l); });
+      sw.appendChild(a);
+    });
+    var anchor = document.querySelector("#title-block-header .quarto-title-meta") ||
+                 document.querySelector("#title-block-header") ||
+                 document.querySelector("h1");
+    if (anchor) anchor.parentNode.insertBefore(sw, anchor.nextSibling);
+
+    // 3. Pas de choix mémorisé : suggérer la langue du navigateur.
+    if (store.get()) return;
+    var nav = ((navigator.languages && navigator.languages[0]) || navigator.language || "")
+      .slice(0, 2).toLowerCase();
+    if (!nav || nav === cur || !alt[nav] || !msg[nav]) return;
+    var b = document.createElement("div");
+    b.className = "fg-lang-banner";
+    b.lang = nav;
+    b.innerHTML = '<span>' + msg[nav].text + '</span> <a class="go" hreflang="' + nav +
+      '" href="' + alt[nav] + '">' + msg[nav].link + ' →</a>' +
+      '<button type="button" aria-label="' + msg[nav].close + '">×</button>';
+    b.querySelector("a").addEventListener("click", function () { store.set(nav); this.href = go(nav); });
+    b.querySelector("button").addEventListener("click", function () { store.set(cur); b.remove(); });
+    var main = document.getElementById("quarto-document-content") || document.body;
+    var hdr = document.getElementById("title-block-header");
+    if (hdr && hdr.parentNode === main) main.insertBefore(b, hdr.nextSibling);
+    else main.insertBefore(b, main.firstChild);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ui);
+  else ui();
+})();
+</script>

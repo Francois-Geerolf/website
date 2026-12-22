@@ -14,6 +14,8 @@
   // Per-source mode: <div id="dataset-search" data-source="insee"> restricts
   // the search to that source's datasets (no cap per source, no badge).
   var SRC = mount.getAttribute("data-source") || "";
+  // Interface language: data-lang="fr" on the mount, English otherwise.
+  var FR = mount.getAttribute("data-lang") === "fr";
 
   // reuse the ?v= cache-buster from our own <script src> for the JSON too
   var V = (function () {
@@ -78,8 +80,10 @@
   var input = document.createElement("input");
   input.type = "search";
   input.className = "ds-in";
-  input.placeholder = SRC ? "Search " + SRC + " datasets…" : "Search datasets, sources, themes…";
-  input.setAttribute("aria-label", "Search the data catalog");
+  input.placeholder = FR
+    ? (SRC ? "Rechercher dans les données " + SRC + "…" : "Rechercher un jeu de données, une source, un thème…")
+    : (SRC ? "Search " + SRC + " datasets…" : "Search datasets, sources, themes…");
+  input.setAttribute("aria-label", FR ? "Rechercher dans le catalogue de données" : "Search the data catalog");
   input.autocomplete = "off";
   var res = document.createElement("div");
   res.className = "ds-res";
@@ -193,7 +197,7 @@
     q = q.trim();
     if (!q) { res.innerHTML = ""; sel = -1; return; }
     if (!ITEMS) { PENDING = q; res.innerHTML =
-      '<div class="ds-hint">Loading catalog…</div>'; load(); return; }
+      '<div class="ds-hint">' + (FR ? "Chargement du catalogue…" : "Loading catalog…") + '</div>'; load(); return; }
     var toks = norm(q).split(/\s+/).filter(Boolean);
     var out = [];
     for (var i = 0; i < ITEMS.length; i++) {
@@ -214,11 +218,11 @@
     }
     out = capped;
     if (!out.length) {
-      res.innerHTML = '<div class="ds-hint">No match for “' +
-        q.replace(/[<>&]/g, "") + "”</div>";
+      res.innerHTML = '<div class="ds-hint">' + (FR ? "Aucun résultat pour « " : "No match for “") +
+        q.replace(/[<>&]/g, "") + (FR ? " »" : "”") + "</div>";
       sel = -1; return;
     }
-    var label = { s: "source", d: "dataset", t: "theme" };
+    var label = FR ? { s: "source", d: "données", t: "thème" } : { s: "source", d: "dataset", t: "theme" };
     var html = out.map(function (r) {
       var it = r[1];
       var logo = (LOGOS && LOGOS[it.s])
@@ -240,9 +244,9 @@
         (it.k === "d" && it.s && !SRC ? '<span class="ds-src">' + esc(it.s) + "</span>" : "") +
         "</a>";
     }).join("");
-    if (n > out.length) html += '<div class="ds-hint">' + (n - out.length) +
-      " more match" + (n - out.length === 1 ? "" : "es") +
-      " — add a word to narrow it down</div>";
+    if (n > out.length) html += '<div class="ds-hint">' + (n - out.length) + (FR
+      ? " autre" + (n - out.length === 1 ? "" : "s") + " résultat" + (n - out.length === 1 ? "" : "s") + " : ajoutez un mot pour préciser"
+      : " more match" + (n - out.length === 1 ? "" : "es") + " — add a word to narrow it down") + "</div>";
     res.innerHTML = html;
     sel = -1;
   }

@@ -1,0 +1,577 @@
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+
+# Page bilingue, sur le modèle de data/bdf (X_body.qmd commun, tr("fr", "en")) :
+#   index.qmd     (lang: fr) -> https://fgeerolf.com/data/
+#   index_en.qmd  (lang: en) -> https://fgeerolf.com/en/data/  (déplacée par data/_build.R)
+# La page anglaise change de dossier : tous les liens d'ici sont absolus.
+FR <- identical(rmarkdown::metadata$lang, "fr")
+tr <- function(fr, en) if (FR) fr else en
+DATA_URL <- "https://fgeerolf.com/data/"
+invisible(Sys.setlocale("LC_TIME", tr("fr_FR.UTF-8", "en_US.UTF-8")))
+invisible(Sys.setenv(TZ = tr("Europe/Paris", "America/Los_Angeles")))
+
+# Textes d'interface des tableaux reactable
+rt_lang <- function() if (!FR) reactable::reactableLang() else reactable::reactableLang(
+  searchPlaceholder = "Rechercher", noData = "Aucun résultat",
+  pageNext = "Suivant", pagePrevious = "Précédent",
+  pageNumbers = "{page} sur {pages}",
+  pageInfo = "{rowStart} à {rowEnd} sur {rows} lignes",
+  pageSizeOptions = "Afficher {rows}")
+
+# Audience par source (data/_pageviews.R -> GoatCounter + logs). Sert à
+# classer les tables de sources par intérêt des visiteurs. Dégrade
+# proprement : sans _pageviews.RData (cas de la CI, où le fichier n'est ni
+# committé ni régénéré), `pv_src` est vide et l'ordre reste alphabétique.
+# file.exists() d'abord : load() sur un fichier absent émet un warning
+# (visible dans la page rendue) avant même de lever l'erreur.
+pv_src <- local({
+  f <- here::here("data", "_pageviews.RData")
+  empty <- tibble::tibble(source = character(), visitors_90d = integer(),
+                          rank_score = double())
+  if (!file.exists(f)) return(empty)
+  e <- new.env()
+  if (inherits(try(load(f, envir = e), silent = TRUE), "try-error")) return(empty)
+  e$pageviews_source
+})
+
+# Trie un tableau du plus consulté au moins consulté, sur le rank_score
+# d'audience de sa colonne clé (`key`, jointe à pv_src$source). Le score
+# sert seulement au tri : il n'est pas ajouté au tableau affiché. Clé
+# absente de pv_src -> -Inf -> rejetée en fin de liste (ordre alphabétique).
+rank_by_views <- function(df, key = "id") {
+  df %>%
+    dplyr::left_join(
+      pv_src %>% dplyr::transmute(!!key := source, .rk = rank_score),
+      by = key
+    ) %>%
+    dplyr::arrange(dplyr::desc(dplyr::coalesce(.rk, -Inf)), .data[[key]]) %>%
+    dplyr::select(-.rk)
+}
+
+# main_datasets -------
+
+main_datasets <- tibble(id = c("ameco",
+                               "bea",
+                               "bis",
+                               "bls",
+                               "boe",
+                               "boj",
+                               "buba",
+                               "cbp",
+                               "census",
+                               "comtrade",
+                               "crosswalks",
+                               "dallas-fed",
+                               "destatis",
+                               "ec",
+                               "ecb",
+                               "eurostat",
+                               "fhfa",
+                               "frb",
+                               "frb-ny",
+                               "freddie",
+                               "gfd",
+                               "ilo",
+                               "imf",
+                               "insee",
+                               "investing",
+                               "john-fernald-tfp",
+                               "maddison",
+                               "oecd",
+                               "ons",
+                               "pwt",
+                               "statjp",
+                               "uk",
+                               "un",
+                               "us",
+                               "wb",
+                               "wdi",
+                               "wid",
+                               "yahoo",
+                               "zillow"),
+                        label = c("Annual Macro-Economic database of the European COmmission - AMECO",
+                                  "Bureau of Economic Analysis - BEA",
+                                  "Bureau of International Settlements - BIS",
+                                  "Bureau of Labor Statistics - BLS",
+                                  "Bank of England - BOE",
+                                  "Bank of Japan - BOJ",
+                                  "Bundesbank - BUBA",
+                                  "County Business Patterns - CBP",
+                                  "Census Bureau - census",
+                                  "UN Comtrade Database - comtrade",
+                                  "Crosswalks",
+                                  "Federal Reserve Bank of Dallas - Dallas Fed",
+                                  "Statistisches Bundesamt - destatis",
+                                  "European Commission - EC",
+                                  "European Central Bank - ECB",
+                                  "European Statistical Office - Eurostat",
+                                  "Federal Housing Finance Agency - fhfa",
+                                  "Federal Reserve Board - FRB",
+                                  "Federal Reserve Bank of New York - frb-ny",
+                                  "Freddie Mac House Price Index - Freddie",
+                                  "Global Financial Data - GFD",
+                                  "International Labour Organization - ILO",
+                                  "International Monetary Fund - IMF",
+                       "Institut National de la Statistique et des Etudes Economiques - INSEE",
+                                  "Financial Data from investing.com - investing",
+                                  "John Fernald TFP - john-fernard-tfp",
+                                  "Maddison Data - maddison",
+                                  "Organization of Economic Cooperation and Development - OECD",
+                                  "Office for National Statisics - ONS",
+                                  "Penn World Tables - PWT",
+                                  "Statistics Japan, Statistics Bureau, Ministry of Internal Affairs and Communication - statjp",
+                                  "Other U.K. Data - uk",
+                                  "United Nations - UN",
+                                  "Other U.S. Data - us",
+                                  "World Bank - WB",
+                                  "World Development Indicators - WDI",
+                                  "World Income Database - WID",
+                                  "Yahoo! Finance - yahoo",
+                                  "Housing Data - Zillow Research - zillow"))
+
+
+# api -------
+
+api <- tibble(id = c("bea",
+                     "compustat",
+                     "crsp",
+                     "dbnomics",
+                     "ecb",
+                     "imf",
+                     "insee",
+                     "oecd",
+                     "wrds"),
+              label =c("Bureau of Economic Analysis Datasets - BEA",
+                       "Compustat - compustat",
+                       "Center for Research for Security Prices - crsp",
+                       "DBnomics - The World's Economic Database - dbnomics",
+                       "European Central Bank - ECB",
+                       "International Monetary Fund - IMF",
+                       "Institut National de la Statistique et des Etudes Economiques - INSEE",
+                       "Organization of Economic Cooperation and Development - OECD",
+                       "Wharton Research Data Services - WRDS"))
+
+# france -------
+
+france <- tibble(id = c("acoss",
+                        "acpr",
+                        "agreste",
+                        "bdf",
+                        "cepii",
+                        "citepa",
+                        "cnam",
+                        "cre",
+                        "dares",
+                        "depp",
+                        "deps",
+                        "desl",
+                        "douanes",
+                        "drees",
+                        "dvf",
+                        "france",
+                        "hcfp",
+                        "immobilier",
+                        "ined",
+                        "insee",
+                        "ipp",
+                        "medes",
+                        "meteo",
+                        "mtes",
+                        "olap",
+                        "paris",
+                        "rei",
+                        "s2e",
+                        "sdes",
+                        "sser",
+                        "ssmsi"),
+                 label = c("Agence centrale des organismes de sécurité sociale - ACOSS",
+                           "Autorité de Contrôle Prudentiel et de Résolution - ACPR",
+                           "Service de la statistique et de la prospective (Agriculture) - Agreste",
+                           "Banque de France - BDF",
+                           "Centre d’Etudes Prospectives et d’Informations Internationales - CEPII",
+                           "Centre technique de référence en matière de pollution atmosphérique et de changement climatique - citepa",
+                           "Caisse nationale de l’Assurance Maladie - CNAM",
+                           "Commission de Régulation de l’Energie - CRE",
+                           "Direction de l'Animation de la recherche, des Études et des Statistiques (Ministère du Travail) - DARES",
+                           "Direction de l'Évaluation, de la Prospective et de la Performance (Éducation nationale) - DEPP",
+                           "Département des études, de la prospective, des statistiques et de la documentation (Culture) - DEPS",
+                           "Département des études et des statistiques locales (Collectivités locales) - DESL",
+                           "Douanes - douanes",
+                           "Direction de la recherche, des études, de l'évaluation et des statistiques (Ministère de la Santé) - DREES",
+                           "Déclarations de Valeurs Foncières - DVF",
+                           "France - france",
+                           "Haut Conseil des finances publiques - HCFP",
+                           "Données Immobilières, France - Immobilier",
+                           "Institut National d'Etudes Démographiques - INED",
+                           "Institut National de la Statistique et des Etudes Economiques - INSEE",
+                           "Institut des Politiques Publiques - IPP",
+                           "Mission enquêtes, données et études statistiques (Jeunesse, sports et vie associative) - MEDES",
+                           "Données météorologiques",
+                           "Ministère de la Transition Ecologique et Solidaire - MTES",
+                           "Observatoire des Loyers de l’Agglomération Parisienne - OLAP",
+                           "Ville de Paris — données ouvertes (opendata.paris.fr) - paris",
+                           "Relevé des Elements d'Imposition - REI",
+                           "Sous-direction Statistiques et Études économiques (Armées) - S2E",
+                           "Service des Données et des Etudes Statistiques - SDES",
+                           "Service de la statistique, des études et de la recherche (Justice) - SSER",
+                           "Service statistique ministériel de la sécurité intérieure - SSMSI"))
+
+# databanks -------
+
+databanks <- tibble(id = c("fred",
+                           "quandl",
+                           "rdb"),
+                    label = c("Federal Reserve bank of Saint Louis - fred",
+                              "Quandl - Financial, Economic and Alternative Data",
+                              "DBnomics - The World's Economic Database - rdb"))
+
+
+# us_geographies -------
+
+us_geographies <- tibble(id = c("cbsa",
+                                "country",
+                                "county",
+                                "date",
+                                "state",
+                                "zipcode"),
+                         label = c("CBSA Level Datasets (U.S.)",
+                                   "Cross-Country Datasets",
+                                   "County Level Datasets (U.S.)",
+                                   "Time Series Datasets",
+                                   "State Level Datasets (U.S.)",
+                                   "Zipcode Level Datasets (U.S.)"))
+
+# microeconomic_datasets -------
+
+microeconomic_datasets <- tibble(id = c("compustat",
+                                        "crsp"),
+                                 label = c("Compustat - compustat",
+                                           "Center for Research for Security Prices - crsp"))
+
+# add_links : rend la colonne `id` cliquable vers la page de la base de données
+# (p. ex. insee -> https://fgeerolf.com/data/insee) et la préfixe du petit logo
+# de l'organisation via source_logo_md() (_rinit.R, voir _logos_download.sh).
+add_links <- function(df) {
+  df %>%
+    dplyr::mutate(
+      id = paste0(
+        source_logo_md(id),
+        as.character(glue::glue('[{id}](https://fgeerolf.com/data/{id})'))
+      )
+    )
+}
+
+# Noms français des organismes étrangers et internationaux (page française
+# seulement ; les tibbles ci-dessus gardent un `label` unique, lu aussi par
+# code/_seo_common.R pour la recherche et le sitemap).
+label_fr <- c(
+  ameco = "Base macroéconomique annuelle de la Commission européenne - AMECO",
+  bis = "Banque des règlements internationaux - BRI (BIS)",
+  boe = "Banque d'Angleterre - BOE",
+  boj = "Banque du Japon - BOJ",
+  buba = "Bundesbank (Banque fédérale d'Allemagne) - BUBA",
+  comtrade = "Base de données des Nations unies sur le commerce - comtrade",
+  crosswalks = "Tables de passage entre nomenclatures",
+  destatis = "Office fédéral de la statistique (Allemagne) - destatis",
+  ec = "Commission européenne - EC",
+  ecb = "Banque centrale européenne - BCE",
+  eurostat = "Office statistique de l'Union européenne - Eurostat",
+  frb = "Réserve fédérale (États-Unis) - FRB",
+  "frb-ny" = "Réserve fédérale de New York - frb-ny",
+  "dallas-fed" = "Réserve fédérale de Dallas - Dallas Fed",
+  fred = "Réserve fédérale de Saint-Louis - FRED",
+  ilo = "Organisation internationale du travail - OIT (ILO)",
+  imf = "Fonds monétaire international - FMI",
+  investing = "Données financières d'investing.com - investing",
+  maddison = "Données historiques de Maddison - maddison",
+  oecd = "Organisation de coopération et de développement économiques - OCDE",
+  ons = "Office for National Statistics (Royaume-Uni) - ONS",
+  statjp = "Bureau de la statistique du Japon - statjp",
+  uk = "Autres données britanniques - uk",
+  un = "Nations unies - ONU (UN)",
+  us = "Autres données américaines - us",
+  wb = "Banque mondiale - WB",
+  wdi = "Indicateurs du développement dans le monde (Banque mondiale) - WDI",
+  wid = "Base de données sur les inégalités mondiales - WID",
+  zillow = "Données immobilières américaines, Zillow Research - zillow",
+  dbnomics = "DBnomics, la base de données économiques mondiale - dbnomics",
+  rdb = "DBnomics, la base de données économiques mondiale - rdb",
+  quandl = "Quandl, données financières et économiques",
+  flags = "Couleurs des drapeaux - flags")
+
+# Tableau de sources affiché : mêmes colonnes, noms selon la langue de la page.
+source_table <- function(df, interactive = TRUE) {
+  if (FR) df <- dplyr::mutate(df, label = dplyr::coalesce(unname(label_fr[id]), label))
+  g <- df %>%
+    rank_by_views() %>%
+    add_links() %>%
+    gt::gt(locale = tr("fr", "en")) |>
+    gt::fmt_markdown(columns = "id")
+  if (FR) g <- gt::cols_label(g, id = "source", label = "nom")
+  if (interactive) g <- gt::opt_interactive(g, use_search = T, use_resizers = T, use_compact_mode = T)
+  g
+}
+```
+
+```{r, echo = FALSE}
+#| output: asis
+cat(tr(
+  r"---(J'ai d'abord créé ce site pour [Econ 221](https://fgeerolf.com/econ221), « Evidence-Based Macroeconomics and Finance », un cours de deuxième année de doctorat que j'enseignais à UCLA, afin d'aider les étudiants à trouver des données macroéconomiques. Il rassemble les principales sources de données macroéconomiques que j'ai repérées au fil des années, sans prétendre à l'exhaustivité. Beaucoup d'autres figurent dans le [répertoire de bases de données de la bibliothèque Rosenfeld de UCLA](https://www.anderson.ucla.edu/rosenfeld-library/databases/business-databases-by-name).)---",
+  r"---(I originally created this website for [Econ 221](https://fgeerolf.com/econ221), "Evidence-Based Macroeconomics and Finance," a second-year PhD class I taught at UCLA, to help students find macroeconomic data. It brings together what I found to be the main sources of macroeconomic datasets over the years, but is by no means exhaustive. Many more are listed in the [UCLA Rosenfeld Library's dictionary of databases](https://www.anderson.ucla.edu/rosenfeld-library/databases/business-databases-by-name).)---"))
+```
+
+```{r}
+#| echo: false
+#| output: asis
+# Recherche plein-catalogue : sources + datasets + thèmes. Index statique
+# data/search.json (code/_seo_search.R), widget autonome data/search.js.
+# ?v=<hash> : le serveur sert search.js avec Cache-Control max-age=7j, donc
+# sans ça une nouvelle version reste invisible une semaine. Le hash suit le
+# contenu de search.js ; search.js réutilise ce ?v pour charger search.json.
+.sjs <- here::here("data", "search.js")
+.v <- if (file.exists(.sjs)) substr(tools::md5sum(.sjs), 1, 10) else "1"
+cat(sprintf(
+  '<div id="dataset-search" data-lang="%s"></div>\n<script src="/data/search.js?v=%s" defer></script>\n',
+  tr("fr", "en"), .v))
+```
+
+```{r, echo = FALSE, child = if (FR) "_index_france.qmd"}
+```
+
+
+```{r, echo = F}
+# Prochaines publications (Insee, Banque de France, BCE, Eurostat), écrites par
+# data/calendrier.qmd, compilée juste avant cette page par _build.R ; sinon la copie
+# publiée sur fgeerolf.com ; sinon seulement les liens vers les calendriers.
+source(here::here("code", "calendar_widget.R"))
+.cal <- tryCatch({
+  f <- here::here("data", "calendrier.json")
+  jsonlite::fromJSON(if (file.exists(f) && difftime(Sys.time(), file.mtime(f), units = "days") < 2) f
+                     else "https://fgeerolf.com/data/calendrier.json")
+}, error = function(e) NULL)
+.liens <- c("INSEE" = "insee/calendrier.html", "Banque de France" = "bdf/calendrier.html",
+            "BCE" = "ecb/statscal.html", "Eurostat" = "eurostat/calendar.html", "BIS" = "bis/calendar.html",
+            "Oil Bulletin" = "ec/WOB.html")
+.liens_src <- sub("/.*", "", .liens)
+.liens[] <- paste0(DATA_URL, .liens)
+if (!FR) names(.liens)[names(.liens) == "BCE"] <- "ECB"
+if (!is.null(.cal) && NROW(.cal$events)) {
+  # adresses relatives à /data/ dans calendrier.json
+  .cal$events$u <- ifelse(is.na(.cal$events$u) | grepl("^https?://", .cal$events$u), .cal$events$u,
+                          paste0(DATA_URL, .cal$events$u))
+  calendar_teaser(.cal$events,
+                  types = data.frame(k = c("insee", "bdf", "bce", "eurostat", "ce"),
+                                     short = c("INSEE", "Banque de France", tr("BCE", "ECB"), "Eurostat", tr("Commission européenne", "European Commission")),
+                                     color = c("#257de0", "#2a9d8f", "#7a57ff", "#e76f51", "#b7791f"),
+                                     logo = paste0("https://fgeerolf.com/data/logos/", c("insee", "bdf", "ecb", "eurostat", "ec"), ".png")),
+                  lang = tr("fr", "en"), url = paste0(DATA_URL, "calendrier.html"), days = 7,
+                  title = tr("Prochaines publications : Insee, Banque de France, BCE, Eurostat, Commission européenne",
+                             "Upcoming releases: INSEE, Banque de France, ECB, Eurostat, European Commission"), extra = .liens,
+                  extra_logos = paste0("https://fgeerolf.com/data/logos/", c("insee", "bdf", "ecb", "eurostat", "bis", "ec"), ".png"))
+} else {
+  knitr::asis_output(paste0(tr("Calendriers de publication : [tous (Insee, Banque de France, BCE, Eurostat)](",
+                               "Release calendars: [all (INSEE, Banque de France, ECB, Eurostat)]("),
+                            DATA_URL, "calendrier.html), ",
+                            paste0(source_logo_md(.liens_src), "[", names(.liens), "](", .liens, ")", collapse = ", "), ".\n"))
+}
+```
+
+# `r tr("Jeux de données", "Datasets")` {#datasets}
+
+```{r, echo = F}
+datasets %>%
+  dplyr::mutate(
+    updated = pmin(as.Date(data_updated), as.Date(.html), na.rm = TRUE),
+    # visiteurs uniques 90 j : sert seulement à trier, pas affiché
+    .rank = dplyr::coalesce(rank_score, -Inf),
+    dataset = sprintf(
+      '<a href="https://fgeerolf.com/data/%s/%s.html">%s</a>', source, dataset, dataset
+    ),
+    source  = paste0(
+      source_logo_md(source),
+      sprintf('<a href="https://fgeerolf.com/data/%s">%s</a>', source, source)
+    )
+  ) %>%
+  dplyr::arrange(dplyr::desc(.rank), dplyr::desc(updated)) %>%
+  dplyr::select(source, dataset, Title, updated) %>%
+  reactable::reactable(
+    searchable = TRUE,
+    pagination = TRUE,
+    defaultPageSize = 10,
+    showPageSizeOptions = TRUE,
+    pageSizeOptions = c(5, 10, 15, 20),
+    compact = TRUE,
+    resizable = TRUE,
+    highlight = TRUE,
+    wrap = TRUE,
+    language = rt_lang(),
+    defaultColDef = reactable::colDef(
+      align = "left",
+      headerStyle = list(fontWeight = "bold"),
+      style = list(whiteSpace = "normal", wordBreak = "break-word")
+    ),
+    columns = list(
+      source  = reactable::colDef(html = TRUE, minWidth = 80, maxWidth = 130),
+      dataset = reactable::colDef(name = tr("jeu de données", "dataset"), html = TRUE, minWidth = 90, maxWidth = 170),
+      Title   = reactable::colDef(name = tr("Titre", "Title"), minWidth = 150),
+      updated = reactable::colDef(name = tr("mis à jour", "updated"), minWidth = 80, maxWidth = 120)
+    )
+  )
+```
+
+```{r, echo = FALSE, child = if (!FR) "_index_france.qmd"}
+```
+
+# [`r tr("Thèmes", "Themes")`](https://fgeerolf.com/data/themes.html){style="color: inherit; text-decoration: none;"} {#themes}
+
+```{r, echo = F}
+# Nom du thème cliquable vers sa page (comme la colonne dataset ci-dessous),
+# au lieu d'une colonne "Link" séparée. Les pages de thèmes vivent en
+# /data/<theme>.html -> _pageviews.R les classe comme une "source", donc
+# rank_by_views("theme") les trie par audience.
+themes %>%
+  rank_by_views("theme") %>%
+  dplyr::transmute(
+    theme = sprintf(
+      '%s<a href="https://fgeerolf.com/data/%s.html">%s</a>',
+      theme_icon_md(theme), theme, theme
+    ),
+    Title
+  ) %>%
+  reactable::reactable(
+    searchable = TRUE,
+    pagination = TRUE,
+    defaultPageSize = 20,
+    showPageSizeOptions = TRUE,
+    pageSizeOptions = c(5, 10, 15, 20),
+    compact = TRUE,
+    resizable = TRUE,
+    highlight = TRUE,
+    wrap = TRUE,
+    language = rt_lang(),
+    defaultColDef = reactable::colDef(
+      align = "left",
+      headerStyle = list(fontWeight = "bold"),
+      style = list(whiteSpace = "normal", wordBreak = "break-word")
+    ),
+    columns = list(
+      theme = reactable::colDef(name = tr("thème", "theme"), html = TRUE, minWidth = 90, maxWidth = 200),
+      Title = reactable::colDef(name = tr("Titre", "Title"), minWidth = 160)
+    )
+  )
+```
+
+# `r tr("Sources", "Sources")` {#sources}
+
+```{r, echo = FALSE}
+main_datasets %>%
+  source_table()
+```
+
+
+
+# `r tr("WRDS - Données microéconomiques", "WRDS - Microeconomic Data")` {#wrds---microeconomic-data}
+
+```{r, echo = FALSE}
+#| output: asis
+cat(tr(
+  r"---(Wharton Research Data Services est sans doute la ressource la plus riche pour les données macroéconomiques et financières. On y trouve par exemple Compustat, CRSP, BlockHolders, TRACE, ExecuComp, I/B/E/S, Markit et bien d'autres, toutes accessibles par API. Je n'en donne ici que quelques exemples.)---",
+  r"---(Probably the greatest resource for macro / finance data is provided through Wharton Research Data Services. It includes for example Compustat, CRSP, BlockHolders, TRACE, ExecuComp, I/B/E/S, Markit, and many more... All these resources are available through APIs. I provide only some examples below.)---"))
+```
+
+```{r, echo = FALSE}
+microeconomic_datasets %>%
+  rank_by_views() %>%
+  mutate(`.html` = as.Date(file.info(paste0(id, "/index.html"))$mtime),
+         `.html` = glue::glue("[{.html}](https://fgeerolf.com/data/{id}/index.html)")) %>%
+  add_links() %>%
+  gt::gt()|>
+  gt::fmt_markdown(columns = c("id", ".html"))|>
+  gt::opt_interactive(
+    use_search = T,
+    use_resizers = T,
+    use_compact_mode = T
+  )
+```
+
+
+# `r tr("Banques de données", "Databanks")` {#databanks}
+
+```{r, echo = FALSE}
+databanks %>%
+  source_table()
+```
+
+
+# `r tr("Toutes les sources", "All Datasets")` {#all-datasets}
+
+```{r, echo = FALSE}
+main_datasets %>%
+  bind_rows(microeconomic_datasets) %>%
+  bind_rows(databanks) %>%
+  bind_rows(france) %>%
+  add_row(id = "flags", label = "Flag Colors - flags") %>%
+  dplyr::distinct(id, .keep_all = TRUE) %>%
+  source_table()
+```
+
+# `r tr("API - Interfaces de programmation", "APIs - Application Programming Interfaces")` {#apis---application-programming-interfaces}
+
+- `r tr("Page consacrée aux API", "Link")`. [html](https://fgeerolf.com/data/api.html)
+
+## `r tr("Liste", "List")` {#list}
+
+```{r, echo = FALSE}
+api %>%
+  source_table(interactive = FALSE)
+```
+
+## `getSDMXServiceProviders`
+
+```{r, echo = FALSE}
+#| output: asis
+cat(tr(
+  r"---(Une interface de programmation (API, *Application Programming Interface*) permet à deux programmes de communiquer entre eux. De nombreuses institutions donnent aujourd'hui accès à leurs bases de données par API. En voici quelques-unes ; il en existe beaucoup d'autres.
+
+Le package `rsdmx` permet de lire des données SDMX dans R :
+
+- Guide de démarrage de `rsdmx`. [html](https://cran.r-project.org/web/packages/rsdmx/vignettes/quickstart.html)
+
+La fonction `getSDMXServiceProviders` donne la liste des fournisseurs :)---",
+  r"---(An Application Programming Interface (API) is an interface or communication protocol between different parts of a computer program intended to simplify the implementation and maintenance of software. Nowadays, many institutionally provided database are available through APIs. Below, I introduce you to some of these APIs, but there are actually many more you can use. 
+
+We will use the ``rsdmx`` package to read in SDMX data into R statistics:
+
+- `rsdmx` quickstart guide. [html](https://cran.r-project.org/web/packages/rsdmx/vignettes/quickstart.html)
+
+You can easily get a list of providers through `getSDMXServiceProviders`:)---"))
+```
+
+```{r, echo = FALSE}
+rsdmx::getSDMXServiceProviders() %>%
+  as.data.frame %>%
+  select(agencyId, name) %>%
+  gt::gt()
+```
+
+
+<!---
+# Other Datasets
+
+- **Chinn-Ito Openness Index**. [R](kaopen.R)
+- **Comtrade**. [API](../api/comtrade.html)
+- **NBER Macro History Database**. [R](pwt.R) / [Info](http://www.nber.org/databases/macrohistory/contents/)
+- **Political Database (DPI)**. [R](dpi.R)
+
+- **BEA State Level.** [R](bea/bea-regional.R) / [List](bea/index.html) / [BEA Website](https://apps.bea.gov/regional/downloadzip.cfm)
+- **CBP**. [R](cbp.R)
+- **Census**. [R](census.R) / [html](census.html)
+- **Census-STC**. [R](census-stc.R)
+- **Crosswalks**. [R](crosswalks.R)
+- **Elasticities**. [R](elasticity.R)
+- **FRB-NY**. [R](frb-ny/frb-ny.R)
+- **IRS**. [R](irs.R) / [R-pre-2010](irs-pre-2010.R) / [Info](https://www.irs.gov/statistics/soi-tax-stats-county-data)
+- **Fernald TFP**. [R](us/fernald_2013_data.R)
+
+--->
