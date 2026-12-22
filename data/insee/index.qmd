@@ -62,6 +62,21 @@ si_css()
 si_tiles("insee", .tiles)
 ```
 
+## La galaxie de la statistique publique {#ssm}
+
+L'Insee et les services statistiques ministériels (SSM) forment le service statistique public. Cliquez sur un logo pour ouvrir les données du service sur ce site.
+
+```{r, echo = F, output = "asis"}
+source(here::here("code", "ssp_maps.R"))
+ssp_map_logos(datasets)
+```
+
+Les domaines couverts par chaque service : cliquez sur un pétale pour ouvrir ses données.
+
+```{r, echo = F, output = "asis"}
+ssp_map_fleur(datasets)
+```
+
 ## Par thème
 
 ```{r, echo = F, output = "asis"}
@@ -170,6 +185,7 @@ si_table(.ins, lang = "fr")
 ## Ressources
 
 - Agenda de diffusion des indicateurs économiques. [[html](https://www.insee.fr/fr/information/1405540?debut=0)]
+- Actualités des indices et séries chronologiques. [[html](https://www.insee.fr/fr/information/2862832)]
 - INSEE Idbanks. [[html](idbank_list.html)]
 - INSEE Datasets. [[html](dataset_list.html)]
 - Liste des indicateurs statistiques. [[html](https://www.insee.fr/fr/metadonnees/indicateurs)]
@@ -247,20 +263,4 @@ si_table(.ins, lang = "fr")
   )
 ) |>
   gt::tab_options(table.width = "100%")
-```
-
-# Statistique publique
-
-- Actualités des indices et séries chronologiques. [html](https://www.insee.fr/fr/information/2862832)
-
-## Autres organismes
-
-```{r, echo = F}
-ig_b("insee", "blogInsee_2025_08_l_insee_et_les_services_statistiques_ministeriels_fig1-1-scaled")
-```
-
-## Liens
-
-```{r, echo = F}
-ig_b("insee", "blogInsee_2025_08_l_insee_et_les_services_statistiques_ministeriels_fig2-scaled")
 ```
