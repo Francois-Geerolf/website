@@ -257,7 +257,7 @@ add_links <- function(df) {
     dplyr::mutate(
       id = paste0(
         source_logo_md(id),
-        as.character(glue::glue('[{id}](https://fgeerolf.com/data/{id})'))
+        sprintf('<a href="https://fgeerolf.com/data/%s">%s</a>', id, id)
       )
     )
 }
@@ -301,16 +301,35 @@ label_fr <- c(
   flags = "Couleurs des drapeaux - flags")
 
 # Tableau de sources affiché : mêmes colonnes, noms selon la langue de la page.
+# reactable (et non gt) pour prendre le style commun du site, bandeau bleu
+# foncé compris (fg_reactable_theme() dans _rinit.R).
 source_table <- function(df, interactive = TRUE) {
   if (FR) df <- dplyr::mutate(df, label = dplyr::coalesce(unname(label_fr[id]), label))
-  g <- df %>%
+  df %>%
     rank_by_views() %>%
     add_links() %>%
-    gt::gt(locale = tr("fr", "en")) |>
-    gt::fmt_markdown(columns = "id")
-  if (FR) g <- gt::cols_label(g, id = "source", label = "nom")
-  if (interactive) g <- gt::opt_interactive(g, use_search = T, use_resizers = T, use_compact_mode = T)
-  g
+    dplyr::select(id, label) %>%
+    reactable::reactable(
+      searchable = interactive,
+      pagination = interactive,
+      defaultPageSize = 10,
+      showPageSizeOptions = interactive,
+      pageSizeOptions = c(5, 10, 20, 50),
+      compact = TRUE,
+      resizable = TRUE,
+      highlight = TRUE,
+      wrap = TRUE,
+      language = rt_lang(),
+      defaultColDef = reactable::colDef(
+        align = "left",
+        headerStyle = list(fontWeight = "bold"),
+        style = list(whiteSpace = "normal", wordBreak = "break-word")
+      ),
+      columns = list(
+        id    = reactable::colDef(name = "source", html = TRUE, minWidth = 90, maxWidth = 200),
+        label = reactable::colDef(name = tr("nom", "name"), minWidth = 200)
+      )
+    )
 }
 ```
 
@@ -482,17 +501,7 @@ cat(tr(
 
 ```{r, echo = FALSE}
 microeconomic_datasets %>%
-  rank_by_views() %>%
-  mutate(`.html` = as.Date(file.info(paste0(id, "/index.html"))$mtime),
-         `.html` = glue::glue("[{.html}](https://fgeerolf.com/data/{id}/index.html)")) %>%
-  add_links() %>%
-  gt::gt()|>
-  gt::fmt_markdown(columns = c("id", ".html"))|>
-  gt::opt_interactive(
-    use_search = T,
-    use_resizers = T,
-    use_compact_mode = T
-  )
+  source_table()
 ```
 
 
