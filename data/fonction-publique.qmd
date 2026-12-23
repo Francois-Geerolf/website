@@ -21,6 +21,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("fonction-publique")
+```
+
 # Dernières données
 
 Survolez les graphiques interactifs pour lire les chiffres de chaque période.

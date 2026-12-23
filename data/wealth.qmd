@@ -15,6 +15,13 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 Household wealth and its distribution (ECB Distributional Wealth Accounts, Federal Reserve Distributional Financial Accounts, OECD wealth surveys) and national balance sheets.
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("wealth")
+```
+
 # Latest data
 
 ::: {.panel-tabset}

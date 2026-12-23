@@ -1,0 +1,272 @@
+id,zones,icone,fr,en,fr2,en2,src,def,freq,affiche,ecart,unite,dec,facteur,reel,page
+pib_trim,FR,📈,PIB,GDP,"en volume, sur un trimestre","volume, over one quarter",serie,insee-cles-t/pib_vol,T,evol,%,%,1,1,,insee/CNT-2020-PIB-EQB-RF
+pib_annuel,FR,💶,PIB annuel,Annual GDP,en euros courants,current euros,serie,insee-cles-a/pib,A,niveau,%,Md€,0,1,,insee/CNA-2020-PIB
+pib_hab_eur,FR,🧍,PIB par habitant,GDP per capita,"par an, en volume (euros de 2020)","per year, in volume (2020 euros)",serie,insee-cles-a/pib_habitant,A,niveau,%,€,0,1,,insee/T_1115
+climat,FR,🌡️,Climat des affaires,Business climate,moyenne de longue période : 100,long-run average: 100,serie,conjoncture/climat_affaires,M,niveau,abs,,1,1,,insee/CLIMAT-AFFAIRES
+climat_emploi,FR,🧭,Climat de l'emploi,Employment climate,moyenne de longue période : 100,long-run average: 100,serie,conjoncture/climat_emploi,M,niveau,abs,,1,1,,insee/CLIMAT-AFFAIRES
+confiance,FR,🙂,Confiance des ménages,Household confidence,moyenne de longue période : 100,long-run average: 100,serie,insee-cles-m/confiance_menages,M,niveau,abs,,0,1,,insee/ENQ-CONJ-MENAGES
+ipi,FR,🏭,Production manufacturière,Manufacturing output,"en volume, sur un mois","volume, over one month",serie,conjoncture/ipi_manufacturiere,M,evol,%,%,1,1,,insee/IPI-2021
+ipi_transport,FR,✈️,Production de matériels de transport,Transport equipment output,"en volume, sur un an","volume, over one year",serie,industrie/transport,M,ga,%,%,1,1,,insee/IPI-2021
+ipi_agro,FR,🥫,Production agroalimentaire,Food industry output,"en volume, sur un an","volume, over one year",serie,industrie/agroalimentaire,M,ga,%,%,1,1,,insee/IPI-2021
+climat_industrie,FR,🌡️,Climat des affaires dans l'industrie,Business climate in manufacturing,moyenne de longue période : 100,long-run average: 100,serie,industrie/climat_industrie,M,niveau,abs,,1,1,,insee/ENQ-CONJ-ACT-IND
+tuc,FR,⚙️,Utilisation des capacités de production,Capacity utilisation,industrie manufacturière,manufacturing,serie,industrie-fp-trim/tuc,T,niveau,pt,%,1,1,,insee/ENQ-CONJ-ACT-IND
+conso_biens,FR,🛒,Consommation des ménages en biens,Household consumption of goods,"en volume, sur un mois","volume, over one month",serie,insee-cles-m/conso_biens,M,evol,%,%,1,1,,insee/CONSO-MENAGES-2020
+ipc,FR,🧺,Inflation (IPC),Inflation (CPI),"prix à la consommation, sur un an","consumer prices, over one year",serie,insee-ipc/ipc,M,ga,%,%,1,1,,insee/IPC-2025
+ipch,FR,⚖️,Inflation (IPCH),Inflation (HICP),"indice harmonisé européen, sur un an","European harmonised index, over one year",serie,insee-ipc/ipch,M,ga,%,%,1,1,,insee/IPCH-2025
+ipc_sj,FR,🎯,Inflation sous-jacente,Core inflation,"hors prix volatils et tarifs publics, sur un an","excluding volatile and regulated prices, over one year",serie,insee-ipc/sous_jacent,M,ga,%,%,1,1,,insee/IPC-2025
+ipc_alim,FR,🥖,Prix de l'alimentation,Food prices,"prix à la consommation, sur un an","consumer prices, over one year",serie,insee-ipc/alimentation,M,ga,%,%,1,1,,insee/IPC-2025
+ipc_energie,FR,⛽,Prix de l'énergie,Energy prices,"prix à la consommation, sur un an","consumer prices, over one year",serie,insee-ipc/energie,M,ga,%,%,1,1,,insee/IPC-2025
+ipc_services,FR,💇,Prix des services,Services prices,"prix à la consommation, sur un an","consumer prices, over one year",serie,insee-ipc/services,M,ga,%,%,1,1,,insee/IPC-2025
+ipc_manuf,FR,👕,Prix des produits manufacturés,Manufactured goods prices,"prix à la consommation, sur un an","consumer prices, over one year",serie,insee-ipc/manufactures,M,ga,%,%,1,1,,insee/IPC-2025
+ipc_tabac,FR,🚬,Tabac,Tobacco prices,"prix à la consommation, sur un an","consumer prices, over one year",serie,insee-ipc/tabac,M,ga,%,%,1,1,,insee/IPC-2025
+prix_production,FR,📦,Prix de production de l'industrie,Industrial producer prices,"marché français, sur un an","domestic market, over one year",serie,insee-cles-m/prix_production,M,ga,%,%,1,1,,insee/IPPI-2021
+chomage_bit,FR,🔎,Taux de chômage,Unemployment rate,"au sens du BIT, France hors Mayotte","ILO definition, France excluding Mayotte",serie,chomage/ensemble,T,niveau,pt,%,1,1,,insee/CHOMAGE-TRIM-NATIONAL
+chomage_jeunes_bit,FR,🎓,Taux de chômage des moins de 25 ans,"Unemployment rate, under 25",au sens du BIT,ILO definition,serie,chomage/moins_25,T,niveau,pt,%,1,1,,insee/CHOMAGE-TRIM-NATIONAL
+chomage_seniors,FR,🧓,Taux de chômage des 50 ans ou plus,"Unemployment rate, 50 and over",au sens du BIT,ILO definition,serie,chomage/plus_50,T,niveau,pt,%,1,1,,insee/CHOMAGE-TRIM-NATIONAL
+taux_emploi_fr,FR,💼,Taux d'emploi,Employment rate,15 à 64 ans,aged 15 to 64,serie,insee-cles-t/taux_emploi,T,niveau,pt,%,1,1,,insee/EMPLOI-BIT-TRIM
+neet,FR,🚪,Jeunes ni en emploi ni en formation,Young people not in employment or education,"NEET, part des 15 à 29 ans","NEET, share of people aged 15 to 29",serie,insee-cles-t/neet,T,niveau,pt,%,1,1,,insee/EMPLOI-BIT-TRIM
+emploi,FR,👥,Emploi salarié,Payroll employment,en fin de trimestre,end of quarter,serie,emploi-salarie/total,T,niveau,%,millions,2,0.001,,insee/EMPLOI-SALARIE-TRIM-NATIONAL
+emploi_prive,FR,🏢,Emploi salarié privé,Private payroll employment,en fin de trimestre,end of quarter,serie,emploi-salarie/prive,T,niveau,%,millions,2,0.001,,insee/EMPLOI-SALARIE-TRIM-NATIONAL
+emploi_public,FR,🏛️,Emploi salarié public,Public payroll employment,en fin de trimestre,end of quarter,serie,emploi-salarie/public,T,niveau,%,millions,2,0.001,,insee/EMPLOI-SALARIE-TRIM-NATIONAL
+emploi_industrie,FR,👷,Emploi salarié dans l'industrie,Payroll employment in industry,"hors intérim, en fin de trimestre","excluding temporary agency work, end of quarter",serie,emploi-salarie/industrie,T,niveau,%,millions,2,0.001,,insee/EMPLOI-SALARIE-TRIM-NATIONAL
+emploi_construction,FR,🧱,Emploi salarié dans la construction,Payroll employment in construction,"hors intérim, en fin de trimestre","excluding temporary agency work, end of quarter",serie,emploi-salarie/construction,T,niveau,%,millions,2,0.001,,insee/EMPLOI-SALARIE-TRIM-NATIONAL
+smic,FR,🪙,Smic net,Net minimum wage,"par mois, pour 35 heures par semaine","per month, 35-hour week",serie,insee-cles-m/smic_net,M,palier,%,€,0,1,1,insee/SMIC-COTISATIONS
+salaire_net,FR,💰,Salaire net moyen,Average net wage,"secteur privé, par mois en équivalent temps plein","private sector, per month, full-time equivalent",serie,insee-cles-a/salaire_net,A,niveau,%,€,0,1,1,insee/SALAIRES-ANNUELS
+smpt,FR,📊,Salaire moyen par tête,Average wage per employee,"ensemble de l'économie, brut, sur un an","whole economy, gross, over one year",serie,salaires/smpt,T,ga,%,%,1,1,1,insee/t_salaire_val
+ecart_fh,FR,👩‍💼,Écart de salaire entre femmes et hommes,Gender pay gap,"secteur privé, en équivalent temps plein","private sector, full-time equivalent",serie,insee-cles-a/ecart_salaire_fh,A,niveau,pt,%,1,1,,insee/SALAIRES-ANNUELS
+pa_uc,FR,🛍️,Pouvoir d'achat des ménages,Household purchasing power,"par unité de consommation, sur un trimestre","per consumption unit, over one quarter",serie,insee-cles-t/pouvoir_achat_uc,T,evol,%,%,1,1,,insee/t_pouvachat_val
+preengagees,FR,🔒,Dépenses pré-engagées,Pre-committed spending,"loyers, abonnements, assurances… en part du revenu disponible","rents, subscriptions, insurance… share of disposable income",serie,insee-cles-a/preengagees,A,niveau,pt,%,1,1,,insee/t_2102
+epargne_fr,FR,🐖,Taux d'épargne des ménages,Household saving rate,en part du revenu disponible,share of disposable income,serie,pouvoir-achat/taux_epargne,T,niveau,pt,%,1,1,,insee/t_pouvachat_val
+epargne_fin,FR,📥,Taux d'épargne financière,Financial saving rate,"ménages, en part du revenu disponible","households, share of disposable income",serie,pouvoir-achat/taux_epargne_fin,T,niveau,pt,%,1,1,,insee/t_pouvachat_val
+niveau_vie,FR,🏡,Niveau de vie médian,Median living standard,"par mois, pour une personne seule","per month, single person",serie,insee-cles-a/niveau_vie_median,A,niveau,%,€,0,1,1,insee/ip2117
+pauvrete,FR,🤝,Taux de pauvreté,Poverty rate,seuil à 60 % du niveau de vie médian,below 60% of the median living standard,serie,insee-cles-a/taux_pauvrete,A,niveau,pt,%,1,1,,insee/ip2117
+gini_fr,FR,📐,Indice de Gini,Gini index,niveaux de vie ; 0 = égalité parfaite,living standards; 0 = perfect equality,serie,insee-cles-a/gini,A,niveau,abs,,3,1,,insee/ip2117
+patrimoine,FR,🏦,Patrimoine net des ménages,Household net wealth,en années de revenu disponible,in years of disposable income,serie,insee-cles-a/patrimoine_revenu,A,niveau,abs,ans,1,1,,insee/T_8210
+prix_logements,FR,🏠,Prix des logements anciens,Prices of existing homes,"France métropolitaine, sur un an","metropolitan France, over one year",serie,logement-prix-loyers/prix_france,T,ga,%,%,1,1,,insee/IPLA-IPLNA-2015
+prix_paris,FR,🗼,Prix des appartements anciens à Paris,Prices of existing flats in Paris,sur un an,over one year,serie,logement-prix-loyers/prix_paris_appart,T,ga,%,%,1,1,,insee/IPLA-IPLNA-2015
+loyers,FR,🔑,Loyers,Rents,"secteurs libre et social, sur un an","private and social housing, over one year",serie,insee-cles-t/loyers,T,ga,%,%,1,1,,insee/INDICES_LOYERS
+loyers_libre,FR,🏘️,Loyers du secteur libre,Private-sector rents,"France métropolitaine, sur un an","metropolitan France, over one year",serie,logement-prix-loyers/loyer_libre,T,ga,%,%,1,1,,insee/INDICES_LOYERS
+loyers_social,FR,🏢,Loyers du secteur social,Social housing rents,"France métropolitaine, sur un an","metropolitan France, over one year",serie,logement-prix-loyers/loyer_social,T,ga,%,%,1,1,,insee/INDICES_LOYERS
+loyers_paris,FR,🗼,Loyers du secteur libre à Paris,Private-sector rents in Paris,"agglomération parisienne, sur un an","Paris urban area, over one year",serie,logement-prix-loyers/loyer_libre_paris,T,ga,%,%,1,1,,insee/INDICES_LOYERS
+irl,FR,📜,Indice de référence des loyers (IRL),Rent reference index (IRL),"plafond de révision des loyers, sur un an","cap on rent increases, over one year",serie,logement-prix-loyers/irl,T,ga,%,%,1,1,,insee/IRL
+logements_commences,FR,🧱,Logements commencés,Housing starts,cumul sur 12 mois,12-month total,serie,insee-cles-m/logements_commences_12m,M,niveau,%,,0,1,,insee/CONSTRUCTION-LOGEMENTS
+taux_marge,FR,🧮,Taux de marge,Profit share,"sociétés non financières, en part de la valeur ajoutée","non-financial corporations, share of value added",serie,insee-cles-t/taux_marge,T,niveau,pt,%,1,1,,insee/t_txmargesnf_val
+part_manuf,FR,🏭,Poids de l'industrie manufacturière,Manufacturing share,en part de la valeur ajoutée totale,share of total value added,serie,insee-cles-a/part_manufacturier,A,niveau,pt,%,1,1,,insee/T_6201_6203
+defaillances,FR,🥀,Défaillances d'entreprises,Business failures,cumul sur 12 mois,12-month total,serie,insee-cles-m/defaillances_12m,M,niveau,%,,0,1,,insee/DEFAILLANCES-ENTREPRISES
+dette_fr,FR,🏛️,Dette publique,Government debt,"au sens de Maastricht, en part du PIB","Maastricht definition, share of GDP",serie,finances-publiques/dette_pib,T,niveau,pt,%,1,1,,insee/DETTE-TRIM-APU-2020
+dette_eur,FR,💳,Dette publique en euros,Government debt in euros,au sens de Maastricht,Maastricht definition,serie,finances-publiques/dette_mds,T,niveau,%,Md€,0,1000,,insee/DETTE-TRIM-APU-2020
+solde_fr,FR,📉,Solde public,Government balance,en part du PIB (déficit si négatif),share of GDP (deficit if negative),serie,insee-cles-a/solde_public_pib,A,niveau,pt,%,1,1,,insee/t_3106
+depenses_fr,FR,💸,Dépenses publiques,Government expenditure,en part du PIB,share of GDP,serie,insee-cles-a/depenses_pib,A,niveau,pt,%,1,1,,insee/t_3201
+po,FR,🧾,Prélèvements obligatoires,Taxes and social contributions,en part du PIB,share of GDP,serie,insee-cles-a/po_pib,A,niveau,pt,%,1,1,,insee/t_3216
+interets,FR,⏳,Intérêts de la dette publique,Interest on government debt,par an,per year,serie,insee-cles-a/interets,A,niveau,%,Md€,1,1,,insee/t_3201
+solde_ext,FR,🌍,Solde extérieur,External balance,"biens et services, en part du PIB","goods and services, share of GDP",serie,insee-cles-t/solde_exterieur_pib,T,niveau,pt,%,1,1,,insee/CNT-2020-PIB-EQB-RF
+solde_biens,FR,⚓,Solde commercial des biens,Goods trade balance,cumul sur 12 mois,12-month total,serie,insee-cles-m/solde_biens_12m,M,niveau,abs,Md€,1,1,,insee/COM-EXT
+solde_manuf,FR,🔩,Solde des produits manufacturés,Trade balance in manufactured goods,en part du PIB,share of GDP,serie,insee-cles-t/solde_manufacture_pib,T,niveau,pt,%,1,1,,insee/CNT-2020-OPERATIONS
+population,FR,👪,Population,Population,"au 1er janvier, France y compris Mayotte","on 1 January, including Mayotte",serie,insee-cles-a/population,A,niveau,%,millions,2,0.000001,,insee/ip2087
+naissances,FR,👶,Naissances,Births,cumul sur 12 mois,12-month total,serie,insee-cles-m/naissances_12m,M,niveau,%,,0,1,,insee/NAISSANCES-FECONDITE
+deces,FR,🕯️,Décès,Deaths,cumul sur 12 mois,12-month total,serie,insee-cles-m/deces_12m,M,niveau,%,,0,1,,insee/DECES-MORTALITE
+solde_naturel,FR,➕,Solde naturel,Natural balance,naissances moins décès sur 12 mois,births minus deaths over 12 months,serie,insee-cles-m/solde_naturel_12m,M,niveau,abs,,0,1,,insee/DECES-MORTALITE
+fecondite_fr,FR,🍼,Indicateur de fécondité,Fertility rate,enfants par femme,children per woman,serie,insee-cles-a/fecondite,A,niveau,abs,,2,1,,insee/NAISSANCES-FECONDITE
+esp_f,FR,👩,Espérance de vie des femmes,Life expectancy of women,à la naissance,at birth,serie,insee-cles-a/esperance_vie_f,A,niveau,abs,ans,1,1,,insee/DECES-MORTALITE
+esp_h,FR,👨,Espérance de vie des hommes,Life expectancy of men,à la naissance,at birth,serie,insee-cles-a/esperance_vie_h,A,niveau,abs,ans,1,1,,insee/DECES-MORTALITE
+itb,FR,🎫,Traitement brut des fonctionnaires,Civil servants' gross pay index,"indice, sur un an","index, over one year",serie,industrie-fp-trim/itb,T,ga,%,%,1,1,1,insee/INDICE-TRAITEMENT-FP
+smb,FR,💰,Salaire mensuel de base,Basic monthly wage,"hors primes et heures supplémentaires, sur un an","excluding bonuses and overtime, over one year",dares,salaires/smb,T,ga,%,%,1,1,,dares/les-indices-de-salaire-de-base-provisoires
+negocies,EA,🤝,Salaires négociés,Negotiated wages,sur un an,over one year,serie,salaires-negocies/total,T,niveau,pt,%,1,1,,ecb/INW
+ecart_ipch_ipc,FR,↔️,Écart entre IPCH et IPC,Gap between HICP and CPI,"inflation sur un an, IPCH moins IPC","inflation over one year, HICP minus CPI",derive,ecart_ipch_ipc,M,niveau,abs,pt,1,1,,insee/IPCH-IPC-2025-ensemble
+itb_reel,FR,📉,Traitement brut réel des fonctionnaires,Civil servants' real pay,"corrigé des prix (IPCH), sur un an","adjusted for inflation (HICP), over one year",derive,itb_reel,T,ga,%,%,1,1,,insee/INDICE-TRAITEMENT-FP
+part_public,FR,⚖️,Part de l'emploi public,Public employment share,en part de l'emploi salarié,share of payroll employment,derive,part_emploi_public,T,niveau,pt,%,1,1,,insee/EMPLOI-SALARIE-TRIM-NATIONAL
+seuil_pauvrete,FR,🚪,Seuil de pauvreté,Poverty line,"60 % du niveau de vie médian, par mois pour une personne seule","60% of the median living standard, per month for a single person",derive,seuil_pauvrete,A,niveau,%,€,0,1,1,insee/ip2117
+nb_pauvres,FR,👥,Personnes pauvres,People in poverty,seuil à 60 % du niveau de vie médian,below 60% of the median living standard,derive,nb_pauvres,A,niveau,%,millions,2,0.001,,insee/ip2117
+intensite_pauvrete,FR,📏,Intensité de la pauvreté,Poverty gap,écart entre le niveau de vie médian des pauvres et le seuil,gap between the median living standard of the poor and the poverty line,derive,intensite_pauvrete,A,niveau,pt,%,1,1,,insee/ip2117
+d9_d1,FR,🪜,Rapport interdécile (D9/D1),D9/D1 ratio,niveau de vie plancher des 10 % les plus aisés sur plafond des 10 % les plus modestes,"top-decile threshold over bottom-decile threshold, living standards",derive,d9_d1,A,niveau,abs,,2,1,,insee/ip2117
+s80_s20,FR,⚖️,Rapport S80/S20,S80/S20 ratio,niveau de vie moyen des 20 % les plus aisés sur celui des 20 % les plus modestes,"average living standard, top 20% over bottom 20%",derive,s80_s20,A,niveau,abs,,2,1,,insee/ip2117
+ventes_logements,FR,🤝,Ventes de logements anciens,Sales of existing homes,cumul sur 12 mois,12-month total,derive,ventes_logements,M,niveau,%,,0,1000,,cgedd/nombre-vente-maison-appartement-ancien
+gazole,FR DE IT ES EU,⛽,Gazole,Diesel,"prix à la pompe, par litre, taxes comprises","pump price, per litre, including taxes",derive,gazole,J,niveau,%,€,2,1,,ec/WOB
+sp95,FR DE IT ES EU,🚗,Essence sans plomb 95,Petrol (Euro 95),"prix à la pompe, par litre, taxes comprises","pump price, per litre, including taxes",derive,sp95,J,niveau,%,€,2,1,,ec/WOB
+salaire_reel_us,US,🛒,Salaire horaire réel,Real hourly earnings,"secteur privé, corrigé des prix (CPI), sur un an","private sector, adjusted for CPI inflation, over one year",derive,salaire_reel_us,M,ga,%,%,1,1,,fred/wage
+excedent_liquidite,EA,💧,Excédent de liquidité,Excess liquidity,réserves des banques au-delà des obligations,bank reserves beyond requirements,derive,excedent_liquidite,J,niveau,%,Md€,0,0.001,,ecb/liq_daily
+courant_ea,EA,⚖️,Solde courant,Current account,"en part du PIB, sur quatre trimestres","share of GDP, four quarters",derive,courant_ea,T,niveau,pt,%,1,1,,ecb/BPS
+biens_ea,EA,⚓,Solde des biens,Goods balance,cumul sur 12 mois,12-month total,derive,biens_ea,M,niveau,abs,Md€,0,0.001,,ecb/BPS
+ges,EU FR DE IT ES PL,🌫️,Émissions de gaz à effet de serre,Greenhouse gas emissions,"activités et ménages, cumul sur 4 trimestres","industries and households, 4-quarter total",derive,ges_4t,T,niveau,%,Mt,0,1,,eurostat/env_ac_aigg_q
+pib,GB JP CN,📈,PIB,GDP,"en volume, sur un trimestre","volume, over one quarter",derive,pib_chaine,T,evol,%,%,1,1,,oecd/KEI
+livret_a_taux,FR,📒,Taux du Livret A,Livret A rate,livret d'épargne réglementé,regulated savings account,bdf,MIR1/MIR1.M.FR.B.L23FRLA.D.R.A.2230U6.EUR.O,M,palier,pt,%,2,1,,bdf/MIR1
+livret_a,FR,📗,Encours des livrets A,Livret A deposits,livrets A et bleus des ménages,"households, including Livret Bleu",bdf,BSI1/BSI1.M.FR.N.A.L23FRAB.A.1.U6.2250.Z01.E,M,niveau,%,Md€,0,0.001,,bdf/BSI1
+assurance_vie,FR,☂️,Encours de l'assurance-vie,Life insurance reserves,contrats rachetables,redeemable contracts,bdf,ACPR_ASS_RC/ACPR_ASS_RC.A.FR.FLUX.B.PROV_VIE.AD._Z._Z.TOT.FLUX_TOT.TOT.SOLO.T.RACH,A,niveau,%,Md€,0,1,,bdf/ACPR_ASS_RC
+placements,FR,💰,Placements financiers des ménages,Household financial investments,encours,outstanding,bdf,CNFSI/CNFSI.Q.N.FR.W0.S1M.S1.N.A.LE.PPFI._Z._Z.XDC._T.S.V.N._T,T,niveau,%,Md€,0,1,,bdf/CNFSI
+patrimoine_median,FR,🏡,Patrimoine net médian,Median net wealth,"par ménage, dettes déduites","per household, net of debt",bdf,DWA1/DWA1.Q.FR.S14.N.LE.NWA._Z.EUR_MD.S.N,T,niveau,%,€,0,1,1,bdf/DWA1
+patrimoine_top10,FR,👑,Part du patrimoine des 10 % les plus riches,Wealth share of the top 10%,en part du patrimoine net total,share of total net wealth,bdf,DWA1/DWA1.Q.FR.S14._Z._Z.NWA.T10.PT.S.N,T,niveau,pt,%,1,1,,bdf/DWA1
+dette_menages,FR,👪,Dette des ménages,Household debt,en part du revenu disponible,share of disposable income,bdf,CNFSI/CNFSI.Q.S.FR.W0.S1M.S1.N.L.LE.DETT.T._Z.XDC_R_B6G_S1M._T.S.V.N._T,T,niveau,pt,%,1,1,,bdf/CNFSI
+surendettement,FR,🆘,Dossiers de surendettement,Household over-indebtedness filings,"déposés, cumul sur 12 mois","filed, 12-month total",bdf,IFI/IFI.M.FR.SUREN.DEPOT+12,M,niveau,%,,0,1,,bdf/IFI
+taux_credit,FR,🏦,Taux des crédits à l'habitat,Housing loan rate,"crédits nouveaux, hors renégociations","new loans, excluding renegotiations",bdf,MIR1/MIR1.M.FR.B.A22HR.A.R.A.2254U6.EUR.N,M,niveau,pt,%,2,1,,bdf/MIR1
+credit_prod,FR,✍️,Nouveaux crédits à l'habitat,New housing loans,"par mois, hors renégociations","per month, excluding renegotiations",bdf,MIR1/MIR1.M.FR.B.A22HR.A.5.A.2254U6.EUR.N,M,niveau,%,Md€,1,1,,bdf/MIR1
+credit_encours,FR,📚,Encours de crédits à l'habitat,Outstanding housing loans,"particuliers, sur un an","individuals, over one year",bdf,BSI1/BSI1.M.FR.N.R.A220Z.A.I.U6.2254FR.Z01.A,M,niveau,pt,%,1,1,,bdf/BSI1
+credit_entreprises,FR,🏗️,Taux des crédits aux entreprises,Business loan rate,"crédits nouveaux, sociétés non financières","new loans, non-financial corporations",bdf,MIR1/MIR1.M.FR.B.A20.A.R.A.2240U6.EUR.N,M,niveau,pt,%,2,1,,bdf/MIR1
+nego_branches,FR,🤝,Salaires négociés dans les branches,Industry-level negotiated wages,"minima de branche, sur un an","wage floors, over one year",bdf,INW/INW.Q.FR.N.INWR.000000.FR2.GY.IX,T,niveau,pt,%,1,1,,bdf/INW
+nego_entreprises,FR,🏢,Salaires négociés dans les entreprises,Firm-level negotiated wages,hausse moyenne prévue par les accords,average increase in agreements,bdf,INW/INW.Q.FR.N.INWR.FR_000100.FR2.GY.IX,T,niveau,pt,%,1,1,,bdf/INW
+antic_1an,FR,🔮,Inflation anticipée à un an,Expected inflation one year ahead,"par les chefs d'entreprise, médiane","by business leaders, median",bdf,SI_AI/SI_AI.Q.N01.N.TA._Z.ANTINF02.ME,T,niveau,pt,%,1,1,,bdf/SI_AI
+antic_5ans,FR,🎯,Inflation anticipée à 3-5 ans,Expected inflation 3-5 years ahead,"par les chefs d'entreprise, médiane","by business leaders, median",bdf,SI_AI/SI_AI.Q.N01.N.TA._Z.ANTINF03.ME,T,niveau,pt,%,1,1,,bdf/SI_AI
+non_residents,FR,🌐,Dette de l'État détenue par les non-résidents,State debt held by non-residents,"en part des titres d'État, valeur de marché","share of state securities, market value",bdf,DET2/DET2.Q.N.FR.W1.S13111.S1.N.L.LE.F3.T._Z.PT._T.M.V.N._T,T,niveau,pt,%,1,1,,bdf/DET2
+dette_bdf,FR,🧲,Dette de l'État détenue par la Banque de France,State debt held by the Banque de France,en part des titres à long terme (OAT),share of long-term securities (OATs),bdf,DET2/DET2.Q.N.FR.W2.S13111.S121.N.L.LE.F3.L._Z.PT._T.M.V.N._T,T,niveau,pt,%,1,1,,bdf/DET2
+courant_eur,FR,⚖️,Solde des transactions courantes,Current account balance,cumul sur 12 mois,12-month total,bdf,BPM6/BPM6.M.S_C12.FR.W1.S1.S1.T.B.CA._Z._Z._Z.EUR._T._X.N.ALL,M,niveau,abs,Md€,1,0.001,,bdf/BPM6
+solde_energie,FR,🛢️,Solde énergétique,Energy trade balance,cumul sur 12 mois,12-month total,bdf,BPM6/BPM6.M.S_C12.FR.W1.S1.S1.T.B.GE._Z._Z._Z.EUR._T._X.N.ALL,M,niveau,abs,Md€,1,0.001,,bdf/BPM6
+smb_reel,FR,🛒,Salaire mensuel de base réel,Real basic monthly wage,"corrigé des prix (IPCH), sur un an","adjusted for inflation (HICP), over one year",dares,salaires/smb_reel,T,ga,%,%,1,1,,dares/les-indices-de-salaire-de-base-provisoires
+shboe,FR,⏱️,Salaire horaire des ouvriers et employés,Hourly wage of blue- and white-collar workers,"SHBOE, qui sert à revaloriser le Smic, sur un an","used to index the minimum wage, over one year",dares,salaires/shboe,T,ga,%,%,1,1,1,dares/les-indices-de-salaire-de-base-provisoires
+inscrits_a,FR,📋,"Inscrits à France Travail, catégorie A","Registered job seekers, category A",sans aucune activité dans le mois,no work during the month,dares,inscrits/a,M,niveau,%,millions,2,0.000001,,dares/demandeurs-emploi-inscrits-france-travail-donnees-mensuelles
+inscrits_abc,FR,👥,"Inscrits à France Travail, catégories A, B et C","Registered job seekers, categories A, B and C","tenus de chercher un emploi, avec ou sans activité réduite","required to look for work, with or without reduced activity",dares,inscrits/abc,M,niveau,%,millions,2,0.000001,,dares/demandeurs-emploi-inscrits-france-travail-donnees-mensuelles
+longue_duree,FR,⏳,Inscrits depuis un an ou plus,Registered for one year or more,"en part des catégories A, B et C","share of categories A, B and C",dares,inscrits/part_longue_duree,M,niveau,pt,%,1,1,,dares/demandeurs-emploi-inscrits-france-travail-donnees-mensuelles
+interim,FR,🧳,Intérimaires,Temporary agency workers,en fin de mois,end of month,dares,emploi/interim,M,niveau,%,,0,1,,dares/lemploi-interimaire
+vacants_fr,FR,📌,Taux d'emplois vacants,Job vacancy rate,"secteur privé, en part des emplois occupés et vacants","private sector, share of filled and vacant jobs",dares,emploi/taux_vacants,T,niveau,pt,%,2,1,,dares/les-emplois-vacants
+embauches_cdi,FR,🖊️,Embauches en CDI,Permanent hires,"secteur privé, par trimestre","private sector, per quarter",dares,mmo/Embauches en CDI,T,niveau,%,,0,1,,dares/les-embauches
+demissions,FR,👋,Démissions,Resignations,"CDI et CDD, par trimestre","permanent and fixed-term contracts, per quarter",dares,mmo/Démissions,T,niveau,%,,0,1,,dares/les-demissions
+ruptures,FR,✂️,Ruptures conventionnelles,Mutually agreed terminations,par trimestre,per quarter,dares,mmo/Ruptures conventionnelles,T,niveau,%,,0,1,,dares/les-ruptures-conventionnelles
+dfr,EA,🎯,Taux de dépôt de la BCE,ECB deposit facility rate,principal taux directeur de la BCE,the ECB's main policy rate,ecb,FM/FM.B.U2.EUR.4F.KR.DFR.LEV,J,palier,pt,%,2,1,,ecb/FM
+estr,EA,🌙,€STR,€STR,taux au jour le jour entre banques,overnight borrowing rate of banks,ecb,EST/EST.B.EU000A2X2A25.WT,J,niveau,pt,%,2,1,,ecb/EST
+euribor,EA,⏱️,Euribor à 3 mois,3-month Euribor,moyenne du mois,monthly average,ecb,FM/FM.M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA,M,niveau,pt,%,2,1,,ecb/FM
+bilan_bce,EA,⚖️,Bilan de l'Eurosystème,Eurosystem balance sheet,total de l'actif,total assets,ecb,ILM/ILM.W.U2.C.T000000.Z5.Z01,J,niveau,%,Md€,0,0.001,,ecb/ILM
+titres_bce,EA,📦,Titres de politique monétaire,Monetary policy securities,"détenus par l'Eurosystème (APP, PEPP et programmes antérieurs)","held by the Eurosystem (APP, PEPP and earlier programmes)",ecb,ILM/ILM.W.U2.C.A070100.U2.EUR,J,niveau,%,Md€,0,0.001,,ecb/APP_PEPP
+billets,EA,💶,Billets en circulation,Banknotes in circulation,en valeur,in value,ecb,ILM/ILM.W.U2.C.L010000.Z5.EUR,J,niveau,%,Md€,0,0.001,,ecb/BKN
+m3,EA,🪙,Masse monétaire (M3),Money supply (M3),sur un an,over one year,ecb,BSI/BSI.M.U2.Y.V.M30.X.I.U2.2300.Z01.E,M,ga,%,%,1,1,,ecb/BSI_PUB
+m1,EA,👛,Monnaie au sens étroit (M1),Narrow money (M1),"billets et dépôts à vue, sur un an","cash and overnight deposits, over one year",ecb,BSI/BSI.M.U2.Y.V.M10.X.I.U2.2300.Z01.E,M,ga,%,%,1,1,,ecb/BSI_PUB
+prets_entreprises,EA,🏭,Prêts aux entreprises,Loans to firms,"taux de croissance ajusté, sur un an","adjusted growth rate, over one year",ecb,BSI/BSI.M.U2.Y.U.A20T.A.I.U2.2240.Z01.A,M,niveau,pt,%,1,1,,ecb/BSI
+prets_menages,EA,👪,Prêts aux ménages,Loans to households,"taux de croissance ajusté, sur un an","adjusted growth rate, over one year",ecb,BSI/BSI.M.U2.Y.U.A20T.A.I.U2.2250.Z01.A,M,niveau,pt,%,1,1,,ecb/BSI
+taux_immo_ea,EA,🏠,Taux des crédits immobiliers,Mortgage rate,crédits nouveaux aux ménages,new loans to households for house purchase,ecb,MIR/MIR.M.U2.B.A2C.AM.R.A.2250.EUR.N,M,niveau,pt,%,2,1,,ecb/MIR
+taux_entreprises_ea,EA,🏗️,Coût du crédit aux entreprises,Borrowing cost of firms,crédits nouveaux,new loans,ecb,MIR/MIR.M.U2.B.A2I.AM.R.A.2240.EUR.N,M,niveau,pt,%,2,1,,ecb/MIR
+spf,EA,🔮,Inflation à long terme des prévisionnistes,Forecasters' long-term inflation,"anticipation moyenne, enquête SPF de la BCE","average expectation, ECB Survey of Professional Forecasters",ecb,SPF/SPF.Q.U2.HICP.POINT.LT.Q.AVG,T,niveau,pt,%,2,1,,ecb/SPF
+ces_1an,EA,🛒,Inflation anticipée par les consommateurs,Consumers' expected inflation,"médiane, sur les 12 prochains mois","median, over the next 12 months",ecb,CES/CES.M.Z18.ALL.T.C1120.NUM_VAR.WM|CES.M.Z17.ALL.T.C1120.NUM_VAR.WM,M,niveau,pt,%,1,1,,ecb/CES
+remuneration_ea,EA,💰,Rémunération par salarié,Compensation per employee,"nominale, sur un an","nominal, over one year",ecb,MNA/MNA.Q.Y.I10.W2.S1.S1._Z.COM_PS._Z._T._Z.IX.V.N,T,ga,%,%,1,1,,ecb/MNA
+wage_tracker,EA,🤝,Indicateur de salaires de la BCE,ECB wage tracker,"salaires négociés, primes lissées, sur un an","negotiated wages, one-off payments smoothed, over one year",ecb,EWT/EWT.Q.U2.N.WT.INWS._T.4F0.GY,T,niveau,pt,%,1,1,,ecb/EWT
+csu_ea,EA,🧮,Coûts salariaux unitaires,Unit labour costs,"par personne en emploi, sur un an","per person employed, over one year",ecb,MNA/MNA.Q.Y.I10.W2.S1.S1._Z.ULC_PS._Z._T._Z.IX.D.N,T,ga,%,%,1,1,,ecb/MNA
+emploi_ea,EA,👥,Emploi,Employment,nombre de personnes,number of persons,ecb,MNA/MNA.Q.Y.I10.W2.S1.S1._Z.EMP._Z._T._Z.PS._Z.N,T,niveau,%,millions,1,0.001,,ecb/MNA
+patrimoine_median_ea,EA,🏡,Patrimoine net médian,Median net wealth,par ménage,per household,ecb,DWA/DWA.Q.I10.S14.N.LE.NWA._Z.EUR_MD.S.N,T,niveau,%,€,0,1,,ecb/DWA
+patrimoine_top10_ea,EA,👑,Part du patrimoine des 10 % les plus riches,Wealth share of the top 10%,en part du patrimoine net des ménages,share of household net wealth,ecb,DWA/DWA.Q.I10.S14._Z._Z.NWA.T10.PT.S.N,T,niveau,pt,%,1,1,,ecb/DWA
+interets_ea,EA,⏳,Intérêts de la dette publique,Interest on government debt,"en part du PIB, quatre trimestres","share of GDP, four quarters",ecb,GFS/GFS.Q.N.I10.W0.S13.S1.C.D.D41._Z._Z._T.XDC_R_B1GQ_CY._Z.S.V.CY._T,T,niveau,pt,%,1,1,,ecb/GFS
+pen_ea,EA,🧳,Position extérieure nette,Net international investment position,en part du PIB,share of GDP,ecb,BPS/BPS.Q.N.I10.W1.S1.S1.LE.N.FA._T.F._Z.EUR_R_B1GQ._T._X.N.ALL,T,niveau,pt,%,1,1,,ecb/BPS
+target,DE FR IT ES,🎯,Solde TARGET,TARGET balance,moyenne du mois,monthly average,ecb,TGB/TGB.M.{z}.N.A094T.U2.EUR.A,M,niveau,abs,Md€,0,0.001,,ecb/TGB
+stoxx,EA,🐂,Euro Stoxx 50,Euro Stoxx 50,"indice, moyenne du mois","index, monthly average",ecb,FM/FM.M.U2.EUR.DS.EI.DJES50I.HSTA,M,niveau,%,,0,1,,ecb/FM
+ciss,EA,🌩️,Stress systémique (CISS),Systemic stress (CISS),0 = aucun ; 1 = extrême,0 = none; 1 = extreme,ecb,CISS/CISS.D.U2.Z0Z.4F.EC.SS_CIN.IDX,J,niveau,abs,,3,1,,ecb/CISS
+eur_usd,,🇺🇸,Dollars pour un euro,US dollars per euro,cours de référence de la BCE,ECB reference rate,ecb,EXR/EXR.D.USD.EUR.SP00.A,J,niveau,%,$,4,1,,ecb/EXR
+eur_gbp,,🇬🇧,Livres sterling pour un euro,Pounds sterling per euro,cours de référence de la BCE,ECB reference rate,ecb,EXR/EXR.D.GBP.EUR.SP00.A,J,niveau,%,£,4,1,,ecb/EXR
+eur_jpy,,🇯🇵,Yens pour un euro,Japanese yen per euro,cours de référence de la BCE,ECB reference rate,ecb,EXR/EXR.D.JPY.EUR.SP00.A,J,niveau,%,¥,1,1,,ecb/EXR
+eur_chf,,🇨🇭,Francs suisses pour un euro,Swiss francs per euro,cours de référence de la BCE,ECB reference rate,ecb,EXR/EXR.D.CHF.EUR.SP00.A,J,niveau,%,CHF,4,1,,ecb/EXR
+eur_cny,,🇨🇳,Yuans pour un euro,Chinese yuan per euro,cours de référence de la BCE,ECB reference rate,ecb,EXR/EXR.D.CNY.EUR.SP00.A,J,niveau,%,CNY,2,1,,ecb/EXR
+tcen,,🌐,Taux de change effectif de l'euro,Effective exchange rate of the euro,"nominal, large groupe de partenaires, T1 1999 = 100","nominal, broad group of partners, 1999 Q1 = 100",ecb,EXR/EXR.D.E03.EUR.EN00.A,J,niveau,%,,1,1,,ecb/EXR
+tcer,,🧭,Taux de change effectif réel de l'euro,Real effective exchange rate of the euro,"corrigé des prix à la consommation, T1 1999 = 100","deflated by consumer prices, 1999 Q1 = 100",ecb,EXR/EXR.M.E03.EUR.ERC0.A,M,niveau,%,,1,1,,ecb/EXR
+pib,EA EU FR DE IT ES GR PL,📈,PIB,GDP,"en volume, sur un trimestre","volume, over one quarter",eurostat,namq_10_gdp?unit=CLV_I20;s_adj=SCA;na_item=B1GQ,T,evol,%,%,1,1,,eurostat/namq_10_gdp
+pib_spa,FR DE IT ES GR PL EA,🧍,PIB par habitant,GDP per capita,"à prix comparables, UE = 100","at comparable prices, EU = 100",eurostat,nama_10_pc?unit=PC_EU27_2020_HAB_MPPS_CP;na_item=B1GQ,A,niveau,abs,,1,1,,eurostat/nama_10_pc
+conso_spa,FR DE IT ES GR PL EA,🛍️,Consommation effective par habitant,Actual consumption per capita,"à prix comparables, UE = 100","at comparable prices, EU = 100",eurostat,nama_10_pc?unit=PC_EU27_2020_HAB_MPPS_CP;na_item=P41,A,niveau,abs,,1,1,,eurostat/nama_10_pc
+inflation,EA EU FR DE IT ES GR PL,🧺,Inflation,Inflation,"IPCH, sur un an","HICP, over one year",eurostat,prc_hicp_minr?unit=I25;coicop18=TOTAL,M,ga,%,%,1,1,,eurostat/prc_hicp_minr
+sousjacente,EA EU FR DE IT ES GR PL,🎯,Inflation sous-jacente,Core inflation,"hors énergie, alimentation, alcool et tabac, sur un an","excluding energy, food, alcohol and tobacco, over one year",eurostat,prc_hicp_minr?unit=I25;coicop18=TOT_X_NRG_FOOD,M,ga,%,%,1,1,,eurostat/prc_hicp_minr
+infl_alim,EA,🥖,Prix de l'alimentation,Food prices,"alcool et tabac compris, sur un an","including alcohol and tobacco, over one year",eurostat,prc_hicp_minr?unit=I25;coicop18=FOOD,M,ga,%,%,1,1,,eurostat/prc_hicp_minr
+infl_energie,EA,⛽,Prix de l'énergie,Energy prices,"prix à la consommation, sur un an","consumer prices, over one year",eurostat,prc_hicp_minr?unit=I25;coicop18=NRG,M,ga,%,%,1,1,,eurostat/prc_hicp_minr
+infl_services,EA,💇,Prix des services,Services prices,"prix à la consommation, sur un an","consumer prices, over one year",eurostat,prc_hicp_minr?unit=I25;coicop18=SERV,M,ga,%,%,1,1,,eurostat/prc_hicp_minr
+chomage,EA EU FR DE IT ES GR PL US JP,🔎,Taux de chômage,Unemployment rate,au sens du BIT,ILO definition,eurostat,une_rt_m?s_adj=SA;age=TOTAL;unit=PC_ACT;sex=T,M,niveau,pt,%,1,1,,eurostat/une_rt_m
+chomage_jeunes,EA EU FR DE IT ES GR PL US,🎓,Taux de chômage des jeunes,Youth unemployment rate,moins de 25 ans,under 25,eurostat,une_rt_m?s_adj=SA;age=Y_LT25;unit=PC_ACT;sex=T,M,niveau,pt,%,1,1,,eurostat/une_rt_m
+dette,EA EU FR DE IT ES GR PL,🏛️,Dette publique,Government debt,"au sens de Maastricht, en part du PIB","Maastricht definition, share of GDP",eurostat,gov_10q_ggdebt?na_item=GD;sector=S13;unit=PC_GDP,T,niveau,pt,%,1,1,,eurostat/gov_10q_ggdebt
+solde,EA EU FR DE IT ES GR PL,📉,Solde public,Government balance,en part du PIB (déficit si négatif),share of GDP (deficit if negative),eurostat,gov_10dd_edpt1?na_item=B9;sector=S13;unit=PC_GDP,A,niveau,pt,%,1,1,,eurostat/gov_10dd_edpt1
+depenses,EA EU FR DE IT ES,💸,Dépenses publiques,Government expenditure,en part du PIB,share of GDP,eurostat,gov_10a_main?na_item=TE;sector=S13;unit=PC_GDP,A,niveau,pt,%,1,1,,eurostat/gov_10a_main
+remun_publique,EA FR DE IT ES,🧑‍🏫,Rémunération des agents publics,Public-sector pay,en part du PIB,share of GDP,eurostat,gov_10a_main?na_item=D1PAY;sector=S13;unit=PC_GDP,A,niveau,pt,%,1,1,,eurostat/gov_10a_main
+invest_public,EA FR DE IT ES,🏗️,Investissement public,Public investment,en part du PIB,share of GDP,eurostat,gov_10a_main?na_item=P51G;sector=S13;unit=PC_GDP,A,niveau,pt,%,1,1,,eurostat/gov_10a_main
+interets_pib,EA FR DE IT ES GR,⏳,Intérêts de la dette publique,Interest on government debt,en part du PIB,share of GDP,eurostat,gov_10a_main?na_item=D41PAY;sector=S13;unit=PC_GDP,A,niveau,pt,%,1,1,,eurostat/gov_10a_main
+prelevements,EA EU FR DE IT ES,🧾,Prélèvements obligatoires,Taxes and social contributions,en part du PIB,share of GDP,eurostat,gov_10a_taxag?na_item=D2_D5_D91_D61_M_D995;sector=S13_S212;unit=PC_GDP,A,niveau,pt,%,1,1,,eurostat/gov_10a_taxag
+dep_social,EA FR,🫂,Protection sociale,Social protection,"dépenses publiques, en part du PIB","government expenditure, share of GDP",eurostat,gov_10a_exp?na_item=TE;sector=S13;unit=PC_GDP;cofog99=GF10,A,niveau,pt,%,1,1,,eurostat/gov_10a_exp
+dep_vieillesse,FR,🧓,Vieillesse,Old age,"dépenses publiques, en part du PIB","government expenditure, share of GDP",eurostat,gov_10a_exp?na_item=TE;sector=S13;unit=PC_GDP;cofog99=GF1002,A,niveau,pt,%,1,1,,eurostat/gov_10a_exp
+dep_sante,FR,🩺,Santé,Health,"dépenses publiques, en part du PIB","government expenditure, share of GDP",eurostat,gov_10a_exp?na_item=TE;sector=S13;unit=PC_GDP;cofog99=GF07,A,niveau,pt,%,1,1,,eurostat/gov_10a_exp
+dep_enseignement,FR,🎓,Enseignement,Education,"dépenses publiques, en part du PIB","government expenditure, share of GDP",eurostat,gov_10a_exp?na_item=TE;sector=S13;unit=PC_GDP;cofog99=GF09,A,niveau,pt,%,1,1,,eurostat/gov_10a_exp
+dep_defense,FR,🛡️,Défense,Defence,"dépenses publiques, en part du PIB","government expenditure, share of GDP",eurostat,gov_10a_exp?na_item=TE;sector=S13;unit=PC_GDP;cofog99=GF02,A,niveau,pt,%,1,1,,eurostat/gov_10a_exp
+dep_economie,FR,🏭,Affaires économiques,Economic affairs,"dépenses publiques, aides et transports compris, en part du PIB","government expenditure, including subsidies and transport, share of GDP",eurostat,gov_10a_exp?na_item=TE;sector=S13;unit=PC_GDP;cofog99=GF04,A,niveau,pt,%,1,1,,eurostat/gov_10a_exp
+pensions,EU EA FR DE IT ES PL,🧓,Dépenses de pensions,Pension expenditure,"toutes pensions, en part du PIB","all pensions, share of GDP",eurostat,spr_exp_pens?unit=PC_GDP;spdepb=TOTAL;spdepm=TOTAL,A,niveau,pt,%,1,1,,eurostat/spr_exp_pens
+production,EA EU FR DE IT ES PL,🏭,Production manufacturière,Manufacturing output,"en volume, sur un an","volume, over one year",eurostat,sts_inpr_m?unit=I21;s_adj=SCA;nace_r2=C,M,ga,%,%,1,1,,eurostat/sts_inpr_m
+investissement,EA EU FR DE IT ES GR PL,🏗️,Investissement,Investment,"formation brute de capital fixe, en part du PIB","gross fixed capital formation, share of GDP",eurostat,namq_10_gdp?unit=PC_GDP;s_adj=SCA;na_item=P51G,T,niveau,pt,%,1,1,,eurostat/namq_10_gdp
+invest_snf,EA FR DE IT ES,🏢,Taux d'investissement des entreprises,Corporate investment rate,"sociétés non financières, en part de la valeur ajoutée","non-financial corporations, share of value added",eurostat,nasq_10_ki?s_adj=SCA;na_item=IRG_S11;sector=S11,T,niveau,pt,%,1,1,,eurostat/nasq_10_ki
+epargne,EA EU FR DE IT ES,🐖,Taux d'épargne des ménages,Household saving rate,en part du revenu disponible brut,share of gross disposable income,eurostat,nasq_10_ki?s_adj=SCA;na_item=SRG_S14_S15;sector=S14_S15,T,niveau,pt,%,1,1,,eurostat/nasq_10_ki
+pen,FR DE IT ES GR PL,🧳,Position extérieure nette,Net international investment position,en part du PIB,share of GDP,eurostat,tipsii10?unit=PC_GDP;bop_item=FA;stk_flow=N_LE,A,niveau,pt,%,0,1,,eurostat/tipsii10
+prix_immo,EA EU FR DE IT ES PL,🏠,Prix des logements,House prices,"neufs et anciens, sur un an","new and existing dwellings, over one year",eurostat,prc_hpi_q?purchase=TOTAL;unit=I15_Q,T,ga,%,%,1,1,,eurostat/prc_hpi_q
+cout_travail,EA EU FR DE IT ES PL,💰,Coût horaire du travail,Hourly labour cost,"ensemble de l'économie, sur un an","whole economy, over one year",eurostat,lc_lci_r2_q?unit=I20;s_adj=SCA;nace_r2=B-S;lcstruct=D1_D4_MD5,T,ga,%,%,1,1,,eurostat/lc_lci_r2_q
+prod_heure,EA EU FR DE IT ES,⏱️,Productivité horaire,Labour productivity per hour,"production réelle par heure travaillée, sur un an","real output per hour worked, over one year",eurostat,nama_10_lp_ulc?unit=I20;na_item=RLPR_HW,A,ga,%,%,1,1,,eurostat/nama_10_lp_ulc
+exclusion,EU FR DE IT ES GR PL,🧩,Risque de pauvreté ou d'exclusion,Poverty or social exclusion,"AROPE, en part de la population","AROPE, share of the population",eurostat,ilc_peps01n?unit=PC;age=TOTAL;sex=T,A,niveau,pt,%,1,1,,eurostat/ilc_peps01n
+gini,EU EA FR DE IT ES,📐,Indice de Gini,Gini index,"revenu disponible ; 0 = égalité parfaite, 100 = inégalité maximale","disposable income; 0 = perfect equality, 100 = maximum",eurostat,ilc_di12?age=TOTAL,A,niveau,abs,,1,1,,eurostat/ilc_di12
+renouvelables,EU FR DE IT ES,🍃,Énergies renouvelables,Renewable energy,en part de la consommation finale brute d'énergie,share of gross final energy consumption,eurostat,nrg_ind_ren?nrg_bal=REN,A,niveau,pt,%,1,1,,eurostat/nrg_ind_ren
+renouv_elec,EU FR DE,💡,Électricité renouvelable,Renewable electricity,en part de la consommation d'électricité,share of electricity consumption,eurostat,nrg_ind_ren?nrg_bal=REN_ELC,A,niveau,pt,%,1,1,,eurostat/nrg_ind_ren
+renouv_transport,EU FR DE,🚆,Renouvelables dans les transports,Renewables in transport,en part de la consommation d'énergie des transports,share of transport energy consumption,eurostat,nrg_ind_ren?nrg_bal=REN_TRA,A,niveau,pt,%,1,1,,eurostat/nrg_ind_ren
+ges_an,EU FR DE,🏭,Émissions annuelles de gaz à effet de serre,Annual greenhouse gas emissions,"inventaire officiel, hors usage des terres","official inventory, excluding land use",eurostat,env_air_gge?unit=MIO_T;airpol=GHG;src_crf=TOTX4_MEMO,A,niveau,%,Mt,0,1,,eurostat/env_air_gge
+electricite,EU EA FR DE IT ES,💡,Prix de l'électricité des ménages,Household electricity price,"pour 100 kWh, taxes comprises","per 100 kWh, including taxes",eurostat,nrg_pc_204?currency=EUR;tax=I_TAX;nrg_cons=KWH2500-4999,S,niveau,%,€,1,100,,eurostat/nrg_pc_204
+gaz,EU EA FR DE IT ES,🔥,Prix du gaz des ménages,Household gas price,"pour 100 kWh, taxes comprises","per 100 kWh, including taxes",eurostat,nrg_pc_202?currency=EUR;tax=I_TAX;nrg_cons=GJ20-199;unit=KWH,S,niveau,%,€,1,100,,eurostat/nrg_pc_202
+fecondite,FR DE IT ES GR PL,🍼,Fécondité,Fertility rate,enfants par femme,children per woman,eurostat,demo_find?indic_de=TOTFERRT,A,niveau,abs,,2,1,,eurostat/demo_find
+pop,EU DE IT ES GR PL,👪,Population,Population,au 1er janvier,on 1 January,eurostat,demo_gind?indic_de=JAN,A,niveau,%,millions,1,0.000001,,eurostat/demo_gind
+naissances_ue,EU DE IT ES PL,👶,Naissances,Births,dans l'année,over the year,eurostat,demo_gind?indic_de=LBIRTH,A,niveau,%,millions,2,0.000001,,eurostat/demo_gind
+esp_vie_f,EU FR DE IT,👩,Espérance de vie des femmes,Life expectancy of women,à la naissance,at birth,eurostat,demo_mlexpec?sex=F;age=Y_LT1,A,niveau,abs,ans,1,1,,eurostat/demo_mlexpec
+esp_vie_h,EU FR DE IT,👨,Espérance de vie des hommes,Life expectancy of men,à la naissance,at birth,eurostat,demo_mlexpec?sex=M;age=Y_LT1,A,niveau,abs,ans,1,1,,eurostat/demo_mlexpec
+esi,EA EU FR DE IT ES GR PL,🌡️,Climat économique,Economic sentiment,moyenne de longue période : 100,long-run average: 100,eurostat,ei_bssi_m_r2?indic=BS-ESI-I;s_adj=SA,M,niveau,abs,,1,1,,eurostat/ei_bssi_m_r2
+pib_hab,FR DE IT ES GR PL US GB JP EA OC,🧍,PIB par habitant,GDP per capita,"en volume, par an, dollars à parité de pouvoir d'achat","volume, per year, dollars at constant PPP",oecd,QNA_EXPENDITURE_CAPITA?FREQ=A&PRICE_BASE=LR,A,niveau,%,$,0,1,,oecd/QNA_EXPENDITURE_CAPITA
+pib_heure,FR DE IT ES GR PL US GB JP EA OC,⏱️,PIB par heure travaillée,GDP per hour worked,"en volume, dollars à parité de pouvoir d'achat","volume, dollars at constant PPP",oecd,PDB_LV?MEASURE=GDPHRS&UNIT_MEASURE=USD_PPP_H&PRICE_BASE=Q,A,niveau,%,$,1,1,,oecd/PDB_LV
+heures,FR DE IT ES US GB JP,🕰️,Heures travaillées,Hours worked,par an et par personne en emploi,per year and per person employed,oecd,PDB_LV?MEASURE=HRSAV,A,niveau,%,,0,1,,oecd/PDB_LV
+taux_emploi,FR DE IT ES GR PL US GB JP EA OC,💼,Taux d'emploi,Employment rate,15 à 64 ans,aged 15 to 64,oecd,IALFS_INDIC?FREQ=Q&MEASURE=EMP_WAP&ADJUSTMENT=Y&SEX=_T&AGE=Y15T64,T,niveau,pt,%,1,1,,oecd/IALFS_INDIC
+emploi_seniors,FR DE IT ES US EA OC,🧓,Taux d'emploi des 55-64 ans,"Employment rate, 55 to 64",en part de la classe d'âge,share of the age group,oecd,IALFS_INDIC?FREQ=Q&MEASURE=EMP_WAP&ADJUSTMENT=Y&SEX=_T&AGE=Y55T64,T,niveau,pt,%,1,1,,oecd/IALFS_INDIC
+emploi_femmes,FR DE IT ES US EA,👩‍💼,Taux d'emploi des femmes,Employment rate of women,15 à 64 ans,aged 15 to 64,oecd,IALFS_INDIC?FREQ=Q&MEASURE=EMP_WAP&ADJUSTMENT=Y&SEX=F&AGE=Y15T64,T,niveau,pt,%,1,1,,oecd/IALFS_INDIC
+salaire_moyen,FR DE IT ES GR PL US GB JP OC,💵,Salaire moyen,Average wage,"réel, par an, équivalent temps plein, dollars à parité de pouvoir d'achat","real, per year, full-time equivalent, dollars at constant PPP",oecd,AV_AN_WAGE?UNIT_MEASURE=USD_PPP&PRICE_BASE=Q,A,niveau,%,$,0,1,,oecd/AV_AN_WAGE
+courant,FR DE IT ES GR PL US GB JP CN,⚖️,Solde courant,Current account balance,en part du PIB,share of GDP,oecd,KEI?FREQ=Q&MEASURE=CA_GDP,T,niveau,pt,%,1,1,,oecd/KEI
+parts_marche,FR DE IT US CN,🚢,Part dans les exportations mondiales,Share of world exports,biens et services,goods and services,oecd,EO?FREQ=A&MEASURE=XSHA,A,niveau,pt,%,1,1,,oecd/EO
+prix_immo_reel,FR DE IT ES US GB,📉,Prix réels des logements,Real house prices,"corrigés de l'inflation, sur un an","adjusted for inflation, over one year",oecd,HOUSE_PRICES?FREQ=Q&MEASURE=RHP,T,ga,%,%,1,1,,oecd/HOUSE_PRICES
+prix_revenu,FR DE US GB EA,🔑,Prix des logements rapportés au revenu,House price-to-income ratio,moyenne de long terme : 100,long-term average: 100,oecd,HOUSE_PRICES?FREQ=Q&MEASURE=HPI_YDH_AVG,T,niveau,abs,,0,1,,oecd/HOUSE_PRICES
+gini_ocde,FR DE IT ES US GB,📐,Indice de Gini,Gini index,revenu disponible ; 0 = égalité parfaite,disposable income; 0 = perfect equality,oecd,IDD?MEASURE=INC_DISP_GINI&AGE=_T&METHODOLOGY=METH2012&DEFINITION=D_CUR,A,niveau,abs,,3,1,,oecd/IDD
+gini_marche,FR DE US,📏,Indice de Gini avant redistribution,Gini index before redistribution,revenu avant impôts et prestations,income before taxes and transfers,oecd,IDD?MEASURE=INC_MRKT_GINI&AGE=_T&METHODOLOGY=METH2012&DEFINITION=D_CUR,A,niveau,abs,,3,1,,oecd/IDD
+pib_dette_totale,US EA FR JP CN DE IT,🏦,Dette totale,Total debt,"ménages, entreprises et État, en part du PIB","households, firms and government, share of GDP",bis,TOTAL_CREDIT/Q:{z}:C:A:M:770:A,T,niveau,pt,%,1,1,,bis/TOTAL_CREDIT
+dette_menages_pib,US EA FR JP CN DE,👪,Dette des ménages,Household debt,en part du PIB,share of GDP,bis,TOTAL_CREDIT/Q:{z}:H:A:M:770:A,T,niveau,pt,%,1,1,,bis/TOTAL_CREDIT
+dette_entreprises,US EA FR JP CN DE,🏭,Dette des entreprises,Corporate debt,"sociétés non financières, en part du PIB","non-financial firms, share of GDP",bis,TOTAL_CREDIT/Q:{z}:N:A:M:770:A,T,niveau,pt,%,1,1,,bis/TOTAL_CREDIT
+dette,US JP GB CN,🏛️,Dette publique,Government debt,"valeur nominale, en part du PIB","nominal value, share of GDP",bis,TOTAL_CREDIT/Q:{z}:G:A:N:770:A,T,niveau,pt,%,1,1,,bis/TOTAL_CREDIT
+service_dette,US FR CN,⏳,Service de la dette privée,Private debt service ratio,"intérêts et remboursements, en part du revenu","interest and repayments, share of income",bis,DSR/Q:{z}:P,T,niveau,pt,%,1,1,,bis/DSR
+inflation,GB JP CN,🧺,Inflation,Inflation,"prix à la consommation, sur un an","consumer prices, over one year",bis,CPI/M:{z}:628,M,ga,%,%,1,1,,bis/CPI
+taux_directeur,GB JP CH CN,🏛️,Taux directeur,Policy rate,banque centrale,central bank,bis,CBPOL/D:{z},J,palier,pt,%,2,1,,bis/CBPOL_D
+prix_immo_monde,MO,🌍,Prix réels des logements dans le monde,Real house prices worldwide,"corrigés de l'inflation, sur un an","adjusted for inflation, over one year",bis,SELECTED_PP/Q:{z}:R:628,T,ga,%,%,1,1,,bis/SELECTED_PP
+credit_dollar,MO,💵,Crédit en dollars hors des États-Unis,Dollar credit outside the United States,prêts et obligations aux agents non bancaires,loans and bonds to non-banks,bis,GLI/Q:USD:3P:N:A:I:B:USD,T,niveau,%,$tn,1,0.000001,,bis/GLI
+pib,US,📈,PIB,GDP,"en volume, sur un trimestre (non annualisé)","volume, over one quarter (not annualised)",fred,gdp/GDPC1,T,evol,%,%,1,1,,fred/gdp
+inflation,US,🧺,Inflation,Inflation,"CPI, sur un an","CPI, over one year",fred,inflation/CPIAUCSL,M,ga,%,%,1,1,,fred/cpi
+sousjacente,US,🎯,Inflation sous-jacente,Core inflation,"CPI hors énergie et alimentation, sur un an","CPI excluding food and energy, over one year",fred,inflation/CPILFESL,M,ga,%,%,1,1,,fred/cpi
+pce_core,US,🧲,Inflation sous-jacente (PCE),Core PCE inflation,"hors énergie et alimentation, sur un an","excluding food and energy, over one year",fred,inflation/PCEPILFE,M,ga,%,%,1,1,,fred/inflation
+michigan,US,🔮,Inflation anticipée par les consommateurs,Consumers' expected inflation,"université du Michigan, à un an, médiane","University of Michigan, one year ahead, median",fred,inflation/MICH,M,niveau,pt,%,1,1,,fred/inflation
+t5y5,US,📊,Inflation anticipée par les marchés,Market-implied inflation,cinq ans dans cinq ans,"five-year, five-year forward",fred,inflation/T5YIFR,J,niveau,pt,%,2,1,,fred/inflation
+fed,US,🎯,Taux directeur de la Fed,Fed funds rate,haut de la fourchette cible,upper bound of the target range,fred,r/DFEDTARU,J,palier,pt,%,2,1,,fred/r
+effr,US,🌙,Taux effectif des fonds fédéraux,Effective fed funds rate,moyenne du mois,monthly average,fred,r/FEDFUNDS,M,niveau,pt,%,2,1,,fred/r
+hypotheque_us,US,🏠,Taux hypothécaire à 30 ans,30-year mortgage rate,"taux fixe, hebdomadaire","fixed rate, weekly",fred,r/MORTGAGE30US,J,niveau,pt,%,2,1,,fred/r
+payrolls,US,👥,Emploi salarié non agricole,Nonfarm payrolls,en fin de mois,monthly,fred,industry/PAYEMS,M,niveau,%,millions,1,0.001,,fred/industry
+emploi_manuf_us,US,👷,Emploi manufacturier,Manufacturing employment,salariés,employees,fred,industry/MANEMP,M,niveau,%,millions,2,0.001,,fred/industry
+ahe,US,💵,Salaire horaire moyen,Average hourly earnings,"secteur privé, sur un an","private sector, over one year",fred,wage/CES0500000003,M,ga,%,%,1,1,,fred/wage
+eci,US,📊,Indice du coût de l'emploi,Employment cost index,"salaires, sur un an","wages and salaries, over one year",fred,wage/ECIWAG,T,ga,%,%,1,1,,fred/wage
+m2,US,🪙,Masse monétaire (M2),Money supply (M2),sur un an,over one year,fred,money/M2SL,M,ga,%,%,1,1,,fred/money
+bilan_fed,US,⚖️,Bilan de la Fed,Fed balance sheet,total de l'actif,total assets,fred,money/WALCL,J,niveau,%,$tn,2,0.000001,,fred/money
+prix_immo,US,🏠,Prix des logements,House prices,"indice Case-Shiller national, sur un an","Case-Shiller national index, over one year",fred,housing/CSUSHPINSA,M,ga,%,%,1,1,,fred/housing
+loyers_us,US,🔑,Loyers,Rents,"CPI, loyers des locataires, sur un an","CPI, rent of primary residence, over one year",fred,housing/CUSR0000SEHA,M,ga,%,%,1,1,,fred/housing
+top1_us,US,👑,Part du patrimoine des 1 % les plus riches,Wealth share of the top 1%,en part du patrimoine net des ménages,share of household net wealth,fred,wealth/WFRBST01134,T,niveau,pt,%,1,1,,fred/wealth
+bas50_us,US,👥,Part du patrimoine des 50 % les moins riches,Wealth share of the bottom 50%,en part du patrimoine net des ménages,share of household net wealth,fred,wealth/WFRBSB50215,T,niveau,pt,%,1,1,,fred/wealth
+investissement,US,🏗️,Investissement privé,Private investment,en part du PIB,share of GDP,bea,pib/investissement,T,niveau,pt,%,1,1,,bea/T10105
+epargne,US,🐖,Taux d'épargne des ménages,Household saving rate,en part du revenu disponible,share of disposable income,bea,menages/epargne,M,niveau,pt,%,1,1,,bea/T20600
+epargne_nationale,US,💼,Épargne nationale brute,Gross national saving,en part du revenu national brut,share of gross national income,bea,epargne/brute,T,niveau,pt,%,1,1,,bea/T50100
+solde,US,📉,Solde public,Government balance,"toutes administrations, en part du PIB","all levels of government, share of GDP",bea,epargne/solde_public,T,niveau,pt,%,1,1,,bea/T50100
+biens_us,US,⚓,Solde des biens,Trade balance in goods,en part du PIB,share of GDP,bea,exterieur/biens,T,niveau,pt,%,1,1,,bea/T40100
+obl10,FR DE IT ES GB US JP GR PL CN,🏦,Taux d'emprunt de l'État à 10 ans,10-year government bond yield,dernière cotation,latest quote,investing,bonds/{z} 10Y,J,niveau,pt,%,2,1,,investing/bonds
+obl2,FR DE US,⏱️,Taux d'emprunt de l'État à 2 ans,2-year government bond yield,dernière cotation,latest quote,investing,bonds/{z} 2Y,J,niveau,pt,%,2,1,,investing/bonds
+obl30,FR DE US,⏳,Taux d'emprunt de l'État à 30 ans,30-year government bond yield,dernière cotation,latest quote,investing,bonds/{z} 30Y,J,niveau,pt,%,2,1,,investing/bonds
+ecart10,FR IT ES,↔️,Écart de taux avec l'Allemagne,Yield spread over Germany,"emprunts d'État à 10 ans, en points de base","10-year government bonds, in basis points",investing,bonds/{z} 10Y - Germany 10Y,J,niveau,abs,pb,0,100,,investing/spreads
+cac40,FR,🐓,CAC 40,CAC 40,"indice de prix, hors dividendes","price index, excluding dividends",investing,indices/FCHI,J,niveau,%,,0,1,,investing/indices_FRA
+cac40gr,FR,🥐,CAC 40 dividendes réinvestis,"CAC 40, dividends reinvested",dividendes bruts (CAC 40 GR),gross dividends (CAC 40 GR),investing,indices/PX1GR,J,niveau,%,,0,1,,investing/cac40
+dax,DE,🏰,DAX,DAX,dividendes réinvestis,dividends reinvested,investing,indices/GDAXI,J,niveau,%,,0,1,,investing/indices
+sp500,US,🗽,S&P 500,S&P 500,"indice de prix, hors dividendes","price index, excluding dividends",investing,indices/SPX,J,niveau,%,,0,1,,investing/indices
+sp500tr,US,🗽,S&P 500 dividendes réinvestis,"S&P 500, dividends reinvested",en dollars,in dollars,investing,indices/SPXTR,J,niveau,%,,0,1,,investing/indices
+nasdaq,US,💻,Nasdaq Composite,Nasdaq Composite,"indice de prix, hors dividendes","price index, excluding dividends",investing,indices/IXIC,J,niveau,%,,0,1,,investing/indices
+msci,,🌍,MSCI World,MSCI World,"pays développés, en dollars","developed markets, in dollars",investing,indices/MIWO00000PUS,J,niveau,%,,0,1,,investing/indices
+msci_em,,🌏,MSCI Emerging Markets,MSCI Emerging Markets,"pays émergents, en dollars","emerging markets, in dollars",investing,indices/MSCIEF,J,niveau,%,,0,1,,investing/indices
+cds,FR DE IT ES,🛡️,CDS souverain,Sovereign CDS,"assurance contre le défaut, 5 ans","insurance against default, 5 years",investing,cds/{z},J,niveau,abs,pb,0,1,,investing/cds
+usd_jpy,,🗾,Yens pour un dollar,Japanese yen per US dollar,dernière cotation,latest quote,investing,currency_crosses_USD/USD/JPY,J,niveau,%,¥,1,1,,investing/currency_crosses_USD
+brent,,🛢️,Pétrole Brent,Brent crude oil,"mer du Nord, par baril","North Sea, per barrel",investing,commodities/Brent Oil,J,niveau,%,$,1,1,,investing/commodities
+wti,,🛢️,Pétrole WTI,WTI crude oil,"États-Unis, par baril","United States, per barrel",investing,commodities/Crude Oil WTI,J,niveau,%,$,1,1,,investing/commodities
+ttf,,🔥,Gaz naturel européen,European natural gas,"TTF, par MWh","TTF, per MWh",investing,commodities/Dutch TTF Natural Gas,J,niveau,%,€,1,1,,investing/commodities
+gaz_us,,🔥,Gaz naturel américain,US natural gas,"Henry Hub, par million de BTU","Henry Hub, per million BTU",investing,commodities/Natural Gas,J,niveau,%,$,2,1,,investing/commodities
+co2,,🏭,Quotas de CO₂,CO₂ allowances,"marché européen du carbone, par tonne","EU emissions trading system, per tonne",investing,commodities/Carbon Emissions,J,niveau,%,€,1,1,,investing/commodities
+or,,🥇,Or,Gold,par once,per ounce,investing,commodities/Gold,J,niveau,%,$,0,1,,investing/commodities
+argent,,🥈,Argent,Silver,par once,per ounce,investing,commodities/Silver,J,niveau,%,$,1,1,,investing/commodities
+cuivre,,🔌,Cuivre,Copper,par livre (454 g),per pound,investing,commodities/Copper,J,niveau,%,$,2,1,,investing/commodities
+aluminium,,🥫,Aluminium,Aluminium,par tonne,per tonne,investing,commodities/Aluminum,J,niveau,%,$,0,1,,investing/commodities
+ble,,🌾,Blé,Wheat,"États-Unis, par boisseau (27 kg)","United States, per bushel (27 kg)",investing,commodities/US Wheat,J,niveau,%,$,2,0.01,,investing/commodities
+mais,,🌽,Maïs,Corn,"États-Unis, par boisseau (25 kg)","United States, per bushel (25 kg)",investing,commodities/US Corn,J,niveau,%,$,2,0.01,,investing/commodities
+cafe,,☕,Café arabica,Arabica coffee,par livre (454 g),per pound,investing,commodities/US Coffee C,J,niveau,%,$,2,0.01,,investing/commodities
+cacao,,🍫,Cacao,Cocoa,"New York, par tonne","New York, per tonne",investing,commodities/US Cocoa,J,niveau,%,$,0,1,,investing/commodities

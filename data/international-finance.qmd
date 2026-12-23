@@ -12,6 +12,13 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: international-finance <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("international-finance"))
 ```
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("international-finance")
+```
+
 # Latest data
 
 ## Current account balances in Europe, latest four quarters

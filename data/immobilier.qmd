@@ -12,6 +12,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: immobilier <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("immobilier"))
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("immobilier")
+```
+
 # Dernières données
 
 Survolez les graphiques interactifs pour lire les chiffres de chaque période.

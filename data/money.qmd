@@ -14,6 +14,13 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 Policy rates and central bank meetings are on the [monetary policy](monetary-policy.html) page.
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("money")
+```
+
 # Latest data
 
 ## Money and credit growth in the euro area

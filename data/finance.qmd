@@ -19,6 +19,13 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 Daily, interactive charts of stock indices, bond yields and exchange rates are on the [stocks](stocks.html), [interest rates](interest-rates.html) and [exchange rates](xrates.html) pages.
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("finance")
+```
+
 # Latest data
 
 ## Stock markets: Euro Stoxx, S&P 500, Nikkei (2019 = 100, log scale)

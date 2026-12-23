@@ -19,6 +19,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ```
 
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("pouvoir-achat")
+```
+
 # Derniers chiffres officiels de l'Insee
 
 ## Évolution du revenu disponible brut (RDB) et du pouvoir d’achat 

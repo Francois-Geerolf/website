@@ -50,6 +50,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 Niveau de vie des ménages (revenu disponible par unité de consommation) d'après l'enquête Revenus fiscaux et sociaux de l'Insee (dernière année : 2024), et pouvoir d'achat trimestriel des comptes nationaux.
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("niveau-de-vie")
+```
+
 # Dernières données
 
 ::: {.panel-tabset}

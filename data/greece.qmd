@@ -24,6 +24,13 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("greece")
+```
+
 # Latest data
 
 ## Real GDP since Covid-19, European countries

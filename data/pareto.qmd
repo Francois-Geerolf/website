@@ -20,6 +20,13 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 The upper tail of the French wage distribution is very close to a Pareto law: on a log-log scale, the share of full-time-equivalent employees earning more than *s* is a straight line, with a slope (Pareto exponent) of about −2.7, stable across years.
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("pareto")
+```
+
 # Latest data: wages, 2025
 
 ::: {.panel-tabset}

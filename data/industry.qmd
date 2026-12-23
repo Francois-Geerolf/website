@@ -12,6 +12,13 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: industry <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("industry"))
 ```
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("industry")
+```
+
 # Latest data
 
 ## Manufacturing output since 2019, Europe

@@ -39,6 +39,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 Dépenses des administrations publiques (État, collectivités locales, sécurité sociale) : niveau, nature, fonction et comparaison européenne. Pour le déficit et la dette, voir [dette publique](dette-publique.html) ; pour les impôts, [finances publiques](finances-publiques.html).
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("depenses-publiques")
+```
+
 # Dernières données
 
 ::: {.panel-tabset}

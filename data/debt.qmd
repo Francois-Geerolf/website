@@ -14,6 +14,13 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 Total credit to the non-financial sector (households, non-financial corporations, government), debt service ratios and household debt. For government debt alone, see [public debt](public-debt.html).
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("debt")
+```
+
 # Latest data
 
 BIS credit to the non-financial sector, all lenders, % of GDP, latest quarter.

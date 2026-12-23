@@ -14,6 +14,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ```
 
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("finances-publiques")
+```
+
 # Dernières données
 
 Survolez les graphiques interactifs pour lire les chiffres de chaque période.

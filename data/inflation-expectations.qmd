@@ -14,6 +14,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (theme datasets: auto, theme_source_datasets("inflation-expectations"))
 ```
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("inflation-expectations")
+```
+
 # Latest data
 
 Hover over the interactive charts to read the figures for each period.

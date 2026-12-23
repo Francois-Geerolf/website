@@ -15,6 +15,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 {{< include ../publications/fr/Geerolf2024a.qmd >}}
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("IPC-ou-IPCH")
+```
+
 # Derniers chiffres de l'inflation IPC et IPCH
 
 Survolez les graphiques interactifs pour lire les chiffres de chaque période.

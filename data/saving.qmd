@@ -14,6 +14,13 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 Household saving rates, national saving and investment, and net lending by sector, for France, Europe and the United States. French version: [épargne](epargne.html).
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("saving")
+```
+
 # Latest data
 
 ::: {.panel-tabset}

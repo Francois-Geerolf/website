@@ -17,6 +17,13 @@ knitr::opts_chunk$set(echo = T)
 
 Taux de pauvreté monétaire (seuil de 60 % du niveau de vie médian, sauf mention contraire), seuils de pauvreté et privation matérielle. Les dernières données de l'enquête Revenus fiscaux et sociaux (ERFS) portent sur 2024.
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("pauvrete")
+```
+
 # Dernières données
 
 ::: {.panel-tabset}

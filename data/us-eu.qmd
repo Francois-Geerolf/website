@@ -26,6 +26,13 @@ knitr::opts_chunk$set(echo = T)
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("us-eu")
+```
+
 # Latest data
 
 ## Real GDP since 2019: major economies

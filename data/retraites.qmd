@@ -20,6 +20,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/retraites.html
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("retraites")
+```
+
 # Dernières données
 
 ## Pouvoir d'achat des retraites et du point d'indice depuis 2017

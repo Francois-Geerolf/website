@@ -63,6 +63,13 @@ tribble(~ theme,
 
 
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("niveau-de-vie-2017")
+```
+
 # Chiffres officiels de l'Insee
 
 ## Selon le statut d'activité

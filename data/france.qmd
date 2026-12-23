@@ -12,6 +12,13 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: france <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("france"))
 ```
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("france")
+```
+
 # Latest data
 
 ## France, Germany, US: key indicators and OECD projections

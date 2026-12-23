@@ -13,6 +13,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ```
 
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("inflation-2017")
+```
+
 # Inflation
 
 ```{r, echo = F}

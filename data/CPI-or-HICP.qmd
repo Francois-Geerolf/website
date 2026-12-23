@@ -16,6 +16,13 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 {{< include ../publications/en/Geerolf2024a.qmd >}}
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("CPI-or-HICP")
+```
+
 # Latest CPI and HICP inflation in France
 
 Hover over the interactive charts to read the figures for each period.

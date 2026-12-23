@@ -23,6 +23,13 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("trade")
+```
+
 # Latest data
 
 ## Goods trade balance: 2019 vs. last 12 months, EU countries

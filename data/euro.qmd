@@ -29,6 +29,13 @@ tribble(~ theme,
 ```
 
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("euro")
+```
+
 # Latest data on the euro area
 
 ## ECB deposit facility rate vs. Fed funds rate

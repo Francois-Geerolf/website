@@ -20,6 +20,13 @@ knitr::opts_chunk$set(echo = T)
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("ecologie")
+```
+
 # Dernières données
 
 ## Émissions trimestrielles de GES : France, Allemagne, Italie, Espagne

@@ -14,6 +14,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 Patrimoine des ménages et des secteurs institutionnels : comptes de patrimoine de l'Insee (annuels, dernière année : fin 2025) et comptes distributionnels de patrimoine de la Banque de France et de la BCE (trimestriels).
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("patrimoine")
+```
+
 # Dernières données
 
 ::: {.panel-tabset}

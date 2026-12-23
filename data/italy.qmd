@@ -43,6 +43,13 @@ tribble(~ theme,
   theme_file_updates()
 ```
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("italy")
+```
+
 # Latest data
 
 ## Real GDP since 2008: Italy vs. Europe, France, Germany, Spain

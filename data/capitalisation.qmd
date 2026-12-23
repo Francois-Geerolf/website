@@ -18,6 +18,13 @@ colors <- arrow::read_parquet(here::here("flags", "colors.parquet"))
   arrange(source, dataset)
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("capitalisation")
+```
+
 # Rendements des marchés d'actions
 
 ::: {.panel-tabset}

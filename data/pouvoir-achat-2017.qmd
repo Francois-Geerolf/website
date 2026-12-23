@@ -27,6 +27,13 @@ tribble(~ theme,
   theme_file_updates()
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("pouvoir-achat-2017")
+```
+
 # Chiffres officiels sur « le » pouvoir d'achat au sens de l'Insee
 
 ## Annuel, 2017-

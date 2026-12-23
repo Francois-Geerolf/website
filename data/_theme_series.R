@@ -42,10 +42,15 @@ export_sources <- function(f) {
   p <- unlist(lapply(files, function(x) { c <- file.path(src, dirs, x); c[file.exists(c)][1] }))
   p[!is.na(p)]
 }
+# Arguments : ne réexporter que les séries dont le nom commence ainsi (« cles » :
+# chiffres clés des thèmes) ; sans argument, toutes.
+seulement <- commandArgs(trailingOnly = TRUE)
 export <- function(name, f, sources = NULL) {
+  if (length(seulement) && !any(startsWith(name, seulement))) return(invisible())
   r <- tryCatch(f(), error = function(e) { message(name, " : ", conditionMessage(e)); NULL })
   if (!is.null(r) && nrow(r)) {
     write_series(name, r)
+    if (is.function(sources)) sources <- sources()   # connues après lecture
     p <- if (is.null(sources)) export_sources(f) else file.path(src, sources)
     meta[[name]] <<- data.frame(name = name,
                                 updated = if (length(p)) format(max(file.mtime(p)), "%Y-%m-%d") else NA,
@@ -459,6 +464,12 @@ export("prix-ipc-deflateur", function() {
     distinct(date, series, .keep_all = TRUE)
   bind_rows(ipc, defl) |> wide() |> filter(!is.na(ipc), !is.na(deflateur))
 })
+
+# --- chiffres clés des pages thèmes ------------------------------------------
+# Une ligne de _themes_cles.csv par indicateur ; tableau : code/theme_cles.R.
+setwd(file.path(src))   # here::here() : ~/iCloud/website, pour data/{bea,dares}/_chiffres_cles.R
+source(file.path(dirname(out), "_theme_cles_series.R"))
+cles_exporter()
 
 # --- métadonnées --------------------------------------------------------------
 m <- do.call(rbind, meta)

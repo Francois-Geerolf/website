@@ -1,0 +1,81 @@
+theme,zone,base,cles
+inflation-france,FR,,ipc ipch ipc_sj ipc_alim ipc_energie ipc_services ipc_manuf loyers prix_production antic_1an
+inflation-france-2017,FR,2017-01-01,ipc ipch ipc_sj ipc_alim ipc_energie ipc_services ipc_manuf ipc_tabac loyers irl
+IPC-ou-IPCH,FR,,ipch ipc ecart_ipch_ipc ipc_sj ipc_alim ipc_energie ipc_services ipc_manuf inflation@EA
+CPI-or-HICP,FR,,ipch ipc ecart_ipch_ipc ipc_sj ipc_alim ipc_energie ipc_services ipc_manuf inflation@EA
+pouvoir-achat,FR,,pa_uc ipch smic salaire_net niveau_vie preengagees epargne_fr smb_reel confiance
+pouvoir-achat-2017,FR,2017-04-01,pa_uc ipch ipc smic salaire_net niveau_vie smpt smb_reel itb_reel preengagees epargne_fr
+salaires,FR,,smb smb_reel shboe smpt smic salaire_net ecart_fh nego_branches nego_entreprises cout_travail@EA
+niveau-de-vie,FR,,niveau_vie seuil_pauvrete pauvrete gini_fr d9_d1 pa_uc salaire_net pib_hab_eur
+niveau-de-vie-2017,FR,2017-01-01,niveau_vie seuil_pauvrete pauvrete gini_fr d9_d1 pa_uc salaire_net pib_hab_eur
+inegalites,FR,,gini_fr s80_s20 d9_d1 pauvrete patrimoine_top10 patrimoine_median ecart_fh gini@DE gini@EU
+pauvrete,FR,,pauvrete nb_pauvres seuil_pauvrete intensite_pauvrete exclusion@FR exclusion@EU neet surendettement
+redistribution,FR,,gini_marche@FR gini_ocde@FR gini_marche@US gini_ocde@US pauvrete po depenses_fr dep_social@FR dep_social@EA
+patrimoine,FR,,patrimoine patrimoine_median patrimoine_top10 placements livret_a assurance_vie prix_logements dette_menages
+epargne,FR,,epargne_fr epargne_fin epargne@EA epargne@DE placements livret_a livret_a_taux assurance_vie confiance
+chomage,FR,,chomage_bit chomage_jeunes_bit chomage_seniors neet inscrits_a inscrits_abc longue_duree chomage@EA chomage@DE vacants_fr
+emploi,FR,,emploi emploi_prive emploi_public emploi_industrie emploi_construction interim taux_emploi_fr climat_emploi embauches_cdi demissions ruptures
+productivite,FR,,pib_heure@FR pib_heure@DE pib_heure@US prod_heure@FR prod_heure@EA heures@FR heures@DE heures@US taux_emploi@FR taux_marge
+fonction-publique,FR,,emploi_public part_public itb itb_reel remun_publique@FR remun_publique@DE remun_publique@EA ipch
+demographie,FR,,population naissances deces solde_naturel fecondite_fr fecondite@DE fecondite@IT esp_f esp_h
+retraites,FR,,pensions@FR pensions@DE pensions@IT pensions@EU dep_vieillesse emploi_seniors@FR emploi_seniors@DE esp_f esp_h ipch
+capitalisation,FR,,cac40gr sp500tr msci obl10@FR livret_a_taux assurance_vie placements pensions@FR smpt
+immobilier,FR,,prix_logements prix_paris prix_immo_reel@FR prix_revenu@FR ventes_logements taux_credit credit_prod credit_encours logements_commences loyers irl
+loyers,FR,,loyers loyers_libre loyers_social loyers_paris irl prix_logements ipch preengagees
+loyers-2017,FR,2017-01-01,loyers loyers_libre loyers_social loyers_paris irl prix_logements ipch smb
+conjoncture,FR,,pib_trim climat climat_emploi confiance ipi conso_biens ipc chomage_bit emploi defaillances logements_commences
+industrie,FR,,ipi climat_industrie tuc ipi_agro ipi_transport prix_production emploi_industrie part_manuf solde_manuf production@DE production@EA
+ecologie,FR,,ges@FR ges@EU ges_an@FR ges_an@DE renouvelables@FR renouvelables@DE renouvelables@EU renouv_elec@FR renouv_transport@FR co2
+finances-publiques,FR,,solde_fr depenses_fr po dette_fr dette_eur interets depenses@EA prelevements@EA solde@EA
+dette-publique,FR,,dette_fr dette_eur solde_fr interets interets_pib@FR obl10@FR ecart10@FR non_residents dette_bdf dette@DE dette@IT dette@EA
+depenses-publiques,FR,,depenses_fr dep_social@FR dep_vieillesse dep_sante dep_enseignement dep_economie dep_defense remun_publique@FR invest_public@FR interets_pib@FR depenses@EA
+macro-france,FR,,pib_trim pib_annuel pib_hab_eur ipc chomage_bit taux_emploi_fr climat dette_fr solde_fr epargne_fr courant_eur solde_ext
+declassement,,,pib_spa@FR pib_spa@DE pib_spa@IT pib_spa@ES conso_spa@FR conso_spa@DE conso_spa@IT pib_hab@FR pib_hab@DE pib_hab@US pib_heure@FR salaire_moyen@FR
+grece,GR,,pib@GR inflation@GR sousjacente@GR chomage@GR chomage_jeunes@GR dette@GR solde@GR obl10@GR pib_spa@GR pib_hab@GR courant@GR investissement@GR
+greece,GR,,pib@GR inflation@GR sousjacente@GR chomage@GR chomage_jeunes@GR dette@GR solde@GR obl10@GR pib_spa@GR pib_hab@GR courant@GR investissement@GR
+pologne,PL,,pib@PL inflation@PL sousjacente@PL chomage@PL dette@PL solde@PL obl10@PL pib_spa@PL pib_hab@PL cout_travail@PL courant@PL fecondite@PL
+poland,PL,,pib@PL inflation@PL sousjacente@PL chomage@PL dette@PL solde@PL obl10@PL pib_spa@PL pib_hab@PL cout_travail@PL courant@PL fecondite@PL
+germany,DE,,pib@DE production@DE inflation@DE sousjacente@DE chomage@DE taux_emploi@DE dette@DE solde@DE obl10@DE courant@DE pib_hab@DE cout_travail@DE
+italy,IT,,pib@IT inflation@IT sousjacente@IT chomage@IT taux_emploi@IT dette@IT solde@IT ecart10@IT courant@IT pib_hab@IT esi@IT
+france,FR,,pib_trim inflation@FR ipc chomage_bit taux_emploi_fr ipi dette_fr solde_fr ecart10@FR courant@FR pib_hab_eur epargne_fr
+macro-us,US,,pib@US inflation@US pce_core chomage@US payrolls ahe epargne@US fed solde@US dette@US courant@US pib_hab@US
+europe,,,pib@EA pib@EU pib@DE pib@FR pib@IT pib@ES inflation@EA inflation@EU chomage@EA chomage@EU dette@EA dette@EU
+euro,EA,,dfr inflation@EA sousjacente@EA pib@EA chomage@EA eur_usd tcer m3 ecart10@FR ecart10@IT courant_ea
+europe-slack,,,chomage@EA chomage_jeunes@EA chomage@FR chomage@DE chomage@IT chomage@ES taux_emploi@EA pib@EA sousjacente@EA remuneration_ea prets_menages
+us-eu,,,pib@US pib@EA inflation@US inflation@EA chomage@US chomage@EA fed dfr pib_hab@US pib_hab@EA pib_heure@US pib_heure@EA dette@US dette@EA
+us-fr,,,pib@US pib_trim inflation@US inflation@FR chomage@US chomage@FR taux_emploi@US taux_emploi@FR pib_hab@US pib_hab@FR pib_heure@US pib_heure@FR heures@US heures@FR
+macro,,,pib@US pib@EA pib@JP pib@GB pib@CN inflation@US inflation@EA inflation@JP inflation@GB inflation@CN chomage@US chomage@EA chomage@JP
+inflation,,,inflation@US sousjacente@US pce_core inflation@EA sousjacente@EA inflation@FR inflation@DE inflation@GB inflation@JP inflation@CN
+inflation-2017,,2017-01-01,inflation@US sousjacente@US pce_core inflation@EA sousjacente@EA inflation@FR inflation@DE inflation@GB inflation@JP
+inflation-europe,,,inflation@EA sousjacente@EA infl_services infl_alim infl_energie inflation@DE inflation@FR inflation@IT inflation@ES inflation@EU
+inflation-europe-2017,,2017-01-01,inflation@EA sousjacente@EA infl_services infl_alim infl_energie inflation@DE inflation@FR inflation@IT inflation@ES
+inflation-expectations,,,ces_1an spf michigan t5y5 antic_1an antic_5ans inflation@EA inflation@US
+wages,,,ahe salaire_reel_us eci negocies wage_tracker remuneration_ea cout_travail@DE smb_reel csu_ea salaire_moyen@US salaire_moyen@FR salaire_moyen@DE
+wealth,,,patrimoine_median_ea patrimoine_top10_ea patrimoine_median patrimoine_top10 top1_us bas50_us dette_menages_pib@US dette_menages_pib@EA
+saving,,,epargne@US epargne@EA epargne@FR epargne@DE epargne@IT epargne@ES epargne_nationale placements
+unemployment,,,chomage@US chomage@EA chomage@DE chomage@FR chomage@IT chomage@ES chomage@JP chomage_jeunes@US chomage_jeunes@EA chomage_jeunes@FR
+employment,,,payrolls emploi_ea taux_emploi@US taux_emploi@EA taux_emploi@DE taux_emploi@FR taux_emploi@IT taux_emploi@JP emploi_femmes@US emploi_femmes@EA emploi_seniors@EA
+productivity,,,pib_heure@US pib_heure@DE pib_heure@FR pib_heure@IT pib_heure@GB pib_heure@JP prod_heure@EA csu_ea heures@US heures@DE heures@FR
+demography,,,fecondite@FR fecondite@DE fecondite@IT fecondite@ES fecondite@PL pop@EU naissances_ue@EU naissances_ue@DE naissances esp_vie_f@EU esp_vie_h@EU
+pensions,,,pensions@EU pensions@FR pensions@DE pensions@IT pensions@ES emploi_seniors@FR emploi_seniors@DE emploi_seniors@IT emploi_seniors@US esp_vie_f@EU esp_vie_h@EU
+housing,,,prix_immo@US prix_immo@EA prix_immo@DE prix_immo@FR prix_immo_reel@US prix_immo_monde prix_revenu@US prix_revenu@FR hypotheque_us taux_immo_ea loyers_us loyers
+industry,,,production@EA production@EU production@DE production@FR production@IT production@ES production@PL emploi_manuf_us part_manuf ttf electricite@EU
+investment,,,investissement@EA investissement@DE investissement@FR investissement@IT investissement@ES investissement@US invest_snf@EA invest_public@EA invest_public@DE invest_public@FR
+trade,,,courant@US courant@CN courant@DE courant@FR courant_ea biens_us biens_ea solde_biens parts_marche@US parts_marche@DE parts_marche@FR
+phillips,,,chomage@US inflation@US sousjacente@US ahe chomage@EA inflation@EA sousjacente@EA remuneration_ea chomage@FR inflation@FR
+public-debt,,,dette@FR dette@DE dette@IT dette@ES dette@GR dette@EA dette@US dette@JP solde@FR solde@DE solde@EA solde@US interets_ea interets_pib@FR
+debt,,,pib_dette_totale@US pib_dette_totale@EA pib_dette_totale@FR pib_dette_totale@JP pib_dette_totale@CN dette_menages_pib@US dette_menages_pib@FR dette_entreprises@US dette_entreprises@FR dette_entreprises@CN service_dette@US service_dette@FR
+interest-rates,,,dfr fed obl10@US obl10@DE obl10@FR obl10@IT obl10@GB obl10@JP ecart10@FR ecart10@IT obl2@FR obl30@FR euribor
+taux-dinteret,FR,,dfr fed obl10@FR ecart10@FR obl2@FR obl30@FR obl10@DE obl10@IT obl10@US livret_a_taux taux_credit credit_entreprises euribor
+monetary-policy,,,dfr fed taux_directeur@GB taux_directeur@JP estr effr inflation@EA inflation@US bilan_bce bilan_fed taux_entreprises_ea taux_immo_ea
+money,,,m1 m3 prets_menages prets_entreprises bilan_bce titres_bce excedent_liquidite billets m2 bilan_fed
+taux-de-change,,,eur_usd eur_gbp eur_jpy eur_chf eur_cny usd_jpy tcen tcer
+xrates,,,eur_usd eur_gbp eur_jpy eur_chf eur_cny usd_jpy tcen tcer
+stocks,,,sp500 nasdaq stoxx cac40 dax msci msci_em
+finance,,,sp500 stoxx cac40 msci obl10@US obl10@DE cds@FR cds@IT cds@ES ciss
+international-finance,,,courant@US courant@DE courant@FR courant@CN courant_ea pen_ea pen@DE pen@FR pen@IT target@DE target@FR target@IT credit_dollar
+energie,FR,,gazole@FR sp95@FR electricite@FR gaz@FR electricite@EU ipc_energie brent ttf co2 solde_energie renouvelables@FR
+energy,,,brent wti ttf gaz_us co2 gazole@EU gazole@FR sp95@EU electricite@EU gaz@EU infl_energie renouvelables@EU
+matieres-premieres,,,or argent cuivre aluminium ble mais cafe cacao brent ttf
+commodities,,,or argent cuivre aluminium ble mais cafe cacao brent ttf
+pareto,,,patrimoine_top10 patrimoine_top10_ea top1_us gini_fr d9_d1 salaire_net patrimoine_median
