@@ -55,7 +55,7 @@ ig_d("eurostat", "prc_hicp_minr", "nw-ranking")
 ig_d("eurostat", "namq_10_gdp", "gdp-new-rebased")
 ```
 
-## Euro area unemployment since 1998
+## Euro area unemployment since 2000
 
 ```{r}
 ig_d("eurostat", "une_rt_m", "EA21-since-1998")
@@ -73,14 +73,14 @@ ig_d("eurostat", "ei_bssi_m_r2", "gl-ea-area")
 ig_d("eurostat", "ext_st_easitc", "easitc-balance-dumbbell")
 ```
 
-# Countries in Europe vs. UE
+# European countries vs. EU
 
 ```{r, echo = F}
 ig_b("europe", "carte-zone-euro-1152x644")
 ```
 
 
-# Comparaison UE à 27 vs. Zone € à 20
+# EU-27, euro area (EA-20) and United States
 
 ```{r, echo = F}
 ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-EU2027-1999")

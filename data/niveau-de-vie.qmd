@@ -145,7 +145,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page (mensuel = annuel / 1
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2415628" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   gt::gt() |>
   gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
@@ -166,7 +166,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page (mensuel = annuel / 1
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2415628" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(2) |>
   gt::gt() |>
   gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
@@ -187,7 +187,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page (mensuel = annuel / 1
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2415628" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   # "[\\s\\u00A0\\u202F]+" removes all whitespace, including non-breaking ones (and normal spaces), e.g. \u00A0 or narrow no-break \u202F) as thousands separators
   mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
@@ -210,7 +210,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page (mensuel = annuel / 1
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2415628" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(2) |>
   # "[\\s\\u00A0\\u202F]+" removes all whitespace, including non-breaking ones (and normal spaces), e.g. \u00A0 or narrow no-break \u202F) as thousands separators
   mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
@@ -233,7 +233,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page (mensuel = annuel / 1
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2416878" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   gt::gt() |>
   gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
@@ -254,7 +254,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page (mensuel = annuel / 1
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2416878" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(2) |>
   gt::gt() |>
   gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
@@ -275,7 +275,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page (mensuel = annuel / 1
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2416878" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   # "[\\s\\u00A0\\u202F]+" removes all whitespace, including non-breaking ones (and normal spaces), e.g. \u00A0 or narrow no-break \u202F) as thousands separators
   mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
@@ -298,7 +298,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page (mensuel = annuel / 1
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2416878" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(2) |>
   # "[\\s\\u00A0\\u202F]+" removes all whitespace, including non-breaking ones (and normal spaces), e.g. \u00A0 or narrow no-break \u202F) as thousands separators
   mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
@@ -321,7 +321,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page (mensuel = annuel / 1
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2417897" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   gt::gt() |>
   gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
@@ -342,7 +342,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page (mensuel = annuel / 1
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2417897" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   slice(-n()) |>
   # "[\\s\\u00A0\\u202F]+" removes all whitespace, including non-breaking ones (and normal spaces), e.g. \u00A0 or narrow no-break \u202F) as thousands separators

@@ -85,7 +85,7 @@ ig_d("yahoo", "indices", "SP500TR-CAC40TR-1990-bind")
 ig_d("yahoo", "indices", "FCHI-cac40GR-1990-log")
 ```
 
-## DAX, IBEX, CAC 40
+## DAX (total return), IBEX 35 and CAC 40 (price indices)
 
 ```{r}
 ig_d("yahoo", "indices", "GDAXI-IBEX-FCHI-1995-bind")
@@ -111,7 +111,7 @@ ig_d("ecb", "FM", "fm-yields")
 ig_d("investing", "bonds", "DEU-GBR-FRA-USA-10Y-2017")
 ```
 
-## Sovereign CDS in Europe, 2005-
+## Sovereign CDS in Europe, 2008-
 
 ```{r}
 ig_d("investing", "cds", "cds-euro-longterme-2005")

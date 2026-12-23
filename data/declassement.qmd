@@ -30,7 +30,7 @@ ig_d("eurostat", "tec00114", "glance-ranking")
 ig_d("eurostat", "tec00114", "FR-DE-IT-UK-CH-US")
 ```
 
-## PIB par habitant trimestriel : France, zone euro, États-Unis
+## PIB par habitant trimestriel : France, Italie, zone euro, États-Unis
 
 ```{r}
 ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-FRA-ITA-2000")
@@ -48,7 +48,7 @@ ig_d("eurostat", "tec00113", "FR-DE-IT-ES-vs-EU")
 
 ::: {.panel-tabset}
 
-## France et zone euro, 1996-
+## France, zone euro et UE à 27, 1996-
 
 ```{r}
 ig_d("eurostat", "nama_10_pc", "FR-EA20-CPEURHAB-1996")

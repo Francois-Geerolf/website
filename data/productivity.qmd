@@ -126,7 +126,7 @@ ig_d("oecd", "ANHRS", "FRA-USA-DEU")
 ig_d("oecd", "ANHRS", "ANHRS-employees-vs-all")
 ```
 
-## Hours worked per head of population
+## Hours worked per worker
 
 ```{r}
 ig_d("oecd", "PDB_LV", "THRSPOP-EU-PEHRS")

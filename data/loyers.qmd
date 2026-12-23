@@ -203,7 +203,7 @@ ig_b("insee", "RPM2024", "F31", "fig4")
 ## Méthodologie ILH
 
 ```{r}
-ig_b("insee", "Note méthodologique_IndiceLoyers_décembre2021 def", "traitement-statistique")
+ig_b("insee", "note-methodologique-indice-loyers-2021", "traitement-statistique")
 ```
 
 # Île-de-France : niveaux de loyers

@@ -334,7 +334,7 @@ ig_d("insee", "CONSTRUCTION-LOGEMENTS", "france-logements-mensuel")
 ig_d("insee", "CONSTRUCTION-LOGEMENTS", "type-indice-2016")
 ```
 
-## Logements ordinaires, individuels purs
+## Logements commencés : individuels purs, collectifs et en résidence
 
 ```{r}
 ig_d("insee", "CONSTRUCTION-LOGEMENTS", "NLCR-101")
@@ -364,7 +364,7 @@ ig_d("insee", "ILC-ILAT-ICC", "VA-ICC-1990")
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## Promotion immobilière : perspectives de mises en chantier
+## Promotion immobilière : demande de logements neufs
 
 ```{r}
 ig_d("insee", "ENQ-CONJ-PROMO-IMMO", "logements-neufs-ensemble")
@@ -419,7 +419,7 @@ ig_d("insee", "IRL", "variation")
 ig_d("insee", "ILC-ILAT-ICC", "variation")
 ```
 
-## Loyers réels vs. implicites (échelle log)
+## Loyers réels, loyers implicites et énergie (échelle log)
 
 ```{r}
 ig_d("insee", "conso-eff-fonction", "04.1-04.2-log")

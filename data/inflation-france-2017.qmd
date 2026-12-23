@@ -60,7 +60,7 @@ ig_d("insee", "IPCH-2015", "IPC-IPCH-00-2017-annuel")
 Indicateur Banque Mondiale Indice des prix à la consommation = IPC et non IPCH
 
 ```{r}
-ig_d("wdi", "FP.CPI.TOTL.ZG", "FR-2017")
+ig_d("wdi", "FP.CPI.TOTL.ZG", "FR-2017", root = "fr/data")
 ```
 
 
@@ -185,7 +185,7 @@ ig_d("insee", "IPC-2015", "tabac-2017")
 ig_d("insee", "IPC-2015", "041-00-2017")
 ```
 
-# Inflation par catégorie de ménages
+# Marques nationales et marques de distributeur
 
 Comparaison Marques Nationales (MN) et Marques de Distributeur est révélatrice... Voir:
 
@@ -220,7 +220,7 @@ ig_d("insee", "IPPI-2021", "105122-105123-105124-2017")
 
 # Quelques exemples de biens
 
-## Energie du logement
+## Énergie du logement
 
 Exemple: fois 2 sur le prix du gaz.
 

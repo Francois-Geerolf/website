@@ -34,7 +34,7 @@ tribble(~ theme,
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/8725568" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   rename(Trimestre = 1) |>
   arrange(desc(Trimestre)) |>

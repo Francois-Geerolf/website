@@ -216,7 +216,7 @@ ig_d("wdi", "NY.GDP.PCAP.PP.KD", "XC-US-PIB-dollars")
 ig_d("eurostat", "namq_10_gdp", "DE-IT-ES-FR-2019")
 ```
 
-### 1996-
+### 1996- (Germany, France, Italy, euro area)
 
 ```{r}
 ig_d("eurostat", "namq_10_gdp", "B1GQ-SCA-CLV10MEUR-DE-EA19-FR-IT-1996")

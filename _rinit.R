@@ -305,6 +305,7 @@ add_flags <- ggimage::geom_image(
         .y__ = .data[[y_col]],
         .area__ = as.character(.data[[area_col]])
       )
+    df <- dplyr::filter(df, !is.na(.y__))   # valeurs manquantes : pas un pays présent à cette date
     
     # Largest group size across dates
     n_max <- max(dplyr::count(df, date, name = "n")$n, na.rm = TRUE)

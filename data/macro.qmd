@@ -108,7 +108,7 @@ ig_d("wdi", "NY.GDP.PCAP.PP.CD", "US-XC-FR-base-100-2008")
 
 
 
-## Real GDP per capita, PPP (constant 2017 international D)
+## Real GDP per capita, PPP (constant 2021 international $)
 
 ### 1990-
 

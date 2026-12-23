@@ -127,7 +127,7 @@ ig_d("insee", "t_recapAgent_val", "B9NF-percent-PIB-2000")
 
 ::: {.panel-tabset}
 
-## France, Allemagne, Italie, Espagne
+## France, Allemagne, Italie, Espagne, zone euro
 
 ```{r}
 ig_d("eurostat", "nasq_10_ki", "SRGS14S15-FR-DE-IT-ES-EA20-2015")
@@ -178,7 +178,7 @@ ig_d("bdf", "CER", "cer-collecte")
 ## Dette des ménages, % du PIB
 
 ```{r}
-ig_d("bis", "TOTAL_CREDIT", "FR-voisins-H")
+ig_d("bis", "TOTAL_CREDIT", "FR-voisins-H", root = "fr/data")
 ```
 
 :::
@@ -278,7 +278,7 @@ ig_d("insee", "T_7401", "D1-D11-rdb")
 
 ## Quelques « détails » institutionnels
 
-- "Taux d'épargne" exprimé usuellement est brut, c'est à dire inclut la dépréciation du capital, l'investissement des ménages, et les frais de notaire ainsi que les frais d'agence. (?)
+- "Taux d'épargne" exprimé usuellement est brut, c'est-à-dire inclut la dépréciation du capital, l'investissement des ménages, et les frais de notaire ainsi que les frais d'agence. (?)
 
 - Taux d'épargne (brute): 18% du RDB, 11.5% du PIB (brut).
 

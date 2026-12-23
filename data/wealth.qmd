@@ -105,7 +105,7 @@ ig_r("PikettyZucman2014", "PZ-A100-US")
 ig_d("frb", "B103", "tobin-q")
 ```
 
-### Equipment, real estate
+### Corporate equities and bonds
 
 ```{r}
 ig_d("frb", "B103", "corporate-bonds-equities")
@@ -138,7 +138,7 @@ ig_d("frb", "B101", "line-3-23-27")
 ## Top 10% and top 5% shares
 
 ```{r}
-ig_d("bdf", "DWA1", "dwa-parts")
+ig_d("bdf", "DWA1", "dwa-parts", root = "en/data")
 ```
 
 ## Net worth by sector, % of GDP

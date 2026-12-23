@@ -132,7 +132,7 @@ ig_d("insee", "t_salaire_val", "t_salaire_val-bars")
 
 ## Ensemble, agriculture, industrie manufacturière
 
-### 1990-
+### 1990-, euros bruts par trimestre
 
 ```{r}
 ig_d("insee", "t_salaire_val", "TOTAL-AZ-C-valeur-1990")
@@ -150,7 +150,7 @@ ig_d("insee", "t_salaire_val", "TOTAL-AZ-C-2021T3")
 ig_d("insee", "t_salaire_val", "TOTAL-OQ-2019T4")
 ```
 
-## Industrie : C2, C3, C4, C5, depuis 1990
+## Industrie : C2, C3, C4, C5, depuis 1990, euros bruts par trimestre
 
 ```{r}
 ig_d("insee", "t_salaire_val", "C2-C3-C4-C5-valeur-1990")
@@ -186,7 +186,7 @@ ig_d("insee", "SALAIRES-ANNUELS", "D1-D5-D9-C95-C99-indice")
 ## Salaire net annuel moyen et son pouvoir d'achat
 
 ```{r}
-ig_d("insee", "SALAIRES-ANNUELS", "010752373-010752366-1996")
+ig_d("insee", "SALAIRES-ANNUELS", "010752375-010752366-1996")
 ```
 
 # Indice de traitement de la fonction publique
@@ -248,7 +248,7 @@ ig_d("insee", "t_2101", "brut-net-rdb")
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/1375188#figure1_radio1" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   gt::gt() |>
   gt::cols_width(1 ~ gt::px(60), 2 ~ gt::px(70), everything() ~ gt::px(120)) |>

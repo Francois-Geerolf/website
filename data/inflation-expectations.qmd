@@ -53,7 +53,7 @@ ig_d("fred", "inflation", "MICH-1995")
 ## France, firms: expected inflation (Banque de France survey, in French)
 
 ```{r}
-ig_d("bdf", "SI_AI", "siai-inflation-mediane")
+ig_d("bdf", "SI_AI", "siai-inflation-mediane", root = "en/data")
 ```
 
 # Euro area consumers (ECB Consumer Expectations Survey)
@@ -112,19 +112,19 @@ ig_d("fred", "energy", "GASREGW-MICH-1995")
 ## Firms: expected wage increases vs. expected inflation (in French)
 
 ```{r}
-ig_d("bdf", "SI_AI", "siai-salaires-inflation")
+ig_d("bdf", "SI_AI", "siai-salaires-inflation", root = "en/data")
 ```
 
 ## Inflation in the press: perceptions and expectations indicator (in French)
 
 ```{r}
-ig_d("bdf", "PAI", "pai-indicateur-recent")
+ig_d("bdf", "PAI", "pai-indicateur-recent", root = "en/data")
 ```
 
 ## Press indicator, month by month since 2004 (in French)
 
 ```{r}
-ig_d("bdf", "PAI", "pai-heatmap")
+ig_d("bdf", "PAI", "pai-heatmap", root = "en/data")
 ```
 
 # Linked themes

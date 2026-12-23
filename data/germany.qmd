@@ -199,7 +199,7 @@ ig_d("oecd", "QNA_EXPENDITURE_NATIO_CURR", "P6-P7-B1GQ-DEU")
 ## Saving and investment (% of GDP)
 
 ```{r}
-ig_d("oecd", "QNA_NX", "DEU-S-I-french")
+ig_d("oecd", "QNA_NX", "DEU-S-I")
 ```
 
 ## Current accounts of the largest surplus and deficit countries
@@ -275,7 +275,7 @@ ig_d("eurostat", "lfsi_sla_q", "SLACK-EA20-FR-DE-ES-IT")
 ### France, Germany
 
 ```{r}
-ig_d("oecd", "DP_LIVE", "PARTEMP-DEU-FRA-french")
+ig_d("oecd", "DP_LIVE", "PARTEMP-DEU-FRA")
 ```
 
 ### Germany, Japan, Netherlands
@@ -324,7 +324,7 @@ ig_d("oecd", "LFS_SEXAGE_I_R", "EPR-2554-DEU")
 ig_d("oecd", "NAAG", "B8NS-FRA-DEU")
 ```
 
-## Net saving of general government
+## Net lending / net borrowing - general government
 
 ```{r}
 ig_d("oecd", "NAAG", "B8NS13S-FRA-DEU")
@@ -336,7 +336,7 @@ ig_d("oecd", "NAAG", "B8NS13S-FRA-DEU")
 ig_d("oecd", "NAAG", "B8NS14-S15SB6NS14-FRA-DEU")
 ```
 
-## Corporate saving
+## Net lending / net borrowing - households and NPISHs
 
 ```{r}
 ig_d("oecd", "NAAG", "B9S14-S15S-FRA-DEU")
@@ -434,7 +434,7 @@ ig_d("oecd", "PAG", "PEN5B-FRA-DEU-1990")
 ig_d("oecd", "PAG", "PEN10B-FRA-DEU-1990")
 ```
 
-## Pension entitlements (% of GDP), EU countries
+## Pension entitlements (% of GDP), European countries
 
 ```{r}
 ig_d("eurostat", "nasa_10_pens", "pen-new-lollipop")
@@ -448,7 +448,7 @@ ig_b("germany", "funded-pensions-2")
 
 # Inequality and poverty
 
-## Income quintile share ratio and D9/D1 (Eurostat)
+## Decile share ratio (D10/D1) and D9/D1 (Eurostat)
 
 ```{r}
 ig_d("eurostat", "ilc_di01", "ILC-DI01")
@@ -492,7 +492,7 @@ ig_d("oecd", "IDD", "S80S20-FRA-DEU")
 ig_d("oecd", "IDD", "PALMA-DEU-FRA")
 ```
 
-## Poverty rates (50% and 60% of median)
+## Poverty rates (50% of median), after and before taxes and transfers
 
 ```{r}
 ig_d("oecd", "IDD", "PVT5A-DEU-FRA")
@@ -578,7 +578,7 @@ ig_d("oecd", "REV", "DEU-TOTALTAX-95-04")
 ig_d("oecd", "REV", "DEU-5111-95-04")
 ```
 
-## Fuel taxes (in billions)
+## Taxes on specific goods and services (in billions)
 
 ```{r}
 ig_d("oecd", "REV", "DEU-5120-95-04")

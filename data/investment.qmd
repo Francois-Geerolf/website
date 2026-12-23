@@ -30,7 +30,7 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 ig_d("eurostat", "namq_10_an6", "fg-inv-composition")
 ```
 
-## Investment (GFCF) since 2019: Europe and the big four
+## GDP components since 2019: Europe and the big four
 
 ```{r}
 ig_d("eurostat", "namq_10_gdp", "gdp-new-components")
@@ -58,7 +58,7 @@ ig_d("eurostat", "namq_10_an6", "hx-scatter")
 ig_d("eurostat", "namq_10_an6", "hx-ea-rates")
 ```
 
-## United States: investment components since Covid-19
+## United States: GDP components since Covid-19
 
 ```{r}
 ig_d("bea", "T10101", "components-since-covid")
@@ -86,7 +86,7 @@ ig_d("eurostat", "namq_10_an6", "total-fixed-assets-FR-DE-IT-ES")
 ig_d("insee", "CNT", "P51-P51B-P51G-P51M-P51P-P51S-1980")
 ```
 
-## Investment and profit share of non-financial corporations
+## Total investment (% of GDP) and profit share of non-financial corporations
 
 ```{r}
 ig_d("insee", "CNT-2020-CSI", "investissement-taux-marge")

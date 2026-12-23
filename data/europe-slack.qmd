@@ -118,8 +118,7 @@ ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-OECD-2019-new-english")
 
 ## AMECO: output gap, euro area and the big four
 
-The European Commission's own accounts put the euro area below potential from
-2009 to 2019, with double-digit gaps in Spain and Italy at the trough.
+The European Commission's own accounts put the euro area below potential from 2009 to 2016, with a gap of almost 10% of potential GDP in Spain and 5% in Italy at the 2013 trough.
 
 ```{r}
 ig_d("ameco", "AVGDGP", "EA19-DEU-FRA-ITA-ESP")
@@ -128,7 +127,7 @@ ig_d("ameco", "AVGDGP", "EA19-DEU-FRA-ITA-ESP")
 ## OECD: euro area vs the United States
 
 The euro area suffered a *double dip* (2011-2013) that the United States did
-not: activity fell back below potential a second time as fiscal policy
+not: the output gap widened a second time as fiscal policy
 tightened and the sovereign-debt crisis spread.
 
 ```{r}
@@ -137,7 +136,7 @@ ig_d("oecd", "EO_GAP", "EA17-USA")
 
 # Unemployment and the unemployment gap
 
-## Euro area unemployment since 1998
+## Euro area unemployment since 2000
 
 ```{r}
 ig_d("eurostat", "une_rt_m", "EA21-since-1998")
@@ -157,7 +156,7 @@ ig_d("eurostat", "une_rt_m", "EA21-FR-DE-IT-ES-2002")
 AMECO's estimate of *structural* unemployment (the NAWRU) drifts up whenever
 actual unemployment rises, mechanically re-labelling cyclical joblessness as
 structural and shrinking the measured amount of slack. Even so, actual
-unemployment stayed above the NAWRU from 2009 to 2018.
+unemployment stayed above the NAWRU from 2009 to 2021.
 
 ```{r}
 ig_d("ameco", "ZNAWRU", "EA19-unemp-vs-nawru")
@@ -191,8 +190,7 @@ ig_d("eurostat", "lfsi_sla_q", "EA20-slack-components")
 ## Involuntary part-time work
 
 Involuntary part-time employment — people working short hours because they
-cannot find full-time work — roughly doubled in France, Italy, Spain and
-Greece after 2008 while it *fell* in Germany.
+cannot find full-time work — rose by about half in France, doubled in Italy and more than doubled in Spain and Greece in the decade after 2008, while it *fell* in Germany.
 
 ```{r}
 ig_d("oecd", "INVPT_I", "SHINV-EMP-FRA-DEU-ITA-ESP-GRC")
@@ -200,14 +198,13 @@ ig_d("oecd", "INVPT_I", "SHINV-EMP-FRA-DEU-ITA-ESP-GRC")
 
 
 
-# Demand adressed to firms
+# Demand addressed to firms
 
 ## Assessment of order-book levels, euro-area industry
 
 In the European Commission's industry survey, the balance of firms judging
 their order books "above" vs "below" normal stayed deeply negative from 2008
-through 2013, briefly recovered around 2017-2018, and has turned negative
-again since 2023: for long stretches the binding constraint has been
+through 2013, recovered around 2017-2018 and again in 2021-2022, and has been negative again since late 2022: for long stretches the binding constraint has been
 customers, not capacity.
 
 ```{r}
@@ -219,7 +216,7 @@ ig_d("eurostat", "ei_bsin_m_r2", "BS-IOB-EA20-2000")
 ## Euro area unemployment by education level
 
 Slack reached the highly educated too: the unemployment rate of the
-tertiary-educated in the euro area rose after 2008 and stayed elevated,
+tertiary-educated in the euro area rose from about 4% in 2008 to more than 7% in 2013, and was back to its 2008 level only in 2022,
 a sign that the shortfall in jobs was economy-wide rather than a
 qualifications problem.
 

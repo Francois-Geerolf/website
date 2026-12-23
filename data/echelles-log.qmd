@@ -1,5 +1,5 @@
 ---
-title: Echelles logarithmiques en économie
+title: Échelles logarithmiques en économie
 subtitle: '<i class="bi bi-layers" aria-hidden="true" title="Thème" style="font-size:1em;color:#888780;opacity:.75;margin-right:.35em;vertical-align:-0.15em"></i>Data'
 lang: fr
 filters:
@@ -148,7 +148,7 @@ ig_d("log", "echelles-log-article", "catherine-echelles-log-both")
 ### PIB par habitant en dollars courants : États-Unis, France, Japon, Chine
 
 ```{r}
-ig_d("wdi", "NY.GDP.PCAP.CD", "US-FR-JP-CN-echelles-log-both")
+ig_d("wdi", "NY.GDP.PCAP.CD", "US-FR-JP-CN-echelles-log-both", root = "fr/data")
 ```
 
 ### PIB par habitant en parité de pouvoir d'achat : France et Suisse
@@ -211,7 +211,7 @@ ig_d("log", "echelles-log-article", "ndc2022-echelles-log")
 ### Originel
 
 ```{r}
-ig_b("insee", "RPM2024", "F1", "fig3")
+ig_b("insee", "FPS2023", "F1", "fig3")
 ```
 
 

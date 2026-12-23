@@ -57,7 +57,7 @@ ig_d("eurostat", "gov_10a_main", "D1PAY-FR-DE-IT-ES-EA20")
 ig_d("dgafp", "calculs_coins_table", "effectifs")
 ```
 
-## Évolution par versant, base 100 en 1997
+## Évolution par versant, base 100 en 1996
 
 ```{r}
 ig_d("dgafp", "FT12_FPE_FPH_FPT", "FPT-FPH-FPE-FP-emploi-total")

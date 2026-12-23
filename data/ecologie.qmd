@@ -60,16 +60,16 @@ ig_d("eurostat", "nrg_ind_ren", "fg-nrg_ind_ren-dumbbell")
 ig_d("eurostat", "env_ac_aigg_q", "EU27-GHG-by-sector")
 ```
 
-## France, par secteur, en Mt (Citepa, 1990-2020)
+## France, par secteur, en Mt (Citepa, 1990-2024)
 
 ```{r}
-ig_d("citepa", "emissions_2020", "emissions")
+ig_d("citepa", "emissions", "emissions")
 ```
 
 ## France, base 100 (Citepa)
 
 ```{r}
-ig_d("citepa", "emissions_2020", "emissions-log-100")
+ig_d("citepa", "emissions", "emissions-log-100")
 ```
 
 ## Industrie manufacturière, par branche (Citepa)
@@ -81,7 +81,7 @@ ig_d("citepa", "emissions", "emissions-manuf-log-100")
 ## Monde : Chine, États-Unis, Union européenne (part des émissions mondiales)
 
 ```{r}
-ig_d("wdi", "EN.ATM.GHGT.KT.CE", "US-CN-EU")
+ig_d("wdi", "EN.ATM.GHGT.KT.CE", "US-CN-EU", root = "fr/data")
 ```
 
 ## Trafic aérien : émissions nettes de CO2

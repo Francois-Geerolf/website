@@ -101,7 +101,7 @@ ig_d("ecb", "BSI", "adjusted-loans-NFC-FR-DE-IT-U2")
 ## France: growth of loans to households
 
 ```{r}
-ig_d("bdf", "BSI1", "bsi1-croissance-credits")
+ig_d("bdf", "BSI1", "bsi1-croissance-credits", root = "en/data")
 ```
 
 # Central bank balance sheets
@@ -124,7 +124,7 @@ ig_d("ecb", "liq_daily", "liq-daily-app")
 ig_d("fred", "money", "assets-ECB-FED-log")
 ```
 
-## Eurosystem liquidity-providing operations (% of GDP)
+## Eurosystem liquidity-providing operations (years of GDP)
 
 ```{r}
 ig_d("ecb", "ILM", "liquidity-providing-stacked-GDP")

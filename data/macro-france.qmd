@@ -90,7 +90,7 @@ ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2830547#tableau-figure1" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   select(1, last_col(2):last_col()) |>
   gt::gt() |>
@@ -102,7 +102,7 @@ ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
                       page_size_default = 20,
                       page_size_values = c(5, 10, 15, 20)) |>
   gt::tab_footnote(
-    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ". Source: <https://www.insee.fr/fr/statistiques/2830613#tableau-figure1_radio1>"))
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ". Source: <https://www.insee.fr/fr/statistiques/2830547#tableau-figure1>"))
   ) |>
   gt::tab_options(table.width = "100%")
 ```
@@ -114,7 +114,7 @@ ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2830613#tableau-figure1_radio1" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   select(1, last_col(2):last_col()) |>
   gt::gt() |>
@@ -138,7 +138,7 @@ ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2830613#figure1_radio2" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(2) |>
   select(1, last_col(2):last_col()) |>
   gt::gt() |>
@@ -150,7 +150,7 @@ ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
                       page_size_default = 20,
                       page_size_values = c(5, 10, 15, 20)) |>
   gt::tab_footnote(
-    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ". Source: <https://www.insee.fr/fr/statistiques/2830613#tableau-figure1_radio1>"))
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ". Source: <https://www.insee.fr/fr/statistiques/2830613#tableau-figure1_radio2>"))
   ) |>
   gt::tab_options(table.width = "100%")
 ```
@@ -162,7 +162,7 @@ ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2830613#figure1_radio2" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(3) |>
   select(1, last_col(2):last_col()) |>
   gt::gt() |>
@@ -174,7 +174,7 @@ ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
                       page_size_default = 20,
                       page_size_values = c(5, 10, 15, 20)) |>
   gt::tab_footnote(
-    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ". Source: <https://www.insee.fr/fr/statistiques/2830613#tableau-figure1_radio1>"))
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ". Source: <https://www.insee.fr/fr/statistiques/2830613#tableau-figure1_radio3>"))
   ) |>
   gt::tab_options(table.width = "100%")
 ```
@@ -197,19 +197,19 @@ ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
 ## US, Euro area, France
 
 ```{r}
-ig_d("wdi", "NY.GDP.PCAP.PP.KD", "US-XC-FR-base-100")
+ig_d("wdi", "NY.GDP.PCAP.PP.KD", "US-XC-FR-base-100", root = "fr/data")
 ```
 
 ## France VS Allemagne
 
 ```{r}
-ig_d("wdi", "NY.GDP.PCAP.PP.CD", "DE-FR-GDP-PPP")
+ig_d("wdi", "NY.GDP.PCAP.PP.CD", "DE-FR-GDP-PPP", root = "fr/data")
 ```
 
 ## France VS Suisse
 
 ```{r}
-ig_d("wdi", "NY.GDP.PCAP.PP.CD", "CH-FR-GDP-PPP")
+ig_d("wdi", "NY.GDP.PCAP.PP.CD", "CH-FR-GDP-PPP", root = "fr/data")
 ```
 
 
@@ -255,7 +255,7 @@ ig_d("insee", "CONSO-MENAGES-2020", "BIENS-ALIMENTAIRE")
 ig_d("insee", "CONSO-MENAGES-2020", "biens-manufactures-fabriques")
 ```
 
-## Compta nat
+## Consommation de produits agricoles (comptes nationaux)
 
 ```{r}
 ig_d("insee", "t_conso_vol", "produits-agricoles")
@@ -272,7 +272,7 @@ ig_d("insee", "t_conso_vol", "produits-agricoles")
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## Secteur institutionnels
+## Secteurs institutionnels
 
 ```{r}
 ig_d("insee", "CNT-2020-PIB-EQB-RF", "P51-P51B-P51G-P51M-P51P-P51S-1980")
@@ -341,7 +341,7 @@ ig_d("eurostat", "une_rt_m", "FR-DE-IT-ES-NL-PT-2014")
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## 1er cycle de l'enseignement secondaire
+## Taux d'emploi : 1er cycle de l'enseignement secondaire
 
 ```{r}
 ig_d("eurostat", "lfsq_ergaed", "ED0-2-EL-DE-FR-ES-IT-1995")
@@ -374,7 +374,6 @@ ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "BE-FZ-GU")
 
 ### Tous
 
-- Remboursement prêts immobiliers ?
 
 ```{r}
 ig_d("bdf", "CFT", "DETT-S1M-FR-IT-DE")
@@ -473,7 +472,7 @@ ig_d("insee", "CNT-2020-CB", "B2-gdp-DI-DIM-DS-DSM")
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2381418" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(3) |>
   gt::gt() |>
   gt::cols_width(Zone ~ gt::px(150), everything() ~ gt::px(90)) |>
@@ -533,7 +532,7 @@ ig_d("insee", "CNT-2020-PIB-EQB-RF", "SOLDE-PIB")
 
 ## Balance commerciale
 
-### Biens, Services, B&S (manque tourisme)
+### Biens, services (manque tourisme)
 
 ```{r}
 ig_d("insee", "CNT-2020-OPERATIONS", "NX-DS-DB-D")
@@ -595,7 +594,7 @@ ig_d("bdf", "BPM6", "services-S-SXD-SC-SD-M-cumul")
 ig_d("eurostat", "ei_bpm6iip_q", "FR-DE-ES-IT-net-iip")
 ```
 
-## Actifs financiers extérieurs de la France, par instrument
+## Position extérieure nette de la France, par instrument
 
 ```{r}
 ig_d("eurostat", "ei_bpm6iip_q", "FR-FA-instruments")

@@ -43,13 +43,13 @@ Dépenses des administrations publiques (État, collectivités locales, sécurit
 
 ::: {.panel-tabset}
 
-## Dépenses, % du PIB, 1978-
+## Dépenses, % du PIB, 1959-
 
 ```{r}
 ig_d("insee", "t_3201", "3-20-1-19-9")
 ```
 
-## Structure trimestrielle
+## Structure des dépenses, % du PIB, 2000-
 
 ```{r}
 ig_d("insee", "t_compteapu_val", "t_compteapu_val-structure")

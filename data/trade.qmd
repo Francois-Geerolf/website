@@ -31,7 +31,7 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 ig_d("eurostat", "ext_st_27_2020msbec", "trade-balance-dumbbell")
 ```
 
-## Current account, last 12 months, EU countries
+## Current account, last 12 months, European countries
 
 ```{r}
 ig_d("eurostat", "ei_bpm6ca_m", "bpcam-lollipop")

@@ -109,7 +109,7 @@ ig_b("insee", "ip1826", "figure1a")
 ig_b("insee", "ip1826", "figure2a")
 ```
 
-# Economie, fécondité, natalité
+# Économie, fécondité, natalité
 
 Alfred Sauvy. "Jamais la diminution de la population n'a marqué une période heureuse pour les individus plus à l'aise dans leur cadre étroit".
 
@@ -196,7 +196,7 @@ ig_d("eurostat", "demo_minfind", "FR-DE-IT-ES-1996")
 
 # Vieillissement
 
-## Ratio de dépendance des personnes âgées : France, Allemagne, Italie, Espagne
+## Ratio de dépendance des personnes âgées : France, Allemagne, Italie, Espagne, Grèce
 
 ```{r}
 ig_d("eurostat", "demo_pjanind", "OLDDEP1-5")

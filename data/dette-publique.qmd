@@ -224,7 +224,7 @@ ig_d("insee", "DETTE-TRIM-APU-2020", "MAASTRICHT-NETTE-log-2020-gdp")
 ig_d("insee", "econ-gen-dette-trim-adm-pub-2", "GFD-Insee-FMI")
 ```
 
-### France, États-Unis, Royaume-Uni, Japon, 1800-
+### France, États-Unis, Royaume-Uni, 1800-
 
 ```{r}
 ig_d("imf", "HPDD", "US-UK-FR-JP-GFD")

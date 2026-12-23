@@ -168,7 +168,7 @@ ig_d("eurostat", "gov_10dd_edpt1", "FR-EA19-D41PAY-2005")
 
 ::: {.panel-tabset}
 
-## Deficit, recent
+## Deficit, 1929-
 
 ```{r}
 ig_d("fred", "saving", "US-deficit-GDP")
@@ -219,7 +219,7 @@ ig_d("insee", "t_compteapu_val", "PIB-D41")
 ## Non-resident holdings
 
 ```{r}
-ig_d("bdf", "DET", "det-dne")
+ig_d("bdf", "DET", "det-dne", root = "en/data")
 ```
 
 :::

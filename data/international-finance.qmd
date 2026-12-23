@@ -14,7 +14,7 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 
 # Latest data
 
-## Current account balances in the EU, latest four quarters
+## Current account balances in Europe, latest four quarters
 
 ```{r}
 ig_d("eurostat", "ei_bpm6ca_q", "bpca-q-lollipop")
@@ -76,7 +76,7 @@ ig_d("eurostat", "ei_bpm6ca_q", "bpca-q-big4")
 ig_d("ecb", "BPS", "bps-comp")
 ```
 
-## Euro area: by partner
+## Euro area: by partner (four quarters to 2022Q3)
 
 ```{r}
 ig_d("ecb", "BP6", "bp6-partners")

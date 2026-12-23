@@ -97,7 +97,7 @@ ig_d("eurostat", "demo_minfind", "FR-DE-IT-ES-1996")
 
 # Ageing
 
-## Old-age dependency ratio: France, Germany, Italy, Spain
+## Old-age dependency ratio: France, Germany, Italy, Spain, Greece
 
 ```{r}
 ig_d("eurostat", "demo_pjanind", "OLDDEP1-5")

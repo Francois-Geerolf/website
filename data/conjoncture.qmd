@@ -60,7 +60,7 @@ ig_b("insee", "ndc-sept-2026", "annexe1-table1")
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2107840" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   gt::gt() |>
   gt::opt_interactive(use_search = F,
@@ -70,7 +70,7 @@ ig_b("insee", "ndc-sept-2026", "annexe1-table1")
                       page_size_default = 20,
                       page_size_values = c(5, 10, 15, 20)) |>
   gt::tab_footnote(
-    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ". Source: <https://www.insee.fr/fr/statistiques/2830613#tableau-figure1_radio1>"))
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ". Source: <https://www.insee.fr/fr/statistiques/2107840>"))
   ) |>
   gt::tab_options(table.width = "100%")
 ```

@@ -56,7 +56,7 @@ ig_d("insee", "t_men_val", "D11-B6-D4-log-2017T2")
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2830166" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   gt::gt() |>
   gt::cols_width(Indicateur ~ gt::px(250), everything() ~ gt::px(90)) |>
@@ -78,7 +78,7 @@ ig_d("insee", "t_men_val", "D11-B6-D4-log-2017T2")
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2830244" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   gt::gt() |>
   gt::cols_width(Indicateur ~ gt::px(300), everything() ~ gt::px(60)) |>
@@ -100,7 +100,7 @@ ig_d("insee", "t_men_val", "D11-B6-D4-log-2017T2")
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2385829" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   # La 1re colonne contient « 2025 (p) », « 2024 (sd) », … : on extrait l'année
   # plutôt que de forcer as.numeric() (qui produit un warning « NAs introduced »).
@@ -302,7 +302,7 @@ ig_d("insee", "t_salaire_val", "TOTAL-OQ-2017T1")
 
 
 
-### 2017T2-
+### 2017T1-, agriculture et industrie
 
 ```{r}
 ig_d("insee", "t_salaire_val", "TOTAL-AZ-C-2017T1")
@@ -343,12 +343,6 @@ ig_d("insee", "SMIC-COTISATIONS", "SMIC-2017-indice")
 ig_d("ipp", "revalorisation_pension", "reval-2017-reel")
 ```
 
-
-## Revalorisation retraites
-
-```{r}
-ig_d("ipp", "revalorisation_pension", "reval-2017-reel")
-```
 
 
 # Indice de la fonction publique
@@ -394,7 +388,7 @@ ig_d("eurostat", "nasq_10_nf_tr", "B6G-FR-DE-IT-ES-NL-2017")
 
 
 
-## Revenu disponible brut (B6G)
+## Revenu disponible brut par habitant (B6G)
 
 ```{r}
 ig_d("eurostat", "nasq_10_nf_tr", "B6G-FR-DE-IT-ES-EA20-2017-POP")

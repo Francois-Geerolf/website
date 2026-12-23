@@ -135,7 +135,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page.
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/5759045#tableau-figure1_radio2" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   gt::gt() |>
   #gt::cols_width("Année" ~ gt::px(150), everything() ~ gt::px(60)) |>
@@ -161,7 +161,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page.
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/5759045#tableau-figure2_radio1" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(2) |>
   gt::gt() |>
   #gt::cols_width("Année" ~ gt::px(150), everything() ~ gt::px(60)) |>
@@ -183,7 +183,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page.
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/5759045#tableau-figure2_radio1" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(3) |>
   gt::gt() |>
   #gt::cols_width("Année" ~ gt::px(150), everything() ~ gt::px(60)) |>
@@ -206,7 +206,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page.
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/5759045#tableau-figure2_radio1" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(4) |>
   gt::gt() |>
   #gt::cols_width("Année" ~ gt::px(150), everything() ~ gt::px(60)) |>
@@ -229,7 +229,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page.
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/5759045#tableau-figure2_radio1" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(5) |>
   gt::gt() |>
   #gt::cols_width("Année" ~ gt::px(150), everything() ~ gt::px(60)) |>
@@ -253,7 +253,7 @@ Tableaux lus sur insee.fr à chaque compilation de la page.
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2408282#tableau-figure1" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   gt::gt() |>
   gt::cols_width("Seuil de pauvreté" ~ gt::px(150), everything() ~ gt::px(60)) |>
@@ -277,7 +277,7 @@ Source : [Insee, seuils de pauvreté mensuels](https://www.insee.fr/fr/statistiq
 ```{r echo = F}
 "https://www.insee.fr/fr/statistiques/2499760#tableau-figure1" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1) |>
   (\(d) d[nzchar(names(d))])() |>  # le tableau Insee a une dernière colonne sans en-tête
   gt::gt() |>

@@ -104,7 +104,7 @@ ig_d("eurostat", "tec00114", "FR-DE-EL-PL")
 ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-FRA-GRC-DEU-EA-2001")
 ```
 
-### Greece, euro area, United States
+### Greece, Spain, euro area, United States
 
 ```{r}
 ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-GRC-2000-new-english")
@@ -118,7 +118,7 @@ ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "FRA-PRT-ESP-GRC-ITA-1999")
 
 # External accounts
 
-## Current account: France vs. Greece
+## Current account: France, Greece, United States
 
 ```{r}
 ig_d("oecd", "BOP", "GRC-FRA-USA-1999-smoothed")

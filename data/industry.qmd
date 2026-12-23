@@ -253,7 +253,7 @@ ig_d("eurostat", "namq_10_a10_e", "C-TOTAL-FR-DE-IT-ES-EA-2008-flags")
 ig_d("eurostat", "namq_10_a10_e", "fg-emp-manuf")
 ```
 
-## Hours worked in industry
+## Hours worked in manufacturing
 
 ```{r}
 ig_d("eurostat", "nama_10_a64_e", "number-employees-industry")
@@ -335,7 +335,7 @@ ig_d("wdi", "NE.RSB.GNFS.ZS", "DE-FR-CH-flags")
 ig_d("wdi", "PA.NUS.PPPC.RF", "CN-FR-DE")
 ```
 
-## Japan, Switzerland, Germany
+## Japan, Switzerland, Germany, Korea
 
 ```{r}
 ig_d("wdi", "PA.NUS.PPPC.RF", "JP-DE-CH")

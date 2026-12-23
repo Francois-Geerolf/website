@@ -107,7 +107,7 @@ hc_inflation("1997-01-01", core = FALSE)
 ## Price levels since 1998: France, Germany, Italy, Spain, euro area
 
 ```{r}
-ig_d("bdf", "ICP", "icp-cumul-euro")
+ig_d("bdf", "ICP", "icp-cumul-euro", root = "en/data")
 ```
 
 ## GDP Deflator: France vs. Germany

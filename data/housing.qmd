@@ -85,7 +85,7 @@ ig_d("ecb", "RESR", "resr-2019")
 ig_d("bis", "SELECTED_PP", "N-DEU-FRA-USA-EA-2007")
 ```
 
-## Real house prices, 2007 vs. 2024 (OECD)
+## Real house prices, 2007 vs. 2025 (OECD)
 
 ```{r}
 ig_d("oecd", "HOUSE_PRICES", "HOUSE_PRICES-RHP-2007-last")
@@ -213,7 +213,7 @@ ig_d("eurostat", "nasq_10_ki", "IRGS14S15-FR-DE-EA20-2015")
 # Household debt
 
 ```{r}
-ig_d("bdf", "CFT", "DETT-S1M-FR-IT-DE-ES-JP-EU")
+ig_d("bdf", "CFT", "DETT-S1M-FR-IT-DE-ES-JP-EU", root = "en/data")
 ```
 
 # Rents and housing costs

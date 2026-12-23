@@ -69,7 +69,7 @@ hc_emploi_secteurs()
 ## Prix de production et d'importation, glissement annuel
 
 ```{r}
-ig_d("insee", "IPPI-2015", "IPPI-2015-yoy")
+ig_d("insee", "IPPI-2021", "IPPI-2021-yoy")
 ```
 
 # Production industrielle
@@ -98,7 +98,7 @@ ig_d("insee", "IPI-2021", "electricite-2017")
 ig_d("eurostat", "sts_inpr_m", "FR-EU2027-2000")
 ```
 
-## France, Allemagne, Italie
+## France, Allemagne, Italie, UE
 
 ```{r}
 ig_d("eurostat", "sts_inpr_m", "FR-DE-IT-2000")
@@ -275,7 +275,7 @@ ig_d("oecd", "SNA_TABLE1", "B1GVC-B1GVB-E-B1-GE-FRA-2")
 ## France, Allemagne, UE, monde (Banque mondiale)
 
 ```{r}
-ig_d("wdi", "NV.IND.MANF.ZS", "EU-1W-FR-DE")
+ig_d("wdi", "NV.IND.MANF.ZS", "EU-1W-FR-DE", root = "fr/data")
 ```
 
 # Emploi industriel
