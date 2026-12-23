@@ -151,11 +151,14 @@ cc_style <- "<style>
 .cc-h, .cc-b { font-weight: 600; white-space: nowrap; } .cc-h { color: #003399; } .cc-b { color: #C0392B; }
 .cc-f { font-size: .75em; } .cc-eg { color: #6c757d; } .cc-nd { color: #adb5bd; } .cc sup { color: #C77700; }
 .cc-note { font-size: .8rem; color: #5f6b76; line-height: 1.45; }
-@media (max-width: 767.98px) {
+/* Version compacte selon la largeur du tableau et non de l'écran : le sommaire
+   latéral le rétrécit sur tablette. */
+.cc-w { container-type: inline-size; }
+@container (max-width: 750px) {
   .cc { font-size: .84rem; } .cc .cc-av, .cc .cc-i { display: none; } .cc thead th.cc-n, .cc thead th.cc-c { white-space: normal; }
   .cc .cc-n { width: 23%; } .cc .cc-c { width: 20%; } .cc .cc-g { width: 74px; }
 }
-@media (max-width: 479.98px) { .cc .cc-g { display: none; } .cc .cc-n { width: 26%; } .cc .cc-c { width: 22%; } .cc td.cc-n b { white-space: normal; } .cc tbody th { hyphens: auto; } }
+@container (max-width: 500px) { .cc .cc-g { display: none; } .cc .cc-n { width: 26%; } .cc .cc-c { width: 22%; } .cc td.cc-n b { white-space: normal; } .cc tbody th { hyphens: auto; } }
 </style>"
 
 # Une section « ### » par thème du CSV, dans l'ordre du fichier.
@@ -170,10 +173,10 @@ cc_sections <- function() {
     cat("### ", sec, " {#cles-", id, "}\n\n", sep = "")
     th <- cc_themes[[sec]]
     brut(if (length(th)) sprintf("<p class='cc-l'>En détail : %s</p>\n", paste(sprintf("<a href='../%s.html'>%s</a>", th, names(th)), collapse = " · ")),
-         "<table class='cc' data-quarto-disable-processing='true'><thead><tr><th class='cc-i'></th><th scope='col'>Indicateur</th><th class='cc-n' scope='col'>Dernier chiffre</th>",
+         "<div class='cc-w'><table class='cc' data-quarto-disable-processing='true'><thead><tr><th class='cc-i'></th><th scope='col'>Indicateur</th><th class='cc-n' scope='col'>Dernier chiffre</th>",
          "<th class='cc-n cc-av' scope='col'>Avant</th><th class='cc-c' scope='col'>Sur un an</th><th class='cc-c' scope='col'>Sur 10 ans</th><th class='cc-g' scope='col'>Depuis 2000</th></tr></thead><tbody>\n",
          paste(vapply(seq_len(nrow(d)), function(i) cc_ligne(as.list(d[i, ])), ""), collapse = "\n"),
-         "\n</tbody></table>")
+         "\n</tbody></table></div>")
   }
   m <- utils::read.csv(here::here("data", "_series", "_meta.csv"), colClasses = "character")
   maj <- max(as.Date(m$updated[m$name %in% t$fichier]), na.rm = TRUE)
