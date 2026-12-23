@@ -21,14 +21,14 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 # Derniers chiffres officiels de l'Insee
 
-## Évolution du revenu disponible brut par (RDB) et du pouvoir d’achat 
+## Évolution du revenu disponible brut (RDB) et du pouvoir d’achat 
 
 ### Trimestrielle (%)
 
 ```{r echo = F}
 tbl <- "https://www.insee.fr/fr/statistiques/2830166" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1)
 names(tbl)       <- gsub(" ", " ", names(tbl))       # espaces insécables Insee
 tbl$Indicateur  <- gsub(" ", " ", tbl$Indicateur)
@@ -65,7 +65,7 @@ tbl |>
 ```{r echo = F}
 tbl <- "https://www.insee.fr/fr/statistiques/2830244" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1)
 names(tbl)      <- gsub(" ", " ", names(tbl))
 tbl$Indicateur <- gsub(" ", " ", tbl$Indicateur)
@@ -104,7 +104,7 @@ tbl |>
 ```{r echo = F}
 tbl <- "https://www.insee.fr/fr/statistiques/2385829" |>
   lire_html() |>
-  rvest::html_table(header = T, fill = T) |>
+  rvest::html_table(header = T) |>
   pluck(1)
 names(tbl)  <- gsub(" ", " ", names(tbl))
 tbl[[1]]    <- gsub(" ", " ", tbl[[1]])
@@ -236,6 +236,27 @@ ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "demographie-1999")
 ```
 
 # Prix : quel déflateur ?
+
+## IPC ou déflateur : hausse des prix cumulée
+
+L'Insee calcule le pouvoir d'achat du revenu disponible avec le déflateur de la consommation des ménages, pas avec l'IPC. Le choix de l'indice change donc le résultat : pour un même revenu, plus les prix augmentent, moins le pouvoir d'achat progresse.
+
+```{r}
+#| echo: false
+prix <- theme_series("prix-ipc-deflateur") |> dplyr::mutate(annee = as.integer(format(date, "%Y")))
+fin <- max(prix$annee)
+hausse <- function(x, debut) paste0("+", format(round(100 * (x[prix$annee == fin] / x[prix$annee == debut] - 1), 1),
+                                                nsmall = 1, decimal.mark = ","), "\u00a0%")
+lapply(c(1996, 2017), function(debut)
+  tibble::tibble(`Hausse des prix` = paste0(debut, "-", fin),
+                 IPC = hausse(prix$ipc, debut),
+                 `Déflateur de la consommation` = hausse(prix$deflateur, debut),
+                 `Déflateur hors SIFIM` = hausse(prix$deflateur_hors_sifim, debut))) |>
+  dplyr::bind_rows() |>
+  gt::gt() |>
+  gt::cols_align("center", columns = -1) |>
+  gt::tab_footnote(gt::md("Moyennes annuelles, France. SIFIM : services bancaires non facturés. Source : Insee, [IPC base 2025](/data/insee/IPC-2025.html) et [consommation des ménages par fonction](/data/insee/T_CONSO_EFF_FONCTION.html)."))
+```
 
 ## Évolution du RDB vs. déflateur de la consommation
 

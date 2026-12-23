@@ -20,6 +20,7 @@
 "pib","2026-12-20","insee/CNT-2020-PIB-EQB-RF.parquet"
 "pib-pays","2026-12-20","eurostat/namq_10_gdp.parquet"
 "pouvoir-achat","2026-11-27","insee/t_pouvachat_val.parquet"
+"prix-ipc-deflateur","2026-12-21","insee/IPC-2025.parquet insee/T_CONSO_EFF_FONCTION.parquet"
 "prix-logements-pays","2026-10-04","eurostat/ei_hppi_q.parquet"
 "salaires","2026-12-20","insee/t_salaire_val.parquet dares/les-indices-de-salaire-de-base.parquet"
 "salaires-negocies","2026-12-21","ecb/INW.parquet"

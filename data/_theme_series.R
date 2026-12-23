@@ -446,6 +446,20 @@ export("salaires-negocies", function() {
     filter(!is.na(value)) |> distinct(date, series, .keep_all = TRUE) |> wide()
 })
 
+# IPC et déflateur de la dépense de consommation des ménages (total et hors
+# SIFIM), moyennes annuelles, depuis 1996 : tableau de pouvoir-achat.qmd.
+export("prix-ipc-deflateur", function() {
+  ipc <- insee_idbanks("IPC-2025.parquet", c(ipc = "011814639"))
+  defl <- arrow::open_dataset(file.path(src, "insee", "T_CONSO_EFF_FONCTION.parquet")) |>
+    filter(sheet == "IPRIX2020", code %in% c("CPDEP", "CPDEPHSI")) |>
+    select(year, code, value) |> collect() |>
+    transmute(date = as.Date(paste0(year, "-01-01")),
+              series = c(CPDEP = "deflateur", CPDEPHSI = "deflateur_hors_sifim")[code],
+              value = as.numeric(value)) |>
+    distinct(date, series, .keep_all = TRUE)
+  bind_rows(ipc, defl) |> wide() |> filter(!is.na(ipc), !is.na(deflateur))
+})
+
 # --- métadonnées --------------------------------------------------------------
 m <- do.call(rbind, meta)
 f_meta <- file.path(out, "_meta.csv")
