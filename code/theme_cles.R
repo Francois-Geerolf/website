@@ -210,7 +210,8 @@ tc_ligne <- function(cle, cat, zone, base) {
           if (is.null(nz)) l$icone else nz[1], l$page, tc_ech(nom), tc_ech(tc_tr(l$fr2, l$en2)), r$val,
           if (r$vieux) sprintf("<sup title='%s'>\u26a0\ufe0e</sup>", tc_ech(tc_tr("Pas de nouvelle valeur depuis longtemps", "No new value for a long time"))) else "",
           r$quand, r$avant, r$avant_quand, r$an, r$long, r$reel, r$courbe)
-  list(html = html, fichier = fc[1], source = sub("/.*", "", l$page), evol = l$affiche, freq = l$freq, reel = nzchar(r$reel))
+  list(html = html, fichier = fc[1], source = sub("/.*", "", l$page), evol = l$affiche, freq = l$freq, reel = nzchar(r$reel),
+       raccord = l$id %in% c("niveau_vie", "seuil_pauvrete"))
 }
 
 tc_sources <- c(insee = "Insee", dares = "Dares", bdf = "Banque de France", ecb = "BCE|ECB", eurostat = "Eurostat", oecd = "OCDE|OECD",
@@ -238,6 +239,8 @@ theme_cles <- function(theme) {
     if (any(champ("evol") == "ga")) sprintf(tc_tr("Pour les indicateurs « sur un an », la colonne « Sur un an » compare le rythme actuel à celui d'il y a un an, et « %s » donne l'évolution cumulée.",
           "For indicators measured \u201cover one year\u201d, the \u201cOver one year\u201d column compares the current rate with that of a year ago, and \u201c%s\u201d gives the cumulative change."), long),
     if (any(champ("freq") == "J" & champ("evol") != "palier")) tc_tr("Séries quotidiennes ou hebdomadaires : « Avant » = un mois plus tôt.", "Daily or weekly series: \u201cBefore\u201d = one month earlier."),
+    if (any(champ("raccord") == "TRUE")) tc_tr("Niveau de vie médian et seuil de pauvreté : séries raccordées aux changements de méthode de l'Insee (2010, 2012, 2020), donc comparables dans le temps ; les montants d'avant 2020 diffèrent un peu de ceux publiés à l'époque.",
+          "Median living standard and poverty line: series spliced at Insee's changes of method (2010, 2012, 2020), hence comparable over time; amounts before 2020 differ slightly from those published at the time."),
     if (any(champ("reel") == "TRUE")) tc_tr("Hors inflation : corrigé de l'indice harmonisé (IPCH).", "After inflation: adjusted with the French HICP."),
     sprintf(tc_tr("Sources : %s ; données mises à jour le %s.", "Sources: %s; data updated on %s."), paste(s, collapse = ", "),
             if (tc_fr()) format(maj, "%d/%m/%Y") else paste(lubridate::day(maj), month.name[lubridate::month(maj)], lubridate::year(maj))))

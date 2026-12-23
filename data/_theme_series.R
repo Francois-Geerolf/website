@@ -319,10 +319,16 @@ export("insee-cles-a", function() {
     transmute(date = an(year), series = ifelse(label == "Revenu disponible brut", "rdb", "preengagees_md"), value)
   patrimoine <- insee_parquet("t_8210.parquet") |> filter(code == "B90") |>
     distinct(year, .keep_all = TRUE) |> transmute(date = an(year), series = "patrimoine_md", value)
-  # Niveaux de vie : le seuil de pauvreté vaut 60 % du niveau de vie médian. En
-  # cas de rupture (deux valeurs la même année), la seconde est la nouvelle série.
-  seuil <- insee_parquet("reve-pauv-seuil-mensuel.parquet") |> filter(taux == 60, unite == "Euros courants") |>
-    group_by(year) |> summarise(value = last(value)) |> transmute(date = an(year), series = "seuil_pauvrete", value)
+  # Niveaux de vie : le seuil de pauvreté vaut 60 % du niveau de vie médian. Les
+  # années de rupture (2010, 2012, 2020) ont deux valeurs, ancienne puis nouvelle
+  # série : les années antérieures sont multipliées par leur rapport, ce qui redonne
+  # la série rétropolée de l'Insee Première n° 2117. Avant 1996, hors revenus
+  # financiers : non comparable.
+  seuil <- insee_parquet("reve-pauv-seuil-mensuel.parquet") |>
+    filter(taux == 60, unite == "Euros courants", year >= 1996) |>
+    group_by(year) |> summarise(ancienne = first(value), nouvelle = last(value)) |> arrange(desc(year)) |>
+    transmute(date = an(year), series = "seuil_pauvrete",
+              value = nouvelle * cumprod(lag(nouvelle / ancienne, default = 1)))
   pauvrete <- insee_parquet("ip2117_tc3.parquet") |>
     filter(indicateur == "Taux de pauvreté (en %)", grepl("^60", seuil)) |> transmute(date = an(annee), series = "taux_pauvrete", value)
   inegalites <- insee_parquet("ip2117_fig2.parquet") |> transmute(date = an(annee), series = "gini", value = gini)

@@ -185,6 +185,6 @@ cc_sections <- function() {
        "Pour les indicateurs « sur un an » (prix, salaire par tête, loyers), la colonne « sur un an » compare le rythme actuel à celui d'il y a un an, et « sur 10 ans » donne la hausse cumulée. ",
        "La flèche indique le sens de l'évolution, pas si elle est favorable. ",
        "<b>Hors inflation</b> : corrigé de l'indice harmonisé (IPCH) plutôt que de l'IPC ; pourquoi : <a href='../IPC-ou-IPCH.html'>IPC ou IPCH ?</a> ",
-       "Niveau de vie, pauvreté et Gini : ruptures de série en 2010, 2012 et 2020, à garder en tête pour l'évolution sur 10 ans. ",
+       "Niveau de vie médian : série raccordée aux changements de méthode de l'Insee (2010, 2012, 2020), donc comparable dans le temps ; les montants d'avant 2020 diffèrent un peu de ceux publiés à l'époque. ",
        "Source : Insee ; données mises à jour le ", format(maj, "%d/%m/%Y"), ".</p>")
 }
