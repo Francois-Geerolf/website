@@ -20,6 +20,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("demographie")
+```
+
 # Dernières données
 
 Survolez les graphiques interactifs pour lire les chiffres de chaque période.
@@ -36,7 +43,7 @@ hc_naissances_deces()
 ig_d("insee", "DECES-MORTALITE", "deces-naissances-FE-1-an-dernier")
 ```
 
-## Naissances sur 12 mois depuis 2012
+## Naissances sur 12 mois depuis 2012 (France métropolitaine)
 
 ```{r}
 ig_d("insee", "NAISSANCES-FECONDITE", "naissances-2012")
@@ -156,7 +163,7 @@ ig_d("insee", "DECES-MORTALITE", "deces-naissances-24mois")
 
 # Nombre de naissances vivantes
 
-## Sur 12 mois, depuis 1946
+## Sur 12 mois, depuis 1946 (France métropolitaine)
 
 ```{r}
 ig_d("insee", "NAISSANCES-FECONDITE", "naissances")

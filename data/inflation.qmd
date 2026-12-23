@@ -14,6 +14,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: inflation <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("inflation"))
 ```
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("inflation")
+```
+
 # Latest data
 
 Hover over the interactive charts to read the figures for each period.
@@ -107,7 +114,7 @@ hc_inflation("1997-01-01", core = FALSE)
 ## Price levels since 1998: France, Germany, Italy, Spain, euro area
 
 ```{r}
-ig_d("bdf", "ICP", "icp-cumul-euro", root = "en/data")
+ig_d("bdf", "HICP", "hicp-cumul-1998", root = "en/data")
 ```
 
 ## GDP Deflator: France vs. Germany

@@ -13,6 +13,7 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
   ~source, ~dataset,
   "ecb", "CES",
   "eurostat",  "prc_hicp_manr",
+  "eurostat",  "prc_hicp_minr",
   "eurostat",  "prc_hicp_midx",
   "eurostat",  "prc_hicp_mmor",
   "eurostat",  "prc_hicp_inw",
@@ -23,10 +24,17 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
   arrange(source, dataset)
 ```
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("inflation-europe-2017")
+```
+
 # All
 
 ```{r}
-ig_d("eurostat", "prc_hicp_midx_Q", "CP00-DE-FR-IT-EA20-ES-2017T1-Q")
+ig_d("eurostat", "prc_hicp_minr", "TOTAL-DE-FR-IT-ES-EA20-2017T1-Q")
 ```
 
 
@@ -34,7 +42,7 @@ ig_d("eurostat", "prc_hicp_midx_Q", "CP00-DE-FR-IT-EA20-ES-2017T1-Q")
 # Food (CP01)
 
 ```{r}
-ig_d("eurostat", "prc_hicp_midx", "DE-FR-IT-CP01-2017")
+ig_d("eurostat", "prc_hicp_minr", "CP01-DE-FR-IT-ES-EA20-2017")
 ```
 
 # Cars (CP0711)
@@ -43,19 +51,19 @@ ig_d("eurostat", "prc_hicp_midx", "DE-FR-IT-CP01-2017")
 ## All Cars (CP0711)
 
 ```{r}
-ig_d("eurostat", "prc_hicp_midx", "DE-FR-IT-CP0711-2017")
+ig_d("eurostat", "prc_hicp_minr", "CP0711-DE-FR-IT-ES-EA20-2017")
 ```
 
 ## New Cars (CP07111)
 
 ```{r}
-ig_d("eurostat", "prc_hicp_midx", "DE-FR-IT-EA20-ES-CP07111-2017")
+ig_d("eurostat", "prc_hicp_minr", "CP07111-DE-FR-IT-ES-EA20-2017")
 ```
 
 ## Old cars (CP07112)
 
 ```{r}
-ig_d("eurostat", "prc_hicp_midx", "DE-FR-IT-EA20-ES-CP07112-2017")
+ig_d("eurostat", "prc_hicp_minr", "CP07112-DE-FR-IT-ES-EA20-2017")
 ```
 
 
@@ -63,47 +71,47 @@ ig_d("eurostat", "prc_hicp_midx", "DE-FR-IT-EA20-ES-CP07112-2017")
 # Rents (CP041)
 
 ```{r}
-ig_d("eurostat", "prc_hicp_midx", "DE-FR-IT-EA20-CP041-2017")
+ig_d("eurostat", "prc_hicp_minr", "CP041-DE-FR-IT-ES-EA-2017")
 ```
 
-# Communications (CP08)
+# Information and communication (CP08)
 
-## Services (CP083)
+## Information and communication services (CP083)
 
 ```{r}
-ig_d("eurostat", "prc_hicp_midx", "DE-FR-IT-NL-ES-CP0830-2017")
+ig_d("eurostat", "prc_hicp_minr", "CP083-DE-FR-IT-ES-EA20-2017")
 ```
 
-## Equipment (CP082)
+## Mobile telephones (CP0812)
 
 ```{r}
-ig_d("eurostat", "prc_hicp_midx", "DE-FR-IT-EA20-ES-CP0820-2017")
+ig_d("eurostat", "prc_hicp_minr", "CP0812-DE-FR-IT-ES-EA20-2017")
 ```
 
 ## All
 
 ```{r}
-ig_d("eurostat", "prc_hicp_midx", "DE-FR-IT-CP08-2017")
+ig_d("eurostat", "prc_hicp_minr", "CP08-DE-FR-IT-ES-EA20-2017")
 ```
 
 
-# Clothing (CP03)
+# Clothing (CP03), 12-month average
 
 Bridged overlap shouldn't be used except in exceptional circumstances according to Eurostat.
 
 ```{r}
-ig_d("eurostat", "prc_hicp_aind", "DE-FR-IT-EA20-ES-CP03-2017")
+ig_d("eurostat", "prc_hicp_minr", "CP03-DE-FR-IT-ES-EA20-2017-MA12")
 ```
 
 
 # Health (CP06)
 
-## Other medical products (CP0612)
+## Medical products (CP0612)
 
 Vaccines
 
 ```{r}
-ig_d("eurostat", "prc_hicp_midx", "DE-FR-IT-EA20-ES-CP0612-2017")
+ig_d("eurostat", "prc_hicp_minr", "CP0612-DE-FR-IT-ES-EA20-2017")
 ```
 
 # Weights: France, 2025

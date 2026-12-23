@@ -17,6 +17,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: loyers <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("loyers"))
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("loyers")
+```
+
 # Dernières données
 
 Survolez les graphiques interactifs pour lire les chiffres de chaque période.
@@ -124,7 +131,7 @@ ig_d("insee", "INDICES_LOYERS", "SECTEUR-SOCIAL")
 
 ## Indice de référence des loyers (IRL), niveau
 
-Hausse supposément très inférieure à l'IRL...
+Entre le 1er trimestre 2017 et le 3e trimestre 2026, l'IRL a augmenté de 17,6 %, contre 10,3 % pour les loyers du secteur libre mesurés par l'Insee (France métropolitaine).
 
 ```{r}
 ig_d("insee", "IRL", "indice")

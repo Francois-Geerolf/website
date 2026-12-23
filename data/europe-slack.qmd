@@ -46,6 +46,13 @@ followed the 2008 crisis, and that pockets of it are still visible.
 The individual charts live on their own dataset pages; here they are lined up
 by theme.
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("europe-slack")
+```
+
 # Where things stand now
 
 Hover over the interactive charts to read the figures for each period.
@@ -153,13 +160,24 @@ ig_d("eurostat", "une_rt_m", "EA21-FR-DE-IT-ES-2002")
 
 ## Actual unemployment vs the NAWRU
 
-AMECO's estimate of *structural* unemployment (the NAWRU) drifts up whenever
-actual unemployment rises, mechanically re-labelling cyclical joblessness as
-structural and shrinking the measured amount of slack. Even so, actual
-unemployment stayed above the NAWRU from 2009 to 2021.
+In the latest vintage, AMECO's estimate of *structural* unemployment (the NAWRU)
+for the euro area falls almost continuously after 2009, from 9.3% to 6.6% in 2025, even
+though actual unemployment rose to 12.1% in 2013. Actual unemployment stayed above the
+NAWRU from 2009 to 2021.
 
 ```{r}
 ig_d("ameco", "ZNAWRU", "EA19-unemp-vs-nawru")
+```
+
+## Spain's NAWRU, vintage by vintage
+
+The estimates made during the crisis looked very different. In the 2013 vintage, Spain's
+NAWRU rises from 11.9% in 2007 to 23.7% in 2013: it follows actual unemployment,
+re-labelling cyclical joblessness as structural and shrinking the measured amount of
+slack. In the 2026 vintage, the estimate for 2013 is only 16.9%.
+
+```{r}
+ig_d("ameco", "ZNAWRU", "ESP-odd-vintages")
 ```
 
 # Broad labour-market slack
@@ -228,7 +246,7 @@ ig_d("eurostat", "lfsa_urgaed", "EA-unemployment-by-education")
 
 ## Youth unemployment
 
-### Germany, Greece, Europe, Spain
+### Germany, Greece, Italy, Spain and the euro area
 
 ```{r}
 ig_d("eurostat", "tipslm80", "EA20-EL-ES-IT-DE")
@@ -254,9 +272,14 @@ level with care — the direction is the point.)
 ig_d("eurostat", "migr_emi2", "emigration-young-south")
 ```
 
-# Slack through tight credit
+# Slack through weak loan demand
 
-## Bank Lending Survey
+## Bank Lending Survey: household demand for loans
+
+Net percentage of euro-area banks reporting an increase in household loan demand over the
+past three months. It was negative for both consumer credit and house-purchase loans from
+2008Q1 to 2009Q2, from 2011Q2 to 2013Q3 and from 2022Q4 to 2024Q1, and it has been negative
+again since 2026Q3.
 
 ```{r}
 ig_d("ecb", "BLS", "BLS.Q.U2.ALL.Z.H.H-C.B3.ZZ.D.WFNET")

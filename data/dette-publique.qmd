@@ -118,6 +118,13 @@ if (nrow(tiles) > 0) kpi_tiles(tiles) else
   knitr::asis_output("<p><em>Chiffres clés momentanément indisponibles (API Insee / BCE).</em></p>")
 ```
 
+## Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("dette-publique")
+```
+
 ::: {.panel-tabset}
 
 ## Dette par sous-secteur
@@ -227,7 +234,7 @@ ig_d("insee", "econ-gen-dette-trim-adm-pub-2", "GFD-Insee-FMI")
 ### France, États-Unis, Royaume-Uni, 1800-
 
 ```{r}
-ig_d("imf", "HPDD", "US-UK-FR-JP-GFD")
+ig_d("imf", "HPDD", "US-UK-FR-JP-GFD-fr")
 ```
 
 :::

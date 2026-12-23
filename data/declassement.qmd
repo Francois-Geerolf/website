@@ -14,6 +14,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 La France recule-t-elle par rapport à ses voisins ? PIB et revenu par habitant en standards de pouvoir d'achat (SPA), en niveau et en évolution, comparés à l'Union européenne, à la zone euro et aux États-Unis.
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("declassement")
+```
+
 # Dernières données
 
 ::: {.panel-tabset}
@@ -21,13 +28,13 @@ La France recule-t-elle par rapport à ses voisins ? PIB et revenu par habitant 
 ## PIB par habitant en SPA, 2025 (UE = 100)
 
 ```{r}
-ig_d("eurostat", "tec00114", "glance-ranking")
+ig_d("eurostat", "tec00114", "glance-ranking-fr")
 ```
 
 ## France, Allemagne, Italie, Royaume-Uni, Suisse, États-Unis
 
 ```{r}
-ig_d("eurostat", "tec00114", "FR-DE-IT-UK-CH-US")
+ig_d("eurostat", "tec00114", "FR-DE-IT-UK-CH-US-fr")
 ```
 
 ## PIB par habitant trimestriel : France, Italie, zone euro, États-Unis

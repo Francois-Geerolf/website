@@ -79,7 +79,7 @@ ig_d("log", "microprocessor-trend-data", "cores-linear-log")
 ## Crédits aux particuliers
 
 ```{r}
-ig_d("bdf", "immobilier", "encours-habitat-both")
+ig_d("bdf", "immobilier", "encours-habitat-both", root = "en/data")
 ```
 
 

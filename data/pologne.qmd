@@ -13,6 +13,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ```
 
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("pologne")
+```
+
 # Dernières données
 
 ## PIB réel depuis le Covid-19, pays européens
@@ -50,19 +57,19 @@ ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-lollipop")
 ## PIB par habitant en SPA, pays européens
 
 ```{r}
-ig_d("eurostat", "tec00114", "glance-ranking")
+ig_d("eurostat", "tec00114", "glance-ranking-fr")
 ```
 
 ## France, Allemagne, Grèce, Pologne
 
 ```{r}
-ig_d("eurostat", "tec00114", "FR-DE-EL-PL")
+ig_d("eurostat", "tec00114", "FR-DE-EL-PL-fr")
 ```
 
 ## Pologne, Hongrie, Grèce
 
 ```{r}
-ig_d("eurostat", "tec00114", "EL-PL-HU")
+ig_d("eurostat", "tec00114", "EL-PL-HU-fr")
 ```
 
 # Investissement

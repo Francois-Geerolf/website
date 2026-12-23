@@ -16,6 +16,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
   arrange(source, dataset)
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("grece")
+```
+
 # Dernières données
 
 ## PIB réel depuis le Covid-19, pays européens
@@ -65,19 +72,19 @@ ig_d("eurostat", "bop_c6_q", "q-glance-dumbbell")
 ## PIB par habitant en SPA, pays européens
 
 ```{r}
-ig_d("eurostat", "tec00114", "glance-ranking")
+ig_d("eurostat", "tec00114", "glance-ranking-fr")
 ```
 
 ## Grèce, Pologne, Hongrie
 
 ```{r}
-ig_d("eurostat", "tec00114", "EL-PL-HU")
+ig_d("eurostat", "tec00114", "EL-PL-HU-fr")
 ```
 
 ## France, Allemagne, Grèce, Pologne
 
 ```{r}
-ig_d("eurostat", "tec00114", "FR-DE-EL-PL")
+ig_d("eurostat", "tec00114", "FR-DE-EL-PL-fr")
 ```
 
 ## France, Portugal, Espagne, Grèce, Italie
@@ -98,6 +105,8 @@ ig_d("oecd", "BOP", "GRC-FRA-USA-1999-smoothed")
 ig_d("eurostat", "tipslm80", "EL-ES-IT-PT")
 ```
 
+<!-- Notes de travail, à rédiger :
+
 # Données
 
 ## Crise Dette
@@ -114,6 +123,8 @@ Le chiffre qui vous a été envoyé il y a 2 semaines./ Déficit officiel de 6 %
 
 
 Ceci arrive avant la crise en réalité.
+
+-->
 
 
 

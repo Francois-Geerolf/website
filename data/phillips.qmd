@@ -27,6 +27,13 @@ tribble(~ theme,
   theme_file_updates()
 ```
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("phillips")
+```
+
 # Latest data
 
 ```{r, echo = F}
@@ -100,7 +107,7 @@ ig_d("ecb", "phillips", "ecb-1998-2015-2020")
 ig_d("ameco", "ZNAWRU", "EA19-unemp-vs-nawru")
 ```
 
-# OECD countries, by decade (to 2020)
+# OECD countries, by decade (to 2025)
 
 ```{r}
 ig_d("oecd", "phillips", "phillips-decades-big4")

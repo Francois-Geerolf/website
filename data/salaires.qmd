@@ -16,6 +16,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ```
 
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("salaires")
+```
+
 # Dernières données
 
 Survolez les graphiques interactifs pour lire les chiffres de chaque période.
@@ -314,7 +321,7 @@ Banque de France. [html](https://www.banque-france.fr/fr/statistiques/inflation/
 
 - **Salaire négocié dans un accord d'entreprise** : Les accords négociés au niveau des entreprises sont pour la plupart conclus dans le cadre des négociations annuelles obligatoires (NAO) (cf. Code du travail (articles L. 2241 8 et L. 2242 13)). Les négociations d'entreprise mentionnent généralement des hausses de salaire de base (mais aussi certains éléments variables de rémunération qui ne sont pas pris en compte dans le calcul des indicateurs présentés ici).
 
-- **Salaire minimum interprofessionnel de croissance (Smic)** : salaire horaire minimum légal en dessous duquel le salarié ne peut pas être rémunéré. Au 1er janvier 2026, le Smic horaire brut est fixé à 12,02 euros.
+- **Salaire minimum interprofessionnel de croissance (Smic)** : salaire horaire minimum légal en dessous duquel le salarié ne peut pas être rémunéré. Le Smic horaire brut est de 12,51 euros depuis le 1er décembre 2026 (12,02 euros au 1er janvier 2026, 12,31 euros au 1er juin 2026).
 
 
 ## Info

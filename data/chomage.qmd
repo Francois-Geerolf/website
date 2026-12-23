@@ -19,6 +19,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("chomage")
+```
+
 # Dernières données
 
 Survolez les graphiques interactifs pour lire les chiffres de chaque période.
@@ -204,7 +211,7 @@ tribble(~ theme,
 
 ## Info
 
-- Une nouvelle enquête Emploi en 2021. Entre impératif européen et volonté de modernisation. Courrier des statistiques N6 - 2021. [[<i class="fas fa-file-pdf"></i> pdf](https://www.insee.fr/fr/statistiques/fichier/4183055/ECRT19e_D4_chomeurs.pdf)] 
+- Une nouvelle enquête Emploi en 2021. Entre impératif européen et volonté de modernisation. Courrier des statistiques N6 - 2021. [[<i class="fas fa-file-pdf"></i> pdf](https://www.insee.fr/fr/statistiques/fichier/5398681/courstat-6-art-1.pdf)] 
 
 - Chômage : les Français mentent-ils aux Français? Blog de l'Insee [[<i class="fas fa-globe"></i> html](https://blog.insee.fr/chomage-les-francais-mentent-ils-aux-francais/)]
 

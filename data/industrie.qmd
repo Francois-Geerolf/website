@@ -20,6 +20,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("industrie")
+```
+
 # Dernières données
 
 Survolez les graphiques interactifs pour lire les chiffres de chaque période.
@@ -327,7 +334,7 @@ ig_d("eurostat", "nama_10_a64_e", "C-TOTAL-FR-DE-1995-THSPER-valeur")
 ## Part de l'emploi : Allemagne, Italie, France, zone euro, Espagne
 
 ```{r}
-ig_d("eurostat", "namq_10_a10_e", "C-TOTAL-FR-DE-IT-ES-EA-1995-flags")
+ig_d("eurostat", "namq_10_a10_e", "C-TOTAL-FR-DE-IT-ES-EA-1995-flags-fr")
 ```
 
 ## Taux d'emploi des peu diplômés (1er cycle du secondaire)

@@ -25,6 +25,13 @@ knitr::opts_chunk$set(echo = T)
 
 - L’épargne des ménages peut être utilisée soit pour l’investissement, soit pour des placements financiers ou des remboursements d’emprunt. La capacité de financement des ménages correspond au solde de l’épargne et de l’investissement. Le taux d’épargne financière est le rapport de la capacité de financement au revenu disponible. ([Source](https://www.insee.fr/fr/statistiques/5432493?sommaire=5435421))
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("epargne")
+```
+
 # Dernières données
 
 Survolez les graphiques interactifs pour lire les chiffres de chaque période.
@@ -213,6 +220,8 @@ ig_d("insee", "bdf2017", "EPARGNE-revenu")
 
 ## Selon le revenu
 
+Le chiffre des employés est douteux : le classeur de l'Insee leur donne un revenu (18 895 €) inférieur à leur consommation (22 178 €), soit un taux d'épargne de −17 %.
+
 ```{r}
 ig_d("insee", "ip1815", "fig6-taux")
 ```
@@ -225,6 +234,8 @@ Revenu rapporté aux Unités de Consommation (UC):
 -- 0,3 UC pour les enfants de moins de 14 ans.
 
 Cette échelle d’équivalence (dite de l’OCDE) tient compte des économies d’échelle au sein du ménage. En effet, les besoins d'un ménage ne s'accroissent pas en stricte proportion de sa taille. Lorsque plusieurs personnes vivent ensemble, il n'est pas nécessaire de multiplier tous les biens de consommation (en particulier, les biens de consommation durables) par le nombre de personnes pour garder le même niveau de vie.
+
+Même réserve sur le revenu des employés que pour le graphique précédent.
 
 ```{r}
 ig_d("insee", "ip1815", "fig6")
@@ -278,11 +289,11 @@ ig_d("insee", "T_7401", "D1-D11-rdb")
 
 ## Quelques « détails » institutionnels
 
-- "Taux d'épargne" exprimé usuellement est brut, c'est-à-dire inclut la dépréciation du capital, l'investissement des ménages, et les frais de notaire ainsi que les frais d'agence. (?)
+- "Taux d'épargne" exprimé usuellement est brut, c'est-à-dire inclut la dépréciation du capital, l'investissement des ménages, et les frais de notaire ainsi que les frais d'agence. <!-- (?) -->
 
 - Taux d'épargne (brute): 18% du RDB, 11.5% du PIB (brut).
 
-- Taux d'épargne (nette):  (moins la dépréciation)
+<!-- - Taux d'épargne (nette):  (moins la dépréciation) -->
 
 - Capacité de financement: 9% du RDB, 5.5% du PIB (brut).
 
@@ -309,7 +320,7 @@ scales::percent(301/1774.4, acc = 0.1)
 
 - 70 milliards d'euros d'épargne supplémentaires...
 
-- Fiscalité: 10 milliards taxe d'habitation top 20%. Suppression ISF, Flat Tax: disons 10 milliards. Revenus patrimoine dynamiques:
+<!-- - Fiscalité: 10 milliards taxe d'habitation top 20%. Suppression ISF, Flat Tax: disons 10 milliards. Revenus patrimoine dynamiques: -->
 
 ### Trimestriel
 

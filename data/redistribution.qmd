@@ -12,6 +12,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: redistribution <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("redistribution"))
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("redistribution")
+```
+
 # L'essentiel
 
 Le système socio-fiscal français est l'un des plus redistributifs du monde développé. Toutes les sources concordent :
@@ -166,7 +173,7 @@ Il en résulte que **la plupart des retraités français ont un revenu marchand 
 
 Les données de l'IDD permettent de le montrer de trois façons :
 
-1. **Restreindre l'analyse à la population d'âge actif (18-65 ans).** Le Gini du revenu marchand de la France tombe alors de 0,517 à 0,433 (2023). L'écart (0,084) est l'un des plus grands de l'OCDE. Il n'est que de 0,042 aux États-Unis, 0,035 au Canada et 0,046 aux Pays-Bas, où les retraites passent largement par des fonds de pension. Pour les 18-65 ans, le Gini marchand français est proche de celui de l'Italie, de la Grèce ou de l'Irlande, et nettement inférieur à celui des États-Unis (0,465) ou du Royaume-Uni (0,472). La correction reste incomplète : en France, une part importante des 60-65 ans est déjà à la retraite, et des actifs vivent dans des ménages de retraités.
+1. **Restreindre l'analyse à la population d'âge actif (18-65 ans).** Le Gini du revenu marchand de la France tombe alors de 0,525 à 0,440 (2024). L'écart (0,085) est au 11e rang des 37 pays de l'OCDE disponibles. Il n'est que de 0,041 aux États-Unis, 0,035 au Canada et 0,045 aux Pays-Bas, où les retraites passent largement par des fonds de pension. Pour les 18-65 ans, le Gini marchand français est un peu supérieur à celui de l'Italie (0,422), de l'Irlande (0,415) ou de la Grèce (0,410), un peu inférieur à celui du Royaume-Uni (0,450) et nettement inférieur à celui des États-Unis (0,467). La correction reste incomplète : en France, une part importante des 60-65 ans est déjà à la retraite, et des actifs vivent dans des ménages de retraités.
 2. **La redistribution reste forte chez les 18-65 ans.** Entre revenu marchand et revenu disponible, la baisse du Gini est de 0,131 en France (2024), au 6e rang de l'OCDE, contre 0,08 aux États-Unis. Hors retraites, le système français reste donc parmi les plus redistributifs.
 3. **Compter les retraites comme un revenu primaire.** C'est ce que fait l'Insee : son revenu « avant redistribution » inclut les pensions et les allocations chômage. Le Gini avant redistribution n'est alors plus que de 0,378 (ERFS 2024), contre 0,525 pour le « revenu marchand » de l'OCDE. Le passage à 0,302 après redistribution mesure la redistribution proprement dite, par les prestations non contributives et les impôts directs (voir [plus haut](#gini-insee)).
 

@@ -271,14 +271,14 @@ ig_d("insee", "marc-salair-net-moy-sexe", "plot-bind")
 
 ## Revenu et prix immobilier
 
-Aussi à repliquer en échelle log:
+<!-- Aussi à répliquer en échelle log -->
 
 ```{r}
 ig_b("insee", "RPM2024", "F31", "fig1")
 ```
 
 
-## Revenu et prix immobilier
+## Prix des logements neufs et anciens
 
 ```{r}
 ig_b("insee", "RPM2024", "F31", "fig2")

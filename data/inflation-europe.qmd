@@ -13,6 +13,13 @@ invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 ```
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("inflation-europe")
+```
+
 # Latest inflation data
 
 Hover over the interactive charts to read the figures for each period.
@@ -82,7 +89,7 @@ ig_d("eurostat", "prc_hicp_minr", "CP041-DE-FR-IT-ES-EA-2017")
 ## 12-month average inflation: France, Germany, Italy, Spain, Netherlands
 
 ```{r}
-ig_d("eurostat", "prc_hicp_mv12r", "FR-DE-IT-ES-NL")
+ig_d("eurostat", "prc_hicp_minr", "MV12-FR-DE-IT-ES-NL")
 ```
 
 # United States vs Europe
@@ -150,7 +157,7 @@ ig_d("fred", "housing", "all-rents-HICP-CPI")
 ### % of Consumption - Weights
 
 ```{r}
-ig_d("eurostat", "prc_hicp_inw", "FRA-CP01-CP04-CP07")
+ig_d("eurostat", "prc_hicp_iw", "FR-weights-food-housing-transport")
 ```
 
 ### % of Consumption

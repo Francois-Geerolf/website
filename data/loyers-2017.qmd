@@ -27,6 +27,13 @@ tribble(~ theme,
   theme_file_updates()
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("loyers-2017")
+```
+
 # Chiffres officiels de l'Insee
 
 ## Indice de Référence des loyers
@@ -87,7 +94,7 @@ ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-2017")
 
 ### IRL Seul
 
-Hausse supposément très inférieure à l'IRL...
+Entre le 1er trimestre 2017 et le 3e trimestre 2026, l'IRL a augmenté de 17,6 %, contre 10,3 % pour les loyers du secteur libre mesurés par l'Insee (France métropolitaine).
 
 ```{r}
 ig_d("insee", "IRL", "indice-100-2017")

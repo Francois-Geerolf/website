@@ -26,6 +26,13 @@ knitr::opts_chunk$set(echo = T)
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("us-fr")
+```
+
 # Latest data
 
 ## Real GDP since 2019: major economies
@@ -34,7 +41,7 @@ knitr::opts_chunk$set(echo = T)
 ig_d("oecd", "KEI", "KEI-index-major-economies")
 ```
 
-## Consumer prices since 2019
+## Consumer prices since 2019 (US HICP: until December 2024)
 
 ```{r}
 ig_d("oecd", "PRICES_ALL", "T-FRA-USA-2019")
@@ -80,13 +87,13 @@ ig_d("oecd", "QNA_EXPENDITURE_NATIO_CURR", "P51G-USA-EA-FRA-DEU-1999-percapita")
 
 # Prices
 
-## Consumer prices since 2002
+## Consumer prices since 2002 (US HICP: until December 2024)
 
 ```{r}
 ig_d("oecd", "PRICES_ALL", "T-FRA-USA-2002")
 ```
 
-## Actual rentals for housing
+## Actual rentals for housing (United States: until December 2024)
 
 ```{r}
 ig_d("oecd", "PRICES_ALL", "CP041-FRA-USA-2002")

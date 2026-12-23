@@ -13,6 +13,13 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 # (was: housing <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("housing"))
 ```
 
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("housing")
+```
+
 # Latest data
 
 Hover over the interactive charts to read the figures for each period.
@@ -274,7 +281,7 @@ ig_d("eurostat", "hbs_str_t223", "CP041-CP042-DE-FR-IT-2015")
 
 ## Euro area HICP rents vs. US CPI rents
 
-France and Germany do not include owner-occupiers' imputed rents in their CPI; the US CPI does (owners' equivalent rent).
+Both series are rents paid by tenants. The HICP and the French CPI leave out owner-occupiers' imputed rents; Germany's national CPI and the US CPI (owners' equivalent rent) include them.
 
 ```{r}
 ig_d("fred", "housing", "CP041MI15EA20M086NEST-CUSR0000SEHA")

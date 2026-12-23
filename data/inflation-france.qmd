@@ -18,6 +18,13 @@ src_insee <- "Source : Insee, indices des prix à la consommation, base 2025."
 
 
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("inflation-france")
+```
+
 # Derniers chiffres de l'inflation
 
 Survolez les graphiques interactifs pour lire les chiffres de chaque mois.
@@ -216,10 +223,10 @@ ig_d("bdf", "HICP", "hicp-decomp")
 ig_d("bdf", "HICP", "hicp-postes-cles")
 ```
 
-## Écart d'inflation France - zone euro depuis 1997
+## Écart d'inflation France - zone euro depuis 1999
 
 ```{r}
-ig_d("bdf", "ICP", "ICP-ANR-FR-U2")
+ig_d("bdf", "HICP", "hicp-ecart-fr-ze")
 ```
 
 ## Hausse des prix depuis fin 2019, par pays
@@ -327,7 +334,7 @@ ig_d("insee", "IPCH-2025", "IPC-IPCH-ponderation-041")
 ig_d("insee", "IPC-PM-2015", "essence-gazole-fioul")
 ```
 
-## Grande distribution : viandes, boissons, produits alimentaires, entretien
+## Grande distribution : viandes, boissons, produits alimentaires, entretien (série arrêtée par l'Insee en décembre 2025)
 
 ```{r}
 ig_d("insee", "IPGD-2015", "produits")

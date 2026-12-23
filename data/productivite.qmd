@@ -19,6 +19,13 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 # sh ~/iCloud/website/website_short.sh
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("productivite")
+```
+
 # Dernières données
 
 ## France : valeur ajoutée par emploi, base 100 en 2019
@@ -71,10 +78,10 @@ ig_d("insee", "T_6215", "decennie")
 ig_d("insee", "T_6215", "decennie-a5")
 ```
 
-## Durée annuelle effective du travail
+## Durée annuelle du travail des salariés
 
 ```{r}
-ig_d("insee", "CNA-2014-EMPLOI", "duree-annuelle-eff")
+ig_d("insee", "T_6212", "total")
 ```
 
 # Niveaux de productivité

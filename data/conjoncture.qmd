@@ -14,6 +14,13 @@ knitr::opts_chunk$set(echo = T)
 # (was: conjoncture <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("conjoncture"))
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("conjoncture")
+```
+
 # Prévisions
 
 ## Gouvernement, 11 Septembre 2026
@@ -216,7 +223,6 @@ theme_source_datasets("conjoncture") |>
 
 ```{r, echo = F}
 tribble(~ theme,
-        "conjoncture",
         "macro-france") |>
   theme_file_updates()
 ```

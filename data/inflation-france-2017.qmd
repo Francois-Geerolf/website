@@ -25,6 +25,13 @@ tribble(~ theme,
   theme_file_updates()
 ```
 
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("inflation-france-2017")
+```
+
 # IPC ou IPCH
 
 ## Indice des prix cumulé
@@ -32,26 +39,26 @@ tribble(~ theme,
 ### Annuel
 
 ```{r}
-ig_d("insee", "IPCH-IPC-2015-ensemble", "IPC-IPCH-annuel-2017")
+ig_d("insee", "IPCH-IPC-2025-ensemble", "IPC-IPCH-annuel-2017")
 ```
 
 ### Trimestriel
 
 ```{r}
-ig_d("insee", "IPCH-IPC-2015-ensemble", "IPC-IPCH-trimestre-2017T1")
+ig_d("insee", "IPCH-IPC-2025-ensemble", "IPC-IPCH-trimestre-2017T1")
 ```
 
 
 ### Mensuel
 
 ```{r}
-ig_d("insee", "IPCH-IPC-2015-ensemble", "IPC-IPCH-2017")
+ig_d("insee", "IPCH-IPC-2025-ensemble", "IPC-IPCH-2017")
 ```
 
 ## Inflation
 
 ```{r}
-ig_d("insee", "IPCH-2015", "IPC-IPCH-00-2017-annuel")
+ig_d("insee", "IPCH-2025", "IPC-IPCH-00-2017-annuel")
 ```
 
 
@@ -98,7 +105,7 @@ ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-2017")
 
 ### IRL Seul
 
-Hausse supposément très inférieure à l'IRL...
+Entre le 1er trimestre 2017 et le 3e trimestre 2026, l'IRL a augmenté de 17,6 %, contre 10,3 % pour les loyers du secteur libre mesurés par l'Insee (France métropolitaine).
 
 ```{r}
 ig_d("insee", "IRL", "indice-100-2017")
@@ -126,6 +133,8 @@ ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-INSEE-vs-OLAP-2017-2025")
 
 
 # Indice des prix dans la Grande Distribution
+
+L'Insee a arrêté cet indice en décembre 2025, sans le remplacer.
 
 ```{r, echo = F}
 # cd ~/iCloud/website/data/insee; /usr/local/bin/Rscript --vanilla _download_one.R IPGD-2015; /usr/local/bin/R -e 'quarto::quarto_render("IPGD-2015.qmd")'
@@ -158,13 +167,13 @@ ig_d("insee", "IPGD-2015", "PROD-GC-2017")
 ### IPC
 
 ```{r}
-ig_d("insee", "IPC-2015", "041-045-01-00-2017")
+ig_d("insee", "IPC-2025", "041-045-01-00-2017")
 ```
 
 ### IPCH
 
 ```{r}
-ig_d("insee", "IPCH-2015", "041-045-01-00-2017")
+ig_d("insee", "IPCH-2025", "041-045-01-00-2017")
 ```
 
 
@@ -172,7 +181,7 @@ ig_d("insee", "IPCH-2015", "041-045-01-00-2017")
 ## IPC - Ensemble, hors tabac, avec loyers fictifs
 
 ```{r}
-ig_d("insee", "IPC-2015", "tabac-2017")
+ig_d("insee", "IPC-2025", "tabac-2017")
 ```
 
 
@@ -182,7 +191,7 @@ ig_d("insee", "IPC-2015", "tabac-2017")
 ### IPC
 
 ```{r}
-ig_d("insee", "IPC-2015", "041-00-2017")
+ig_d("insee", "IPC-2025", "041-00-2017")
 ```
 
 # Marques nationales et marques de distributeur
@@ -225,13 +234,13 @@ ig_d("insee", "IPPI-2021", "105122-105123-105124-2017")
 Exemple: fois 2 sur le prix du gaz.
 
 ```{r}
-ig_d("insee", "IPCH-2015", "041-045-01-00-janvier2017")
+ig_d("insee", "IPCH-2025", "041-045-01-00-janvier2017")
 ```
 
 ## Tabac
 
 ```{r}
-ig_d("insee", "IPC-2015", "00-022-2017")
+ig_d("insee", "IPC-2025", "00-022-2017")
 ```
 
 
