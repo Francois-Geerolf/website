@@ -1,0 +1,59 @@
+section,icone,nom,precision,fichier,serie,freq,affiche,ecart,unite,dec,facteur,reel,page
+Croissance et activité,📈,PIB,"en volume, sur un trimestre",insee-cles-t,pib_vol,T,evol,%,%,1,1,,CNT-2020-PIB-EQB-RF
+Croissance et activité,💶,PIB annuel,en euros courants,insee-cles-a,pib,A,niveau,%,Md€,0,1,,CNA-2020-PIB
+Croissance et activité,🧍,PIB par habitant,"par an, en volume (euros de 2020)",insee-cles-a,pib_habitant,A,niveau,%,€,0,1,,T_1115
+Croissance et activité,🌡️,Climat des affaires,moyenne de longue période : 100,conjoncture,climat_affaires,M,niveau,abs,,1,1,,CLIMAT-AFFAIRES
+Croissance et activité,🙂,Confiance des ménages,moyenne de longue période : 100,insee-cles-m,confiance_menages,M,niveau,abs,,0,1,,ENQ-CONJ-MENAGES
+Croissance et activité,🏭,Production manufacturière,"en volume, sur un mois",conjoncture,ipi_manufacturiere,M,evol,%,%,1,1,,IPI-2021
+Croissance et activité,🛒,Consommation des ménages en biens,"en volume, sur un mois",insee-cles-m,conso_biens,M,evol,%,%,1,1,,CONSO-MENAGES-2020
+Prix,🧺,Inflation (IPC),prix à la consommation sur un an,insee-ipc,ipc,M,ga,%,%,1,1,,IPC-2025
+Prix,⚖️,Inflation (IPCH),"indice harmonisé européen, sur un an",insee-ipc,ipch,M,ga,%,%,1,1,,IPCH-2025
+Prix,🎯,Inflation sous-jacente,"hors prix volatils et tarifs publics, sur un an",insee-ipc,sous_jacent,M,ga,%,%,1,1,,IPC-2025
+Prix,🥖,Alimentation,"prix à la consommation, sur un an",insee-ipc,alimentation,M,ga,%,%,1,1,,IPC-2025
+Prix,⛽,Énergie,"prix à la consommation, sur un an",insee-ipc,energie,M,ga,%,%,1,1,,IPC-2025
+Prix,💇,Services,"prix à la consommation, sur un an",insee-ipc,services,M,ga,%,%,1,1,,IPC-2025
+Prix,📦,Prix de production de l'industrie,"marché français, sur un an",insee-cles-m,prix_production,M,ga,%,%,1,1,,IPPI-2021
+Emploi et chômage,🔎,Taux de chômage,"au sens du BIT, France hors Mayotte",chomage,ensemble,T,niveau,pt,%,1,1,,CHOMAGE-TRIM-NATIONAL
+Emploi et chômage,🎓,Taux de chômage des moins de 25 ans,au sens du BIT,chomage,moins_25,T,niveau,pt,%,1,1,,CHOMAGE-TRIM-NATIONAL
+Emploi et chômage,💼,Taux d'emploi,15 à 64 ans,insee-cles-t,taux_emploi,T,niveau,pt,%,1,1,,EMPLOI-BIT-TRIM
+Emploi et chômage,🚪,Jeunes ni en emploi ni en formation,"NEET, part des 15 à 29 ans",insee-cles-t,neet,T,niveau,pt,%,1,1,,EMPLOI-BIT-TRIM
+Emploi et chômage,👥,Emploi salarié,en fin de trimestre,emploi-salarie,total,T,niveau,%,millions,2,0.001,,EMPLOI-SALARIE-TRIM-NATIONAL
+Emploi et chômage,👷,Emploi salarié dans l'industrie,"hors intérim, en fin de trimestre",emploi-salarie,industrie,T,niveau,%,millions,2,0.001,,EMPLOI-SALARIE-TRIM-NATIONAL
+Salaires et pouvoir d'achat,🪙,Smic net,"par mois, pour 35 heures par semaine",insee-cles-m,smic_net,M,palier,%,€,0,1,1,SMIC-COTISATIONS
+Salaires et pouvoir d'achat,💰,Salaire net moyen,"secteur privé, par mois en équivalent temps plein",insee-cles-a,salaire_net,A,niveau,%,€,0,1,1,SALAIRES-ANNUELS
+Salaires et pouvoir d'achat,📊,Salaire moyen par tête,"ensemble de l'économie, brut, sur un an",salaires,smpt,T,ga,%,%,1,1,1,t_salaire_val
+Salaires et pouvoir d'achat,👩‍💼,Écart de salaire entre femmes et hommes,"secteur privé, en équivalent temps plein",insee-cles-a,ecart_salaire_fh,A,niveau,pt,%,1,1,,SALAIRES-ANNUELS
+Salaires et pouvoir d'achat,🛍️,Pouvoir d'achat des ménages,"par unité de consommation, sur un trimestre",insee-cles-t,pouvoir_achat_uc,T,evol,%,%,1,1,,t_pouvachat_val
+Salaires et pouvoir d'achat,🔒,Dépenses pré-engagées,"loyers, abonnements, assurances… en part du revenu disponible",insee-cles-a,preengagees,A,niveau,pt,%,1,1,,t_2102
+Salaires et pouvoir d'achat,🐖,Taux d'épargne des ménages,en part du revenu disponible,pouvoir-achat,taux_epargne,T,niveau,pt,%,1,1,,t_pouvachat_val
+Niveau de vie et inégalités,🏡,Niveau de vie médian,"par mois, pour une personne seule",insee-cles-a,niveau_vie_median,A,niveau,%,€,0,1,1,ip2117
+Niveau de vie et inégalités,🤝,Taux de pauvreté,seuil à 60 % du niveau de vie médian,insee-cles-a,taux_pauvrete,A,niveau,pt,%,1,1,,ip2117
+Niveau de vie et inégalités,📐,Indice de Gini,niveaux de vie ; 0 = égalité parfaite,insee-cles-a,gini,A,niveau,abs,,3,1,,ip2117
+Niveau de vie et inégalités,🏦,Patrimoine net des ménages,en années de revenu disponible,insee-cles-a,patrimoine_revenu,A,niveau,abs,ans,1,1,,T_8210
+Logement,🏠,Prix des logements anciens,"France métropolitaine, sur un an",logement-prix-loyers,prix_france,T,ga,%,%,1,1,,IPLA-IPLNA-2015
+Logement,🗼,Prix des appartements anciens à Paris,sur un an,logement-prix-loyers,prix_paris_appart,T,ga,%,%,1,1,,IPLA-IPLNA-2015
+Logement,🔑,Loyers,"secteurs libre et social, sur un an",insee-cles-t,loyers,T,ga,%,%,1,1,,INDICES_LOYERS
+Logement,📜,Indice de référence des loyers (IRL),plafond de révision des loyers sur un an,logement-prix-loyers,irl,T,ga,%,%,1,1,,IRL
+Logement,🧱,Logements commencés,cumul sur 12 mois,insee-cles-m,logements_commences_12m,M,niveau,%,,0,1,,CONSTRUCTION-LOGEMENTS
+Entreprises,🧮,Taux de marge,"sociétés non financières, en part de la valeur ajoutée",insee-cles-t,taux_marge,T,niveau,pt,%,1,1,,t_txmargesnf_val
+Entreprises,🔧,Taux d'investissement,"sociétés non financières, en part de la valeur ajoutée",insee-cles-t,taux_investissement,T,niveau,pt,%,1,1,,CNT-2020-CSI
+Entreprises,🏭,Poids de l'industrie manufacturière,en part de la valeur ajoutée totale,insee-cles-a,part_manufacturier,A,niveau,pt,%,1,1,,T_6201_6203
+Entreprises,🚀,Créations d'entreprises,"cumul sur 12 mois, micro-entrepreneurs compris",insee-cles-m,creations_12m,M,niveau,%,,0,1,,CREATIONS-ENTREPRISES-METHODE-2022
+Entreprises,🥀,Défaillances d'entreprises,cumul sur 12 mois,insee-cles-m,defaillances_12m,M,niveau,%,,0,1,,DEFAILLANCES-ENTREPRISES
+Finances publiques,🏛️,Dette publique,"au sens de Maastricht, en part du PIB",finances-publiques,dette_pib,T,niveau,pt,%,1,1,,DETTE-TRIM-APU-2020
+Finances publiques,💳,Dette publique en euros,au sens de Maastricht,finances-publiques,dette_mds,T,niveau,%,Md€,0,1000,,DETTE-TRIM-APU-2020
+Finances publiques,📉,Solde public,en part du PIB (déficit si négatif),insee-cles-a,solde_public_pib,A,niveau,pt,%,1,1,,t_3106
+Finances publiques,💸,Dépenses publiques,en part du PIB,insee-cles-a,depenses_pib,A,niveau,pt,%,1,1,,t_3201
+Finances publiques,🧾,Prélèvements obligatoires,en part du PIB,insee-cles-a,po_pib,A,niveau,pt,%,1,1,,t_3216
+Finances publiques,⏳,Intérêts de la dette publique,par an,insee-cles-a,interets,A,niveau,%,Md€,1,1,,t_3201
+Commerce extérieur,🌍,Solde extérieur,"biens et services, en part du PIB",insee-cles-t,solde_exterieur_pib,T,niveau,pt,%,1,1,,CNT-2020-PIB-EQB-RF
+Commerce extérieur,⚓,Solde commercial des biens,cumul sur 12 mois,insee-cles-m,solde_biens_12m,M,niveau,abs,Md€,1,1,,COM-EXT
+Commerce extérieur,🔩,Solde des produits manufacturés,en part du PIB,insee-cles-t,solde_manufacture_pib,T,niveau,pt,%,1,1,,CNT-2020-OPERATIONS
+Commerce extérieur,🚢,Exportations,"biens et services, en volume, sur un trimestre",insee-cles-t,exports_vol,T,evol,%,%,1,1,,CNT-2020-PIB-EQB-RF
+Population,👪,Population,"au 1er janvier, France y compris Mayotte",insee-cles-a,population,A,niveau,%,millions,2,0.000001,,ip2087
+Population,👶,Naissances,cumul sur 12 mois,insee-cles-m,naissances_12m,M,niveau,%,,0,1,,NAISSANCES-FECONDITE
+Population,🕯️,Décès,cumul sur 12 mois,insee-cles-m,deces_12m,M,niveau,%,,0,1,,DECES-MORTALITE
+Population,➕,Solde naturel,naissances moins décès sur 12 mois,insee-cles-m,solde_naturel_12m,M,niveau,abs,,0,1,,DECES-MORTALITE
+Population,🍼,Indicateur de fécondité,enfants par femme,insee-cles-a,fecondite,A,niveau,abs,,2,1,,NAISSANCES-FECONDITE
+Population,👩,Espérance de vie des femmes,à la naissance,insee-cles-a,esperance_vie_f,A,niveau,abs,ans,1,1,,DECES-MORTALITE
+Population,👨,Espérance de vie des hommes,à la naissance,insee-cles-a,esperance_vie_h,A,niveau,abs,ans,1,1,,DECES-MORTALITE

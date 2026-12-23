@@ -241,6 +241,98 @@ export("naissances-deces", function() {
             insee_idbanks("DECES-MORTALITE.parquet", c(deces = "001641603"))) |> wide()
 })
 
+# --- data/insee/index.qmd : chiffres clés ------------------------------------
+# Séries du tableau « Chiffres clés » qui ne sont pas déjà dans un CSV plus haut
+# (le tableau lit aussi insee-ipc, conjoncture, chomage, emploi-salarie...).
+# Liste, libellés et formats : data/insee/_chiffres_cles.csv.
+insee_parquet <- function(f, ...) arrow::read_parquet(file.path(src, "insee", f), ...)
+# Cumul sur 12 mois : NA tant qu'il manque un mois.
+cumul12 <- function(x) as.numeric(stats::filter(x, rep(1, 12), sides = 1))
+
+export("insee-cles-m", function() {
+  brut <- bind_rows(
+    insee_idbanks("ENQ-CONJ-MENAGES.parquet", c(confiance_menages = "001587668")),
+    insee_idbanks("CONSO-MENAGES-2020.parquet", c(conso_biens = "011794487")),
+    insee_idbanks("IPPI-2021.parquet", c(prix_production = "010764009")),
+    insee_idbanks("SMIC-COTISATIONS.parquet", c(smic_net = "000879878")),
+    insee_idbanks("DEFAILLANCES-ENTREPRISES.parquet", c(defaillances_12m = "001656101")),
+    insee_idbanks("CONSTRUCTION-LOGEMENTS.parquet",
+                  c(logements_commences_12m = "001718270")))
+  # Séries mensuelles brutes ou CVS cumulées sur 12 mois ; solde commercial en Md€.
+  cumuls <- bind_rows(
+    insee_idbanks("CREATIONS-ENTREPRISES-METHODE-2022.parquet", c(creations_12m = "010755537")),
+    insee_idbanks("COM-EXT.parquet", c(solde_biens_12m = "001568614")) |> mutate(value = value / 1000),
+    insee_idbanks("NAISSANCES-FECONDITE.parquet", c(naissances_12m = "001641601")),
+    insee_idbanks("DECES-MORTALITE.parquet", c(deces_12m = "001641603"))) |>
+    group_by(series) |> complete(date = seq(min(date), max(date), by = "month")) |>
+    arrange(date) |> mutate(value = cumul12(value)) |> ungroup()
+  bind_rows(brut, cumuls) |> wide() |>
+    mutate(solde_naturel_12m = naissances_12m - deces_12m)
+})
+
+export("insee-cles-t", function() {
+  # Pouvoir d'achat par unité de consommation : évolutions trimestrielles
+  # publiées, chaînées en indice (100 au premier trimestre connu).
+  pa <- insee_parquet("t_pouvachat_val.parquet") |> filter(variable == "(B6/P3prix)/UC", !is.na(value)) |>
+    arrange(date) |> transmute(date, series = "pouvoir_achat_uc", value = 100 * cumprod(1 + value / 100))
+  bind_rows(
+    insee_idbanks("CNT-2020-PIB-EQB-RF.parquet",
+                  c(pib_vol = "011794860", pib_val = "011794859", exports_vol = "011794877",
+                    exports_val = "011794876", imports_val = "011794878")),
+    insee_idbanks("CNT-2020-OPERATIONS.parquet", c(manuf_x = "011795480", manuf_m = "011795522")),
+    insee_idbanks("CNT-2020-CSI.parquet", c(snf_va = "011794722", snf_ebe = "011794733", snf_fbcf = "011794792")),
+    insee_idbanks("EMPLOI-BIT-TRIM.parquet", c(taux_emploi = "011818676", neet = "011818639")),
+    insee_idbanks("INDICES_LOYERS.parquet", c(loyers = "010600365")), pa) |>
+    wide() |>
+    mutate(taux_marge = 100 * snf_ebe / snf_va, taux_investissement = 100 * snf_fbcf / snf_va,
+           solde_exterieur_pib = 100 * (exports_val - imports_val) / pib_val,
+           solde_manufacture_pib = 100 * (manuf_x - manuf_m) / pib_val) |>
+    select(-starts_with("snf_"), -starts_with("manuf_"), -exports_val, -imports_val, -pib_val)
+})
+
+export("insee-cles-a", function() {
+  an <- function(x) as.Date(paste0(x, "-01-01"))
+  bdm <- bind_rows(
+    insee_idbanks("CNA-2020-PIB.parquet", c(pib = "011779992", pib_habitant = "011779993")),
+    insee_idbanks("SALAIRES-ANNUELS.parquet", c(sal = "010752333", sal_h = "010752331", sal_f = "010752332")),
+    insee_idbanks("NAISSANCES-FECONDITE.parquet", c(fecondite = "001686832")),
+    insee_idbanks("DECES-MORTALITE.parquet", c(esperance_vie_h = "001686956", esperance_vie_f = "001686961")))
+  # Administrations publiques (Md€), rapportées au PIB plus bas. t_3216 donne
+  # chaque année deux lignes de même intitulé : Md€ puis % du PIB.
+  apu <- insee_parquet("t_3201.parquet") |>
+    mutate(series = c("Total des dépenses" = "depenses", "Total des recettes" = "recettes",
+                      "Intérêts (D41)" = "interets")[label]) |>
+    filter(!is.na(series)) |> distinct(year, series, .keep_all = TRUE) |>
+    transmute(date = an(year), series, value)
+  po <- insee_parquet("t_3216.parquet") |> filter(label == "S13 et S212 - Prélèvements obligatoires") |>
+    distinct(year, .keep_all = TRUE) |> transmute(date = an(year), series = "po", value)
+  va <- insee_parquet("T_6201_6203.parquet") |> filter(sheet == "T_6201 en niveau") |>
+    group_by(year) |> summarise(value = 100 * sum(value[code %in% paste0("A17_C", 1:5)]) / value[code == "_T"][1]) |>
+    filter(value > 0) |> transmute(date = an(year), series = "part_manufacturier", value)
+  rdb <- insee_parquet("T_2102.parquet") |> filter(label %in% c("Revenu disponible brut", "Dépense de consommation finale pré-engagée")) |>
+    distinct(year, label, .keep_all = TRUE) |>
+    transmute(date = an(year), series = ifelse(label == "Revenu disponible brut", "rdb", "preengagees_md"), value)
+  patrimoine <- insee_parquet("t_8210.parquet") |> filter(code == "B90") |>
+    distinct(year, .keep_all = TRUE) |> transmute(date = an(year), series = "patrimoine_md", value)
+  # Niveaux de vie : le seuil de pauvreté vaut 60 % du niveau de vie médian. En
+  # cas de rupture (deux valeurs la même année), la seconde est la nouvelle série.
+  seuil <- insee_parquet("reve-pauv-seuil-mensuel.parquet") |> filter(taux == 60, unite == "Euros courants") |>
+    group_by(year) |> summarise(value = last(value)) |> transmute(date = an(year), series = "seuil_pauvrete", value)
+  pauvrete <- insee_parquet("ip2117_tc3.parquet") |>
+    filter(indicateur == "Taux de pauvreté (en %)", grepl("^60", seuil)) |> transmute(date = an(annee), series = "taux_pauvrete", value)
+  inegalites <- insee_parquet("ip2117_fig2.parquet") |> transmute(date = an(annee), series = "gini", value = gini)
+  population <- insee_parquet("ip2087_tc1.parquet") |> filter(indicateur == "Population au 1er janvier") |>
+    group_by(annee) |> summarise(value = last(valeur)) |> transmute(date = an(annee), series = "population", value)
+  bind_rows(bdm, apu, po, va, rdb, patrimoine, seuil, pauvrete, inegalites, population) |> wide() |>
+    mutate(pib = pib / 1000, salaire_net = sal / 12, ecart_salaire_fh = 100 * (1 - sal_f / sal_h),
+           fecondite = fecondite / 100,
+           solde_public_pib = 100 * (recettes - depenses) / pib, depenses_pib = 100 * depenses / pib,
+           po_pib = 100 * po / pib,
+           preengagees = 100 * preengagees_md / rdb, patrimoine_revenu = patrimoine_md / rdb,
+           niveau_vie_median = seuil_pauvrete / 0.6) |>
+    select(-sal, -sal_h, -sal_f, -recettes, -depenses, -po, -preengagees_md, -patrimoine_md, -rdb, -seuil_pauvrete)
+})
+
 # --- Europe et international (pages en anglais pour la plupart) ---------------
 
 # IPCH zone euro par composante, glissement annuel (%) : ensemble, sous-jacente

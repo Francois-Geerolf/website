@@ -28,7 +28,7 @@ source(here::here("data", "insee", "_insee_themes.R"))
 .n_th <- length(setdiff(unique(as.character(.ins$theme)), "Autres"))
 ```
 
-`r format(nrow(.ins), big.mark = " ")` jeux de données de l'Insee, classés en `r .n_th` thèmes. Les graphiques ci-dessous se mettent à jour à chaque nouvelle publication ; les tableaux sont triés par audience.
+`r format(nrow(.ins), big.mark = " ")` jeux de données de l'Insee, classés en `r .n_th` thèmes. Les chiffres et les graphiques ci-dessous se mettent à jour à chaque nouvelle publication ; les tableaux sont triés par audience.
 
 ```{r, echo = F, output = "asis"}
 source_search("insee")
@@ -36,6 +36,17 @@ source_search("insee")
 
 ```{r, echo = F, output = "asis"}
 si_css()
+```
+
+## Chiffres clés {#chiffres-cles}
+
+L'économie et la société françaises en quelques chiffres, par thème : dernière valeur publiée, évolution sur un an et sur dix ans.
+
+```{r, echo = F, output = "asis"}
+# Indicateurs : une ligne de _chiffres_cles.csv chacun ; séries : data/_series/,
+# exportées en local par data/_theme_series.R (la CI n'a pas les parquets).
+source(here::here("data", "insee", "_chiffres_cles.R"))
+cc_sections()
 ```
 
 ## L'essentiel
