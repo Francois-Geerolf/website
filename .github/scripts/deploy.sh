@@ -22,6 +22,8 @@
 #   DEPLOY_EXTRA_EXCLUDES    motifs supplémentaires, séparés par des espaces (ex. "*.py")
 #   DEPLOY_MODE              auto (défaut) | ssh | ftp  -- pour forcer un transport
 #   DEPLOY_DRY_RUN=1         n'envoie rien (rsync -n / lftp --dry-run)
+#   DEPLOY_HANDOFF=1         tous les ports muets : ne pas insister, préparer les pages rendues
+#                            pour un autre runner (redeploy.yml) et finir sans erreur
 #   DEPLOY_FTP_URL           cible lftp (défaut ftp://$HOST ; file:///tmp/x pour tester)
 
 set -u
@@ -54,6 +56,23 @@ port_open 443         && P_HTTPS=ok
 echo "Diagnostic : runner $RUNNER_IP -> $HOST  ssh:$SSH_PORT=$P_SSH  ftp:21=$P_FTP  https:443=$P_HTTPS"
 summary "### Déploiement"
 summary "Runner \`$RUNNER_IP\` → \`$HOST\` : SSH $SSH_PORT **$P_SSH**, FTP 21 **$P_FTP**, HTTPS 443 **$P_HTTPS**"
+
+# Heure du checkout, d'après la première ligne du journal de git. (.git/index ne
+# convient pas : l'étape "Commit calendrier" de themes.yml le réécrit après le rendu.)
+CHECKOUT=$(sed -n '1s/.*> \([0-9]*\) [-+][0-9]*.*/\1/p' .git/logs/HEAD 2>/dev/null)
+[ -n "$CHECKOUT" ] || CHECKOUT=$(stat -c %Y .git/index)
+
+# Adresse refusée sur tous les ports : réessayer d'ici ne sert à rien (15 échecs sur 15
+# du 20 au 24/12/2026). On passe les pages rendues à un autre runner.
+if [ "$MODE" = auto ] && [ "${DEPLOY_HANDOFF:-0}" = 1 ] && [ "$P_SSH$P_FTP$P_HTTPS" = kokoko ]; then
+  if python3 .github/scripts/pack_rendered.py "$CHECKOUT" "$RUNNER_TEMP/rendered.tar.gz" $(set -f; printf '%s ' "$EXCLUDES"); then
+    echo "handoff=true" >> "$GITHUB_OUTPUT"
+    echo "::warning::$RUNNER_IP refusé par l'hébergeur : envoi confié à un autre runner"
+    summary "Transport : aucun depuis ce runner, envoi confié à un autre ↪"
+    exit 0
+  fi
+  echo "::warning::préparation des pages impossible ; tentative directe"
+fi
 
 if [ "$MODE" = auto ]; then
   if [ "$P_SSH" = ok ]; then MODE=ssh; else MODE=ftp; fi
@@ -105,8 +124,7 @@ if [ "$MODE" = ftp ]; then
     sudo apt-get install -y -qq lftp >/dev/null || { echo "::error::installation de lftp impossible"; exit 1; }
   fi
 
-  # Heure du checkout (.git/index est écrit à la fin du checkout) + 5 s
-  SINCE=$(date -u -d "@$(( $(stat -c %Y .git/index) + 5 ))" '+%Y-%m-%d %H:%M:%S')
+  SINCE=$(date -u -d "@$(( CHECKOUT + 5 ))" '+%Y-%m-%d %H:%M:%S')
 
   xflags="-x ^\.git/"
   set -f

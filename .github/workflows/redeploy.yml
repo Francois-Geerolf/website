@@ -1,0 +1,94 @@
+name: Redeploy
+
+# Appelé par les autres workflows quand l'hébergeur refuse l'adresse du runner qui a
+# compilé les pages (SSH, FTP et HTTPS muets) : cause des 15 échecs vérifiés du
+# 20 au 24/12/2026. Jusqu'à trois autres runners, donc trois autres adresses,
+# essaient à tour de rôle ; rien n'est recompilé.
+on:
+  workflow_call:
+    inputs:
+      robots: {type: string, default: "0"}
+      extra-excludes: {type: string, default: ""}
+
+permissions:
+  contents: read
+
+jobs:
+  essai-1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      handoff: ${{ steps.deploy.outputs.handoff }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: rendered
+          path: ${{ runner.temp }}
+      - name: Remettre les pages rendues
+        # -m : date du jour, pour que le repli FTPS les voie comme modifiées depuis le checkout
+        run: sleep 7 && tar xzmf "$RUNNER_TEMP/rendered.tar.gz"
+      - name: 📤 Deploy
+        id: deploy
+        uses: ./.github/actions/deploy
+        with:
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+          ftp-user: ${{ secrets.FTP_USER }}
+          ftp-password: ${{ secrets.FTP_PASSWORD }}
+          robots: ${{ inputs.robots }}
+          extra-excludes: ${{ inputs.extra-excludes }}
+          handoff: "1"
+
+  essai-2:
+    needs: essai-1
+    if: needs.essai-1.outputs.handoff == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      handoff: ${{ steps.deploy.outputs.handoff }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: rendered
+          path: ${{ runner.temp }}
+      - name: Remettre les pages rendues
+        # -m : date du jour, pour que le repli FTPS les voie comme modifiées depuis le checkout
+        run: sleep 7 && tar xzmf "$RUNNER_TEMP/rendered.tar.gz"
+      - name: 📤 Deploy
+        id: deploy
+        uses: ./.github/actions/deploy
+        with:
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+          ftp-user: ${{ secrets.FTP_USER }}
+          ftp-password: ${{ secrets.FTP_PASSWORD }}
+          robots: ${{ inputs.robots }}
+          extra-excludes: ${{ inputs.extra-excludes }}
+          handoff: "1"
+
+  essai-3:
+    needs: essai-2
+    if: needs.essai-2.outputs.handoff == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      handoff: ${{ steps.deploy.outputs.handoff }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: rendered
+          path: ${{ runner.temp }}
+      - name: Remettre les pages rendues
+        # -m : date du jour, pour que le repli FTPS les voie comme modifiées depuis le checkout
+        run: sleep 7 && tar xzmf "$RUNNER_TEMP/rendered.tar.gz"
+      - name: 📤 Deploy
+        id: deploy
+        uses: ./.github/actions/deploy
+        with:
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+          ftp-user: ${{ secrets.FTP_USER }}
+          ftp-password: ${{ secrets.FTP_PASSWORD }}
+          robots: ${{ inputs.robots }}
+          extra-excludes: ${{ inputs.extra-excludes }}
+          handoff: "0"

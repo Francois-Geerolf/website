@@ -13,6 +13,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    outputs:
+      handoff: ${{ steps.deploy.outputs.handoff }}
     env:
       FRED_KEY: ${{ secrets.FRED_KEY }}
     permissions:
@@ -55,27 +57,18 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: Rscript cepii/_build.R
     
-      - name: 🔐 Set up SSH
-        uses: webfactory/ssh-agent@v0.9.0
-        with:
-          ssh-private-key: ${{ secrets.DEPLOY_KEY }}
-    
-      - name: 🧾 Add server to known_hosts
-        # Clé publique du serveur épinglée : plus de ssh-keyscan, que le serveur refusait
-        # souvent depuis GitHub. Si l'hébergeur change de clé, la récupérer avec
-        # ssh-keyscan -p 65002 147.79.103.253 et remplacer les lignes ci-dessous.
-        run: |
-          mkdir -p ~/.ssh
-          cat >> ~/.ssh/known_hosts <<'EOF'
-          [147.79.103.253]:65002 ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGERUd1/sVIY6eiizEN3LPCasGGiIVMZpcPL6a9Vzttx4BETRk745P4EM0bzveATMbySQ/iM8AUa2QSlkk7C71I=
-          [147.79.103.253]:65002 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOL4BXKMz9cqxqKqAJ3bm8HCksgePR7+PRm9E1vF3azy
-          EOF
-
       - name: 📤 Deploy to remote server (rsync/SSH, repli FTPS)
-        # L'hébergeur bloque le port SSH 65002 pour certains runners GitHub :
-        # diagnostic (IP du runner, ports) puis rsync, ou repli FTPS (port 21).
-        # Voir .github/scripts/deploy.sh.
-        env:
-          FTP_USER: ${{ secrets.FTP_USER }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: bash .github/scripts/deploy.sh
+        # Voir .github/actions/deploy et .github/scripts/deploy.sh.
+        id: deploy
+        uses: ./.github/actions/deploy
+        with:
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+          ftp-user: ${{ secrets.FTP_USER }}
+          ftp-password: ${{ secrets.FTP_PASSWORD }}
+
+  # Runner refusé par l'hébergeur : un autre envoie les pages, sans recompiler.
+  redeploy:
+    needs: build
+    if: needs.build.outputs.handoff == 'true'
+    uses: ./.github/workflows/redeploy.yml
+    secrets: inherit
