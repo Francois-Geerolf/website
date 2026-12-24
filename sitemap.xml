@@ -1457,6 +1457,30 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
+    <loc>https://fgeerolf.com/data/cbo/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cbo/economic-projections.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cbo/federal-budget.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cbo/long-term-projections.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cbo/projections-and-outcomes.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cbo/spending-and-revenues.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://fgeerolf.com/data/cbp/</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
@@ -1506,6 +1530,22 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/cepii/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cepii/baci-chine.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cepii/baci-commerce-mondial.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cepii/baci-france.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cepii/baci-produits.html</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
@@ -1570,7 +1610,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/circana/iri.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/citepa/</loc>
@@ -1586,6 +1626,26 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/citepa/polluants.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cleveland-fed/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cleveland-fed/inflation-expectations.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cleveland-fed/inflation-nowcast.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cleveland-fed/median-cpi.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cleveland-fed/yield-curve-recession.html</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
@@ -1709,6 +1769,58 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/consumption/vat-revenue.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cor/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cor/age-duree-retraite.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cor/comparaisons-internationales.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cor/cotisants-retraites.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cor/depenses-ressources-solde.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cor/hypotheses.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cor/niveau-de-vie-retraites.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cor/pensions-taux-de-remplacement.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cor/sensibilite-projections.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cpb/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cpb/industrial-production.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cpb/trade-prices.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/cpb/trade-volumes.html</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
@@ -2885,7 +2997,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/APP_PEPP.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/BKN_PUB.html</loc>
@@ -2977,7 +3089,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/CSEC.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/DCM.html</loc>
@@ -3001,7 +3113,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/EA_MPD.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/ECS.html</loc>
@@ -3177,7 +3289,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/IVF.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/JDF_BSI_MFI_BALANCE_SHEET.html</loc>
@@ -3341,7 +3453,7 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/meetings.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/MFI.html</loc>
@@ -3609,51 +3721,51 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/SHSS.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/speeches.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/SPF.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/SSI.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/SSP.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/SST.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/ST1.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/ST3.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/statscal.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/STBS.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/STP.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/STS_PUB.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/STS.html</loc>
@@ -3665,31 +3777,31 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/SUR.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/TGB.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/TRD_PUB.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/TRD.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/WTS.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/YC_PUB.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/ecb/YC.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/echelles-log.html</loc>
@@ -3698,6 +3810,26 @@
   <url>
     <loc>https://fgeerolf.com/data/ecologie.html</loc>
     <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/eia/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/eia/energy-co2-emissions.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/eia/natural-gas-coal.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/eia/petroleum.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/eia/primary-energy.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/elabe/</loc>
@@ -3752,6 +3884,26 @@
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
+    <loc>https://fgeerolf.com/data/ember/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/ember/electricity-generation-monthly.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/ember/electricity-generation.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/ember/hourly-electricity-prices.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/ember/wholesale-electricity-prices.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://fgeerolf.com/data/emploi.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
@@ -3768,6 +3920,34 @@
   <url>
     <loc>https://fgeerolf.com/data/epargne.html</loc>
     <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/eu-klems/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/eu-klems/growth-accounting-europe.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/eu-klems/growth-accounting-international.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/eu-klems/industry-contributions.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/eu-klems/intangible-investment.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/eu-klems/labour-share-by-industry.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/eu-klems/productivity-by-industry.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/euro.html</loc>
@@ -4758,6 +4938,10 @@
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
+    <loc>https://fgeerolf.com/data/eurostat/nrg_stk_gasm.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://fgeerolf.com/data/eurostat/nrg_ti_gas.html</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
@@ -5294,6 +5478,26 @@
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
+    <loc>https://fgeerolf.com/data/figaro/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/figaro/final-demand-origin.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/figaro/foreign-demand.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/figaro/trade-in-value-added.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/figaro/value-added-in-exports.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://fgeerolf.com/data/finance.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
@@ -5591,6 +5795,26 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/hcfp/previsions.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/hfcs/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/hfcs/household-assets.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/hfcs/household-debt.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/hfcs/net-wealth.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/hfcs/wealth-inequality.html</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
@@ -11495,6 +11719,34 @@
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
+    <loc>https://fgeerolf.com/data/nbs/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/nbs/economic-activity.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/nbs/gdp.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/nbs/labour-market.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/nbs/population.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/nbs/prices.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/nbs/real-estate.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://fgeerolf.com/data/niveau-de-vie-2017.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
@@ -12883,6 +13135,38 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
+    <loc>https://fgeerolf.com/data/philadelphia-fed/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/philadelphia-fed/business-conditions.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/philadelphia-fed/forecast-errors.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/philadelphia-fed/manufacturing-survey.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/philadelphia-fed/probability-forecasts.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/philadelphia-fed/real-time-data.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/philadelphia-fed/spf-forecasts.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/philadelphia-fed/state-coincident-indexes.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://fgeerolf.com/data/phillips.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
@@ -13251,6 +13535,26 @@
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
+    <loc>https://fgeerolf.com/data/pip/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/pip/global-poverty.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/pip/inequality-by-country.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/pip/median-income.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/pip/poverty-by-country.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://fgeerolf.com/data/poland.html</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
@@ -13421,6 +13725,26 @@
   <url>
     <loc>https://fgeerolf.com/data/redistribution.html</loc>
     <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/retraites-complementaires/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/retraites-complementaires/ages-conditions-de-depart.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/retraites-complementaires/ecarts-femmes-hommes.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/retraites-complementaires/effectifs-retraites.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/retraites-complementaires/pensions-moyennes.html</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/data/retraites.html</loc>
@@ -13789,6 +14113,34 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/data/un/population-projections.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/unedic/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/unedic/allocataires-indemnises.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/unedic/allocation-et-duree.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/unedic/contrat-securisation-professionnelle.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/unedic/financement.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/unedic/regles-indemnisation.html</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://fgeerolf.com/data/unedic/travailleurs-frontaliers.html</loc>
     <lastmod>2026-12-24</lastmod>
   </url>
   <url>
@@ -14900,23 +15252,23 @@
   </url>
   <url>
     <loc>https://fgeerolf.com/independance-statistique-publique-handouts.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/independance-statistique-publique-slides.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/independance-statistique-publique-slides.pdf</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/independance-statistique-publique.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/independance-statistique-publique.pdf</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://fgeerolf.com/indice-des-loyers-habitation-annexes.html</loc>
