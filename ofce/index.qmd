@@ -178,17 +178,26 @@ editor: source
 <!-- Not All Energy Shocks Are Created Equal -->
 {{< include ../publications/en/Blot2026a.qmd >}}
 
+<!-- The European Harmonization of Inflation Measurement: an Unfinished Project -->
+{{< include ../publications/en/Geerolf2026b.qmd >}}
+
 <!-- Markets, Experts, and Democracy: Economics and the Risk of “Soft Despotism” -->
 {{< include ../publications/en/Geerolf2026a.qmd >}}
 
 <!-- Paradigm shift after the inflation shock? -->
 {{< include ../publications/en/Creel2025.qmd >}}
 
+<!-- Europe Facing the Return of Expensive Energy -->
+{{< include ../publications/en/Geerolf2025a.qmd >}}
+
 <!-- Dominance in Transition? The Future of the Dollar and the Euro -->
 {{< include ../publications/en/Blot2025b.qmd >}}
 
 <!-- The ECB’s monetary policy stance in an uncertain environment -->
 {{< include ../publications/en/Blot2025.qmd >}}
+
+<!-- Reindustrialization: the European Union and the Nations -->
+{{< include ../publications/en/Geerolf2024d.qmd >}}
 
 <!-- Measuring “the” Purchasing Power -->
 {{< include ../publications/en/Geerolf2024c.qmd >}}
@@ -207,6 +216,9 @@ editor: source
 
 <!-- Are inflation dynamics different in the euro area and the United States? -->
 {{< include ../publications/en/Blot2023d.qmd >}}
+
+<!-- Economic Policies to combat inflation in Europe -->
+{{< include ../publications/en/Geerolf2023b.qmd >}}
 
 <!-- Excess liquidity in the euro area? Assessment and possible ways forward -->
 {{< include ../publications/en/Blot2023c.qmd >}}
