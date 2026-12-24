@@ -21,7 +21,7 @@
 "cles-ecb-t","2026-12-24","ecb/SPF.parquet ecb/MNA.parquet ecb/EWT.parquet ecb/DWA.parquet ecb/GFS.parquet ecb/BPS.parquet"
 "cles-eurostat-a","2026-12-24","eurostat/nama_10_pc.parquet eurostat/gov_10dd_edpt1.parquet eurostat/gov_10a_main.parquet eurostat/gov_10a_taxag.parquet eurostat/gov_10a_exp.parquet eurostat/spr_exp_pens.parquet eurostat/tipsii10.parquet eurostat/nama_10_lp_ulc.parquet eurostat/ilc_peps01n.parquet eurostat/ilc_di12.parquet eurostat/nrg_ind_ren.parquet eurostat/env_air_gge.parquet eurostat/demo_find.parquet eurostat/demo_gind.parquet eurostat/demo_mlexpec.parquet"
 "cles-eurostat-m","2026-12-24","eurostat/prc_hicp_minr.parquet eurostat/une_rt_m.parquet eurostat/sts_inpr_m.parquet eurostat/ei_bssi_m_r2.parquet"
-"cles-eurostat-s","2026-10-19","eurostat/nrg_pc_204.parquet eurostat/nrg_pc_202.parquet"
+"cles-eurostat-s","2026-12-24","eurostat/nrg_pc_204.parquet eurostat/nrg_pc_202.parquet"
 "cles-eurostat-t","2026-12-24","eurostat/namq_10_gdp.parquet eurostat/gov_10q_ggdebt.parquet eurostat/nasq_10_ki.parquet eurostat/prc_hpi_q.parquet eurostat/lc_lci_r2_q.parquet"
 "cles-fred-j","2026-12-24","fred/inflation.parquet fred/r.parquet fred/money.parquet"
 "cles-fred-m","2026-12-24","fred/inflation.parquet fred/r.parquet fred/industry.parquet fred/wage.parquet fred/money.parquet fred/housing.parquet"
