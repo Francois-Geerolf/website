@@ -26,7 +26,7 @@
 "cles-fred-j","2026-12-24","fred/inflation.parquet fred/r.parquet fred/money.parquet"
 "cles-fred-m","2026-12-24","fred/inflation.parquet fred/r.parquet fred/industry.parquet fred/wage.parquet fred/money.parquet fred/housing.parquet"
 "cles-fred-t","2026-12-24","fred/gdp.parquet fred/wage.parquet fred/wealth.parquet"
-"cles-investing-j","2026-12-24","investing/bonds.parquet investing/indices.parquet investing/cds.parquet investing/currency_crosses_USD.parquet investing/commodities.parquet"
+"cles-investing-j","2026-12-25","investing/bonds.parquet investing/indices.parquet investing/cds.parquet investing/currency_crosses_USD.parquet investing/commodities.parquet"
 "cles-oecd-a","2026-12-24","oecd/QNA_EXPENDITURE_CAPITA.parquet oecd/PDB_LV.parquet oecd/AV_AN_WAGE.parquet oecd/EO.parquet oecd/IDD.parquet"
 "cles-oecd-t","2026-12-24","oecd/IALFS_INDIC.parquet oecd/KEI.parquet oecd/HOUSE_PRICES.parquet"
 "conjoncture","2026-12-24","insee/CLIMAT-AFFAIRES.parquet insee/IPI-2021.parquet"
