@@ -122,6 +122,12 @@ editor: source
 <!-- Liberté des marchés et démocratie : pourquoi les peuples ne croient plus aux promesses libérales. Introduction -->
 {{< include ../publications/fr/Audard2026.qmd >}}
 
+<!-- La courbe de Phillips n'est pas morte ! -->
+{{< include ../publications/fr/Geerolf2026e.qmd >}}
+
+<!-- La France ne vit pas « au-dessus de ses moyens » -->
+{{< include ../publications/fr/Geerolf2026d.qmd >}}
+
 <!-- L'Europe face au retour de l'énergie chère -->
 {{< include ../publications/fr/Geerolf2025a.qmd >}}
 
@@ -183,6 +189,12 @@ editor: source
 
 <!-- Markets, Experts, and Democracy: Economics and the Risk of “Soft Despotism” -->
 {{< include ../publications/en/Geerolf2026a.qmd >}}
+
+<!-- The Phillips curve is not dead! -->
+{{< include ../publications/en/Geerolf2026e.qmd >}}
+
+<!-- France is not living “beyond its means” -->
+{{< include ../publications/en/Geerolf2026d.qmd >}}
 
 <!-- Paradigm shift after the inflation shock? -->
 {{< include ../publications/en/Creel2025.qmd >}}
