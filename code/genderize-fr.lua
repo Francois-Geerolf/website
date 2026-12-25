@@ -5,6 +5,9 @@ function Str(el)
   local t = el.text
 
   -- common inclusive patterns
+  t = t:gsub("%.rice%.s", "s")   -- auteur.rice.s -> auteurs (avant la règle du singulier)
+  t = t:gsub("·rice·s", "s")     -- auteur·rice·s -> auteurs
+  t = t:gsub("/rice/s", "s")     -- auteur/rice/s -> auteurs
   t = t:gsub("%.rice", "")       -- auteur.rice -> auteur
   t = t:gsub("·rice", "")        -- auteur·rice -> auteur
   t = t:gsub("/rice", "")        -- auteur/rice -> auteur

@@ -86,6 +86,22 @@ for (f in sort(files)) {
   }
 }
 
+# --- Pages françaises dans un dossier sans lang: fr --------------------
+# Ex. wb/CMO_fr.qmd : le _metadata.yml du dossier (anglais) n'a pas le filtre,
+# la page doit donc le déclarer elle-même.
+for (d in dirname(files)) {
+  meta_raw <- paste(readLines(file.path(d, "_metadata.yml"), warn = FALSE), collapse = "\n")
+  if (has_str(meta_raw, "genderize-fr.lua")) next
+  for (q in Sys.glob(file.path(d, "*.qmd"))) {
+    head_q <- readLines(q, n = 40L, warn = FALSE)
+    if (!any(grepl("^lang: *[\"']?fr", head_q))) next
+    if (any(grepl("genderize-fr.lua", head_q, fixed = TRUE))) next
+    n_err  <- n_err + 1L
+    report <- c(report, sprintf("✖ %s/%s : lang: fr sans genderize-fr.lua",
+                                basename(d), basename(q)))
+  }
+}
+
 if (length(report) && !(quiet && n_err == 0L && n_warn == 0L)) {
   cat("── lint data/<source>/_metadata.yml ──\n")
   cat(report, sep = "\n"); cat("\n")
