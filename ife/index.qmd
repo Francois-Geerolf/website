@@ -86,3 +86,4 @@ Travaux réalisés depuis le 1er juillet 2026 à l'[IFE](https://ife.eco) (Insti
 
 <!-- The European Harmonization of Inflation Measurement: an Unfinished Project -->
 {{< include ../publications/en/Geerolf2026b.qmd >}}
+
