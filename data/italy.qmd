@@ -16,33 +16,6 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
   arrange(source, dataset)
 ```
 
-# Related themes
-
-```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("italy.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("greece.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro-us.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro-france.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro.qmd")'
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/macro-france.html
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/inflation-france.html
-# sh ~/iCloud/website/website_short.sh
-```
-
-```{r, echo = F}
-tribble(~ theme,
-        "monetary-policy", 
-        "europe",
-        "inflation-europe",
-        "germany",
-        "france",
-        "italy",
-        "poland",
-        "greece") |>
-  theme_file_updates()
-```
-
 # Key figures {#key-figures}
 
 ```{r, echo = F, results = "asis"}
@@ -158,6 +131,33 @@ ig_d("eurostat", "migr_emi2", "emigration-young-south")
 
 ```{r}
 ig_d("eurostat", "demo_fmonth", "DE-FR-IT-1980-12months")
+```
+
+# Related themes
+
+```{r, echo = F}
+# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("italy.qmd")'
+# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("greece.qmd")'
+# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
+# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro-us.qmd")'
+# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro-france.qmd")'
+# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro.qmd")'
+# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/macro-france.html
+# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/inflation-france.html
+# sh ~/iCloud/website/website_short.sh
+```
+
+```{r, echo = F}
+tribble(~ theme,
+        "monetary-policy", 
+        "europe",
+        "inflation-europe",
+        "germany",
+        "france",
+        "italy",
+        "poland",
+        "greece") |>
+  theme_file_updates()
 ```
 
 # Datasets

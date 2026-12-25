@@ -48,21 +48,6 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ```
 
 
-# Thèmes reliés
-
-```{r, echo = F}
-tribble(~ theme,
-        "niveau-de-vie-2017",
-        "pouvoir-achat-2017",
-        "inflation-france-2017",
-        "inflation-europe-2017",
-        "inflation-2017") |>
-  theme_file_updates()
-```
-
-
-
-
 # Chiffres clés {#chiffres-cles}
 
 ```{r, echo = F, results = "asis"}
@@ -329,6 +314,18 @@ theme_cles("niveau-de-vie-2017")
 ## Rupture ERFS 2021
 
 - Impact de la rénovation de l’enquête Revenus fiscaux et sociaux en 2021 sur la mesure des niveaux de vie, des indicateurs d’inégalités et de pauvreté - Insee Méthodes n° 145 - novembre 2023. [html](https://www.insee.fr/fr/information/7713943) [pdf](https://www.insee.fr/fr/statistiques/fichier/version-html/7713943/Insee%20Methodes%20145.pdf)
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "niveau-de-vie-2017",
+        "pouvoir-achat-2017",
+        "inflation-france-2017",
+        "inflation-europe-2017",
+        "inflation-2017") |>
+  theme_file_updates()
+```
 
 # Bases de données
 

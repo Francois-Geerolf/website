@@ -16,17 +16,6 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 
 
-# Thèmes reliés
-
-```{r, echo = F}
-tribble(~ theme,
-        "pouvoir-achat-2017", 
-        "inflation-europe-2017", 
-        "inflation-france-2017", 
-        "inflation-2017") |>
-  theme_file_updates()
-```
-
 # Chiffres clés {#chiffres-cles}
 
 ```{r, echo = F, results = "asis"}
@@ -427,6 +416,17 @@ ig_d("insee", "IPEA-2021", "43-IPEA-2017")
 
 
 
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "pouvoir-achat-2017", 
+        "inflation-europe-2017", 
+        "inflation-france-2017", 
+        "inflation-2017") |>
+  theme_file_updates()
+```
 
 # Bibliographie
 

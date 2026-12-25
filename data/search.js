@@ -15,7 +15,8 @@
   // the search to that source's datasets (no cap per source, no badge).
   var SRC = mount.getAttribute("data-source") || "";
   // Interface language: data-lang="fr" on the mount, English otherwise.
-  var FR = mount.getAttribute("data-lang") === "fr";
+  // data-lang (page d'accueil bilingue), sinon langue de la page (index des sources)
+  var FR = (mount.getAttribute("data-lang") || document.documentElement.lang || "").slice(0, 2) === "fr";
 
   // reuse the ?v= cache-buster from our own <script src> for the JSON too
   var V = (function () {

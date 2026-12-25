@@ -18,15 +18,6 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ```
 
 
-# Thèmes reliés
-
-```{r, echo = F}
-tribble(~ theme,
-        "pouvoir-achat-2017",
-        "inflation-france-2017") |>
-  theme_file_updates()
-```
-
 # Chiffres clés {#chiffres-cles}
 
 ```{r, echo = F, results = "asis"}
@@ -125,6 +116,15 @@ ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-INSEE-vs-OLAP-2017-2025")
 
 ```{r}
 ig_d("insee", "ILC-ILAT-ICC", "indice-2017")
+```
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "pouvoir-achat-2017",
+        "inflation-france-2017") |>
+  theme_file_updates()
 ```
 
 # Bases de données

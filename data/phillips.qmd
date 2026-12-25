@@ -17,16 +17,6 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 ```
 
 
-# Linked themes
-
-```{r, echo = F}
-tribble(~ theme,
-        "inflation",
-        "wages",
-        "inflation-expectations") |>
-  theme_file_updates()
-```
-
 # Key figures {#key-figures}
 
 ```{r, echo = F, results = "asis"}
@@ -139,6 +129,16 @@ ig_d("eurostat", "phillips", "nama-10-lp-ulc-EL")
 
 ```{r}
 ig_d("eurostat", "phillips", "nama-10-lp-ulc-FR")
+```
+
+# Linked themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "inflation",
+        "wages",
+        "inflation-expectations") |>
+  theme_file_updates()
 ```
 
 # Datasets
