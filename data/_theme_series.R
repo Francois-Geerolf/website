@@ -471,6 +471,37 @@ export("prix-ipc-deflateur", function() {
   bind_rows(ipc, defl) |> wide() |> filter(!is.na(ipc), !is.na(deflateur))
 })
 
+# Séries annuelles des articles, pour pouvoir-achat.qmd : salaire net à structure constante (« poste donné »)
+# et salaire net moyen, déflatés par l'IPCH (base 100 en 1995) ; pouvoir d'achat par UC avec et sans revenus
+# de la propriété (base 100 en 2019).
+articles <- path.expand("~/Dropbox/pouvoir-achat")
+export("salaire-poste", function() {
+  readr::read_csv(file.path(articles, "mesurer-l-evolution-des-salaires", "salaires-structure-constante-ipc-ipch.csv"), show_col_types = FALSE) |>
+    mutate(prive = secteur == "Secteur privé",
+           series = case_when(prive & indicateur == "structure_constante" ~ "prive_ipch",
+                              prive & indicateur == "salaire_net_moyen" ~ "net_prive_ipch",
+                              !prive & indicateur == "structure_constante" ~ "etat_ipch")) |>
+    filter(!is.na(series), annee >= 1995, !is.na(indice_ipch_base1995)) |>
+    transmute(date = as.Date(paste0(annee, "-01-01")), series, value = indice_ipch_base1995) |> wide()
+})
+# Même salaire à poste donné en euros courants, pour les chiffres clés (déflaté dans code/theme_cles.R).
+# Privé : arrêté à la dernière année publiée ; État : estimé depuis 2021 (cf. tc_estime).
+export("cles-salaire-poste", function() {
+  readr::read_csv(file.path(articles, "mesurer-l-evolution-des-salaires", "salaires-structure-constante-ipc-ipch.csv"), show_col_types = FALSE) |>
+    filter(indicateur == "structure_constante", annee >= 1995) |>
+    mutate(series = if_else(secteur == "Secteur privé", "poste_prive", "poste_etat")) |>
+    filter(series == "poste_etat" | annee <= max(annee[series == "poste_prive" & statut == "publiée"])) |>
+    arrange(series, annee) |>
+    group_by(series) |>
+    mutate(value = 100 * cumprod(if_else(annee == 1995, 1, 1 + evol_euros_courants / 100))) |>
+    ungroup() |>
+    transmute(date = as.Date(paste0(annee, "-01-01")), series, value) |> wide()
+})
+export("pouvoir-achat-hors-propriete", function() {
+  readr::read_csv(file.path(articles, "pouvoir-achat-2025", "pouvoir-achat-hors-propriete-2019.csv"), show_col_types = FALSE) |>
+    transmute(date = as.Date(paste0(annee, "-01-01")), tous_revenus = officiel_base100_2019, hors_propriete = hors_propriete_base100_2019)
+})
+
 # --- chiffres clés des pages thèmes ------------------------------------------
 # Une ligne de _themes_cles.csv par indicateur ; tableau : code/theme_cles.R.
 setwd(file.path(src))   # here::here() : ~/iCloud/website, pour data/{bea,dares}/_chiffres_cles.R

@@ -33,6 +33,16 @@ hc_ipc_q <- function() {
     dplyr::filter(n == 3) |> dplyr::select(-n)
 }
 
+# IPCH (indice harmonisé, prix_q : moyenne du trimestre ; prix_fin : dernier mois,
+# pour les salaires de base relevés en fin de trimestre), trimestres complets.
+hc_ipch_q <- function() {
+  theme_series("insee-ipc") |>
+    dplyr::arrange(date) |> dplyr::mutate(date = quarter_start(date)) |>
+    dplyr::group_by(date) |>
+    dplyr::summarise(n = dplyr::n(), prix_q = mean(ipch), prix_fin = dplyr::last(ipch), .groups = "drop") |>
+    dplyr::filter(n == 3) |> dplyr::select(-n)
+}
+
 # --- Chômage, emploi ---------------------------------------------------------
 
 hc_chomage <- function(since = "1975-01-01") {
@@ -119,11 +129,75 @@ hc_ipch_ipc_gap <- function(since = "1997-01-01") {
 
 hc_salaires <- function(since = "2010-01-01") {
   theme_series("salaires") |> dplyr::left_join(hc_ipc_q(), by = "date") |> dplyr::arrange(date) |>
-    dplyr::transmute(date, smpt = yoy_q(smpt), smb = yoy_q(smb), ipc = yoy_q(ipc)) |> hc_since(since) |>
-    hc_long(c(smpt = "Salaire moyen par tête (SMPT)", smb = "Salaire mensuel de base (SMB)", ipc = "Prix (IPC)")) |>
+    dplyr::left_join(hc_ipch_q(), by = "date") |>
+    dplyr::transmute(date, smpt = yoy_q(smpt), smb = yoy_q(smb), ipch = yoy_q(prix_q), ipc = yoy_q(ipc)) |> hc_since(since) |>
+    hc_long(c(smpt = "Salaire moyen par tête (SMPT)", smb = "Salaire mensuel de base (SMB)",
+              ipch = "Prix (IPCH)", ipc = "Prix (IPC)")) |>
     hover_lines(c(`Salaire moyen par tête (SMPT)` = "#2c3e50", `Salaire mensuel de base (SMB)` = "#1B998B",
-                  `Prix (IPC)` = "#D1495B"), ylab = "Glissement sur un an",
-                caption = "Sources : Insee (SMPT, comptes trimestriels ; IPC, moyenne trimestrielle), Dares (SMB).")
+                  `Prix (IPCH)` = "#D1495B", `Prix (IPC)` = "#F0A202"), ylab = "Glissement sur un an",
+                caption = "Sources : Insee (SMPT, comptes trimestriels ; IPC et IPCH, moyenne trimestrielle), Dares (SMB).")
+}
+
+# Salaires réels déflatés par l'IPCH. SMB : série longue de la Dares, derniers
+# trimestres provisoires compris (cles-dares-t, même série que les chiffres clés).
+hc_sal_ipch <- function() {
+  theme_series("cles-dares-t") |> dplyr::select(date, smb = smb.FR) |>
+    dplyr::full_join(theme_series("salaires") |> dplyr::select(date, smpt), by = "date") |>
+    dplyr::inner_join(hc_ipch_q(), by = "date") |> dplyr::arrange(date) |>
+    dplyr::transmute(date, smb = smb / prix_fin, smpt = smpt / prix_q)
+}
+hc_sal_ipch_note <- paste0("Salaires bruts déflatés par l'IPCH (SMB : dernier mois du trimestre ; SMPT : moyenne du trimestre).\n",
+                           "SMPT 2020-2021 : effet de l'activité partielle. Sources : Dares (SMB), Insee (SMPT, IPCH).")
+
+# smpt = FALSE : salaire de base seul (le creux du SMPT en 2020 écrase l'échelle).
+hc_salaires_reels_ipch <- function(since = "1999-01-01", base = "2019-10-01", smpt = TRUE) {
+  lab <- c(smb = "Salaire mensuel de base réel", smpt = "Salaire moyen par tête réel")
+  hc_sal_ipch() |> hc_since(since) |>
+    dplyr::mutate(dplyr::across(c(smb, smpt), ~ rebase(.x, date, base))) |>
+    hc_long(if (smpt) lab else lab["smb"]) |>
+    hover_lines(c(`Salaire mensuel de base réel` = "#1B998B", `Salaire moyen par tête réel` = "#2c3e50")[if (smpt) 1:2 else 1],
+                ylab = paste("Base 100 au", hover_period(as.Date(base), 91)), unit = "", sign = FALSE,
+                zero = FALSE, ref = 100, caption = if (smpt) hc_sal_ipch_note else
+                  "SMB brut, déflaté par l'IPCH du dernier mois du trimestre. Sources : Dares (SMB), Insee (IPCH).")
+}
+
+# Gain ou perte sur un an du salaire mensuel de base réel.
+hc_smb_reel_gl <- function(since = "2010-01-01") {
+  d <- hc_sal_ipch()   # date alignée par mois, pas par rang : un trimestre peut manquer
+  d |> dplyr::transmute(date, gl = 100 * (smb / smb[match(lubridate::`%m-%`(date, lubridate::years(1)), date)] - 1)) |>
+    hc_since(since) |> hc_long(c(gl = "Salaire mensuel de base réel")) |>
+    hover_bars(c(`Salaire mensuel de base réel` = "#1B998B"), ylab = "Évolution sur un an", unit = " %",
+               caption = paste0("SMB déflaté par l'IPCH du dernier mois du trimestre. T1 2020 : salaires non disponibles.\n",
+                                "Sources : Dares (SMB), Insee (IPCH)."))
+}
+
+# Salaire net moyen et Smic net réels, moyennes annuelles (années complètes).
+hc_salaires_nets_reels <- function(since = "2006-01-01") {
+  an <- function(d) as.Date(paste0(format(d, "%Y"), "-01-01"))
+  annuel <- function(df) df |> dplyr::filter(!is.na(v)) |> dplyr::group_by(date = an(date)) |>
+    dplyr::summarise(n = dplyr::n(), v = mean(v), .groups = "drop") |> dplyr::filter(n == 12) |> dplyr::select(date, v)
+  prix <- theme_series("insee-ipc") |> dplyr::transmute(date, v = ipch) |> annuel() |> dplyr::rename(ipch = v)
+  smic <- theme_series("insee-cles-m") |> dplyr::transmute(date, v = smic_net) |> annuel() |> dplyr::rename(smic = v)
+  theme_series("insee-cles-a") |> dplyr::select(date, net = salaire_net) |>
+    dplyr::inner_join(prix, by = "date") |> dplyr::left_join(smic, by = "date") |> hc_since(since) |>
+    dplyr::transmute(date, net = rebase(net / ipch, date, since), smic = rebase(smic / ipch, date, since)) |>
+    hc_long(c(net = "Salaire net moyen réel", smic = "Smic net réel")) |>
+    hover_lines(c(`Salaire net moyen réel` = "#2c3e50", `Smic net réel` = "#D1495B"),
+                ylab = paste("Base 100 en", format(as.Date(since), "%Y")), unit = "", sign = FALSE, zero = FALSE, ref = 100,
+                caption = paste0("Moyennes annuelles, déflatées par l'IPCH. Salaire net : secteur privé, équivalent temps plein.\n",
+                                 "Smic : 35 heures par semaine. Source : Insee."))
+}
+
+# Phrase de synthèse, recalculée à chaque compilation (même trimestre d'une année à l'autre).
+salaire_reel_phrase <- function() {
+  d <- hc_sal_ipch() |> dplyr::filter(!is.na(smb))
+  if (exists("theme_series_seen")) theme_series_seen$names <- NULL
+  z <- d[nrow(d), ]
+  ev <- function(n) 100 * (z$smb / d$smb[match(lubridate::`%m-%`(z$date, lubridate::years(n)), d$date)] - 1)
+  dit <- function(x) if (is.na(x)) "non disponible" else if (round(x, 1) == 0) "stable" else
+    paste0("en ", if (x > 0) "hausse" else "baisse", " de ", hover_num(abs(x), 1, " %"))
+  cat(sprintf("Au %s, le salaire mensuel de base corrigé des prix (IPCH) est **%s sur un an** et **%s sur dix ans**.\n\n",
+              hover_period(z$date, 91), dit(ev(1)), dit(ev(10))))
 }
 
 hc_salaires_reels <- function(base = "2019-10-01") {
@@ -151,6 +225,80 @@ hc_epargne <- function(since = "1990-01-01") {
     hc_long(c(taux_epargne = "Taux d'épargne", taux_epargne_fin = "Taux d'épargne financière")) |>
     hover_lines(c(`Taux d'épargne` = "#2c3e50", `Taux d'épargne financière` = "#1B998B"),
                 ylab = "% du revenu disponible brut", sign = FALSE, caption = hc_src[["cnt"]])
+}
+
+# --- Pouvoir d'achat : page vitrine (salaire, tous revenus, écart) ------------
+
+# Pouvoir d'achat du salaire et pouvoir d'achat tous revenus, base 100 en 1995.
+# Salaires : série de l'article « Mesurer l'évolution des salaires » (salaire-poste.csv).
+# Tous revenus : moyenne annuelle de l'indice trimestriel de l'Insee, années complètes.
+hc_salaire_tous_revenus <- function(base = "1995-01-01") {
+  lab <- c(tous = "Tous revenus (Insee)", net = "Salaire net moyen, privé",
+           prive = "À poste donné, privé", etat = "À poste donné, État")
+  tous <- theme_series("insee-cles-t") |> dplyr::filter(!is.na(pouvoir_achat_uc)) |>
+    dplyr::group_by(date = as.Date(paste0(format(date, "%Y"), "-01-01"))) |>
+    dplyr::summarise(n = dplyr::n(), tous = mean(pouvoir_achat_uc), .groups = "drop") |>
+    dplyr::filter(n == 4) |> dplyr::select(-n)
+  theme_series("salaire-poste") |> dplyr::left_join(tous, by = "date") |> dplyr::arrange(date) |> hc_since(base) |>
+    dplyr::transmute(date, tous = rebase(tous, date, base), net = rebase(net_prive_ipch, date, base),
+                     prive = rebase(prive_ipch, date, base), etat = rebase(etat_ipch, date, base))  |>
+    hc_long(lab) |>
+    hover_lines(stats::setNames(c("#2c3e50", "#3B8EA5", "#1B998B", "#D1495B"), lab),
+                ylab = paste("Base 100 en", format(as.Date(base), "%Y")), unit = "", sign = FALSE, zero = FALSE, ref = 100,
+                caption = paste0("Salaires nets déflatés par l'IPCH. Tous revenus : revenu disponible brut par unité de consommation, déflateur de l'Insee.\n",
+                                 "À poste donné : structure constante, estimée pour le privé en 2022 et 2024, pour l'État de 2021 à 2023.\n",
+                                 "Sources : Insee, DGAFP, calculs de l'auteur."))
+}
+
+# Évolution cumulée (%) entre deux années d'une série annuelle de salaire-poste.csv ou de l'indicateur de l'Insee.
+pa_cumul <- function(serie, debut, fin) {
+  d <- if (serie == "tous") theme_series("insee-cles-t") |> dplyr::rename(v = pouvoir_achat_uc) else
+    dplyr::rename(theme_series("salaire-poste"), v = dplyr::all_of(serie))
+  if (exists("theme_series_seen")) theme_series_seen$names <- NULL
+  m <- function(a) mean(d$v[format(d$date, "%Y") == a])
+  x <- 100 * (m(fin) / m(debut) - 1)
+  paste0(if (x > 0) "+" else "\u2212", hover_num(abs(x), 0), "\u00a0%")
+}
+
+# Hausse cumulée d'une série de loyers depuis une date, et dernier trimestre commun.
+loyers_cumul <- function(serie, base = "2019-10-01") {
+  d <- theme_series("logement-prix-loyers") |> dplyr::filter(!is.na(irl), !is.na(loyer_libre)) |> dplyr::arrange(date)
+  if (exists("theme_series_seen")) theme_series_seen$names <- NULL
+  if (serie == "date") return(hover_period(max(d$date), 91))
+  paste0(hover_num(100 * (dplyr::last(d[[serie]]) / d[[serie]][d$date == as.Date(base)] - 1), 1), "\u00a0%")
+}
+
+# Pouvoir d'achat par UC, avec et sans les revenus de la propriété (article pouvoir-achat-2025).
+hc_pa_hors_propriete <- function() {
+  theme_series("pouvoir-achat-hors-propriete") |>
+    hc_long(c(tous_revenus = "Tous revenus", hors_propriete = "Hors revenus de la propriété")) |>
+    hover_lines(c(`Tous revenus` = "#2c3e50", `Hors revenus de la propriété` = "#1B998B"),
+                ylab = "Base 100 en 2019", unit = "", sign = FALSE, zero = FALSE, ref = 100,
+                caption = paste0("Par unité de consommation. 2026 : prévision de l'Insee (septembre 2026).\nHors revenus de la propriété : intérêts, dividendes et assurance-vie, nets des intérêts versés, services bancaires imputés neutralisés.\n",
+                                 "Sources : Insee, comptes nationaux (base 2020) ; Eurostat ; calculs de l'auteur."))
+}
+
+# Trois mesures de la hausse des prix, moyennes annuelles, base 100 en 1996.
+hc_trois_prix <- function(base = "1996-01-01") {
+  lab <- c(ipch = "IPCH", ipc = "IPC", deflateur = "Déflateur de la consommation")
+  hc_prix_annuels() |> dplyr::mutate(dplyr::across(-date, ~ rebase(.x, date, base))) |> hc_long(lab) |>
+    hover_lines(stats::setNames(c("#7A57FF", "#F0A202", "#2c3e50"), lab), ylab = paste("Base 100 en", format(as.Date(base), "%Y")),
+                unit = "", sign = FALSE, zero = FALSE, ref = 100, caption = "Moyennes annuelles, France. Source : Insee.")
+}
+hc_prix_annuels <- function() {
+  ipch <- theme_series("insee-ipc") |> dplyr::group_by(date = as.Date(paste0(format(date, "%Y"), "-01-01"))) |>
+    dplyr::summarise(n = dplyr::n(), ipch = mean(ipch), .groups = "drop") |> dplyr::filter(n == 12) |> dplyr::select(-n)
+  theme_series("prix-ipc-deflateur") |> dplyr::inner_join(ipch, by = "date")
+}
+
+# Indice de référence des loyers et indices des loyers de l'Insee, base 100 au T4 2019.
+hc_loyers_cumul <- function(since = "2009-10-01", base = "2019-10-01") {
+  lab <- c(irl = "Indice de référence (IRL)", loyer_social = "Loyers, secteur social", loyer_libre = "Loyers, secteur libre")
+  theme_series("logement-prix-loyers") |> hc_since(since) |>
+    dplyr::mutate(dplyr::across(c(irl, loyer_social, loyer_libre), ~ rebase(.x, date, base))) |> hc_long(lab) |>
+    hover_lines(stats::setNames(c("#2c3e50", "#1B998B", "#3B8EA5"), lab), ylab = paste("Base 100 au", hover_period(as.Date(base), 91)),
+                unit = "", sign = FALSE, zero = FALSE, ref = 100,
+                caption = "France métropolitaine. Source : Insee, IRL et indices des loyers d'habitation.")
 }
 
 # --- Logement ----------------------------------------------------------------

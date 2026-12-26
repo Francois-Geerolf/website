@@ -3,9 +3,10 @@ inflation-france,FR,,ipc ipch ipc_sj ipc_alim ipc_energie ipc_services ipc_manuf
 inflation-france-2017,FR,2017-01-01,ipc ipch ipc_sj ipc_alim ipc_energie ipc_services ipc_manuf ipc_tabac loyers irl
 IPC-ou-IPCH,FR,,ipch ipc ecart_ipch_ipc ipc_sj ipc_alim ipc_energie ipc_services ipc_manuf inflation@EA
 CPI-or-HICP,FR,,ipch ipc ecart_ipch_ipc ipc_sj ipc_alim ipc_energie ipc_services ipc_manuf inflation@EA
-pouvoir-achat,FR,,pa_uc ipch smic salaire_net niveau_vie preengagees epargne_fr smb_reel confiance
+pouvoir-achat,FR,,pa_uc niveau_vie preengagees epargne_fr ipch ipc confiance
+pouvoir-achat-salaire,FR,,salaire_net poste_prive poste_etat smic smpt itb_reel
 pouvoir-achat-2017,FR,2017-04-01,pa_uc ipch ipc smic salaire_net niveau_vie smpt smb_reel itb_reel preengagees epargne_fr
-salaires,FR,,smb smb_reel shboe smpt smic salaire_net ecart_fh nego_branches nego_entreprises cout_travail@EA
+salaires,FR,,smb shboe smpt smic salaire_net ecart_fh nego_branches nego_entreprises cout_travail@EA
 niveau-de-vie,FR,,niveau_vie seuil_pauvrete pauvrete gini_fr d9_d1 pa_uc salaire_net pib_hab_eur
 niveau-de-vie-2017,FR,2017-01-01,niveau_vie seuil_pauvrete pauvrete gini_fr d9_d1 pa_uc salaire_net pib_hab_eur
 inegalites,FR,,gini_fr s80_s20 d9_d1 pauvrete patrimoine_top10 patrimoine_median ecart_fh gini@DE gini@EU

@@ -20,7 +20,43 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 
 ```{r, echo = F, results = "asis"}
 source(here::here("code", "theme_cles.R"))
-theme_cles("salaires")
+theme_cles("salaires", reel = TRUE)
+```
+
+# Salaire réel {#salaire-reel}
+
+```{r, echo = F, results = "asis"}
+salaire_reel_phrase()
+```
+
+## Depuis 1999
+
+```{r}
+hc_salaires_reels_ipch()
+```
+
+## Depuis fin 2019
+
+```{r}
+hc_salaires_reels_ipch(since = "2019-10-01", smpt = FALSE)
+```
+
+## Évolution sur un an
+
+```{r}
+hc_smb_reel_gl()
+```
+
+## Salaire net moyen et Smic net
+
+```{r}
+hc_salaires_nets_reels()
+```
+
+## Par catégorie socioprofessionnelle, depuis 2017 T2
+
+```{r}
+ig_d("dares", "les-indices-de-salaire-de-base", "reel-csp-ipch-2017T2")
 ```
 
 # Dernières données
@@ -78,7 +114,7 @@ ig_d("bdf", "SI_AI", "siai-salaires-inflation")
 # sh ~/iCloud/website/website_short.sh
 ```
 
-## Salaire de base réel par catégorie socioprofessionnelle, depuis 2017 T2
+## Salaire de base réel par catégorie socioprofessionnelle, depuis 2017 T2 (déflaté par l'IPC)
 
 ```{r}
 ig_d("dares", "les-indices-de-salaire-de-base", "reel-csp-2017T2")
@@ -190,6 +226,12 @@ ig_d("insee", "SALAIRES-ANNUELS", "PCS-indice-CCE-4-6-IPC-IPCH-reel")
 ig_d("insee", "SALAIRES-ANNUELS", "D1-D5-D9-C95-C99-indice")
 ```
 
+### Réel (IPCH)
+
+```{r}
+ig_d("insee", "SALAIRES-ANNUELS", "D1-D5-D9-C95-C99-indice-reel")
+```
+
 ## Salaire net annuel moyen et son pouvoir d'achat
 
 ```{r}
@@ -207,6 +249,12 @@ ig_d("insee", "SALAIRES-ANNUELS", "010752375-010752366-1996")
 
 ```{r}
 ig_d("insee", "INDICE-TRAITEMENT-FP", "T-net-brut")
+```
+
+### Réel (IPC, IPCH)
+
+```{r}
+ig_d("insee", "INDICE-TRAITEMENT-FP", "T-net-brut-IPC-IPCH-sans-nominal")
 ```
 
 ## Catégorie A
@@ -283,6 +331,12 @@ ig_d("insee", "SMIC-COTISATIONS", "SMIC-2005")
 
 ```{r}
 ig_d("insee", "SMIC-COTISATIONS", "SMIC-2020")
+```
+
+## Smic réel depuis 2005 (IPC, IPCH)
+
+```{r}
+ig_d("insee", "SMIC-COTISATIONS", "SMIC-reel-indice-2005")
 ```
 
 ## Comparaison internationale : salaire minimum en % du salaire médian (OCDE)

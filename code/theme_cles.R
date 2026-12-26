@@ -189,7 +189,79 @@ tc_calcul <- function(l, fichier, col, base) {
        courbe = tc_courbe(if (l$affiche == "evol") s else a, if (f == "J" && !palier) "M" else f, l$dec, l$unite, l$affiche != "evol", palier))
 }
 
-tc_ligne <- function(cle, cat, zone, base) {
+# Affichage « réel d'abord » (theme_cles(theme, reel = TRUE), page salaires) : dans chaque
+# case, le chiffre corrigé des prix (IPCH) en gros et en couleur, le nominal dessous.
+# Indicateurs déflatés, et comment :
+#   fin   salaire relevé en fin de trimestre / IPCH du dernier mois du trimestre
+#   moy   moyenne de la période / IPCH moyen de la période
+#   mois  montant du mois / IPCH du mois ; mois pas encore publié : inflation sur un an
+#         du dernier mois connu
+#   taux  hausse sur un an (%) corrigée de la hausse de l'IPCH sur un an (moyennes trimestrielles)
+tc_deflate <- c(smb = "fin", shboe = "fin", smpt = "moy", salaire_net = "moy", smic = "mois", nego_branches = "taux",
+                poste_prive = "moy", poste_etat = "moy")
+# Années estimées, faute de publication de l'Insee : signalées sous le chiffre.
+tc_estime <- list(poste_prive = c(2022, 2024), poste_etat = 2021:2023)
+
+tc_prix <- function(dates, freq, mode) {
+  p <- tc_serie("insee-ipc", "ipch")
+  if (mode == "mois") {
+    m <- seq(max(p$date), max(dates, p$date), by = "month")[-1]
+    der <- p$v[nrow(p)] / tc_a(p, tc_moins(max(p$date), 1), "M")
+    for (i in seq_along(m)) p <- rbind(p, tibble::tibble(date = m[i], v = tc_a(p, tc_moins(m[i], 1), "M") * der))
+    return(p$v[match(dates, p$date)])
+  }
+  k <- c(T = 3, A = 12)[[freq]]
+  vapply(seq_along(dates), function(i) {
+    x <- p$v[p$date >= dates[i] & p$date < lubridate::`%m+%`(dates[i], months(k))]
+    if (length(x) < k) NA_real_ else if (mode == "fin") x[k] else mean(x)
+  }, 0)
+}
+
+# Valeurs numériques d'une ligne : dernier chiffre, précédent, un an, longue période.
+tc_nombres <- function(s, l, base) {
+  a <- s
+  if (l$affiche == "ga") { a$v <- 100 * (s$v / s$v[match(tc_moins(s$date, 1), s$date)] - 1); a <- a[!is.na(a$v), ] }
+  n <- nrow(a); d <- a$date[n]; dl <- if (is.null(base)) tc_moins(d, 10) else base
+  ec <- function(q, points) if (points) a$v[n] - a$v[match(q, a$date)] else 100 * (s$v[nrow(s)] / s$v[match(q, s$date)] - 1)
+  list(a = a, x = a$v[n], avant = a$v[n - 1], an = ec(tc_moins(d, 1), l$affiche == "ga" || l$ecart == "pt"), long = ec(dl, l$ecart == "pt"))
+}
+
+tc_cases_reel <- function(l, fichier, col, base, r) {
+  mode <- tc_deflate[[l$id]]
+  s <- tc_serie(fichier, col); s$v <- s$v * l$facteur
+  p <- tc_prix(s$date, l$freq, mode); z <- s
+  if (mode == "taux") {
+    p0 <- tc_prix(tc_moins(s$date, 1), l$freq, "moy"); p1 <- tc_prix(s$date, l$freq, "moy")
+    z$v <- 100 * ((1 + s$v / 100) / (p1 / p0) - 1)
+  } else z$v <- s$v * p[length(p)] / p
+  z <- z[!is.na(z$v), ]
+  if (max(z$date) != max(s$date)) return(r)   # prix du dernier trimestre pas encore publiés : nominal
+  N <- tc_nombres(s, l, base); R <- tc_nombres(z, l, base)
+  signe <- function(x, u) if (is.na(x)) "–" else paste0(if (round(x, 1) > 0) "+" else "", tc_val(x, 1, u))
+  sous <- function(x, u) sprintf("<span class='cc-s'>%s %s</span>", tc_tr("nominal :", "nominal:"), signe(x, u))
+  gros <- function(x) sprintf("<span class='cc-r %s'>%s</span>", if (round(x, 1) > 0) "cc-h" else if (round(x, 1) < 0) "cc-b" else "cc-eg", signe(x, "%"))
+  fl <- function(x, n, u) paste0("<span class='cc-r'>", tc_fleche(x, 1, u), "</span>", if (is.na(x)) "" else sous(n, u))
+  taux <- l$unite == "%"
+  if (taux) { r$val <- paste0(gros(R$x), sous(N$x, "%")); r$avant <- paste0("<span class='cc-ra'>", signe(R$avant, "%"), "</span>", sous(N$avant, "%")) }
+  r$an <- fl(R$an, N$an, if (l$affiche == "ga" || l$ecart == "pt") "pt" else "%")
+  r$long <- fl(R$long, N$long, if (l$ecart == "pt") "pt" else "%")
+  r$reel <- ""
+  r$courbe <- tc_courbe(R$a, l$freq, l$dec, if (taux) l$unite else tc_tr("€ constants", "€"), TRUE, FALSE)
+  r$deflate <- TRUE
+  est <- function(q) if (grepl("^[0-9]{4}$", q) && as.integer(q) %in% tc_estime[[l$id]]) paste0(q, tc_tr(" (estimé)", " (estimate)")) else q
+  r$quand <- est(r$quand); r$avant_quand <- est(r$avant_quand)
+  r
+}
+tc_style_reel <- "<style>
+.cc-reel .cc-r { font-size: 1.2rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.cc-reel .cc-r .cc-h, .cc-reel .cc-r .cc-b { font-weight: 700; } .cc-reel .cc-ra { font-weight: 600; }
+.cc-reel .cc-n .cc-s, .cc-reel .cc-c .cc-s { white-space: nowrap; }
+.cc-reel .cc-c .cc-s { font-size: .72rem; }
+@container (max-width: 750px) { .cc-reel .cc-r { font-size: 1rem; } .cc-reel .cc-s { font-size: .72rem; } }
+@container (max-width: 500px) { .cc-reel .cc-r { font-size: .9rem; } .cc-reel .cc-n .cc-s, .cc-reel .cc-c .cc-s { white-space: normal; } }
+</style>"
+
+tc_ligne <- function(cle, cat, zone, base, reel = FALSE) {
   p <- strsplit(cle, "@", fixed = TRUE)[[1]]
   c <- cat[cat$id == p[1], ]
   if (length(p) == 2) c <- c[vapply(strsplit(c$zones, " "), function(z) p[2] %in% z, NA), ]
@@ -201,30 +273,34 @@ tc_ligne <- function(cle, cat, zone, base) {
     c(paste0("cles-", l$src, "-", tolower(l$freq)), if (nzchar(pays)) paste0(l$id, ".", pays) else l$id)
   r <- tc_calcul(l, fc[1], fc[2], base)
   if (is.null(r)) return(NULL)
+  if (reel && l$id %in% names(tc_deflate)) r <- tc_cases_reel(l, fc[1], fc[2], base, r)
   # Pays précisé (et drapeau) seulement s'il diffère de celui de la page.
   nz <- if (nzchar(pays) && pays != zone) tc_zones[[pays]] else NULL
   nom <- paste0(tc_tr(l$fr, l$en), if (!is.null(nz)) paste0(", ", nz[tc_tr(2, 3)]))
+  # Valeur ancienne : signe à côté du chiffre, ou de la date quand la case a deux chiffres.
+  alerte <- if (r$vieux) sprintf("<sup title='%s'>\u26a0\ufe0e</sup>", tc_ech(tc_tr("Pas de nouvelle valeur depuis longtemps", "No new value for a long time"))) else ""
   html <- sprintf(paste0("<tr><td class='cc-i' aria-hidden='true'>%s</td><th scope='row'><a href='%s.html'>%s</a><span class='cc-s'>%s</span></th>",
                  "<td class='cc-n'><b>%s</b>%s<span class='cc-s'>%s</span></td><td class='cc-n cc-av'>%s<span class='cc-s'>%s</span></td>",
                  "<td class='cc-c'>%s</td><td class='cc-c'>%s%s</td><td class='cc-g'>%s</td></tr>"),
           if (is.null(nz)) l$icone else nz[1], l$page, tc_ech(nom), tc_ech(tc_tr(l$fr2, l$en2)), r$val,
-          if (r$vieux) sprintf("<sup title='%s'>\u26a0\ufe0e</sup>", tc_ech(tc_tr("Pas de nouvelle valeur depuis longtemps", "No new value for a long time"))) else "",
-          r$quand, r$avant, r$avant_quand, r$an, r$long, r$reel, r$courbe)
-  list(html = html, fichier = fc[1], source = sub("/.*", "", l$page), evol = l$affiche, freq = l$freq, reel = nzchar(r$reel),
-       raccord = l$id %in% c("niveau_vie", "seuil_pauvrete"))
+          if (isTRUE(r$deflate)) "" else alerte, if (isTRUE(r$deflate)) paste0(alerte, r$quand) else r$quand, r$avant, r$avant_quand, r$an, r$long, r$reel, r$courbe)
+  list(html = html, fichier = fc[1], source = sub("/.*", "", l$page), evol = l$affiche, freq = l$freq, reel = nzchar(r$reel), deflate = isTRUE(r$deflate),
+       poste = l$id %in% names(tc_estime), raccord = l$id %in% c("niveau_vie", "seuil_pauvrete"))
 }
 
 tc_sources <- c(insee = "Insee", dares = "Dares", bdf = "Banque de France", ecb = "BCE|ECB", eurostat = "Eurostat", oecd = "OCDE|OECD",
-  bis = "BRI|BIS", fred = "FRED", bea = "BEA", investing = "investing.com", ec = "Commission européenne|European Commission", cgedd = "IGEDD")
+  bis = "BRI|BIS", fred = "FRED", bea = "BEA", investing = "investing.com", ec = "Commission européenne|European Commission", cgedd = "IGEDD",
+  ".." = "DGAFP, calculs de l'auteur|DGAFP, author's calculations")   # page = article à la racine du site
 
-theme_cles <- function(theme) {
+# reel = TRUE : réel (IPCH) en gros et nominal dessous, pour les salaires de tc_deflate.
+theme_cles <- function(theme, reel = FALSE) {
   lire <- function(f, ...) readr::read_csv(file.path(tc_racine, "data", f), show_col_types = FALSE, na = character(),
                                            col_types = readr::cols(..., .default = "c"))
   cat_ <- lire("_themes_cles.csv", dec = "i", facteur = "d")
   p <- lire("_themes_cles_pages.csv"); p <- p[p$theme == theme, ]
   if (nrow(p) != 1) stop("theme_cles : ", theme, " absent de _themes_cles_pages.csv")
   base <- if (nzchar(p$base)) as.Date(p$base) else NULL
-  l <- purrr::compact(lapply(strsplit(trimws(p$cles), " +")[[1]], tc_ligne, cat = cat_, zone = p$zone, base = base))
+  l <- purrr::compact(lapply(strsplit(trimws(p$cles), " +")[[1]], tc_ligne, cat = cat_, zone = p$zone, base = base, reel = reel))
   if (!length(l)) return(invisible())
   champ <- function(c) vapply(l, function(x) as.character(x[[c]]), "")
   long <- if (is.null(base)) tc_tr("Sur 10 ans", "Over 10 years") else
@@ -238,14 +314,20 @@ theme_cles <- function(theme) {
           "Changes in % for amounts, prices and volumes, in percentage points (pp) for rates, otherwise in the indicator's own unit; the arrow shows the direction of the change, not whether it is good news."),
     if (any(champ("evol") == "ga")) sprintf(tc_tr("Pour les indicateurs « sur un an », la colonne « Sur un an » compare le rythme actuel à celui d'il y a un an, et « %s » donne l'évolution cumulée.",
           "For indicators measured \u201cover one year\u201d, the \u201cOver one year\u201d column compares the current rate with that of a year ago, and \u201c%s\u201d gives the cumulative change."), long),
+    if (any(champ("deflate") == "TRUE")) tc_tr("Réel : corrigé de l'indice des prix à la consommation harmonisé (IPCH), du dernier mois du trimestre pour le salaire mensuel de base et le salaire horaire, du mois pour le Smic (mois pas encore publié : inflation sur un an du dernier mois connu), moyen sur la période sinon ; les courbes sont en réel. Un seul chiffre par case : indicateur non déflaté.",
+          "Real: adjusted with the French HICP (last month of the quarter for basic wages, same month for the minimum wage, or latest known annual inflation if not yet published, period average otherwise); curves show real values. A single figure per cell: indicator not deflated."),
+    if (any(champ("poste") == "TRUE")) tc_tr("Salaire à poste donné : salaire net « à structure constante ». L'Insee ne l'a pas publié pour le privé en 2022 et en 2024, ni pour l'État depuis 2021 ; les années manquantes sont estimées, et la dernière année montrée pour le privé est la dernière publiée.",
+          "Pay for a given job: net wage \u201cat constant structure\u201d. Insee did not publish it for the private sector in 2022 and 2024, nor for central government since 2021; missing years are estimated, and the last year shown for the private sector is the last one published."),
     if (any(champ("freq") == "J" & champ("evol") != "palier")) tc_tr("Séries quotidiennes ou hebdomadaires : « Avant » = un mois plus tôt.", "Daily or weekly series: \u201cBefore\u201d = one month earlier."),
     if (any(champ("raccord") == "TRUE")) tc_tr("Niveau de vie médian et seuil de pauvreté : séries raccordées aux changements de méthode de l'Insee (2010, 2012, 2020), donc comparables dans le temps ; les montants d'avant 2020 diffèrent un peu de ceux publiés à l'époque.",
           "Median living standard and poverty line: series spliced at Insee's changes of method (2010, 2012, 2020), hence comparable over time; amounts before 2020 differ slightly from those published at the time."),
     if (any(champ("reel") == "TRUE")) tc_tr("Hors inflation : corrigé de l'indice harmonisé (IPCH).", "After inflation: adjusted with the French HICP."),
     sprintf(tc_tr("Sources : %s ; données mises à jour le %s.", "Sources: %s; data updated on %s."), paste(s, collapse = ", "),
             if (tc_fr()) format(maj, "%d/%m/%Y") else paste(lubridate::day(maj), month.name[lubridate::month(maj)], lubridate::year(maj))))
-  cat("```{=html}\n", tc_style,
-      "\n<div class='cc-w'><table class='cc' data-quarto-disable-processing='true'><thead><tr><th class='cc-i'></th><th scope='col'>",
+  cat("```{=html}\n", tc_style, if (reel) paste0("\n", tc_style_reel, "\n<p class='cc-l'>", tc_tr(
+        "<b>En gros : évolution réelle</b>, corrigée des prix (IPCH). En dessous : évolution nominale.",
+        "<b>Large figures: real change</b>, adjusted for prices (HICP). Below: nominal change."), "</p>"),
+      "\n<div class='cc-w'><table class='cc", if (reel) " cc-reel", "' data-quarto-disable-processing='true'><thead><tr><th class='cc-i'></th><th scope='col'>",
       tc_tr("Indicateur", "Indicator"), "</th><th class='cc-n' scope='col'>", tc_tr("Dernier chiffre", "Latest"),
       "</th><th class='cc-n cc-av' scope='col'>", tc_tr("Avant", "Before"), "</th><th class='cc-c' scope='col'>", tc_tr("Sur un an", "Over one year"),
       "</th><th class='cc-c' scope='col'>", long, "</th><th class='cc-g' scope='col'>", tc_tr("Depuis 2000", "Since 2000"), "</th></tr></thead><tbody>\n",
