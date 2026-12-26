@@ -79,10 +79,13 @@ documents:
     en: working-papers/en/Geerolf2025b.qmd
     pages: accueil ofce
   - fr: working-papers/fr/Geerolf2025a.qmd
+    en: working-papers/en/Geerolf2025a.qmd
     pages: accueil ofce
   - fr: working-papers/fr/Geerolf2021.qmd
+    en: working-papers/en/Geerolf2021b.qmd
     pages: accueil ofce
   - fr: working-papers/fr/Geerolf2019.qmd
+    en: working-papers/en/Geerolf2019.qmd
     pages: accueil ucla
   - fr: working-papers/fr/Geerolf2019b.qmd
     en: working-papers/en/Geerolf2019d.qmd

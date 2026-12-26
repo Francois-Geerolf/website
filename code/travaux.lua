@@ -5,6 +5,7 @@
 --         originaux    (page anglaise) textes écrits d'abord en anglais
 --         traductions  (page anglaise) textes traduits du français
 --         tous         tout, dans l'ordre de la liste
+-- Titre facultatif en 3e argument : affiché seulement si la rubrique n'est pas vide.
 local S = pandoc.utils.stringify
 
 local function lire(f)
@@ -51,6 +52,8 @@ return { ["travaux"] = function(args, kwargs, meta)
       else out:extend(b) end
     end
   end
-  if #out == 0 then quarto.log.warning("travaux : rien pour " .. section .. " " .. choix .. " (" .. nom .. ", " .. page .. ")") end
+  if args[3] then
+    if #out > 0 then out:insert(1, pandoc.Header(2, S(args[3]), { id = section .. "-" .. choix })) end
+  elseif #out == 0 then quarto.log.warning("travaux : rien pour " .. section .. " " .. choix .. " (" .. nom .. ", " .. page .. ")") end
   return out
 end }

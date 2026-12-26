@@ -55,9 +55,7 @@ Formerly economist at [OFCE](https://fgeerolf.com/en/ofce/), scientific advisor 
 
 {{< travaux documents traductions >}}
 
-## Available in French only
-
-{{< travaux documents ailleurs >}}
+{{< travaux documents ailleurs "Available in French only" >}}
 
 # Publications
 

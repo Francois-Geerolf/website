@@ -51,11 +51,11 @@ Visiting Professor at *Sciences Po* (on leave from UCLA) \hfill 2017; 2021-2022.
 
 # Research
 
-{{< travaux documents langue >}}
+{{< travaux documents originaux >}}
 
-## Available in French only
+{{< travaux documents traductions "Translated from French" >}}
 
-{{< travaux documents ailleurs >}}
+{{< travaux documents ailleurs "Available in French only" >}}
 
 # Invited Seminars (Selected)
 

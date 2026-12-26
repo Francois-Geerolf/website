@@ -49,9 +49,7 @@ editor: source
 
 {{< travaux documents traductions >}}
 
-## Available in French only
-
-{{< travaux documents ailleurs >}}
+{{< travaux documents ailleurs "Available in French only" >}}
 
 # Publications
 
