@@ -13,7 +13,7 @@
 "cles-dares-m","2026-12-25","dares/demandeurs-emploi-inscrits-france-travail-donnees-mensuelles.parquet dares/les-inscrits-france-travail-entrees-et-sorties.parquet dares/lemploi-salarie.parquet dares/lemploi-interimaire.parquet dares/les-emplois-vacants.parquet"
 "cles-dares-t","2026-12-25","dares/demandeurs-emploi-inscrits-france-travail-donnees-mensuelles.parquet dares/les-inscrits-france-travail-entrees-et-sorties.parquet dares/lemploi-salarie.parquet dares/lemploi-interimaire.parquet dares/les-emplois-vacants.parquet dares/les-indices-de-salaire-de-base-provisoires.parquet dares/les-mouvements-de-main-doeuvre.parquet"
 "cles-derive-a",,""
-"cles-derive-j","2026-12-25","ec/WOB.parquet ecb/liq_daily.parquet"
+"cles-derive-j","2026-12-26","ec/WOB.parquet ecb/liq_daily.parquet"
 "cles-derive-m","2026-12-26","cgedd/nombre-vente-maison-appartement-ancien.parquet ecb/BPS.parquet"
 "cles-derive-t","2026-12-26","ecb/BPS.parquet ecb/MNA.parquet eurostat/env_ac_aigg_q.parquet oecd/KEI.parquet"
 "cles-ecb-j","2026-12-26","ecb/FM.parquet ecb/EST.parquet ecb/ILM.parquet ecb/CISS.parquet ecb/EXR.parquet"
