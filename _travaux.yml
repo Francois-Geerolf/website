@@ -262,6 +262,21 @@ cours:
   - en: teaching/en/Geerolf2016.qmd
     pages: accueil ucla
 
+# Fiches anglaises : la mention « (in French) » est écrite dans la fiche quand seul le document lié est en français.
+expertise:
+  - fr: expertise/fr/MissionPouvoirAchat2025.qmd
+    en: expertise/en/MissionPouvoirAchat2025.qmd
+    pages: accueil ofce
+  - fr: expertise/fr/CommissionReindustrialisation2025.qmd
+    en: expertise/en/CommissionReindustrialisation2025.qmd
+    pages: accueil ofce
+  - fr: expertise/fr/ComiteIPC2025.qmd
+    en: expertise/en/ComiteIPC2025.qmd
+    pages: accueil ofce
+  - fr: expertise/fr/CNP2024.qmd
+    en: expertise/en/CNP2024.qmd
+    pages: accueil ofce
+
 these:
   - en: publications/en/Geerolf2013.qmd
     pages: accueil

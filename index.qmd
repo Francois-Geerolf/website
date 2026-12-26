@@ -85,6 +85,10 @@ Anciennement économiste à l'[OFCE](https://fgeerolf.com/ofce/), conseiller sci
 
 {{< travaux cours tous >}}
 
+# Expertise
+
+{{< travaux expertise tous >}}
+
 # Thèse de doctorat
 
 {{< travaux these tous >}}
