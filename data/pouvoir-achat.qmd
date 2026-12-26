@@ -19,9 +19,7 @@ invisible(Sys.setenv(TZ = "Europe/Paris"))
 ```
 
 
-# L'essentiel {#essentiel}
-
-Mesurer « le » pouvoir d'achat suppose deux choix : le revenu que l'on suit, et l'indice de prix qui le corrige. L'indicateur mis en avant par l'Insee suit **tous les revenus** des ménages, revenus du patrimoine compris. Cette page part du **pouvoir d'achat du salaire**, corrigé de l'indice des prix harmonisé européen (IPCH). Les deux mesures racontent deux histoires différentes.
+# Chiffres clés {#chiffres-cles}
 
 ```{r, echo = F}
 kpi_tiles(tibble::tibble(
@@ -31,13 +29,6 @@ kpi_tiles(tibble::tibble(
   sub = c("de 1995 à 2024, déflaté par l'IPCH", "de 1995 à 2023, déflaté par l'IPCH",
           "de 1995 à 2024, déflateur de la consommation", "par an depuis 2000, au lieu de 0,75\u00a0% publié (ordre de grandeur)")))
 ```
-
-1. **À poste donné, le salaire net achète moins qu'en 1995**, dans le privé comme dans la fonction publique de l'État. [Voir](#salaire)
-2. **L'indicateur de l'Insee augmente, mais il mesure autre chose** : un revenu moyen par unité de consommation, qui dépend aussi de l'emploi, des carrières, des retraites et des dividendes. [Voir](#tous-revenus)
-3. **La hausse des prix est sous-estimée** : choix du déflateur, loyers, ajustements de qualité. [Voir](#prix)
-4. **Une fois ces effets additionnés, le pouvoir d'achat par unité de consommation a à peu près stagné depuis 2000.** [Voir](#addition)
-
-# Chiffres clés {#chiffres-cles}
 
 ## Pouvoir d'achat du salaire
 
@@ -53,7 +44,7 @@ cles_reel <- function(fichier, col, a, b) {
 }
 ```
 
-**Le salaire moyen tient, le salaire à poste donné baisse.** De 2013 à 2023, le salaire net moyen du privé évolue de `r cles_reel("insee-cles-a", "salaire_net", 2013, 2023)` en réel, mais de `r cles_reel("cles-salaire-poste", "poste_prive", 2013, 2023)` à poste donné : la différence vient surtout de la montée en qualification des emplois. Dans l'État, où l'avancement à l'ancienneté est lui aussi neutralisé, la baisse est de `r sub("^\u2212", "", cles_reel("cles-salaire-poste", "poste_etat", 2013, 2023))`.
+De 2013 à 2023, le salaire net moyen du privé évolue de `r cles_reel("insee-cles-a", "salaire_net", 2013, 2023)` en réel, mais de `r cles_reel("cles-salaire-poste", "poste_prive", 2013, 2023)` à poste donné : les emplois sont devenus plus qualifiés.
 
 ## Indicateurs de l'Insee sur l'ensemble des ménages
 
@@ -63,7 +54,7 @@ theme_cles("pouvoir-achat")
 
 # Le pouvoir d'achat du salaire {#salaire}
 
-Pour savoir si un salaire suit les prix, il faut comparer le même poste d'une année à l'autre. C'est ce que fait le salaire « à structure constante » de l'Insee. Le salaire moyen, lui, augmente aussi quand les emplois deviennent plus qualifiés, sans que personne soit mieux payé au même poste.
+Le salaire à poste donné compare le même emploi d'une année à l'autre. Le salaire moyen, lui, augmente aussi quand les emplois deviennent plus qualifiés.
 
 ## Salaire ou tous revenus ?
 
@@ -71,15 +62,13 @@ Pour savoir si un salaire suit les prix, il faut comparer le même poste d'une a
 hc_salaire_tous_revenus()
 ```
 
-De 1995 à 2024, le salaire net à poste donné évolue de `r pa_cumul("prive_ipch", 1995, 2024)` dans le privé, et le salaire net moyen de `r pa_cumul("net_prive_ipch", 1995, 2024)`. Dans le même temps, l'indicateur tous revenus de l'Insee évolue de `r pa_cumul("tous", 1995, 2024)`. L'écart vient à la fois du revenu suivi et de l'indice de prix.
-
-Ce salaire à poste donné n'est plus publié chaque année : il manque pour le privé en 2022 et en 2024, et pour la fonction publique de l'État depuis 2021. Ces années sont estimées.
+Années estimées, faute de publication : 2022 et 2024 pour le privé, depuis 2021 pour la fonction publique de l'État.
 
 **Pour en savoir plus :** [Mesurer l'évolution des salaires](https://fgeerolf.com/mesurer-l-evolution-des-salaires.html), [dans le secteur privé](https://fgeerolf.com/mesurer-les-salaires-dans-le-secteur-prive.html), [dans la fonction publique](https://fgeerolf.com/mesurer-les-salaires-dans-la-fonction-publique.html). Données à jour : [Salaires](https://fgeerolf.com/data/salaires.html).
 
 # L'indicateur « tous revenus » de l'Insee {#tous-revenus}
 
-L'Insee divise le revenu disponible brut de l'ensemble des ménages par le prix de leur consommation, puis par le nombre d'unités de consommation. Aucun manuel international ne définit cette mesure du pouvoir d'achat, comme [l'Insee le rappelle](https://blog.insee.fr/mesurer-l-evolution-du-pouvoir-d-achat-des-menages/). Depuis 2013, le pouvoir d'achat figure pourtant presque chaque année dans le titre des comptes de la Nation.
+C'est un revenu moyen par unité de consommation, revenus du patrimoine compris. Aucun manuel international ne définit cette mesure, comme [l'Insee le rappelle](https://blog.insee.fr/mesurer-l-evolution-du-pouvoir-d-achat-des-menages/).
 
 ## Avec et sans les revenus du patrimoine
 
@@ -87,7 +76,7 @@ L'Insee divise le revenu disponible brut de l'ensemble des ménages par le prix 
 hc_pa_hors_propriete()
 ```
 
-Les intérêts et les dividendes sont très concentrés, mais ils comptent dans la moyenne. En 2022-2023, ils ont masqué une baisse : sans eux, le pouvoir d'achat recule de 0,9 % en deux ans, au lieu d'une hausse de 0,1 %. En 2025, c'est l'inverse : leur reflux fait baisser l'indicateur (−0,7 %), alors que le pouvoir d'achat hors revenus de la propriété augmente (+0,3 %).
+En 2022-2023, sans les revenus de la propriété, le pouvoir d'achat recule de 0,9 % en deux ans, au lieu d'une hausse de 0,1 %. En 2025, c'est l'inverse : +0,3 %, au lieu de −0,7 %.
 
 **Pour en savoir plus :** [Ce que masquent les revenus du patrimoine](https://fgeerolf.com/pouvoir-achat-2025.html), [La taxe inflationniste](https://fgeerolf.com/taxe-inflationniste.html), [Le pouvoir d'achat selon l'Insee](https://fgeerolf.com/le-pouvoir-d-achat-selon-l-insee.html), [Dépenses contraintes](https://fgeerolf.com/depenses-contraintes.html).
 
@@ -99,7 +88,7 @@ Les intérêts et les dividendes sont très concentrés, mais ils comptent dans 
 hc_trois_prix()
 ```
 
-L'IPCH retient ce que les ménages paient après remboursement ; l'IPC retient le prix avant remboursement. Le déflateur, utilisé pour le pouvoir d'achat, augmente moins que les deux. Déflaté par l'IPCH, le revenu disponible par unité de consommation n'augmente plus que de 0,42 % par an depuis 2000, au lieu de 0,75 %, et de 0,06 % par an depuis 2008, au lieu de 0,42 %.
+Déflaté par l'IPCH, le revenu disponible par unité de consommation augmente de 0,42 % par an depuis 2000, au lieu de 0,75 %, et de 0,06 % par an depuis 2008, au lieu de 0,42 %.
 
 **Pour en savoir plus :** [IPC ou IPCH ?](https://fgeerolf.com/IPC-ou-IPCH.html), [Ce que vaut un euro chez le pharmacien](https://fgeerolf.com/reponse-au-blog-2-ipc.html), [données IPC et IPCH](https://fgeerolf.com/data/IPC-ou-IPCH.html).
 
@@ -109,19 +98,17 @@ L'IPCH retient ce que les ménages paient après remboursement ; l'IPC retient l
 hc_loyers_cumul()
 ```
 
-L'indice de référence plafonne la hausse des loyers en cours de bail. Les relocations se font en général au-dessus : l'indice du secteur libre devrait donc augmenter au moins aussi vite. Du T4 2019 au `r loyers_cumul("date")`, il n'a pourtant augmenté que de `r loyers_cumul("loyer_libre")`, contre `r loyers_cumul("irl")` pour l'indice de référence. Une partie de l'écart peut être réelle (gel des loyers des logements classés F et G, révisions non appliquées), mais elle n'a pas été chiffrée. L'enjeu est important : les loyers, réels et imputés aux propriétaires, pèsent près d'un cinquième du déflateur.
+Du T4 2019 au `r loyers_cumul("date")`, l'indice des loyers du secteur libre n'augmente que de `r loyers_cumul("loyer_libre")`, contre `r loyers_cumul("irl")` pour l'indice de référence, qui plafonne pourtant les hausses en cours de bail. Une partie de l'écart peut être réelle (gel des logements classés F et G, révisions non appliquées).
 
 **Pour en savoir plus :** [Pourquoi l'indice des loyers sous-estime la hausse des loyers](https://fgeerolf.com/indice-des-loyers-habitation.html).
 
 ## Les ajustements de qualité
 
-Quand un produit en remplace un autre dans l'indice, une partie de l'écart de prix est attribuée à la qualité, et n'est pas comptée comme une hausse de prix. En 2003, ces ajustements retiraient 0,3 point par an à l'inflation, pour les seuls remplacements en cours d'année. Leur effet total n'a jamais été mesuré.
+En 2003, ces ajustements retiraient 0,3 point par an à l'inflation, pour les seuls remplacements de produits en cours d'année. Leur effet total n'a jamais été mesuré.
 
 **Pour en savoir plus :** [Effet qualité et mesure de l'inflation](https://fgeerolf.com/effet-qualite.html), [les voitures](https://fgeerolf.com/effet-qualite-voitures.html), [l'iPhone](https://fgeerolf.com/effet-qualite-iphone.html), [Et si les parités de pouvoir d'achat permettaient de comparer les évolutions en volume ?](https://fgeerolf.com/ppa-volumes.html)
 
 # L'addition {#addition}
-
-Pris un par un, ces effets paraissent petits. Ils vont dans le même sens et s'additionnent.
 
 | Pouvoir d'achat par unité de consommation, par an | 2000 – T2 2026 | 2008 – T2 2026 | T2 2017 – T2 2026 |
 |:-----------------------------------|:----------:|:----------:|:----------:|
