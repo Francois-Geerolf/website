@@ -1,0 +1,283 @@
+fr,en
+Ensemble,All
+Femmes,Women
+Hommes,Men
+% de la population active,% of labour force
+15-24 ans,Aged 15-24
+25-49 ans,Aged 25-49
+50 ans ou plus,Aged 50+
+"Source : Insee, enquête Emploi, France hors Mayotte, données CVS.","Source: Insee, Labour Force Survey, France excluding Mayotte, seasonally adjusted."
+"Source : Insee, estimations d'emploi salarié, données CVS, en fin de trimestre.","Source: Insee, payroll employment estimates, seasonally adjusted, end of quarter."
+"Source : Insee, comptes nationaux trimestriels (base 2020), données CVS-CJO.","Source: Insee, quarterly national accounts (base 2020), seasonally and calendar adjusted."
+"Source : Insee, indices des prix à la consommation, base 2025.","Source: Insee, consumer price indices, base 2025."
+Privé,Private
+Public,Public
+Industrie,Industry
+Construction,Construction
+Tertiaire marchand,Market services
+Intérim,Temporary agency work
+PIB,GDP
+Consommation,Consumption
+Investissement,Investment
+Stocks,Inventories
+Commerce extérieur,Net trade
+Évolution trimestrielle,Quarterly growth
+"Points noirs : PIB en volume, sur un trimestre (%). Barres : contributions. Source : Insee, comptes trimestriels.","Black dots: real GDP growth over one quarter (%). Bars: contributions. Source: Insee, quarterly accounts."
+Climat des affaires,Business climate
+Climat de l'emploi,Employment climate
+Indicateur,Indicator
+Moyenne de long terme,Long-term average
+"Source : Insee, enquêtes de conjoncture, tous secteurs.","Source: Insee, business surveys, all sectors."
+Industrie manufacturière,Manufacturing
+"Indice CVS-CJO. Source : Insee, indice de la production industrielle.","Seasonally and calendar adjusted. Source: Insee, industrial production index."
+Salaire moyen par tête (SMPT),Average wage per capita (SMPT)
+Salaire mensuel de base (SMB),Basic monthly wage (SMB)
+Prix (IPCH),Prices (HICP)
+Prix (IPC),Prices (CPI)
+Glissement sur un an,Year-on-year
+"Sources : Insee (SMPT, comptes trimestriels ; IPC et IPCH, moyenne trimestrielle), Dares (SMB).","Sources: Insee (SMPT, quarterly accounts; CPI and HICP, quarterly average), Dares (SMB)."
+"Salaires bruts déflatés par l'IPCH (SMB : dernier mois du trimestre ; SMPT : moyenne du trimestre). SMPT 2020-2021 : effet de l'activité partielle. Sources : Dares (SMB), Insee (SMPT, IPCH).","Gross wages deflated by HICP (SMB: last month of the quarter; SMPT: quarterly average).
+SMPT 2020-2021: affected by the furlough scheme. Sources: Dares (SMB), Insee (SMPT, HICP)."
+Salaire mensuel de base réel,Real basic monthly wage
+Salaire moyen par tête réel,Real average wage per capita
+"SMB brut, déflaté par l'IPCH du dernier mois du trimestre. Sources : Dares (SMB), Insee (IPCH).","Gross SMB, deflated by HICP in the last month of the quarter. Sources: Dares (SMB), Insee (HICP)."
+Évolution sur un an,Change over one year
+"SMB déflaté par l'IPCH du dernier mois du trimestre. T1 2020 : salaires non disponibles. Sources : Dares (SMB), Insee (IPCH).","SMB deflated by HICP in the last month of the quarter. Q1 2020: wages not available.
+Sources: Dares (SMB), Insee (HICP)."
+Salaire net moyen réel,Real average net wage
+Smic net réel,Real net minimum wage
+"Moyennes annuelles, déflatées par l'IPCH. Salaire net : secteur privé, équivalent temps plein. Smic : 35 heures par semaine. Source : Insee.","Annual averages, deflated by HICP. Net wage: private sector, full-time equivalent.
+Minimum wage (Smic): 35 hours per week. Source: Insee."
+Salaire de base réel,Real basic wage
+"Salaires déflatés par l'IPC (moyenne trimestrielle). Sources : Insee, Dares.","Wages deflated by CPI (quarterly average). Sources: Insee, Dares."
+Revenu disponible brut,Gross disposable income
+Prix de la consommation,Consumer prices
+Pouvoir d'achat,Purchasing power
+Pouvoir d'achat par UC,Purchasing power per CU
+"UC : unité de consommation. Source : Insee, comptes nationaux trimestriels (base 2020), données CVS-CJO.","CU: consumption unit. Source: Insee, quarterly national accounts (base 2020), seasonally and calendar adjusted."
+Taux d'épargne,Saving rate
+Taux d'épargne financière,Financial saving rate
+% du revenu disponible brut,% of gross disposable income
+Tous revenus (Insee),All income (Insee)
+"Salaire net moyen, privé","Average net wage, private"
+"À poste donné, privé","Same job, private sector"
+"À poste donné, État","Same job, central gov."
+"Salaires nets déflatés par l'IPCH. Tous revenus : revenu disponible brut par unité de consommation, déflateur de l'Insee. À poste donné : structure constante, estimée pour le privé en 2022 et 2024, pour l'État de 2021 à 2023. Sources : Insee, DGAFP, calculs de l'auteur.","Net wages deflated by HICP. All income: gross disposable income per consumption unit, Insee deflator.
+Same job: constant job structure, estimated for the private sector in 2022 and 2024, for central government from 2021 to 2023.
+Sources: Insee, DGAFP, author's calculations."
+Tous revenus,All income
+Hors revenus de la propriété,Excluding property income
+"Par unité de consommation. 2026 : prévision de l'Insee (septembre 2026). Hors revenus de la propriété : intérêts, dividendes et assurance-vie, nets des intérêts versés, services bancaires imputés neutralisés. Sources : Insee, comptes nationaux (base 2020) ; Eurostat ; calculs de l'auteur.","Per consumption unit. 2026: Insee forecast (September 2026).
+Property income: interest, dividends and life insurance, net of interest paid, imputed bank services neutralised.
+Sources: Insee, national accounts (base 2020); Eurostat; author's calculations."
+IPCH,HICP
+IPC,CPI
+Déflateur de la consommation,Consumption deflator
+"Moyennes annuelles, France. Source : Insee.","Annual averages, France. Source: Insee."
+Indice de référence (IRL),Reference index (IRL)
+"Loyers, secteur social","Rents, social housing"
+"Loyers, secteur libre","Rents, private sector"
+"France métropolitaine. Source : Insee, IRL et indices des loyers d'habitation.","Metropolitan France. Source: Insee, IRL and housing rent indices."
+Indice de référence des loyers (IRL),Rent reference index (IRL)
+"France, ensemble","France, all dwellings"
+"France, appartements","France, apartments"
+"Paris, appartements","Paris, apartments"
+"Logements anciens, données CVS. Source : Insee, notaires.","Existing dwellings, seasonally adjusted. Source: Insee, notaries."
+Dette publique (Maastricht),Public debt (Maastricht)
+% du PIB,% of GDP
+"Fin de trimestre, base 2020. Source : Insee, dette trimestrielle des APU.","End of quarter, base 2020. Source: Insee, quarterly general government debt."
+Dépenses,Expenditure
+Recettes,Revenue
+Solde,Balance
+"Administrations publiques. Source : Insee, comptes nationaux trimestriels (base 2020), données CVS-CJO.","General government. Source: Insee, quarterly national accounts (base 2020), seasonally and calendar adjusted."
+Part de l'emploi public,Public sector share of employment
+% de l'emploi salarié,% of payroll employment
+Toutes catégories,All categories
+Catégorie A,Category A
+Catégorie B,Category B
+Catégorie C,Category C
+Déflaté par l'IPC,Deflated by CPI
+Indice de traitement brut (grille indiciaire) / IPC (moyenne trimestrielle). Source : Insee.,Gross civil service pay index (pay scale) / CPI (quarterly average). Source: Insee.
+Indice de traitement brut,Gross civil service pay index
+"Source : Insee (indice de traitement, IPC en moyenne trimestrielle).","Source: Insee (civil service pay index; CPI, quarterly average)."
+Revenu disponible brut (RDB),Gross disposable income (GDI)
+RDB par unité de consommation (UC),GDI per consumption unit (CU)
+Pouvoir d'achat du RDB,Purchasing power of GDI
+Pouvoir d'achat du RDB par UC,Purchasing power of GDI per CU
+Taux d'épargne (niveau),Saving rate (level)
+Taux d'épargne financière (niveau),Financial saving rate (level)
+nd,n/a
+Indice du prix de la dépense de consommation finale des ménages,Price index of household final consumption expenditure
+Pouvoir d'achat du revenu disponible brut des ménages,Purchasing power of household gross disposable income
+Pouvoir d'achat par personne,Purchasing power per person
+Pouvoir d'achat par ménage,Purchasing power per household
+Pouvoir d'achat par unité de consommation,Purchasing power per consumption unit
+Taux d'épargne (en niveau),Saving rate (level)
+Indicateurs de consommation des ménages,Household consumption indicators
+Dépense de consommation finale des ménages,Household final consumption expenditure
+Consommation finale effective des ménages,Household actual final consumption
+Indicateurs démographiques,Demographic indicators
+Population moyenne,Average population
+Nombre de ménages,Number of households
+Nombre d'unités de consommation,Number of consumption units
+Année,Year
+Dépense de consommation finale (en volume),Final consumption expenditure (volume)
+Pouvoir d'achat du revenu disponible brut,Purchasing power of gross disposable income
+Pouvoir d'achat arbitrable,Discretionary purchasing power
+Activité de l'individu au sens du BIT,Activity status (ILO definition)
+Actifs âgés de 18 ans ou plus,"In the labour force, aged 18 or over"
+Actifs en emploi,In employment
+Salariés,Employees
+Indépendants,Self-employed
+Chômeurs,Unemployed
+Inactifs âgés de 18 ans ou plus,"Outside the labour force, aged 18 or over"
+Retraités,Retirees
+Autres inactifs (dont étudiants),Other inactive (including students)
+Enfants de moins de 18 ans,Children under 18
+Tranche d'âge,Age group
+Moins de 18 ans,Under 18
+De 18 à 29 ans,18 to 29
+De 30 à 39 ans,30 to 39
+De 40 à 49 ans,40 to 49
+De 50 à 64 ans,50 to 64
+De 65 à 74 ans,65 to 74
+75 ans et plus,75 and over
+Situation par rapport aux déciles de niveaux de vie,Position relative to living standards deciles
+Inférieur au 1er décile (A),Below the 1st decile (A)
+Entre le 1er et le 2e décile,Between the 1st and 2nd deciles
+Entre le 2e et le 3e décile,Between the 2nd and 3rd deciles
+Entre le 3e et le 4e décile,Between the 3rd and 4th deciles
+Entre le 4e et le 5e décile,Between the 4th and 5th deciles
+Entre le 5e et le 6e décile,Between the 5th and 6th deciles
+Entre le 6e et le 7e décile,Between the 6th and 7th deciles
+Entre le 7e et le 8e décile,Between the 7th and 8th deciles
+Entre le 8e et le 9e décile,Between the 8th and 9th deciles
+Supérieur au 9e décile (B),Above the 9th decile (B)
+Rapport³ (B)/(A),Ratio³ (B)/(A)
+Taux de pauvreté¹ (en %),Poverty rate¹ (%)
+Seuil de pauvreté mensuel (en euros 2024),Monthly poverty threshold (2024 euros)
+Statut d'activité,Activity status
+Taux de pauvreté,Poverty rate
+Configuration familiale,Family type
+La personne de référence du ménage a moins de 65 ans,Household reference person under 65
+Personnes seules,Single persons
+Familles monoparentales,Single-parent families
+Couples sans enfant,Couples without children
+Couples avec enfant(s),Couples with children
+Autres types de ménages,Other household types
+La personne de référence du ménage a 65 ans ou plus,Household reference person aged 65 or over
+Personnes seules ou familles monoparentales,Single persons or single-parent families
+Couples,Couples
+Catégorie socioprofessionnelle,Occupational category
+"Agriculteurs, artisans, commerçants, chefs d'entreprise","Farmers, craftspeople, shopkeepers, business owners"
+Cadres et professions intellectuelles supérieures,Managers and professionals
+Professions intermédiaires,Intermediate occupations
+Employés,Clerical and service workers
+Ouvriers,Manual workers
+Ensemble des actifs ayant déjà travaillé,All in the labour force who have ever worked
+Lien avec l'immigration,Migration background
+Immigrés,Immigrants
+Nés en Afrique,Born in Africa
+Nés en Europe,Born in Europe
+Nés sur un autre continent ou apatride,Born on another continent or stateless
+Descendants d'immigré(s),Descendants of immigrants
+"Ni immigrés, ni descendants d'immigré(s)",Neither immigrants nor descendants of immigrants
+Seuil de pauvreté,Poverty threshold
+Seuil à 40 %,40% threshold
+Seuil à 50 %,50% threshold
+Seuil à 60 %,60% threshold
+Seuil à 70 %,70% threshold
+Seuils en euros 2024 constants,Thresholds in constant 2024 euros
+Seuils en euros courants,Thresholds in current euros
+Indicateurs clés nationaux,Key national indicators
+Date de valeur,Reference date
+Valeur,Value
+Tendance / période précédente,Change from previous period
+Période de référence,Reference period
+Date de mise à jour,Last updated
+Croissance économique,Economic growth
+Confiance des ménages,Household confidence
+Emploi salarié,Payroll employment
+Taux de chômage,Unemployment rate
+Prix à la consommation,Consumer prices
+Production industrielle,Industrial production
+Capacités de production,Production capacity
+Coût du travail,Labour costs
+CLIMAT DES AFFAIRES,BUSINESS CLIMATE
+Tous secteurs,All sectors
+Services,Services
+Bâtiment,Building construction
+Commerce de détail,Retail trade
+Commerce de gros,Wholesale trade
+Glissement annuel M/(M-12),"Year-on-year, M/(M-12)"
+Glissement annuel T/(T-4),"Year-on-year, Q/(Q-4)"
+En niveau,Level
+T/(T-1),Q/(Q-1)
+T/(T-1) en points,"Q/(Q-1), in points"
+M-(M-1) en points,"M-(M-1), in points"
+M-(M-2) en points,"M-(M-2), in points"
+Prochaine parution,Next release
+Croissance du PIB,GDP growth
+Valeur (France),Value (France)
+Évolution annuelle (T/T-4) en %,"Annual change (Q/Q-4), %"
+"Fréquentation touristique dans les hôtels, campings et autres hébergements collectifs touristiques","Tourist occupancy in hotels, campsites and other collective accommodation"
+Enquête mensuelle de conjoncture dans l'industrie,Monthly business survey in industry
+Enquête mensuelle de conjoncture dans l'industrie du bâtiment,Monthly business survey in building construction
+Enquête mensuelle de conjoncture dans le commerce de détail et le commerce et la réparation automobiles,Monthly business survey in retail trade and trade and repair of motor vehicles
+Enquête mensuelle de conjoncture dans les services,Monthly business survey in services
+Indice de production dans les services,Index of services production
+Volume des ventes dans le commerce,Volume of sales in trade
+Enquête mensuelle de conjoncture auprès des ménages,Monthly consumer confidence survey
+Prix des énergies et des matières premières importées,Prices of energy and imported raw materials
+Créations d'entreprises,Business creations
+Indices de prix de production et d'importation de l'industrie,Industrial producer and import price indices
+Chiffre d'affaires dans l'industrie et la construction,Turnover in industry and construction
+Indice des prix de l'entretien-amélioration des bâtiments,Price index for maintenance and improvement of buildings
+Indices des prix agricoles,Agricultural price indices
+Indices des prix de production des services,Services producer price indices
+Comptes nationaux trimestriels - Résultats détaillés,Quarterly national accounts - Detailed figures
+Comptes nationaux trimestriels - Première estimation,Quarterly national accounts - First estimate
+Dépenses de consommation des ménages en biens,Household consumption expenditure on goods
+Estimations trimestrielles d'emploi - résultats détaillés,Payroll employment - Detailed figures
+Estimation flash de l'emploi salarié,Payroll employment - Flash estimate
+Indice des prix à la consommation - résultats provisoires,Consumer price index - Provisional results
+Indice des prix à la consommation - résultats définitifs,Consumer price index - Final results
+Mise à jour mensuelle des statistiques sur les naissances,Births - Monthly update
+Mise à jour mensuelle des statistiques sur les décès,Deaths - Monthly update
+Indices Notaires-Insee des prix des logements anciens,Notaires-Insee price indices of existing dwellings
+Indice de la production industrielle,Industrial production index
+Indice du coût du travail (ICT) - résultats détaillés,Labour cost index - Detailed figures
+Indice du coût du travail (ICT) - Résultats détaillés,Labour cost index - Detailed figures
+Indice du coût du travail (ICT) - Estimation flash,Labour cost index - Flash estimate
+"Index bâtiment, travaux publics et divers de la construction","Building, civil engineering and other construction indices"
+Indices des loyers d'habitation,Housing rent indices
+Emploi et taux de chômage localisés (par région et département),Local employment and unemployment rates (by region and department)
+Indice des prix des logements neufs et anciens,Price index of new and existing dwellings
+Indice des loyers commerciaux,Commercial rent index (ILC)
+Indice des loyers des activités tertiaires,Rent index for tertiary activities (ILAT)
+Indice du coût de la construction,Construction cost index
+Indices des coûts de production dans la construction,Construction production cost indices
+Enquête bimestrielle de conjoncture dans le commerce de gros,Bimonthly business survey in wholesale trade
+Dette trimestrielle de Maastricht des administrations publiques,Quarterly Maastricht debt of general government
+Indice de référence des loyers,Rent reference index (IRL)
+Enquête trimestrielle de conjoncture dans l'industrie,Quarterly business survey in industry
+Enquête trimestrielle dans la promotion immobilière,Quarterly survey in property development
+Enquête trimestrielle dans les travaux publics,Quarterly survey in civil engineering
+Chômage au sens du BIT et indicateurs sur le marché du travail (résultats de l'enquête emploi),ILO unemployment and labour market indicators (Labour Force Survey)
+Activité fiduciaire France et Zone euro,"Banknotes and coins, France and euro area"
+Monnaie et concours à l'économie,Money and loans to the economy
+Taux de rémunération des dépôts bancaires,Interest rates on bank deposits
+Balance des paiements de la France,French balance of payments
+Défaillances d'entreprises,Business failures
+Crédits aux particuliers,Loans to individuals
+Financement des entreprises,Corporate financing
+Emission et détention de titres français,Issuance and holdings of French securities
+Placements des assurances,Insurance companies' investments
+Comptes financiers des agents non financiers,Financial accounts of non-financial agents
+Accès des entreprises au crédit,Firms' access to credit
+Crédits dans les régions françaises,Loans in the French regions
+Dépôts dans les régions françaises,Deposits in the French regions
+Situation mensuelle monétaire de la Banque de France,Monthly monetary statement of the Banque de France
+Salaires négociés,Negotiated wages
+Complément sectoriel de l'EMC,Business survey: sectoral supplement
+Epargne des ménages,Household savings

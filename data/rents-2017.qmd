@@ -1,0 +1,146 @@
+---
+title: "Rents in France since 2017"
+metadata-files: 
+  - _common.yml
+---
+
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+# Version anglaise de loyers-2017.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+options(hc.lang = "en")
+source(here::here("code", "pages_en.R"))  # tableaux de l'Insee
+```
+
+
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("rents-2017")
+```
+
+# Official Insee figures
+
+## Rent reference index
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/8725568" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  rename(Trimestre = 1) |>
+  arrange(desc(Trimestre)) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(3 ~ gt::px(250), 1:2 ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/8725568>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+# Households
+
+## Social housing and private sector
+
+### Metropolitan France
+
+```{r}
+ig_d("insee", "INDICES_LOYERS", "FM-2017-en")
+```
+
+
+
+### Paris urban area
+
+```{r}
+ig_d("insee", "INDICES_LOYERS", "AGGLO-PARIS-2017-en")
+```
+
+### Private sector, Paris vs. rest of France
+
+```{r}
+ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-2017-en")
+```
+
+
+
+
+
+
+
+## Rent reference index (IRL)
+
+### IRL only
+
+Between the first quarter of 2017 and the third quarter of 2026, the IRL rose by 17.6%, against 10.3% for private sector rents as measured by Insee (metropolitan France).
+
+```{r}
+ig_d("insee", "IRL", "indice-100-2017")
+```
+
+### All
+
+```{r}
+ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-IRL-2017-en")
+```
+
+### 2017Q1-2025Q1
+
+```{r}
+ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-IRL-2017-2025-en")
+```
+
+
+## Comparing Insee and OLAP for the Paris urban area
+
+```{r}
+ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-INSEE-vs-OLAP-2017-2025-en")
+```
+
+# Commercial rents (ILC) and tertiary activities (ILAT)
+
+## ILC and ILAT
+
+```{r}
+ig_d("insee", "ILC-ILAT-ICC", "indice-2017-en")
+```
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "purchasing-power-2017",
+        "inflation-2017") |>
+  theme_file_updates()
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("loyers") |>
+  source_dataset_file_updates()
+```
+
+# Bibliography
+
+{{< include ../publications/purchasing-power.qmd >}}
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

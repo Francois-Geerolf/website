@@ -1,0 +1,98 @@
+---
+title: Economic Release Calendar - Insee, Banque de France, ECB, Eurostat, European Commission
+metadata-files:
+  - _common.yml
+---
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "calendar_widget.R"))
+source(here::here("code", "pages_en.R"))         # titres en anglais
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))       # heures de Paris, comme la version française
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+# Version anglaise de calendrier.qmd : reporter ici tout changement, et inversement.
+# La collecte se fait une seule fois, dans calendrier.qmd, qui écrit data/_calendrier.rds :
+# compiler calendrier.qmd d'abord (_build.R s'en charge).
+```
+
+```{r collecte}
+today <- as.Date(format(Sys.time(), "%Y-%m-%d", tz = "Europe/Paris"))
+cal <- readRDS(here::here("data", "_calendrier.rds"))
+events <- cal$events; missing_sources <- cal$manquantes; bdf_releve <- cal$bdf_releve
+fr_time <- function(h) ifelse(is.na(h), NA_character_, ifelse(grepl("h$", h), sub("h", ":00", h), sub("h", ":", h)))
+periode <- function(x) {   # « prix du lundi 4 janvier »
+  m <- stringr::str_match(x, "^prix du lundi (\\d+) (\\S+)$")
+  ifelse(is.na(m[, 1]), x, paste("prices on Monday", m[, 2], unname(pages_mois[m[, 3]])))
+}
+detail <- function(f) f |>
+  stringr::str_replace_all(c(" · avec communiqué de presse" = " · with press release", " · date provisoire" = " · tentative date",
+                             "Dataset : " = "Dataset: ", "^Données · " = "Data · ",
+                             "Bulletin pétrolier hebdomadaire · paraît chaque jeudi \\(date indicative\\)" = "Published every Thursday (indicative date)"))
+events <- events |>
+  dplyr::mutate(h = fr_time(h), t = titre_en(t), c = periode(c), f = detail(f),
+                t = sub("^Weekly Oil Bulletin : .*$", "Weekly Oil Bulletin: fuel prices in the European Union", t),
+                f = ifelse(k == "bdf", NA_character_, f))
+noms <- c(insee = "Insee", bdf = "Banque de France", bce = "ECB", eurostat = "Eurostat", ce = "European Commission")
+dossier <- c(insee = "insee", bdf = "bdf", bce = "ecb", eurostat = "eurostat", ce = "ec")
+pages_detail <- c(insee = "insee/calendrier.html", bdf = "bdf/calendrier.html",
+                  bce = "ecb/statscal.html", eurostat = "eurostat/calendar.html", ce = "ec/WOB.html")
+releve_en <- function(x) { x <- as.POSIXct(x, tz = "Europe/Paris"); paste0(as.integer(format(x, "%d")), " ", month.name[as.integer(format(x, "%m"))], format(x, " %Y at %H:%M")) }
+note_bdf <- if (!is.na(bdf_releve) && !"bdf" %in% missing_sources)
+  paste0("The Banque de France website refuses automatic connections from the server that builds this page: its dates are those of the [Banque de France calendar](bdf/calendrier.html) as read on ", releve_en(bdf_releve), ".") else ""
+n30 <- function(k) sum(events$k == k & events$d >= today & events$d < today + 30)
+```
+
+`r paste0("Releases from the producers of economic statistics followed by this site, in a single calendar: ", paste0(vapply(names(noms), function(k) paste0(source_logo_md(dossier[[k]]), "[", noms[[k]], "](", pages_detail[[k]], ")", if (!k %in% missing_sources) paste0(" (", n30(k), " in the next 30 days)") else ""), character(1)), collapse = ", "), ". Each name links to the institution's detailed calendar. For Eurostat, only Euro indicators and data under the \"Economy and finance\" theme are included. For the European Commission, this is the Weekly Oil Bulletin (fuel prices), published every Thursday. One-off Insee studies are listed under their French title.")`
+
+`r note_bdf`
+
+`r if (length(missing_sources)) paste0("::: {.callout-warning appearance=\"simple\"}\n", sub(", ([^,]*)$", " and \\1", paste(noms[missing_sources], collapse = ", ")), " could not be reached during this update: ", if (length(missing_sources) > 1) "their" else "its", " releases do not appear below. The page is rebuilt every hour.\n:::") else ""`
+
+```{r widget}
+#| output: asis
+types <- data.frame(k = names(noms), label = unname(noms), short = unname(noms),
+                    color = c("#257de0", "#2a9d8f", "#7a57ff", "#e76f51", "#b7791f"),
+                    logo = paste0("https://fgeerolf.com/data/logos/", dossier, ".png"))
+types <- types[types$k %in% events$k, ]
+phares <- data.frame(
+  l = c("Inflation, France (CPI, Insee)", "GDP, France (Insee)", "Unemployment, France (Insee)", "Business climate (Insee)",
+        "Business survey (Banque de France)", "Loans to individuals (Banque de France)", "Inflation, euro area, flash estimate (Eurostat)",
+        "GDP, euro area, flash estimate (Eurostat)", "Unemployment, euro area (Eurostat)", "Monetary aggregates, euro area (ECB)",
+        "Fuel prices (European Commission)"),
+  m = c("^consumer price index", "^quarterly national accounts", "ilo unemployment", "^business climate",
+        "^business survey: sector", "loans to individuals", "^flash estimate.*inflation",
+        "flash estimate gdp", "^unemployment", "^monetary developments", "^weekly oil bulletin"))
+calendar_widget(events, types = types, lang = "en", phares = phares, tz = "Europe/Paris",
+                back = 3, ahead = 3, agenda = 14,
+                srcnote = paste0("Sources: Insee, Banque de France, ECB, Eurostat and European Commission. Paris time; the Banque de France, the European Commission and part of Eurostat give no time",
+                                 if (!is.na(bdf_releve)) paste0(". Banque de France: calendar read on ", releve_en(bdf_releve)) else "",
+                                 if (length(missing_sources)) paste0(". Source not reached: ", paste(noms[missing_sources], collapse = ", ")) else ""),
+                ics = list(name = "economic-releases", prefix = NULL, uid = "fgeerolf-cal-en", prodid = "Economic release calendar"))
+```
+
+## By institution
+
+```{r par-source}
+prochaine <- function(k) {
+  maintenant <- as.integer(format(Sys.time(), "%H")) * 60 + as.integer(format(Sys.time(), "%M"))
+  minutes <- ifelse(is.na(events$h), 24 * 60, as.integer(sub(":.*", "", events$h)) * 60 + dplyr::coalesce(as.integer(sub(".*:", "", events$h)), 0L))
+  x <- events[events$k == k & (events$d > today | (events$d == today & minutes >= maintenant)), ]
+  if (!nrow(x)) return(c("—", "—"))
+  c(paste0(as.integer(format(x$d[1], "%d")), " ", format(x$d[1], "%b"), if (!is.na(x$h[1])) paste0(", ", x$h[1]) else ""), x$t[1])
+}
+tab <- do.call(rbind, lapply(names(noms), function(k) {
+  p <- prochaine(k)
+  data.frame(Institution = paste0(source_logo_md(dossier[[k]]), "[", noms[[k]], "](", pages_detail[[k]], ")"),
+             `Next 30 days` = if (k %in% missing_sources) NA else n30(k),
+             `Next date` = p[1], `Next release` = p[2], check.names = FALSE)
+}))
+tab |>
+  gt::gt() |>
+  gt::fmt_markdown(columns = Institution) |>
+  gt::sub_missing(missing_text = "not reached") |>
+  gt::cols_align("center", columns = c(`Next 30 days`, `Next date`)) |>
+  gt::tab_footnote(footnote = gt::md(paste0("Updated: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ".
+Sources: [Insee](https://www.insee.fr/en/information/2107811), [Banque de France](https://www.banque-france.fr/fr/publications-et-statistiques/statistiques/calendrier), [ECB](https://www.ecb.europa.eu/press/calendars/statscal/html/index.en.html), [Eurostat](https://ec.europa.eu/eurostat/news/release-calendar), [European Commission](https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en)."))) |>
+  gt::tab_options(table.width = "100%")
+```

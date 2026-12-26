@@ -1,0 +1,238 @@
+---
+title: "Inequality in France"
+metadata-files: 
+  - _common.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+`inégalités` <- tribble(
+  ~source, ~dataset,
+  "insee", "IA88",
+  "insee", "RPM2021") %>%
+  arrange(source, dataset)
+# Version anglaise de inegalites.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+options(hc.lang = "en")
+```
+
+
+
+Inequality of living standards, wages and wealth in France, with international comparisons. See also the themes [redistribution](income-redistribution.html), [poverty](poverty.html), [living standards](living-standards.html) and [wealth](wealth.html).
+
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("inequality")
+```
+
+# Latest data
+
+::: {.panel-tabset}
+
+## Living standards: Gini index
+
+```{r}
+ig_d("insee", "ip2117", "ip2117-gini-en")
+```
+
+## Living standards: Gini, S80/S20, D9/D1
+
+```{r}
+ig_d("insee", "ip2117", "figure2-en")
+```
+
+## Wages: D9/D1 ratio
+
+```{r}
+ig_d("insee", "IP2132", "figure5-d9d1-en")
+```
+
+## Wealth: share of the wealthiest 10%
+
+```{r}
+ig_d("bdf", "DWA1", "dwa-parts", root = "en/data")
+```
+
+:::
+
+# Living standards
+
+::: {.panel-tabset}
+
+## D1, median, D9
+
+```{r}
+ig_d("insee", "ip2117", "figure1-en")
+```
+
+## Spread of deciles
+
+```{r}
+ig_d("insee", "ip2117", "tc1-fan-chart-en")
+```
+
+## Decile thresholds, in constant euros
+
+```{r}
+ig_d("insee", "irsocerfs2024", "g-deciles-en")
+```
+
+## Change over one year, by decile
+
+```{r}
+ig_d("insee", "ip2117", "ip2117-deciles-en")
+```
+
+:::
+
+# Extended redistribution
+
+::: {.panel-tabset}
+
+## From primary income to adjusted disposable income
+
+```{r}
+ig_d("insee", "ia119", "ia119-redistribution-en")
+```
+
+## S80/S20 ratio by income concept
+
+```{r}
+ig_d("insee", "ia119", "ia119-s8020-en")
+```
+
+## Gini data (2018)
+
+```{r}
+ig_b("insee", "RPM2021", "D2", "fig8")
+```
+
+## Gini decomposition (2019)
+
+```{r}
+ig_b("insee", "IA88", "fig4")
+```
+
+## Poor and well-off households (2019)
+
+```{r}
+ig_b("insee", "IA88", "fig2")
+```
+
+:::
+
+# Wages
+
+::: {.panel-tabset}
+
+## Distribution, 2025
+
+```{r}
+ig_d("insee", "IP2132", "figure3-en")
+```
+
+## Change 2017-2025, by percentile
+
+```{r}
+ig_d("insee", "IP2132", "series-longues-2017-2025-en")
+```
+
+## Change over one year, by decile and sex
+
+```{r}
+ig_d("insee", "IP2132", "figure4-evol-en")
+```
+
+:::
+
+# Wealth
+
+::: {.panel-tabset}
+
+## Mean, median and Gini
+
+```{r}
+ig_d("bdf", "DWA1", "dwa-moy-med", root = "en/data")
+```
+
+## Average wealth by decile
+
+```{r}
+ig_d("bdf", "DWA1", "dwa-deciles-niveau", root = "en/data")
+```
+
+## Composition by decile
+
+```{r}
+ig_d("insee", "reve-patrim-brut-compo", "composition-en")
+```
+
+:::
+
+# International comparisons
+
+::: {.panel-tabset}
+
+## Income share of the top 10% (Europe)
+
+```{r}
+ig_d("eurostat", "ilc_di01", "fg-di01-lollipop")
+```
+
+## Top 10% and bottom 40%
+
+```{r}
+ig_d("eurostat", "ilc_di01", "fg-di01-palma")
+```
+
+## Gini of disposable income (OECD)
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-ranking")
+```
+
+## Gini of wealth (euro area)
+
+```{r}
+ig_d("ecb", "DWA", "dwa-gini")
+```
+
+:::
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "income-redistribution",
+        "poverty",
+        "living-standards",
+        "wealth") |>
+  theme_file_updates()
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("inequality") |>
+  source_dataset_file_updates()
+```
+
+# Related bibliography
+
+## In French
+
+{{< include ../public-debate/fr/Geerolf2026.qmd >}}
+
+{{< include ../public-debate/fr/Geerolf2025b.qmd >}}
+
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

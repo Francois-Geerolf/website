@@ -1,0 +1,336 @@
+---
+title: "Poverty in France: Key Data"
+metadata-files: 
+  - _common.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+knitr::opts_chunk$set(echo = T)
+# Version anglaise de pauvrete.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+options(hc.lang = "en")
+source(here::here("code", "pages_en.R"))  # tableaux de l'Insee
+```
+
+
+Monetary poverty rate (threshold of 60% of median living standards unless otherwise stated), poverty thresholds and material deprivation. The latest data from the tax and social incomes survey (ERFS) are for 2024.
+
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("poverty")
+```
+
+# Latest data
+
+::: {.panel-tabset}
+
+## Poverty rate, 2017-2024
+
+```{r}
+ig_d("insee", "ip2117", "figure3-en")
+```
+
+## By threshold, 1996-2024
+
+```{r}
+ig_d("insee", "irsocerfs2024_IG_B", "g1-erfs-ig-b-en")
+```
+
+## Change over one year, by household type
+
+```{r}
+ig_d("insee", "ip2117", "ip2117-dumbbell-en")
+```
+
+## Monthly poverty thresholds
+
+```{r}
+ig_d("insee", "reve-pauv-seuil-mensuel", "seuils-constants-en")
+```
+
+:::
+
+# Who is poor?
+
+::: {.panel-tabset}
+
+## By age, 1996-2024
+
+```{r}
+ig_d("insee", "irsocerfs2024_TPA-NPA60_06", "g1-erfs-tpa60-06-en")
+```
+
+## By age, 2024
+
+```{r}
+ig_d("insee", "irsocerfs2024_tp06", "g1-erfs-tp06-en")
+```
+
+## Poverty, deprivation and financial difficulties
+
+```{r}
+ig_d("insee", "IA107", "figure1-en")
+```
+
+## Profile of people in poverty
+
+```{r}
+ig_d("insee", "IA107", "tc-composition-en")
+```
+
+:::
+
+# Long run
+
+Series since 1970, on a constant but incomplete income scope.
+
+```{r}
+ig_d("insee", "irsocerfs2024_1970-2024_IG_B", "g1-erfs-ig-b-1970-2024-en")
+```
+
+# International comparisons
+
+::: {.panel-tabset}
+
+## Europe, latest year
+
+```{r}
+ig_d("eurostat", "ilc_li02", "fg-li02-lollipop")
+```
+
+## Europe, since 2010
+
+```{r}
+ig_d("eurostat", "ilc_li02", "fg-li02-heat")
+```
+
+## Children and older people
+
+```{r}
+ig_d("eurostat", "ilc_li02", "fg-li02-age")
+```
+
+## OECD, before and after taxes and transfers
+
+```{r}
+ig_d("oecd", "IDD", "poverty-before-after-total")
+```
+
+:::
+
+# Poverty among retirees
+
+## 2024 (2022 figures)
+
+```{r}
+ig_b("insee", "FPS2024", "F18", "fig2")
+```
+
+
+# Insee tables
+
+Tables read from insee.fr each time the page is built.
+
+::: {.panel-tabset}
+
+## Poverty rate and poverty thresholds
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/5759045#tableau-figure1_radio2" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  table_en() |>
+  gt::gt() |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M %z (%Z)"), ". Source: <https://www.insee.fr/fr/statistiques/5759045#tableau-figure1_radio2>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+
+
+
+
+## By activity status
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/5759045#tableau-figure2_radio1" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(2) |>
+  table_en() |>
+  gt::gt() |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M %z (%Z)"), ". Source: <https://www.insee.fr/fr/statistiques/5759045#tableau-figure2_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+## Family type
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/5759045#tableau-figure2_radio1" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(3) |>
+  table_en() |>
+  gt::gt() |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M %z (%Z)"), ". Source: <https://www.insee.fr/fr/statistiques/5759045#tableau-figure2_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+
+## Occupational category
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/5759045#tableau-figure2_radio1" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(4) |>
+  table_en() |>
+  gt::gt() |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M %z (%Z)"), ". Source: <https://www.insee.fr/fr/statistiques/5759045#tableau-figure2_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+
+## Migration background
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/5759045#tableau-figure2_radio1" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(5) |>
+  table_en() |>
+  gt::gt() |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M %z (%Z)"), ". Source: <https://www.insee.fr/fr/statistiques/5759045#tableau-figure2_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+
+## Poverty rate by poverty threshold 
+
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2408282#tableau-figure1" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width("Poverty threshold" ~ gt::px(150), everything() ~ gt::px(60)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M %z (%Z)"), ". Source: <https://www.insee.fr/fr/statistiques/2408282#tableau-figure1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+## Poverty thresholds
+
+Source: [Insee, monthly poverty thresholds](https://www.insee.fr/fr/statistiques/2499760).
+
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2499760#tableau-figure1" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  (\(d) d[nzchar(names(d))])() |>  # le tableau Insee a une dernière colonne sans en-tête
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width("Poverty threshold" ~ gt::px(150), everything() ~ gt::px(60)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M %z (%Z)"), ". Source: <https://www.insee.fr/fr/statistiques/2499760#tableau-figure1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+:::
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "living-standards",
+        "inequality",
+        "income-redistribution") |>
+  theme_file_updates()
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("poverty") |>
+  source_dataset_file_updates()
+```
+
+
+
+
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

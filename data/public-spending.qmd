@@ -1,0 +1,193 @@
+---
+title: "French Public Spending"
+metadata-files: 
+  - _common.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+`depenses-publiques` <- tribble(
+  ~source, ~dataset,
+  "insee", "T_3201",
+  "insee", "T_7301") %>%
+  arrange(source, dataset)
+# Version anglaise de depenses-publiques.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+options(hc.lang = "en")
+```
+
+
+
+Expenditure of general government (central government, local authorities, social security): level, nature, function and European comparison. For the deficit and the debt, see [public debt](public-debt.html); for taxes, [public finances](public-finances.html).
+
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("public-spending")
+```
+
+# Latest data
+
+::: {.panel-tabset}
+
+## Expenditure, % of GDP, 1959-
+
+```{r}
+ig_d("insee", "t_3201", "3-20-1-19-9-en")
+```
+
+## Structure of expenditure, % of GDP, 2000-
+
+```{r}
+ig_d("insee", "t_compteapu_val", "t_compteapu_val-structure-en")
+```
+
+## What has changed since 2019
+
+```{r}
+ig_d("insee", "t_compteapu_val", "t_compteapu_val-dumbbell-en")
+```
+
+## Europe, latest year
+
+```{r}
+ig_d("eurostat", "tec00023", "glance-ranking")
+```
+
+:::
+
+# By nature
+
+::: {.panel-tabset}
+
+## Main expenditure items, 1978-
+
+```{r}
+ig_d("insee", "T_7301", "T_7301-depenses-en")
+```
+
+## Change since 2000
+
+```{r}
+ig_d("insee", "t_3201", "t_3201-dumbbell-en")
+```
+
+## Operating expenditure
+
+```{r}
+ig_d("insee", "t_3201", "3-20-1-19-en")
+```
+
+## European comparison
+
+```{r}
+ig_d("eurostat", "gov_10a_main", "gov-main-spending")
+```
+
+:::
+
+# By function
+
+::: {.panel-tabset}
+
+## Europe, by function
+
+```{r}
+ig_d("eurostat", "gov_10a_exp", "gov-exp-stack")
+```
+
+## Europe, table
+
+```{r}
+ig_d("eurostat", "gov_10a_exp", "gov-exp-heat")
+```
+
+## Defence, health, education, social protection
+
+```{r}
+ig_d("eurostat", "gov_10a_exp", "gov-exp-lines")
+```
+
+## Defence, 2021 and latest year
+
+```{r}
+ig_d("eurostat", "gov_10a_exp", "gov-exp-defence")
+```
+
+## Sickness, old age, survivors (France)
+
+```{r}
+ig_d("insee", "T_3301", "GF1001-GF1002-GF1003-en")
+```
+
+:::
+
+# Interest burden
+
+::: {.panel-tabset}
+
+## France, % of GDP
+
+```{r}
+ig_d("insee", "t_compteapu_val", "PIB-D41-en")
+```
+
+## Europe
+
+```{r}
+ig_d("eurostat", "gov_10q_ggnfa", "gov-ggnfa-interest")
+```
+
+:::
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "public-finances",
+        "public-debt",
+        "income-redistribution") |>
+  theme_file_updates()
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("public-spending") |>
+  source_dataset_file_updates()
+```
+
+# Bibliography
+
+## In French
+
+{{< include ../public-debate/fr/Geerolf2025.qmd >}}
+
+{{< include ../publications/fr/Geerolf2024b.qmd >}}
+
+{{< include ../public-debate/fr/EcalleGeerolf2025.qmd >}}
+
+{{< include ../publications/fr/Geerolf2021c.qmd >}}
+
+
+## In English
+
+{{< include ../public-debate/en/Geerolf2025.qmd >}}
+
+{{< include ../publications/en/Geerolf2024b.qmd >}}
+
+{{< include ../working-papers/en/Geerolf2018a.qmd >}}
+
+{{< include ../publications/en/Geerolf2013.qmd >}}
+
+
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

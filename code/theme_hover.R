@@ -13,6 +13,7 @@
 # anglais (mois, trimestres « Q3 2026 », point décimal).
 
 hover_en <- function() identical(getOption("hc.lang", "fr"), "en")
+if (!exists("page_en")) source(here::here("code", "pages_en.R"))  # libellés français des pages anglaises
 
 hover_girafe <- function(p, width = 9, height = 4.8) {
   if (exists("theme_series_seen") && length(theme_series_seen$names)) {
@@ -128,6 +129,12 @@ hover_theme <- function()
 hover_lines <- function(df, colors, ylab = NULL, unit = "%", digits = 1, sign = TRUE,
                         ref = NULL, ref_label = NULL, caption = NULL, axis_digits = NULL,
                         zero = TRUE, log = FALSE, width = 9, height = 4.8) {
+  if (hover_en()) {   # libellés écrits en français dans theme_charts.R
+    df$series <- page_en(df$series); names(colors) <- page_en(names(colors))
+    ylab <- page_en(ylab); caption <- page_en(caption); unit <- sub("^ (%|pt)$", "\\1", unit)
+    unit <- c(pt = " pp", ` Md€` = "bn")[unit] |> dplyr::coalesce(unit) |> unname()
+    ref_label <- page_en(ref_label)
+  }
   df <- df |>
     dplyr::filter(!is.na(value), series %in% names(colors)) |>
     dplyr::mutate(series = factor(series, levels = names(colors)))
@@ -174,6 +181,12 @@ hover_bars <- function(df, colors, total = NULL, ylab = NULL, unit = if (hover_e
                        total_unit = if (hover_en()) "%" else " %", digits = 1,
                        sign = TRUE, caption = NULL, total_color = "#191919",
                        width = 9, height = 4.8) {
+  if (hover_en()) {   # libellés écrits en français dans theme_charts.R
+    df$series <- page_en(df$series); names(colors) <- page_en(names(colors))
+    ylab <- page_en(ylab); caption <- page_en(caption); unit <- sub("^ (%|pt)$", "\\1", unit)
+    unit <- c(pt = " pp", ` Md€` = "bn")[unit] |> dplyr::coalesce(unit) |> unname()
+    total <- page_en(total)
+  }
   all_cols <- c(if (!is.null(total)) stats::setNames(total_color, total), colors)
   units <- c(if (!is.null(total)) stats::setNames(total_unit, total),
              stats::setNames(rep(unit, length(colors)), names(colors)))

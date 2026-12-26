@@ -21,3 +21,4 @@ data/**/*.rmarkdown
 
 # Prochaines publications écrites par data/calendrier.qmd à chaque build (publiées, non versionnées)
 data/calendrier.json
+data/_calendrier.rds

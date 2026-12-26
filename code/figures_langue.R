@@ -22,11 +22,13 @@
 .fl$long_en <- c("January","February","March","April","May","June","July","August","September","October","November","December")
 .fl$long_fr <- c("janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre")
 
+.fl$maj_fr <- c("Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre")
+
 .fl$cle <- function(s) trimws(gsub("[[:space:]\u00a0\u202f]+", " ", s))
 
 # Jetons : dates, trimestres, nombres
-.fl$re_mois <- paste0("(?:", paste(gsub(".", "\\.", unique(c(.fl$long_en, .fl$long_fr, .fl$mois_fr, sub(".", "", .fl$mois_fr, fixed = TRUE), .fl$mois_en)), fixed = TRUE), collapse = "|"), ")")
-.fl$re_jeton <- paste0("(?:\\b[0-9]{1,2} )?\\b", .fl$re_mois, "(?![[:alpha:]])(?: '?[0-9]{2,4})?",
+.fl$re_mois <- paste0("(?:", paste(gsub(".", "\\.", unique(c(.fl$long_en, .fl$long_fr, .fl$maj_fr, .fl$mois_fr, sub(".", "", .fl$mois_fr, fixed = TRUE), .fl$mois_en)), fixed = TRUE), collapse = "|"), ")")
+.fl$re_jeton <- paste0("(?:\\b[0-9]{1,2} )?\\b", .fl$re_mois, "(?!\\p{L})(?: '?[0-9]{2,4})?",
                        "|\\b[QT][1-4](?:[ -][0-9]{4})?\\b|\\b[0-9]{4}[ -]?[QT][1-4]\\b",
                        "|[-\u2212+]?[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3})+(?![0-9])(?:[.,][0-9]+)?|[-\u2212+]?[0-9]+(?:[.,][0-9]+)*")
 
@@ -34,7 +36,7 @@
   if (grepl("[QT][1-4]", x)) return(gsub("[QT]([1-4])", if (l == "fr") "T\\1" else "Q\\1", x))
   if (grepl("[[:alpha:]]", x)) {
     m <- regmatches(x, regexpr(.fl$re_mois, x, perl = TRUE))
-    for (p in list(list(.fl$long_en, .fl$long_fr), list(.fl$mois_en, .fl$mois_fr), list(.fl$mois_en, sub(".", "", .fl$mois_fr, fixed = TRUE)))) {
+    for (p in list(list(.fl$long_en, .fl$long_fr), list(.fl$long_en, .fl$maj_fr), list(.fl$mois_en, .fl$mois_fr), list(.fl$mois_en, sub(".", "", .fl$mois_fr, fixed = TRUE)))) {
       i <- match(m, p[[1]]); if (is.na(i)) i <- match(m, p[[2]])
       if (!is.na(i)) return(sub(m, if (l == "fr") p[[2]][i] else p[[1]][i], x, fixed = TRUE))
     }
@@ -66,6 +68,7 @@
   if (is.na(s) || !grepl("[[:alnum:]]", s) || grepl("^[[:alpha:]]$", s)) return(s)
   if (startsWith(s, "\n")) return(paste0("\n", .fl$un(substring(s, 2), l, D)))
   k <- .fl$cle(s)
+  if (grepl(" [\u00b7:]$", k)) return(paste0(.fl$un(sub("[[:space:]\u00a0]*[\u00b7:]$", "", k), l, D), if (endsWith(k, ":")) (if (l == "fr") "\u00a0:" else ":") else " \u00b7"))   # « Nom · »
   remet <- function(r) {                       # mêmes nombre de lignes que l'original
     n <- lengths(regmatches(s, gregexpr("\n", s))) + 1
     if (n == 1 || grepl("\n", r)) return(r)
@@ -91,6 +94,7 @@
   m <- regmatches(k, regexec("^(.*?[[:alpha:].)])( ?: ?|[ (]+)([-\u2212+]?[0-9][0-9.,\u00a0 ]*)( ?%?\\)?)$", k, perl = TRUE))[[1]]
   if (length(m) && !is.na(r <- D$map[.fl$cle(m[2])])) {
     sep <- if (grepl(":", m[3])) (if (l == "fr") "\u00a0: " else ": ") else m[3]
+    if (grepl("\n", s, fixed = TRUE)) sep <- if (grepl(":", m[3])) paste0(trimws(sep, "right"), "\n") else "\n"
     return(paste0(r, sep, .fl$un(paste0(m[4], m[5]), l, D)))
   }
   if (!k %in% D$deja && !gab %in% D$deja && !k %in% .fl$faits) .fl$manque <- c(.fl$manque, gab)
@@ -103,13 +107,34 @@
   if (is.null(x) || is.expression(x) || is.call(x) || !(is.character(x) || is.factor(x))) return(x)
   x[] <- vapply(as.character(x), function(s) {
     if (!is.na(s) && .fl$cle(s) %in% .fl$faits) return(s)
+    if (!is.na(s) && grepl("<(img|b|span|br|/)[^<>]*>", s)) return(.fl$md(s))
     r <- .fl$un(s, .fl$l, .fl$D); .fl$faits <- c(.fl$faits, .fl$cle(r)); r
   }, "", USE.NAMES = FALSE)
   x
 }
 
+# Étiquettes markdown (ggtext) : le texte entre les balises, <br> = retour à la ligne
+.fl$md <- function(x) {
+  if (!(is.character(x) || is.factor(x))) return(x)
+  vapply(as.character(x), function(s) {
+    if (is.na(s)) return(s)
+    s <- gsub("<br ?/?>", "\n", s)
+    b <- gregexpr("<[^<>]+>|\\*\\*|&[#a-z0-9]+;", s)
+    if (b[[1]][1] == -1) return(gsub("\n", "<br>", .fl$tr(s)))
+    r <- regmatches(s, b, invert = TRUE)
+    regmatches(s, b, invert = TRUE) <- lapply(r, function(z) vapply(z, function(m) {
+      if (!nzchar(trimws(m))) return(m)
+      v <- regmatches(m, regexec("(?s)^([[:space:]\u00a0\u2002\u202f]*)(.*?)([[:space:]\u00a0\u2002\u202f]*)$", m, perl = TRUE))[[1]]
+      if (length(v) == 4) paste0(v[2], .fl$tr(v[3]), v[4]) else .fl$tr(m)
+    }, "", USE.NAMES = FALSE))
+    gsub("\n", "<br>", s)
+  }, "", USE.NAMES = FALSE)
+}
+.fl$lie <- function(nom, val, env) { unlockBinding(nom, env); assign(nom, val, env); lockBinding(nom, env) }
+
 # Textes posés sur le graphique (geom_text, ggrepel, annotations)
 .fl$marche <- function(g) {
+  if (inherits(g, c("richtext_grob", "textbox_grob"))) return(g)   # déjà traduit, avant découpage en mots
   if (inherits(g, "gtable")) { g$grobs <- lapply(g$grobs, .fl$marche); return(g) }
   if (inherits(g, "text") && !is.null(g$label)) g$label <- .fl$tr(g$label)
   if (inherits(g, c("textrepeltree", "labelrepeltree")) && !is.null(g$data$label)) g$data$label <- .fl$tr(g$data$label)
@@ -127,8 +152,33 @@ fig_traduite <- function(p, langue) {
   neuf <- function(label, ...) orig(.fl$tr(label), ...)
   utils::assignInNamespace("titleGrob", neuf, ns)
   on.exit(utils::assignInNamespace("titleGrob", orig, ns))
+  if (requireNamespace("ggtext", quietly = TRUE)) {
+    e <- parent.env(asNamespace("ggtext")); rich <- gridtext::richtext_grob
+    .fl$lie("richtext_grob", function(text, ...) rich(.fl$md(text), ...), e)
+    on.exit(.fl$lie("richtext_grob", rich, e), add = TRUE)
+  }
   g <- if (inherits(p, "patchwork")) patchwork::patchworkGrob(p) else ggplot2::ggplotGrob(p)
   .fl$marche(g)
+}
+
+# Relevé des textes d'un graphique, sans rien dessiner (FL_RELEVE = dossier de sortie,
+# avec la liste à relever dans FL_LISTE, même format que _figures_langue.csv)
+.fl$releve <- function(p, options, source, dataset) {
+  .fl$vus <- character(); tr0 <- .fl$tr
+  .fl$tr <- function(x) {
+    if (is.character(x) || is.factor(x)) {
+      m <- !is.na(x) & grepl("<(img|b|span|br|/)[^<>]*>", as.character(x))
+      if (any(m)) .fl$md(as.character(x)[m])
+      .fl$vus <- c(.fl$vus, as.character(x)[!m])
+    }
+    x
+  }
+  on.exit(.fl$tr <- tr0)
+  grDevices::pdf(NULL, options$fig.width, options$fig.height); on.exit(grDevices::dev.off(), add = TRUE)
+  fig_traduite(p, "en")
+  v <- unique(.fl$vus[!is.na(.fl$vus) & grepl("[[:alpha:]]", .fl$vus)])
+  jsonlite::write_json(list(source = source, dataset = dataset, file = options$label, textes = v),
+                       file.path(Sys.getenv("FL_RELEVE"), paste0(source, "@", dataset, "@", options$label, ".json")), auto_unbox = FALSE)
 }
 
 .fl$ecrit <- function(p, options, langue, source, dataset) {
@@ -152,7 +202,8 @@ fig_traduite <- function(p, langue) {
 }
 
 (function() {
-  f <- file.path(.fl$dossier, "_figures_langue.csv")
+  releve <- nzchar(Sys.getenv("FL_RELEVE"))
+  f <- if (releve) Sys.getenv("FL_LISTE") else file.path(.fl$dossier, "_figures_langue.csv")
   page <- knitr::current_input(dir = TRUE)
   if (is.null(page) || !file.exists(f)) return(invisible())
   # Quarto donne X.rmarkdown à knitr
@@ -169,6 +220,11 @@ fig_traduite <- function(p, langue) {
     if (before || !options$label %in% L$file) return()
     p <- .fl$vu[[options$label]]; if (is.null(p)) p <- ggplot2::last_plot()
     .fl$vu[[options$label]] <- NULL
+    if (releve) {
+      tryCatch(suppressWarnings(suppressMessages(.fl$releve(p, options, source, dataset))),
+               error = function(e) message("figures_langue : ", options$label, " (relevé) : ", conditionMessage(e)))
+      return()
+    }
     for (l in L$langue[L$file == options$label])
       tryCatch(suppressWarnings(suppressMessages(.fl$ecrit(p, options, l, source, dataset))),
                error = function(e) message("figures_langue : ", options$label, " (", l, ") : ", conditionMessage(e)))

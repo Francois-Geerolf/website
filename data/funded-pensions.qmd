@@ -1,0 +1,141 @@
+---
+title: "Funded Pensions"
+metadata-files: 
+  - _common.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+colors <- arrow::read_parquet(here::here("flags", "colors.parquet"))
+
+`capitalisation` <- tribble(
+  ~source, ~dataset,
+  "yahoo",  "indices",
+  "yahoo", "SP500") %>%
+  arrange(source, dataset)
+# Version anglaise de capitalisation.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+options(hc.lang = "en")
+```
+
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("funded-pensions")
+```
+
+# Stock market returns
+
+::: {.panel-tabset}
+
+## S&P 500 and CAC 40, dividends reinvested, 1996-
+
+```{r}
+ig_d("yahoo", "indices", "SP500TR-CAC40TR-1996-log-francais-en")
+```
+
+## S&P 500 and CAC 40, 1990-
+
+```{r}
+ig_d("yahoo", "indices", "SP500TR-CAC40TR-1990-log")
+```
+
+## The tech "Magnificent Seven"
+
+```{r}
+ig_d("yahoo", "SP500", "magnificent-7-2010-log-en")
+```
+
+:::
+
+# Pensions in France and elsewhere
+
+::: {.panel-tabset}
+
+## Where does the income of people over 65 come from?
+
+In France, more than three quarters of the disposable income of people over 65 comes from public pay-as-you-go pensions; funded occupational pensions (in orange) weigh much more in the Netherlands, the United Kingdom or Switzerland.
+
+```{r}
+ig_d("oecd", "PAG", "PAG-income-sources-65")
+```
+
+## Accrued pension entitlements, % of GDP
+
+The "implicit debt" of pay-as-you-go schemes: pension entitlements already earned by contributors and retirees.
+
+```{r}
+ig_d("eurostat", "nasa_10_pens1", "F63LE-S1P-PCGDP")
+```
+
+## Household financial savings, end of 2025
+
+```{r}
+ig_d("insee", "T_82XX", "T_82XX-financiers-en")
+```
+
+## Profit-sharing schemes
+
+```{r}
+ig_d("dares", "participation-interessement-et-epargne-salariale", "pipa-montant-en")
+```
+
+:::
+
+# How to finance the transition to funded pensions?
+
+During the transition, current pensions (financed on a pay-as-you-go basis) would have to be paid while the savings of future retirees are being built up: this is the "double contribution" problem.
+
+## Public deficit?
+
+```{r}
+ig_d("insee", "T_7301", "B9-PIB-2000-en")
+```
+
+## Loss of purchasing power for wages?
+
+```{r}
+ig_d("insee", "SALAIRES-ANNUELS", "PCS-indice-CCE-4-6-IPC-IPCH-reel-en")
+```
+
+## Loss of purchasing power for pensions?
+
+```{r}
+ig_d("ipp", "revalorisation_pension", "reval-1996-reel-en")
+```
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "saving",
+        "wealth",
+        "income-redistribution") |>
+  theme_file_updates()
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("funded-pensions") |>
+  source_dataset_file_updates()
+```
+
+# Bibliography
+
+## In English
+
+{{< include ../publications/en/Geerolf2013.qmd >}}
+
+
+
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

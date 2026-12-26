@@ -1,0 +1,381 @@
+---
+title: "Living Standards in France"
+metadata-files: 
+  - _common.yml
+---
+
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+# Version anglaise de niveau-de-vie.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+options(hc.lang = "en")
+source(here::here("code", "pages_en.R"))  # tableaux de l'Insee
+```
+
+
+Household living standards (disposable income per consumption unit) from Insee's tax and social incomes survey (ERFS, latest year: 2024), and quarterly purchasing power from the national accounts.
+
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("living-standards")
+```
+
+# Latest data
+
+::: {.panel-tabset}
+
+## D1, median, D9, 1996-2024
+
+```{r}
+ig_d("insee", "ip2117", "figure1-en")
+```
+
+## Decile thresholds, in 2024 euros
+
+```{r}
+ig_d("insee", "irsocerfs2024", "g-deciles-en")
+```
+
+## Change over one year, by decile
+
+```{r}
+ig_d("insee", "ip2117", "ip2117-deciles-en")
+```
+
+## Purchasing power (quarterly accounts)
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-ga-en")
+```
+
+:::
+
+# By age and activity status
+
+::: {.panel-tabset}
+
+## Median living standards by age
+
+```{r}
+ig_d("insee", "irsocerfs2024_TNV06", "g1-erfs-tnv06md-en")
+```
+
+## Average living standards by age
+
+```{r}
+ig_d("insee", "irsocerfs2024_TNV06", "g2-erfs-tnv06mo-en")
+```
+
+## Median living standards by activity status
+
+```{r}
+ig_d("insee", "irsocerfs2024_TNV07", "g1-erfs-tnv07md-en")
+```
+
+## Average living standards by decile
+
+```{r}
+ig_d("insee", "irsocerfs2024_DNV01_bis", "g1-erfs-dnv01bis-en")
+```
+
+:::
+
+# Long run
+
+::: {.panel-tabset}
+
+## Spread of deciles, 1996-2024
+
+```{r}
+ig_d("insee", "ip2117", "tc1-fan-chart-en")
+```
+
+## Purchasing power per consumption unit, 1960-
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-long-en")
+```
+
+## Breakdown of disposable income
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-decomp-en")
+```
+
+:::
+
+# Insee tables
+
+Tables read from insee.fr each time the page is built (monthly = annual / 12).
+
+::: {.panel-tabset}
+
+## Activity status, median (annual)
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2415628" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2415628#figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+## Activity status, average (annual)
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2415628" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(2) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2415628#figure1_radio2>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+## Activity status, median (monthly)
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2415628" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2415628#figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+## Activity status, average (monthly)
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2415628" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(2) |>
+  mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2415628#figure1_radio2>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+## Age, median (annual)
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2416878" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2416878#figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+## Age, average (annual)
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2416878" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(2) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2416878#figure1_radio2>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+## Age, median (monthly)
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2416878" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2416878#figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+## Age, average (monthly)
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2416878" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(2) |>
+  mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2416878#figure1_radio2>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+## Tenths of living standards (annual)
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2417897" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2417897#figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+## Tenths of living standards (monthly)
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2417897" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  slice(-n()) |>
+  mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2417897#figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+:::
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "purchasing-power",
+        "purchasing-power-2017",
+        "inflation",
+        "inflation-2017") |>
+  theme_file_updates()
+```
+
+
+
+
+# Methodology
+
+## 2021 break in the ERFS survey
+
+- Impact of the 2021 overhaul of the tax and social incomes survey on the measurement of living standards, inequality and poverty indicators (in French) - Insee Méthodes no. 145 - November 2023. [html](https://www.insee.fr/fr/information/7713943) [pdf](https://www.insee.fr/fr/statistiques/fichier/version-html/7713943/Insee%20Methodes%20145.pdf)
+
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("living-standards") |>
+  source_dataset_file_updates()
+```
+
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

@@ -1,0 +1,272 @@
+---
+title: "Rents in France"
+metadata-files: 
+  - _common.yml
+---
+
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+# Version anglaise de loyers.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+options(hc.lang = "en")
+```
+
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("rents")
+```
+
+# Latest data
+
+Hover over the interactive charts to read the figures for each period.
+
+## Rent reference index (IRL)
+
+For indexation:
+
+```{r echo = F}
+readSDMX("https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/001515333") |>     as_tibble() |>
+  select(Quarter = TIME_PERIOD, IRL = OBS_VALUE, DATE_JO) |>
+  arrange(desc(Quarter)) |>
+  mutate(IRL = as.numeric(IRL),
+         `Year-on-year` = scales::percent(IRL/lead(IRL, 4)-1, acc = 0.01)) |>
+  select(Quarter, IRL, `Year-on-year`, `Published in the Journal officiel` = DATE_JO) |>
+  head(5) |>
+  gt::gt() |>
+  gt::tab_style(style = gt::cell_text(whitespace = "nowrap"),
+                locations = list(gt::cells_body(), gt::cells_column_labels())) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: [Insee](https://www.insee.fr/fr/statistiques/serie/001515333)"))
+  ) |>
+  gt::tab_options(table.width = "auto")
+```
+
+
+## Comparing the ILH and the IRL
+
+```{r echo = F}
+readSDMX("https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/001515333+010600351+010600352+010600353") |>     as_tibble() |>
+  select(Trimestre = TIME_PERIOD, indice = OBS_VALUE, TITLE_FR) |>
+  group_by(TITLE_FR) |>
+  arrange(desc(Trimestre)) |>
+  mutate(indice = as.numeric(indice),
+         Glissement = scales::percent(indice/lead(indice, 4)-1, acc = 0.01)) |>
+  ungroup() |>
+  mutate(TITRE = case_when(grepl("IRL", TITLE_FR) ~ "IRL",
+                           grepl("Reste de la France métropolitaine", TITLE_FR) ~ "ILH - Rest of France",
+                           grepl("France métropolitaine", TITLE_FR) ~ "ILH - France",
+                           grepl("Agglomération parisienne", TITLE_FR) ~ "ILH - Paris area")) |>
+  select(TITRE, Quarter = Trimestre, Glissement) |>
+  spread(TITRE, Glissement) |>
+  arrange(desc(Quarter)) |>
+  slice(seq(1, 25, 4)) |>
+  gt::gt() |>
+  gt::tab_style(style = gt::cell_text(whitespace = "nowrap"),
+                locations = list(gt::cells_body(), gt::cells_column_labels())) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y"), ". Source: Insee idbanks [001515333](https://www.insee.fr/fr/statistiques/serie/001515333), [010600351](https://www.insee.fr/fr/statistiques/serie/010600351), [010600352](https://www.insee.fr/fr/statistiques/serie/010600352), [010600353](https://www.insee.fr/fr/statistiques/serie/010600353)"))
+  ) |>
+  gt::tab_options(table.width = "auto")
+```
+
+
+
+## IRL and rents, year-on-year
+
+```{r}
+hc_loyers()
+```
+
+## IRL and ILH since 2014
+
+```{r}
+ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-IRL-2014-en")
+```
+
+## ILH by sector since 2017
+
+```{r}
+ig_d("insee", "INDICES_LOYERS", "FM-2017-en")
+```
+
+## Rent inflation: euro area vs. United States
+
+```{r}
+ig_d("fred", "housing", "all-rents-HICP-CPI-french-en")
+```
+
+# Housing rent indices (ILH)
+
+## Metropolitan France, by sector
+
+```{r}
+ig_d("insee", "INDICES_LOYERS", "FM-en")
+```
+
+## Paris urban area, by sector
+
+```{r}
+ig_d("insee", "INDICES_LOYERS", "AGGLO-PARIS-en")
+```
+
+## Private sector: Paris vs. rest of France
+
+```{r}
+ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-en")
+```
+
+## Social housing: Paris vs. rest of France
+
+```{r}
+ig_d("insee", "INDICES_LOYERS", "SECTEUR-SOCIAL-en")
+```
+
+## Rent reference index (IRL), level
+
+Between the first quarter of 2017 and the third quarter of 2026, the IRL rose by 17.6%, against 10.3% for private sector rents as measured by Insee (metropolitan France).
+
+```{r}
+ig_d("insee", "IRL", "indice-en")
+```
+
+# Paris
+
+## Paris urban area (OLAP)
+
+```{r}
+ig_d("olap", "loyers_agglo_paris", "loyers-2001-en")
+```
+
+## OLAP vs. Insee vs. price indices
+
+```{r}
+ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-INSEE-vs-OLAP-2001-2025-en")
+```
+
+## Paris rents and the reference index, since 1987
+
+```{r}
+ig_d("insee", "if_ina_220", "figure-encadre-1987-en")
+```
+
+## Annual increase in Paris rents and in the reference index
+
+```{r}
+ig_d("insee", "if_ina_220", "if_ina_220-hausse-loyers-en")
+```
+
+## Rent control: increase in the reference rent, 2019-2025
+
+```{r}
+ig_d("paris", "logement-encadrement-des-loyers", "evol-secteur-carte-en")
+```
+
+## Rent control: the "furnished" premium
+
+```{r}
+ig_d("paris", "logement-encadrement-des-loyers", "prime-meuble-en")
+```
+
+# History: the 1948 rent law (1983-2012)
+
+## Cumulative increase by sector
+
+```{r}
+ig_d("insee", "SERIES_LOYERS", "SERIES_LOYERS-cumul-en")
+```
+
+## 1983 = 100
+
+```{r}
+ig_d("insee", "SERIES_LOYERS", "BASE100-SECTEURS-TRIMESTRIEL-1983-en")
+```
+
+
+# ILH: legislation and methodology
+
+## Legislation
+
+Source: Revenus et patrimoine des ménages 2024 (in French)
+
+```{r}
+ig_b("insee", "RPM2024", "F31", "variations-loyers")
+```
+
+
+## Changes in the ILH
+
+```{r}
+ig_b("insee", "RPM2024", "F31", "fig4")
+```
+
+## ILH methodology
+
+```{r}
+ig_b("insee", "note-methodologique-indice-loyers-2021", "traitement-statistique")
+```
+
+# Paris region: rent levels
+
+## Inner suburbs
+
+```{r}
+ig_d("dhup", "loyers-appartements", "carte-petite-couronne-en")
+```
+
+
+## Distribution of rents
+
+```{r}
+ig_d("dhup", "loyers-appartements", "distribution-en")
+```
+
+
+
+## Share of furnished dwellings
+
+
+```{r}
+ig_d("insee", "logement-meubles-petite-couronne", "carte-iris-statique-en")
+```
+
+
+
+
+# To find out more...
+
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "housing",
+        "housing",
+        "purchasing-power",
+        "inflation") |>
+  theme_file_updates()
+```
+
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("rents") |>
+  source_dataset_file_updates()
+```
+
+# Bibliography
+
+{{< include ../publications/purchasing-power.qmd >}}
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

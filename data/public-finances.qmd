@@ -1,0 +1,206 @@
+---
+title: "French Public Finances"
+metadata-files: 
+  - _common.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+# Version anglaise de finances-publiques.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+options(hc.lang = "en")
+```
+
+
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("public-finances")
+```
+
+# Latest data
+
+Hover over the interactive charts to read the figures for each period.
+
+::: {.panel-tabset}
+
+## Expenditure and revenue, % of GDP (annual)
+
+```{r}
+ig_d("insee", "t_3201", "t_3201-depenses-recettes-en")
+```
+
+## Expenditure and revenue, % of GDP (quarterly)
+
+```{r}
+hc_apu()
+```
+
+## Public balance
+
+```{r}
+ig_d("insee", "t_3201", "t_3201-solde-en")
+```
+
+## Expenditure and revenue in Europe
+
+```{r}
+ig_d("eurostat", "gov_10a_main", "gov-main-scatter")
+```
+
+:::
+
+# Taxes and social contributions
+
+## Total
+
+```{r}
+ig_d("insee", "t_3217", "ensemble-en")
+```
+
+## Main taxes
+
+::: {.panel-tabset}
+
+### VAT, taxes on products and production
+
+```{r}
+ig_d("insee", "t_3217", "TVA-produits-salaires-production-cotisations-en")
+```
+
+### Income tax, VAT, CSG
+
+```{r}
+ig_d("insee", "t_3217", "IR-TVA-CSG-en")
+```
+
+### Corporate tax, income tax, fuel tax (TICPE)
+
+```{r}
+ig_d("insee", "t_3217", "IS-IR-TICPE-en")
+```
+
+### Property tax and housing tax
+
+```{r}
+ig_d("insee", "t_3217", "TF-TH-en")
+```
+
+### Property tax
+
+```{r}
+ig_d("insee", "t_3217", "taxe-fonciere-en")
+```
+
+:::
+
+## European comparison
+
+::: {.panel-tabset}
+
+### By type of tax
+
+```{r}
+ig_d("eurostat", "gov_10a_taxag", "gov-taxag-mix")
+```
+
+### Large countries, 1995-
+
+```{r}
+ig_d("eurostat", "gov_10a_taxag", "gov-taxag-lines")
+```
+
+### Revenue by source
+
+```{r}
+ig_d("eurostat", "gov_10a_main", "gov-main-revenue")
+```
+
+:::
+
+# Public expenditure
+
+## By nature
+
+::: {.panel-tabset}
+
+### Change since 2000
+
+```{r}
+ig_d("insee", "t_3201", "t_3201-dumbbell-en")
+```
+
+### Main expenditure items, 1978-
+
+```{r}
+ig_d("insee", "T_7301", "T_7301-depenses-en")
+```
+
+### Operating expenditure
+
+```{r}
+ig_d("insee", "t_3201", "3-20-1-19-en")
+```
+
+### Including social expenditure
+
+```{r}
+ig_d("insee", "t_3201", "3-20-1-19-9-en")
+```
+
+:::
+
+## European comparison
+
+::: {.panel-tabset}
+
+### By type
+
+```{r}
+ig_d("eurostat", "gov_10a_main", "gov-main-spending")
+```
+
+### By function
+
+```{r}
+ig_d("eurostat", "gov_10a_exp", "gov-exp-stack")
+```
+
+### Large countries, 1995-
+
+```{r}
+ig_d("eurostat", "gov_10a_main", "gov-main-lines")
+```
+
+:::
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "public-debt",
+        "public-spending",
+        "income-redistribution") |>
+  theme_file_updates()
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("public-finances") |>
+  source_dataset_file_updates()
+```
+
+# Bibliography
+
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

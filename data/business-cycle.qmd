@@ -1,0 +1,237 @@
+---
+title: "The Business Cycle in France"
+metadata-files: 
+  - _common.yml
+---
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+knitr::opts_chunk$set(echo = T)
+# Version anglaise de conjoncture.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+options(hc.lang = "en")
+source(here::here("code", "pages_en.R"))  # tableaux de l'Insee
+```
+
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("business-cycle")
+```
+
+# Forecasts
+
+## Government, 11 September 2026
+
+```{r, echo = F}
+tibble(
+  Year = c(2026L, 2027L),
+  Croissance = c(0.005, 0.010),
+  Inflation = c(0.021, 0.018)
+) |>
+  gt::gt() |>
+  gt::fmt_percent(columns = c(Croissance, Inflation), decimals = 1) |>
+  gt::cols_label(Croissance = "GDP growth", Inflation = "Inflation") |>
+  gt::cols_align(align = "center", columns = everything()) |>
+  gt::tab_header(title = "Government macroeconomic forecasts") |>
+  gt::tab_options(column_labels.font.weight = "bold",
+                   heading.title.font.weight = "bold",
+                   table.font.size = gt::px(14)) |>
+  gt::opt_row_striping()
+```
+
+## Banque de France, 15 September 2026
+
+```{r}
+ig_b("bdf", "Projections_macroeconomiques_Septembre_2026_pdf", "points-cles")
+```
+
+
+## Insee, economic outlook, 10 September 2026
+
+2026: growth +0.4%
+
+```{r}
+ig_b("insee", "ndc-sept-2026", "annexe1-table1")
+```
+
+
+# Dashboard
+
+## Insee
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2107840" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  table_en() |>
+  gt::gt() |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2107840>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+
+# Latest data
+
+Hover over the interactive charts to read the figures for each period.
+
+## GDP growth: quarterly contributions
+
+```{r}
+hc_pib()
+```
+
+## Business climate and employment climate (Insee)
+
+```{r}
+hc_climat()
+```
+
+## Banque de France business survey
+
+### Business sentiment indicators
+
+```{r}
+ig_d("bdf", "CONJ", "ICA-IN-BA-SM-5ans", root = "en/data")
+```
+
+### Industrial production by sector (balance of opinion)
+
+```{r}
+ig_d("bdf", "CONJ", "activite-heatmap-industrie", root = "en/data")
+```
+
+### Order books
+
+```{r}
+ig_d("bdf", "CONJ", "carnets", root = "en/data")
+```
+
+### Capacity utilisation rate
+
+```{r}
+ig_d("bdf", "CONJ", "TUC-long", root = "en/data")
+```
+
+## European Commission confidence indicators, France
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "FR-confidence-indicators")
+```
+
+## Economic sentiment: France, Germany, Italy, Spain
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "ESI-FR-DE-IT-ES")
+```
+
+## Industrial production
+
+```{r}
+hc_ipi()
+```
+
+```{r}
+ig_d("insee", "IPI-2021", "IPI-2021-heatmap-en")
+```
+
+## Household consumption of goods
+
+```{r}
+ig_d("insee", "CONSO-MENAGES-2020", "BIENS-ALIMENTAIRE-24months-en")
+```
+
+## Payroll employment
+
+```{r}
+ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "EMPLOI-SALARIE-TRIM-NATIONAL-contrib-en")
+```
+
+## Unemployment rate
+
+```{r}
+hc_chomage("2000-01-01")
+```
+
+## Inflation
+
+```{r}
+hc_inflation("2019-01-01")
+```
+
+## Business failures
+
+```{r}
+ig_d("bdf", "DIREN", "PE-IG-TP3", root = "en/data")
+```
+
+## Insolvency proceedings
+
+```{r}
+ig_d("acoss", "procedures-collectives-france-entiere", "procedures-cvs-en")
+```
+
+# Long-run climate indicators
+
+## Employment, business (Insee)
+
+```{r}
+ig_d("insee", "CLIMAT-AFFAIRES", "CLIMAT-EMPLOI-en")
+```
+
+## Turning point indicator
+
+```{r}
+ig_d("insee", "CLIMAT-AFFAIRES", "CLIMAT-RETOURNEMENT-2006-en")
+```
+
+## Industrial production, since May 2017
+
+```{r}
+ig_d("insee", "IPI-2021", "CZ-BE-mai-2017-en")
+```
+
+# Information
+
+- The vocabulary of short-term economic analysis (in French). [pdf](https://www.insee.fr/fr/statistiques/fichier/1408431/Lexique_062013.pdf)
+
+
+## Datasets
+
+```{r, echo = F}
+theme_source_datasets("business-cycle") |>
+  source_dataset_file_updates()
+```
+
+
+
+
+## Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "france") |>
+  theme_file_updates()
+```
+
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

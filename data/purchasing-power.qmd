@@ -1,0 +1,521 @@
+---
+title: "Purchasing Power in France"
+metadata-files: 
+  - _common.yml
+---
+
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+# Version anglaise de pouvoir-achat.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+options(hc.lang = "en")
+source(here::here("code", "pages_en.R"))  # tableaux de l'Insee
+```
+
+
+# Key figures {#key-figures}
+
+```{r, echo = F}
+kpi_tiles(tibble::tibble(
+  label = c("Net wage for the same job, private sector", "Net wage for the same job, central government",
+            "All income, per consumption unit (Insee)", "All income, after corrections"),
+  value = c(pa_cumul("prive_ipch", 1995, 2024), pa_cumul("etat_ipch", 1995, 2023), pa_cumul("tous", 1995, 2024), "\u22120.2 to 0.3%"),
+  sub = c("from 1995 to 2024, deflated by HICP", "from 1995 to 2023, deflated by HICP",
+          "from 1995 to 2024, consumption deflator", "per year since 2000, instead of the published 0.75% (order of magnitude)")))
+```
+
+## Purchasing power of wages
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("pouvoir-achat-salaire", reel = TRUE)
+cles_reel <- function(fichier, col, a, b) {
+  s <- tc_serie(fichier, col); d <- as.Date(paste0(c(a, b), "-01-01"))
+  x <- s$v[match(d, s$date)] / tc_prix(d, "A", "moy")
+  x <- round(100 * (x[2] / x[1] - 1), 1)
+  paste0(if (x > 0) "+" else "", tc_val(x, 1, "%"))
+}
+```
+
+From 2013 to 2023, the average net wage in the private sector changed by `r cles_reel("insee-cles-a", "salaire_net", 2013, 2023)` in real terms, but by `r cles_reel("cles-salaire-poste", "poste_prive", 2013, 2023)` for the same job: jobs have become more skilled.
+
+## Insee indicators for all households
+
+```{r, echo = F, results = "asis"}
+theme_cles("purchasing-power")
+```
+
+# The purchasing power of wages {#wages}
+
+The same-job wage compares the same position from one year to the next. The average wage also rises when jobs become more skilled.
+
+## Wages or all income?
+
+```{r, echo = F}
+hc_salaire_tous_revenus()
+```
+
+Years estimated because no figures were published: 2022 and 2024 for the private sector, since 2021 for the central government civil service.
+
+**To find out more:** [Measuring wage growth](https://fgeerolf.com/measuring-wage-growth.html), [in the private sector](https://fgeerolf.com/measuring-private-sector-wage-growth.html), [in the civil service](https://fgeerolf.com/measuring-civil-service-wage-growth.html). Up-to-date data: [Wages](https://fgeerolf.com/data/wages.html).
+
+# Insee's "all income" indicator {#all-income}
+
+This is an average income per consumption unit, capital income included. No international manual defines this measure, as [Insee itself points out](https://blog.insee.fr/mesurer-l-evolution-du-pouvoir-d-achat-des-menages/).
+
+## With and without capital income
+
+```{r, echo = F}
+hc_pa_hors_propriete()
+```
+
+In 2022-2023, excluding property income, purchasing power fell by 0.9% in two years, instead of rising by 0.1%. In 2025, it is the other way round: +0.3%, instead of −0.7%.
+
+**To find out more:** [What capital income conceals](https://fgeerolf.com/purchasing-power-2025.html), [The inflation tax](https://fgeerolf.com/inflation-tax.html), [Purchasing power according to Insee](https://fgeerolf.com/purchasing-power-according-to-insee.html), [Constrained spending](https://fgeerolf.com/constrained-spending.html).
+
+# Prices rising faster than the deflator suggests {#prices}
+
+## Three price indices
+
+```{r, echo = F}
+hc_trois_prix()
+```
+
+Deflated by the HICP, disposable income per consumption unit has grown by 0.42% a year since 2000, instead of 0.75%, and by 0.06% a year since 2008, instead of 0.42%.
+
+**To find out more:** [CPI or HICP?](https://fgeerolf.com/CPI-or-HICP.html), [What a euro is worth at the chemist's](https://fgeerolf.com/reply-insee-blog-two-price-indices.html), [CPI and HICP data](https://fgeerolf.com/data/CPI-or-HICP.html).
+
+## Rents
+
+```{r, echo = F}
+hc_loyers_cumul()
+```
+
+From Q4 2019 to `r loyers_cumul("date")`, the index of private sector rents rose by only `r loyers_cumul("loyer_libre")`, against `r loyers_cumul("irl")` for the reference index, even though the latter caps increases during a lease. Part of the gap may be real (rent freeze on dwellings with an energy rating of F or G, increases not applied).
+
+**To find out more:** [Why the rent index underestimates rent increases](https://fgeerolf.com/housing-rent-index.html).
+
+## Quality adjustments
+
+In 2003, these adjustments took 0.3 points a year off inflation, for product replacements during the year alone. Their total effect has never been measured.
+
+**To find out more:** [Quality adjustment and the measurement of inflation](https://fgeerolf.com/quality-adjustment.html), [cars](https://fgeerolf.com/quality-adjustment-cars.html), [the iPhone](https://fgeerolf.com/quality-adjustment-iphone.html), [What if purchasing power parities could be used to compare volume growth?](https://fgeerolf.com/ppp-volumes.html)
+
+# Adding it all up {#sum}
+
+| Purchasing power per consumption unit, per year | 2000 – Q2 2026 | 2008 – Q2 2026 | Q2 2017 – Q2 2026 |
+|:-----------------------------------|:----------:|:----------:|:----------:|
+| Increase published by Insee | 0.75% | 0.42% | 0.61% |
+| Price index corrections, in points | −0.41 to −0.98 | −0.33 to −0.81 | −0.21 to −0.80 |
+| **Price-corrected increase** | **−0.2 to 0.3%** | **−0.4 to 0.1%** | **−0.2 to 0.4%** |
+| **Same, excluding net property income** | **−0.3 to 0.3%** | **−0.4 to 0.1%** | **−0.4 to 0.2%** |
+
+::: {.fg-lead style="font-size:.85rem"}
+Corrections: weights, health reimbursements, rents, housing as investment, quality adjustment, communications. These are orders of magnitude, mostly drawn from Insee publications, not estimates. Sources: Insee, Eurostat, author's calculations.
+:::
+
+**To find out more:** [Purchasing power: the sum Insee leaves undone](https://fgeerolf.com/reply-insee-blog-purchasing-power.html). The report of the National Assembly's fact-finding mission on purchasing power (May 2026) draws heavily on this work: [some clarifications](https://fgeerolf.com/parliamentary-report-purchasing-power.html).
+
+# The debate {#debate}
+
+- **The starting point:** [Measuring "the" purchasing power](https://fgeerolf.com/measuring-the-purchasing-power.html) (July 2024).
+- **What households feel:** [Check the thermometer before the wind chill](https://fgeerolf.com/reply-insee-blog-perceptions.html), [Perceived inflation: are households wrong?](https://fgeerolf.com/perceived-inflation.html)
+- **The institution:** [The independence of official statistics, tested by purchasing power](https://fgeerolf.com/independence-public-statistics.html).
+
+# Data: latest Insee figures {#data}
+
+## Gross disposable income (GDI) and purchasing power 
+
+### Quarterly (%)
+
+```{r echo = F}
+tbl <- "https://www.insee.fr/fr/statistiques/2830166" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1)
+names(tbl)       <- gsub(" ", " ", names(tbl))       # espaces insécables Insee
+tbl$Indicateur  <- gsub(" ", " ", tbl$Indicateur)
+
+periods <- names(tbl)[-1]
+q_cols  <- periods[grepl("T[1-4]", periods)]
+a_cols  <- setdiff(periods, q_cols)
+tbl <- dplyr::select(tbl, Indicateur, dplyr::all_of(rev(q_cols)), dplyr::all_of(a_cols))
+
+tbl |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_align("center", columns = everything()) |>
+  gt::cols_align("left", columns = 1) |>
+  gt::tab_style(
+    style = gt::cell_fill(color = "#dbe7f4"),
+    locations = gt::cells_body(rows = grepl("RDB par UC$|unité de consommation \\(UC\\)$|per CU$|unit \\(CU\\)$", Indicator))
+  ) |>
+  gt::tab_style(
+    style = list(gt::cell_fill(color = "#d7e6f4"), gt::cell_text(weight = "bold")),
+    locations = list(gt::cells_body(columns = 2),
+                     gt::cells_column_labels(columns = 2))
+  ) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2830166#tableau-figure1>"))
+  ) |>
+  gt::tab_options(table.font.size = gt::pct(85), container.overflow.x = TRUE)
+```
+
+### Annual (%)
+
+```{r echo = F}
+tbl <- "https://www.insee.fr/fr/statistiques/2830244" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1)
+names(tbl)      <- gsub(" ", " ", names(tbl))
+tbl$Indicateur <- gsub(" ", " ", tbl$Indicateur)
+
+yr_cols <- names(tbl)[-1]
+tbl <- dplyr::select(tbl, Indicateur, dplyr::all_of(rev(yr_cols)))
+
+tbl |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_align("center", columns = everything()) |>
+  gt::cols_align("left", columns = 1) |>
+  gt::tab_style(
+    style = gt::cell_fill(color = "#dbe7f4"),
+    locations = gt::cells_body(rows = grepl("consumption unit$", Indicator))
+  ) |>
+  gt::tab_style(
+    style = list(gt::cell_fill(color = "#d7e6f4"), gt::cell_text(weight = "bold")),
+    locations = list(gt::cells_body(columns = 2),
+                     gt::cells_column_labels(columns = 2))
+  ) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2830244#tableau-figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.font.size = gt::pct(85), container.overflow.x = TRUE)
+```
+
+
+
+
+## Household expenditure and purchasing power
+
+
+```{r echo = F}
+tbl <- "https://www.insee.fr/fr/statistiques/2385829" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1)
+names(tbl)  <- gsub(" ", " ", names(tbl))
+tbl[[1]]    <- gsub(" ", " ", tbl[[1]])
+names(tbl)[1] <- "Année"   # années déjà classées de la plus récente à la plus ancienne
+
+tbl |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_align("center", columns = everything()) |>
+  gt::cols_align("left", columns = 1) |>
+  gt::tab_style(
+    style = gt::cell_fill(color = "#dbe7f4"),
+    locations = gt::cells_body(rows = 1)
+  ) |>
+  gt::tab_style(
+    style = list(gt::cell_fill(color = "#d7e6f4"), gt::cell_text(weight = "bold")),
+    locations = list(gt::cells_body(columns = 3),
+                     gt::cells_column_labels(columns = 3))
+  ) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2385829#tableau-figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.font.size = gt::pct(90), container.overflow.x = TRUE)
+```
+
+
+# Latest data in charts
+
+Hover over the interactive charts to read the figures for each period.
+
+## Disposable income, prices and purchasing power, year-on-year
+
+```{r}
+hc_pouvoir_achat()
+```
+
+## Annual breakdown: purchasing power per CU, number of CUs, prices
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-decomp-en")
+```
+
+## Contributions of income sources to GDI growth
+
+```{r}
+ig_d("insee", "t_men_val", "t_men_val-contrib-en")
+```
+
+## Saving rate
+
+```{r}
+hc_epargne("2000-01-01")
+```
+
+## Purchasing power of GDI, total and per CU, since 2017 Q2
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "pouvoir-achat-RDB-2017T2-en")
+```
+
+# Purchasing power per consumption unit in the long run
+
+## Annual growth since 1960
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "t_pouvachat_val-long-en")
+```
+
+## Average growth by decade
+
+```{r}
+ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "econ-gen-revenu-dispo-pouv-achat-2-decennies-en")
+```
+
+## Disposable income: purchasing power gains and price increases
+
+```{r}
+ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "econ-gen-revenu-dispo-pouv-achat-2-contrib-en")
+```
+
+## Per household, per person, per CU
+
+### 1999-
+
+```{r}
+ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "pouvoir-achat-1999-en")
+```
+
+### 2017-
+
+```{r}
+ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "pouvoir-achat-2017-en")
+```
+
+## Discretionary purchasing power per household, person, CU (2014 = 100, up to 2022)
+
+```{r}
+ig_d("insee", "CNA-2014-RDB", "menage-personne-UC-arbitrable-1996-en")
+```
+
+# Population and consumption units
+
+## 1959-
+
+```{r}
+ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "demographie-en")
+```
+
+## 1999-
+
+```{r}
+ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "demographie-1999-en")
+```
+
+# Prices: which deflator?
+
+## CPI or deflator: cumulative price increase
+
+Insee computes the purchasing power of disposable income with the household consumption deflator, not with the CPI. The choice of index therefore changes the result: for a given income, the more prices rise, the less purchasing power grows.
+
+```{r}
+#| echo: false
+prix <- theme_series("prix-ipc-deflateur") |> dplyr::mutate(annee = as.integer(format(date, "%Y")))
+fin <- max(prix$annee)
+hausse <- function(x, debut) paste0("+", format(round(100 * (x[prix$annee == fin] / x[prix$annee == debut] - 1), 1),
+                                                nsmall = 1, decimal.mark = "."), "%")
+lapply(c(1996, 2017), function(debut)
+  tibble::tibble(`Price increase` = paste0(debut, "-", fin),
+                 CPI = hausse(prix$ipc, debut),
+                 `Consumption deflator` = hausse(prix$deflateur, debut),
+                 `Deflator excluding FISIM` = hausse(prix$deflateur_hors_sifim, debut))) |>
+  dplyr::bind_rows() |>
+  gt::gt() |>
+  gt::cols_align("center", columns = -1) |>
+  gt::tab_footnote(gt::md("Annual averages, France. FISIM: bank services not directly charged. Source: Insee, [CPI base 2025](/data/insee/IPC-2025.html) and [household consumption by function](/data/insee/T_CONSO_EFF_FONCTION.html)."))
+```
+
+## GDI vs. consumption deflator
+
+```{r}
+ig_d("insee", "t_pouvachat_val", "P3prix-B6-B7-GA-1990-en")
+```
+
+## Household consumption and investment deflators, 1999-
+
+```{r}
+ig_d("insee", "t_pib_vol", "deflateur-P3M-P51M-somme-1999-en")
+```
+
+## CPI or HICP? Annual inflation gap
+
+```{r}
+ig_d("insee", "IPCH-IPC-2025-ensemble", "IPCH-IPC-2025-ensemble-gap-en")
+```
+
+# Pensions and civil service index point (real)
+
+## Pension increases, real, since 1999
+
+```{r}
+ig_d("ipp", "revalorisation_pension", "reval-1999-reel-en")
+```
+
+## Civil service index point, real
+
+### 1999-
+
+```{r}
+ig_d("ipp", "indicefp", "indicefp-reel-1999-cpih-percent-net-brut-mensuel-en")
+```
+
+### 2017-
+
+```{r}
+ig_d("ipp", "indicefp", "indicefp-reel-2017-cpih-percent-net-brut-mensuel-en")
+```
+
+# Types of income
+
+## GDI, and GDI minus capital income
+
+```{r}
+ig_d("insee", "t_men_val", "RDB-RDBmoinsK-en")
+```
+
+## Property income
+
+### Quarterly
+
+```{r}
+ig_d("insee", "t_men_val", "B2S14-D4-log-1995-en")
+```
+
+### Annual
+
+```{r}
+ig_d("insee", "T_7401", "D4-D42-D44-1995-en")
+```
+
+## Non-life insurance claims (D72)
+
+```{r}
+ig_d("insee", "T_7401", "D72-rdb-en")
+```
+
+## Wages
+
+```{r}
+ig_d("insee", "T_7401", "18-26-42-montant-log-1995-en")
+```
+
+## Dividends, households
+
+### €bn (quarterly amounts, log scale)
+
+```{r}
+ig_d("insee", "t_recapAgent_val", "D42-menages-log-en")
+```
+
+### % of GDP
+
+```{r}
+ig_d("insee", "t_recapAgent_val", "D42-menages-percent-PIB-en")
+```
+
+## Net dividends, % of GDP
+
+```{r}
+ig_d("insee", "t_recapAgent_val", "D42-nets-percent-PIB-en")
+```
+
+# Wages and living standards since 1996
+
+## Wages by occupational category
+
+```{r}
+ig_d("insee", "SALAIRES-ANNUELS", "PCS-indice-en")
+```
+
+## No rise in inequality? Deciles of net wages
+
+### Nominal
+
+```{r}
+ig_d("insee", "SALAIRES-ANNUELS", "D1-D5-D9-C95-C99-indice-en")
+```
+
+### Real
+
+```{r}
+ig_d("insee", "SALAIRES-ANNUELS", "D1-D5-D9-C95-C99-indice-reel-en")
+```
+
+## Living standards by activity status, 1996-2008 vs. 2008-2019
+
+```{r}
+ig_d("insee", "reve-niv-vie-individu-activite", "1996-2008-2019-moy-en")
+```
+
+# International comparisons
+
+## Real gross disposable income per capita, 1999-
+
+```{r}
+ig_d("eurostat", "nasq_10_nf_tr", "B6G-R-HAB-FR-DE-IT-ES-EA-1999")
+```
+
+## Real gross disposable income per capita, 2017-
+
+```{r}
+ig_d("eurostat", "nasq_10_nf_tr", "B6G-R-HAB-FR-DE-IT-ES-NL-2017")
+```
+
+## Gross disposable income (nominal), 1999-
+
+```{r}
+ig_d("eurostat", "nasq_10_nf_tr", "B6G-FR-DE-IT-ES-NL-1999")
+```
+
+
+
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "wages",
+        "inflation",
+        "CPI-or-HICP",
+        "purchasing-power-2017") |>
+  theme_file_updates()
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("purchasing-power") |>
+  source_dataset_file_updates()
+```
+
+# Bibliography
+
+{{< include ../publications/purchasing-power.qmd >}}
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

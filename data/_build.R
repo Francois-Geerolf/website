@@ -49,7 +49,9 @@ fichiers <- list.files(
 )
 
 # Calendrier agrégé après data/insee/calendrier.qmd, qui complète l'historique Insee qu'il lit
-fichiers <- c(setdiff(fichiers, "data/calendrier.qmd"), "data/calendrier.qmd")
+# (et sa version anglaise juste après : elle relit data/_calendrier.rds, qu'il écrit)
+fichiers <- c(setdiff(fichiers, c("data/calendrier.qmd", "data/release-calendar.qmd")),
+              "data/calendrier.qmd", "data/release-calendar.qmd")
 
 # Move "./themes.qmd" to last
 fichiers <- c(setdiff(fichiers, c("data/themes.qmd", "data/themes_en.qmd")),

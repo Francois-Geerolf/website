@@ -1,0 +1,317 @@
+---
+title: "Living Standards in France since 2017"
+metadata-files: 
+  - _common.yml
+---
+
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+# Version anglaise de niveau-de-vie-2017.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+options(hc.lang = "en")
+source(here::here("code", "pages_en.R"))  # tableaux de l'Insee
+```
+
+
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("living-standards-2017")
+```
+
+# Official Insee figures
+
+## By activity status
+
+### Annual
+
+#### Median living standards
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2415628" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2415628#figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+
+#### Average living standards
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2415628" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(2) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2415628#figure1_radio2>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+
+### Monthly
+
+#### Median living standards
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2415628" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2415628#figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+
+#### Average living standards
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2415628" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(2) |>
+  mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2415628#figure1_radio2>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+## By age
+
+### Annual
+
+#### Median living standards
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2416878" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2416878#figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+
+#### Average living standards
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2416878" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(2) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2416878#figure1_radio2>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+
+### Monthly
+
+#### Median living standards
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2416878" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2416878#figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+
+#### Average living standards
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2416878" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(2) |>
+  mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2416878#figure1_radio2>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+
+## By tenth of income
+
+### Annual
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2417897" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2417897#figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+
+
+### Monthly
+
+```{r echo = F}
+"https://www.insee.fr/fr/statistiques/2417897" |>
+  lire_html() |>
+  rvest::html_table(header = T) |>
+  pluck(1) |>
+  slice(-n()) |>
+  mutate(across(-1, ~ format(round(as.numeric(str_remove_all(., "[\\s\\u00A0\\u202F]+"))/12, 0), big.mark = " ", scientific = FALSE))) |>
+  table_en() |>
+  gt::gt() |>
+  gt::cols_width(1 ~ gt::px(250), everything() ~ gt::px(90)) |>
+  gt::opt_interactive(use_search = F,
+                      use_pagination = F,
+                      use_pagination_info = F,
+                      use_compact_mode = T,
+                      page_size_default = 20,
+                      page_size_values = c(5, 10, 15, 20)) |>
+  gt::tab_footnote(
+    footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A, %B %d, %Y, %H:%M"), ". Source: <https://www.insee.fr/fr/statistiques/2417897#figure1_radio1>"))
+  ) |>
+  gt::tab_options(table.width = "100%")
+```
+
+# Methodology
+
+## 2021 break in the ERFS survey
+
+- Impact of the 2021 overhaul of the tax and social incomes survey on the measurement of living standards, inequality and poverty indicators (in French) - Insee Méthodes no. 145 - November 2023. [html](https://www.insee.fr/fr/information/7713943) [pdf](https://www.insee.fr/fr/statistiques/fichier/version-html/7713943/Insee%20Methodes%20145.pdf)
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "living-standards-2017",
+        "purchasing-power-2017",
+        "inflation-2017",
+        "inflation-europe-2017",
+        "inflation-2017") |>
+  theme_file_updates()
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("living-standards-2017") |>
+  source_dataset_file_updates()
+```
+
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

@@ -82,3 +82,18 @@ energy,,,brent wti ttf gaz_us co2 gazole@EU gazole@FR sp95@EU electricite@EU gaz
 matieres-premieres,,,or argent cuivre aluminium ble mais cafe cacao brent ttf
 commodities,,,or argent cuivre aluminium ble mais cafe cacao brent ttf
 pareto,,,patrimoine_top10 patrimoine_top10_ea top1_us gini_fr d9_d1 salaire_net patrimoine_median
+purchasing-power,FR,,pa_uc niveau_vie preengagees epargne_fr ipch ipc confiance
+purchasing-power-2017,FR,2017-04-01,pa_uc ipch ipc smic salaire_net niveau_vie smpt smb_reel itb_reel preengagees epargne_fr
+living-standards,FR,,niveau_vie seuil_pauvrete pauvrete gini_fr d9_d1 pa_uc salaire_net pib_hab_eur
+living-standards-2017,FR,2017-01-01,niveau_vie seuil_pauvrete pauvrete gini_fr d9_d1 pa_uc salaire_net pib_hab_eur
+inequality,FR,,gini_fr s80_s20 d9_d1 pauvrete patrimoine_top10 patrimoine_median ecart_fh gini@DE gini@EU
+poverty,FR,,pauvrete nb_pauvres seuil_pauvrete intensite_pauvrete exclusion@FR exclusion@EU neet surendettement
+income-redistribution,FR,,gini_marche@FR gini_ocde@FR gini_marche@US gini_ocde@US pauvrete po depenses_fr dep_social@FR dep_social@EA
+civil-service,FR,,emploi_public part_public itb itb_reel remun_publique@FR remun_publique@DE remun_publique@EA ipch
+funded-pensions,FR,,cac40gr sp500tr msci obl10@FR livret_a_taux assurance_vie placements pensions@FR smpt
+rents,FR,,loyers loyers_libre loyers_social loyers_paris irl prix_logements ipch preengagees
+rents-2017,FR,2017-01-01,loyers loyers_libre loyers_social loyers_paris irl prix_logements ipch smb
+business-cycle,FR,,pib_trim climat climat_emploi confiance ipi conso_biens ipc chomage_bit emploi defaillances logements_commences
+environment,FR,,ges@FR ges@EU ges_an@FR ges_an@DE renouvelables@FR renouvelables@DE renouvelables@EU renouv_elec@FR renouv_transport@FR co2
+public-finances,FR,,solde_fr depenses_fr po dette_fr dette_eur interets depenses@EA prelevements@EA solde@EA
+public-spending,FR,,depenses_fr dep_social@FR dep_vieillesse dep_sante dep_enseignement dep_economie dep_defense remun_publique@FR invest_public@FR interets_pib@FR depenses@EA

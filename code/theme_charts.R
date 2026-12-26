@@ -257,7 +257,7 @@ pa_cumul <- function(serie, debut, fin) {
   if (exists("theme_series_seen")) theme_series_seen$names <- NULL
   m <- function(a) mean(d$v[format(d$date, "%Y") == a])
   x <- 100 * (m(fin) / m(debut) - 1)
-  paste0(if (x > 0) "+" else "\u2212", hover_num(abs(x), 0), "\u00a0%")
+  paste0(if (x > 0) "+" else "\u2212", hover_num(abs(x), 0), if (hover_en()) "%" else "\u00a0%")
 }
 
 # Hausse cumulée d'une série de loyers depuis une date, et dernier trimestre commun.
@@ -265,7 +265,7 @@ loyers_cumul <- function(serie, base = "2019-10-01") {
   d <- theme_series("logement-prix-loyers") |> dplyr::filter(!is.na(irl), !is.na(loyer_libre)) |> dplyr::arrange(date)
   if (exists("theme_series_seen")) theme_series_seen$names <- NULL
   if (serie == "date") return(hover_period(max(d$date), 91))
-  paste0(hover_num(100 * (dplyr::last(d[[serie]]) / d[[serie]][d$date == as.Date(base)] - 1), 1), "\u00a0%")
+  paste0(hover_num(100 * (dplyr::last(d[[serie]]) / d[[serie]][d$date == as.Date(base)] - 1), 1), if (hover_en()) "%" else "\u00a0%")
 }
 
 # Pouvoir d'achat par UC, avec et sans les revenus de la propriété (article pouvoir-achat-2025).

@@ -1,0 +1,158 @@
+---
+title: "The French Civil Service: Key Data"
+metadata-files: 
+  - _common.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+# Version anglaise de fonction-publique.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+options(hc.lang = "en")
+```
+
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("civil-service")
+```
+
+# Latest data
+
+Hover over the interactive charts to read the figures for each period.
+
+## Public sector share of payroll employment
+
+```{r}
+hc_part_public()
+```
+
+## Public and private sector employees (Q4 2019 = 100)
+
+```{r}
+hc_emploi()
+```
+
+## Gross civil service pay index in real terms
+
+```{r}
+hc_traitement_reel()
+```
+
+## Compensation of public employees in Europe, % of GDP
+
+```{r}
+ig_d("eurostat", "gov_10a_main", "D1PAY-FR-DE-IT-ES-EA20-en")
+```
+
+# Workforce
+
+## By branch: central government, local government, hospitals
+
+```{r}
+ig_d("dgafp", "calculs_coins_table", "effectifs-en")
+```
+
+## Change by branch, 1996 = 100
+
+```{r}
+ig_d("dgafp", "FT12_FPE_FPH_FPT", "FPT-FPH-FPE-FP-emploi-total-en")
+```
+
+## Public sector share of total employment (DGAFP)
+
+```{r}
+ig_d("dgafp", "calculs_coins_table", "part-public-en")
+```
+
+## Public and private sector employees since 2010
+
+```{r}
+ig_d("insee", "EMPLOI-SALARIE-TRIM-NATIONAL", "TOTENS-TOTPRIV-TOTPUB-2010Q4-en")
+```
+
+## Public employees per inhabitant, by region
+
+```{r}
+ig_d("dgafp", "FT1.2-3-SL_Localisation_ensemble", "taux-administration-en")
+```
+
+# Pay
+
+## Pay index and prices, year-on-year
+
+```{r}
+hc_traitement_gl()
+```
+
+## Distribution of wages in the central government civil service, 2023
+
+```{r}
+ig_d("dgafp", "ra_2025_remu_niveaux_donnees_comp", "figure1-en")
+```
+
+## General government compensation of employees
+
+```{r}
+ig_d("dgafp", "ra_2025_remu_niveaux_donnees_comp_depenses", "figure1-montant-en")
+```
+
+## Share of staff costs in the central government budget
+
+```{r}
+ig_d("dgafp", "ra_2025_remu_niveaux_donnees_comp_depenses", "figure2-part-budget-en")
+```
+
+# Age pyramid
+
+## By branch, at 31 December 2021
+
+```{r}
+ig_b("dgafp", "RA_2023", "figure3")
+```
+
+## Public vs. private
+
+```{r}
+ig_b("dgafp", "RA_2022", "figure13-pyramide-ages-secteur-public")
+```
+
+## Central government - Civil servants
+
+```{r}
+ig_b("dgafp", "RA_2022", "figure10-FPE-fonctionnaires")
+```
+
+
+## Central government - Contract staff
+
+```{r}
+ig_b("dgafp", "RA_2022", "figure10-FPE-contractuels")
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("civil-service") |>
+  source_dataset_file_updates()
+```
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "employment",
+        "pensions") |>
+  theme_file_updates()
+```
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

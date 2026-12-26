@@ -1,0 +1,49 @@
+## English
+
+{{< include ../publications/en/Geerolf2024c.qmd >}}
+
+{{< include ../publications/en/Geerolf2024b.qmd >}}
+
+{{< include ../publications/en/Geerolf2024a.qmd >}}
+
+{{< include ../publications/en/Geerolf2023c.qmd >}}
+
+{{< include ../publications/en/Geerolf2023b.qmd >}}
+
+{{< include ../publications/en/Blot2023d.qmd >}}
+
+{{< include ../publications/en/Blot2023c.qmd >}}
+
+{{< include ../publications/en/Blot2023b.qmd >}}
+
+{{< include ../publications/en/Blot2023a.qmd >}}
+
+{{< include ../publications/en/Blot2022.qmd >}}
+
+{{< include ../publications/en/Geerolf2022b.qmd >}}
+
+{{< include ../publications/en/Geerolf2022.qmd >}}
+
+{{< include ../working-papers/en/Geerolf2020.qmd >}}
+
+## French
+
+{{< include ../publications/fr/Geerolf2026c.qmd >}}
+
+{{< include ../publications/fr/Geerolf2024c.qmd >}}
+
+{{< include ../publications/fr/Geerolf2024b.qmd >}}
+
+{{< include ../publications/fr/Geerolf2024a.qmd >}}
+
+{{< include ../publications/fr/Geerolf2023c.qmd >}}
+
+{{< include ../publications/fr/Geerolf2023b.qmd >}}
+
+{{< include ../publications/fr/Geerolf2023a.qmd >}}
+
+{{< include ../publications/fr/Allegre2022.qmd >}}
+
+{{< include ../publications/fr/Geerolf2022b.qmd >}}
+
+{{< include ../publications/fr/Geerolf2022.qmd >}}

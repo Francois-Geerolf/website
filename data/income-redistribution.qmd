@@ -1,0 +1,289 @@
+---
+title: "Redistribution in France"
+metadata-files: 
+  - _common.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+# Version anglaise de redistribution.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+options(hc.lang = "en")
+```
+
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("income-redistribution")
+```
+
+# Overview
+
+The French tax and benefit system is one of the most redistributive in the developed world. All sources agree:
+
+- **Within France**, monetary redistribution (social benefits, direct taxes) brings the Gini index from 0.378 before redistribution to 0.302 after (Insee, ERFS, 2024). If public services are added (health, education, social housing, etc.), the ratio of the average income of the richest 20% to that of the poorest 20% (S80/S20) falls from 10.1 for primary income to 2.6 for adjusted disposable income (Insee, distributional accounts, 2023).
+- **In international comparison**, France is one of the three OECD countries where taxes and transfers reduce the Gini index the most, along with Finland and Belgium. It has the highest public social expenditure in the OECD (30.7% of GDP in 2019) and the second-highest tax-to-GDP ratio (45.2% of GDP in 2021).
+- **Before taxes and transfers, however, French inequality is overstated** in OECD comparisons. Public pay-as-you-go pensions are counted there as transfers, not as primary income. See the [dedicated section](#oecd-pensions).
+
+# Monetary redistribution in France
+
+## Gini index before and after redistribution {#gini-insee}
+
+Before redistribution, in Insee's definition, income includes earnings and capital income, but also replacement income (retirement pensions, unemployment benefits): this is "primary" income in the sense of contributory social insurance. After redistribution, non-contributory social benefits are added (family benefits, minimum income benefits, housing allowances, in-work benefit) and direct taxes are deducted.
+
+```{r}
+ig_d("insee", "ip2117", "ip2117-gini-en")
+```
+
+## From primary income to adjusted disposable income, by fifth of living standards
+
+Insee's distributional national accounts allocate all household income in the national accounts, including public services that can be attributed to individuals (health, education, etc.), counted as social transfers in kind. In 2023, the poorest 20% gain about €20,000 per consumption unit, and the richest 20% lose as much.
+
+```{r}
+ig_d("insee", "ia119", "ia119-redistribution-en")
+```
+
+## S80/S20 ratio by income concept
+
+```{r}
+ig_d("insee", "ia119", "ia119-s8020-en")
+```
+
+# Extended redistribution: earlier estimates (Insee)
+
+Estimates published before the 2023 distributional accounts presented above (2018-2019 data).
+
+::: {.panel-tabset}
+
+## Gini data
+
+```{r}
+ig_b("insee", "RPM2021", "D2", "fig8")
+```
+
+## Gini decomposition
+
+```{r}
+ig_b("insee", "IA88", "fig4")
+```
+
+## Distributional national accounts
+
+```{r}
+ig_b("insee", "RPM2021", "D2", "table2")
+```
+
+## Poor and well-off households
+
+```{r}
+ig_b("insee", "IA88", "fig2")
+```
+
+:::
+
+# International comparisons
+
+## Gini before and after taxes and transfers
+
+Gini index of market income (grey dot, before taxes and transfers) and of disposable income (arrow, after), latest available year. France ranks third in the OECD for the reduction in the Gini (from 0.525 to 0.305 in 2024), behind Finland and Belgium. Part of this gap comes from the way the OECD treats public pensions: see [below](#oecd-pensions).
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-redistribution")
+```
+
+## Gini of disposable income
+
+After taxes and transfers, France is markedly less unequal than the OECD average, the United Kingdom or the United States.
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-ranking")
+```
+
+## Poverty before and after taxes and transfers
+
+Poverty rate at 50% of median disposable income, before taxes and transfers (horizontal axis) and after (vertical axis). France has the highest poverty rate before transfers in the OECD (around 36%), but one of the lowest after (around 8-9%). The United States goes from about 27% to 18%.
+
+```{r}
+ig_d("oecd", "IDD", "poverty-before-after-total")
+```
+
+## Poverty rate by country (Eurostat)
+
+At the threshold of 60% of median living standards used by Eurostat, France is around the European average (16.3% in 2025). The poverty rate after transfers also depends on the dispersion of primary incomes and on the threshold chosen: at the 50% threshold used by the OECD, France does better than average.
+
+```{r}
+ig_d("eurostat", "ilc_li02", "fg-li02-lollipop")
+```
+
+# Social expenditure and taxation
+
+## Public and private social expenditure
+
+France has the highest public social expenditure in the OECD: 30.7% of GDP in 2019. Mandatory or voluntary private expenditure (health insurance, occupational pensions) remains low. In the United States, total social expenditure, public and private, is almost as high (30.6% of GDP against 34.3%). But the private part, financed according to each person's means, redistributes much less.
+
+```{r}
+ig_d("oecd", "SOCX_AGG", "SOCX_AGG-public-private")
+```
+
+## Public social expenditure by function
+
+::: {.panel-tabset}
+
+### OECD, by branch (2019)
+
+```{r}
+ig_d("oecd", "SOCX_AGG", "SOCX_AGG-branches-countries")
+```
+
+### Europe, public expenditure by function (latest year)
+
+Social protection (in grey), health, education, etc.: Eurostat data (COFOG), more recent than those of the OECD.
+
+```{r}
+ig_d("eurostat", "gov_10a_exp", "gov-exp-stack")
+```
+
+:::
+
+## Taxes and social contributions, by type
+
+::: {.panel-tabset}
+
+### OECD (2021)
+
+```{r}
+ig_d("oecd", "REV", "REV-TAXGDP-families-countries")
+```
+
+### Europe (latest year)
+
+```{r}
+ig_d("eurostat", "gov_10a_taxag", "gov-taxag-mix")
+```
+
+:::
+
+# Overstated primary inequality: the pay-as-you-go pension bias {#oecd-pensions}
+
+In the OECD's *Income Distribution Database* (IDD), "market" income (before taxes and transfers) includes wages, self-employment income and capital income, **including private pensions and funded occupational pensions**. By contrast, **public pensions are counted as transfers**, just like minimum income benefits or family allowances. In France, almost all pensions come from public pay-as-you-go schemes (the general scheme, Agirc-Arrco, the civil service). Supplementary pensions are mandatory and run on a pay-as-you-go basis: they too are counted as transfers.
+
+As a result, **most French retirees have a market income close to zero**. The Gini of market income among people over 65 reaches 0.80 in France, against 0.57 in the Netherlands and 0.52 in Switzerland, where funded second-pillar pensions are counted as primary income. This mechanically inflates the "before taxes and transfers" Gini of the whole French population, and hence the apparent scale of redistribution. Yet a pay-as-you-go pension is not, for the most part, redistribution between rich and poor: it is deferred income, earned through contributions levied on wages.
+
+The IDD data show this in three ways:
+
+1. **Restricting the analysis to the working-age population (18-65).** France's market income Gini then falls from 0.525 to 0.440 (2024). The gap (0.085) ranks 11th among the 37 OECD countries available. It is only 0.041 in the United States, 0.035 in Canada and 0.045 in the Netherlands, where pensions largely go through pension funds. For people aged 18-65, the French market income Gini is slightly above those of Italy (0.422), Ireland (0.415) and Greece (0.410), slightly below that of the United Kingdom (0.450) and markedly below that of the United States (0.467). The correction remains incomplete: in France, a large share of 60-65 year-olds are already retired, and some people in the labour force live in households with retirees.
+2. **Redistribution remains strong among people aged 18-65.** Between market income and disposable income, the Gini falls by 0.131 in France (2024), the 6th largest reduction in the OECD, against 0.08 in the United States. Leaving pensions aside, the French system therefore remains among the most redistributive.
+3. **Counting pensions as primary income.** This is what Insee does: its income "before redistribution" includes pensions and unemployment benefits. The Gini before redistribution is then only 0.378 (ERFS 2024), against 0.525 for the OECD's "market income". The move to 0.302 after redistribution measures redistribution in the strict sense, through non-contributory benefits and direct taxes (see [above](#gini-insee)).
+
+## Where does the income of people over 65 come from?
+
+In France, 78% of the disposable income of people over 65 comes from public transfers, against 45% in the Netherlands, 43% in the United Kingdom and Switzerland and 41% in the United States. In these countries, occupational pensions (in orange) are counted as market income.
+
+```{r}
+ig_d("oecd", "PAG", "PAG-income-sources-65")
+```
+
+## Gini of market income among people over 65
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-mrkt-over-65")
+```
+
+## Gini of market income: ages 18-65 and total population
+
+Grey dot: Gini of market income for ages 18-65. Arrow: Gini of market income for the whole population, same year. The gap is largest in countries with public pay-as-you-go pensions, and small in countries with pension funds.
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-mrkt-total-vs-18-65")
+```
+
+## Gini before and after taxes and transfers, ages 18-65
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-redistribution-18-65")
+```
+
+## Poverty before and after transfers: total, ages 18-65, over 65
+
+Before transfers, France has the highest poverty rate in the OECD for the whole population (about 36%). For ages 18-65, it is only about 23%. Among people over 65, it reaches almost 84%, since public pensions are not counted. After transfers, poverty among people aged 18-65 is below the OECD average in France, and poverty among people over 65 is one of the lowest (around 6%).
+
+```{r}
+ig_d("oecd", "IDD", "poverty-before-after-3panels")
+```
+
+## France: Gini index by income concept and age
+
+```{r}
+ig_d("oecd", "IDD", "IDD-gini-FRA-age")
+```
+
+# Family policy
+
+## Family policy
+
+```{r}
+ig_b("igf", "revue-depenses-politiques-familiales-2026", "graphique3")
+```
+
+## Pension supplement for children
+
+```{r}
+ig_b("igf", "revue-depenses-politiques-familiales-2026", "graphique6")
+```
+
+# Tax rates
+
+## Data
+
+```{r}
+ig_d("insee", "RPM2021_D2", "comparatif-en")
+```
+
+## Another view
+
+```{r}
+ig_b("redistribution", "redistribution-decile")
+```
+
+
+
+# Related themes
+
+```{r, echo = F}
+tribble(~ theme,
+        "inequality",
+        "poverty",
+        "pensions",
+        "public-spending") |>
+  theme_file_updates()
+```
+
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("income-redistribution") |>
+  source_dataset_file_updates()
+```
+
+
+# Related bibliography
+
+## In French
+
+{{< include ../public-debate/fr/Geerolf2026.qmd >}}
+
+{{< include ../public-debate/fr/Geerolf2025b.qmd >}}
+
+
+
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```
