@@ -107,6 +107,7 @@ publications:
     en: publications/en/Geerolf2026a.qmd
     pages: accueil ofce
   - fr: publications/fr/Audard2026.qmd
+    en: publications/en/Audard2026.qmd
     pages: accueil ofce
   - fr: publications/fr/Geerolf2026e.qmd
     en: publications/en/Geerolf2026e.qmd
@@ -209,6 +210,7 @@ tribunes:
     en: public-debate/en/Geerolf2025.qmd
     pages: accueil ofce
   - fr: public-debate/fr/Geerolf2021.qmd
+    en: public-debate/en/Geerolf2021.qmd
     pages: accueil cepii
   - fr: public-debate/fr/Bensidoun2021.qmd
     en: public-debate/en/Bensidoun2021.qmd
@@ -222,10 +224,13 @@ interviews:
     en: public-debate/en/Geerolf2025b.qmd
     pages: accueil ofce
   - fr: public-debate/fr/Geerolf2024a.qmd
+    en: public-debate/en/Geerolf2024a.qmd
     pages: accueil ofce
   - fr: public-debate/fr/Geerolf2022b.qmd
+    en: public-debate/en/Geerolf2022b.qmd
     pages: accueil ofce
   - fr: public-debate/fr/Geerolf2022.qmd
+    en: public-debate/en/Geerolf2022.qmd
     pages: accueil ofce
 
 interventions:
@@ -236,6 +241,7 @@ interventions:
     en: public-debate/en/EcalleGeerolf2025.qmd
     pages: accueil ofce
   - fr: public-debate/fr/Geerolf2024b.qmd
+    en: public-debate/en/Geerolf2024b.qmd
     pages: accueil ofce
   - fr: public-debate/fr/Geerolf2022a.qmd
     pages: accueil ofce
