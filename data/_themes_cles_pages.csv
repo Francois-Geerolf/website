@@ -32,6 +32,7 @@ dette-publique,FR,,dette_fr dette_eur solde_fr interets interets_pib@FR obl10@FR
 depenses-publiques,FR,,depenses_fr dep_social@FR dep_vieillesse dep_sante dep_enseignement dep_economie dep_defense remun_publique@FR invest_public@FR interets_pib@FR depenses@EA
 macro-france,FR,,pib_trim pib_annuel pib_hab_eur ipc chomage_bit taux_emploi_fr climat dette_fr solde_fr epargne_fr courant_eur solde_ext
 declassement,,,pib_spa@FR pib_spa@DE pib_spa@IT pib_spa@ES conso_spa@FR conso_spa@DE conso_spa@IT pib_hab@FR pib_hab@DE pib_hab@US pib_heure@FR salaire_moyen@FR
+falling-behind,,,pib_spa@FR pib_spa@DE pib_spa@IT pib_spa@ES conso_spa@FR conso_spa@DE conso_spa@IT pib_hab@FR pib_hab@DE pib_hab@US pib_heure@FR salaire_moyen@FR
 grece,GR,,pib@GR inflation@GR sousjacente@GR chomage@GR chomage_jeunes@GR dette@GR solde@GR obl10@GR pib_spa@GR pib_hab@GR courant@GR investissement@GR
 greece,GR,,pib@GR inflation@GR sousjacente@GR chomage@GR chomage_jeunes@GR dette@GR solde@GR obl10@GR pib_spa@GR pib_hab@GR courant@GR investissement@GR
 pologne,PL,,pib@PL inflation@PL sousjacente@PL chomage@PL dette@PL solde@PL obl10@PL pib_spa@PL pib_hab@PL cout_travail@PL courant@PL fecondite@PL
@@ -42,6 +43,7 @@ france,FR,,pib_trim inflation@FR ipc chomage_bit taux_emploi_fr ipi dette_fr sol
 macro-us,US,,pib@US inflation@US pce_core chomage@US payrolls ahe epargne@US fed solde@US dette@US courant@US pib_hab@US
 europe,,,pib@EA pib@EU pib@DE pib@FR pib@IT pib@ES inflation@EA inflation@EU chomage@EA chomage@EU dette@EA dette@EU
 euro,EA,,dfr inflation@EA sousjacente@EA pib@EA chomage@EA eur_usd tcer m3 ecart10@FR ecart10@IT courant_ea
+zone-euro,EA,,dfr inflation@EA sousjacente@EA pib@EA chomage@EA eur_usd tcer m3 ecart10@FR ecart10@IT courant_ea
 europe-slack,,,chomage@EA chomage_jeunes@EA chomage@FR chomage@DE chomage@IT chomage@ES taux_emploi@EA pib@EA sousjacente@EA remuneration_ea prets_menages
 us-eu,,,pib@US pib@EA inflation@US inflation@EA chomage@US chomage@EA fed dfr pib_hab@US pib_hab@EA pib_heure@US pib_heure@EA dette@US dette@EA
 us-fr,,,pib@US pib_trim inflation@US inflation@FR chomage@US chomage@FR taux_emploi@US taux_emploi@FR pib_hab@US pib_hab@FR pib_heure@US pib_heure@FR heures@US heures@FR

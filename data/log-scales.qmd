@@ -1,151 +1,322 @@
 ---
-title: Why Economists Should Use Log Scales More Often
+title: Linear Scale or Logarithmic Scale?
 metadata-files: 
   - _common.yml
+format:
+  html:
+    other-links:
+      - text: "Paper: Linear Scale or Logarithmic Scale?"
+        href: "https://fgeerolf.com/log-scales.html"
+        icon: file-earmark-text
 ---
 
-
 ```{r, echo = FALSE, message = FALSE}
+# Version anglaise de echelles-log.qmd : reporter ici tout changement, et inversement.
+# Graphiques de l'article en anglais : ~/iCloud/website/data/log/log-scales-article.qmd
+# Autres graphiques en « -en » : data/_figures_langue.csv
 source(here::here("_rinit.R"))
 invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
-knitr::opts_chunk$set(echo = T)
-`log-scales` <- tribble(
-  ~source, ~dataset,
-  "log", "microprocessor-trend-data",
-   "ecb", "EXR") %>%
-  arrange(source, dataset)
 ```
 
 ::: {.callout-note}
-These charts illustrate the paper [*Échelles logarithmiques en économie*](https://fgeerolf.com/echelles-log.html) (in French).
+These charts illustrate the paper [*Linear Scale or Logarithmic Scale?*](https://fgeerolf.com/log-scales.html).
 :::
 
-# Info
+# Charts from the paper
 
-```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("log.qmd")'
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/log.html
-# sh ~/iCloud/website/website_short.sh
+The charts follow the order of the paper. They are all gathered on [Log: charts from the paper](https://fgeerolf.com/data/log/log-scales-article.html). Charts published by Insee and by other authors are reproduced as they are, in French.
+
+## The principle
+
+### The same growth of 3% per year
+
+```{r}
+ig_d("log", "log-scales-article", "stylise-log-scales-both")
 ```
 
+### Moore's law
 
-# Macro aggregates
+```{r}
+ig_d("log", "log-scales-article", "moore-log-scales-both")
+```
+
+## The linear scale exaggerates recent increases
+
+### Consumer prices in the United States
+
+```{r}
+ig_d("log", "log-scales-article", "cpi-log-scales-both")
+```
+
+### Nasdaq
+
+```{r}
+ig_d("log", "log-scales-article", "nasdaq-log-scales-both")
+```
+
+## The linear scale hides breaks in slope
+
+### Purchasing power per consumption unit
+
+Chart published by Insee (*France, portrait social*, 2022 edition, fact sheet 2.9, figure 3), on a linear scale:
+
+```{r}
+ig_b("log", "echelles-log", file = "insee-fps-2022-rdb-uc", ext = ".jpeg")
+```
+
+Same data, on a linear and a logarithmic scale:
+
+```{r}
+ig_d("log", "log-scales-article", "pa-uc-log-scales-both")
+```
+
+### GDP per capita in volume terms
+
+```{r}
+ig_d("log", "log-scales-article", "pib-hab-log-scales-both")
+```
+
+### Carbon intensity of GDP
+
+```{r}
+ig_d("log", "log-scales-article", "carbone-log-scales-both")
+```
+
+### Prices of mobile services
+
+```{r}
+ig_d("log", "log-scales-article", "mobile-log-scales-both")
+```
+
+## Two quantities growing at the same rate seem to diverge
+
+### GDP and household consumption at current prices
+
+```{r}
+ig_d("log", "log-scales-article", "pib-conso-log-scales-both")
+```
+
+### Gross hourly minimum wage (Smic) and prices since 1990
+
+Chart published by Insee (*Tableau de bord de l'économie française*, accessed in December 2022), on a linear scale:
+
+```{r}
+ig_b("log", "echelles-log", file = "insee-tableau-de-bord-smic")
+```
+
+Same data, extended, on a linear and a logarithmic scale:
+
+```{r}
+ig_d("log", "log-scales-article", "smic-log-scales-both")
+```
+
+### Labor cost and net wage
+
+Based on chart 1 of Sylvain Catherine (*Retraites. Réconcilier les générations*, PUF, 2027):
+
+```{r}
+ig_d("log", "log-scales-article", "catherine-log-scales-both")
+```
+
+### GDP per capita in current dollars: United States, France, Japan, China
+
+```{r}
+ig_d("log", "log-scales-article", "pays-log-scales-both")
+```
+
+### GDP per capita at purchasing power parity: France and Switzerland
+
+```{r}
+ig_d("log", "log-scales-article", "suisse-log-scales-both")
+```
+
+## The logarithmic scale at Insee, past and present
+
+### Consumer price index, 1976
+
+Insee, *Pour comprendre l'indice des prix*, 1976 (chart taken from *Tendances de la conjoncture*), on a logarithmic scale:
+
+```{r}
+ig_b("log", "echelles-log", file = "insee-1976")
+```
+
+### Raw material prices, *Séries longues macroéconomiques*
+
+Insee, *Séries longues macroéconomiques*, p. 222: HWWA index of raw material prices, 1970 = 100, on a logarithmic scale. In the original, the line labeled "200" in the bottom chart is placed at the height of 250.
+
+```{r}
+ig_b("log", "echelles-log", file = "insee-series-longues-hwwa")
+```
+
+### Purchasing power of capital invested in 1914
+
+Denis Kessler and Dominique Strauss-Kahn, 1982, p. 17, based on Robert Fabre (*Économie et Statistique*, 1981): logarithmic scale with lines of constant growth rates.
+
+```{r}
+ig_b("log", "echelles-log", file = "kessler-strauss-kahn-1982")
+```
+
+### Electricity and gas prices, *Economic outlook* of December 2022
+
+Chart published by Insee (*Note de conjoncture*, December 2022, p. 9, figure 1), on a linear scale:
+
+```{r}
+ig_b("log", "echelles-log", file = "insee-ndc-dec-2022-fig1")
+```
+
+Same data, on a logarithmic scale:
+
+```{r}
+ig_d("log", "log-scales-article", "ndc2022-log-scales")
+```
+
+# Purchasing power
+
+GDI: gross disposable income of households; CU: consumption unit.
+
+## France, portrait social 2023
+
+### Original
+
+```{r}
+ig_b("insee", "FPS2023", "F1", "fig3")
+```
+
+## Revenus et patrimoine des ménages, 2024 edition
+
+### Original
+
+```{r}
+ig_b("insee", "RPM2024", "F1", "fig3")
+```
+
+### Replicated
+
+```{r}
+ig_d("insee", "RPM2024-F1", "lineaire-en")
+```
+
+### Log
+
+```{r}
+ig_d("insee", "RPM2024-F1", "log-en")
+```
+
+### Both
+
+```{r}
+ig_d("insee", "RPM2024-F1", "both-en")
+```
 
 ## Real GDP
+
+```{r}
+ig_d("insee", "CNA-2020-PIB", "france-tendance-step1-both-en")
+```
+
+## Gross disposable income
+
+```{r}
+ig_d("insee", "reve-niv-vie-pouv-achat-trim", "pouvoir-achat-both-en")
+```
+
+## Gross disposable income per consumption unit
+
+```{r}
+ig_d("insee", "reve-niv-vie-pouv-achat-trim", "pouvoir-achat-UC-both-en")
+```
+
+## Net full-time wage in the private sector
+
+```{r}
+ig_d("insee", "marc-salair-net-moy-sexe", "plot-bind-en")
+```
+
+## Income and house prices
+
+```{r}
+ig_b("insee", "RPM2024", "F31", "fig1")
+```
+
+## Prices of new and existing dwellings
+
+```{r}
+ig_b("insee", "RPM2024", "F31", "fig2")
+```
+
+# Price index
+
+## Shiller
+
+```{r}
+ig_d("shiller", "cpi", "cpi-bind")
+```
+
+## Fred
+
+```{r}
+ig_d("fred", "cpi", "CPIAUCSL-bind")
+```
+
+# Other examples
+
+## Real GDP, United States
 
 ```{r}
 ig_d("fred", "gdp", "GDPC1-both")
 ```
 
-## Showing ratios
+## GDP and consumption, United States
 
 ```{r}
 ig_d("bea", "T10105", "gdp-conso-both")
 ```
 
-
-
-# Microprocessor
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R nama_10_a64_e
-# sh ~/iCloud/website/website_short.sh
-```
-
-
-
-## Transistors
-
-```{r}
-ig_d("log", "microprocessor-trend-data", "transistors-linear-log")
-```
-
-## Watts
+## Microprocessors: watts
 
 ```{r}
 ig_d("log", "microprocessor-trend-data", "watts-linear-log")
 ```
 
-## Cores
+## Microprocessors: cores
 
 ```{r}
 ig_d("log", "microprocessor-trend-data", "cores-linear-log")
 ```
 
-# Stocks
-
-## Crédits aux particuliers
+## Loans to households, France
 
 ```{r}
 ig_d("bdf", "immobilier", "encours-habitat-both", root = "en/data")
 ```
 
-
-
-# Pouvoir d'achat
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/eurostat; /usr/local/bin/Rscript --vanilla _download_one.R nama_10_a64_e
-# sh ~/iCloud/website/website_short.sh
-```
-
-
-
-## RDB
-
-```{r}
-ig_d("insee", "reve-niv-vie-pouv-achat-trim", "pouvoir-achat-both")
-```
-
-## RDB par UC
-
-```{r}
-ig_d("insee", "reve-niv-vie-pouv-achat-trim", "pouvoir-achat-UC-both")
-```
-
-## Salaire net à temps complet dans le privé
-
-```{r}
-ig_d("insee", "marc-salair-net-moy-sexe", "plot-bind")
-```
-
-
-
-# Other examples
-
-```{r, echo = F}
-# cd ~/iCloud/website/data/ecb; /usr/local/bin/Rscript --vanilla _download_one_csv.R EXR; /usr/local/bin/R -e 'quarto::quarto_render("EXR.qmd")'
-# cd ~/iCloud/website/data/ecb; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data/ecb; /usr/local/bin/R -e 'quarto::quarto_render("EXR.qmd")'
-# sh ~/iCloud/website/website_short.sh
-```
-
-## Exchange Rate, Argentine Peso
+## Exchange rate, Argentine peso
 
 ```{r}
 ig_d("ecb", "EXR", "ARS-bind")
 ```
 
-
-## Manufacturing investment
+## Manufacturing investment, United States
 
 ```{r}
 ig_d("fred", "industry", "TLMFGCONS-both")
 ```
 
-# Problematic representations
+## Problematic representations: World Bank
 
-## World Bank
-
-CMO April 2026
+*Commodity Markets Outlook*, April 2026:
 
 ```{r}
 ig_b("wb", "CMO-April-2026", "fig21A")
 ```
 
+# Datasets
 
+```{r, echo = F}
+theme_source_datasets("log-scales") |>
+  source_dataset_file_updates()
+```
 
 ```{r, echo = F}
 #| output: asis

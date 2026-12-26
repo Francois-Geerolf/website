@@ -1,0 +1,102 @@
+---
+title: Zone euro
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+# Version française de euro.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("zone-euro")
+```
+
+# Dernières données sur la zone euro
+
+## Taux de la facilité de dépôt de la BCE et taux des fonds fédéraux de la Fed
+
+```{r}
+ig_d("bis", "CBPOL_D", "US-XM-2022-dates2-deposit-fr")
+```
+
+## Inflation de la zone euro par catégorie, trois dernières années
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-heatmap-fr")
+```
+
+## Inflation par pays, dernier mois
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-ranking-fr")
+```
+
+## PIB en volume depuis 2008
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-rebased-fr")
+```
+
+## Chômage dans la zone euro depuis 2000
+
+```{r}
+ig_d("eurostat", "une_rt_m", "EA21-since-1998-fr")
+```
+
+## Climat économique dans la zone euro
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "gl-ea-area-fr")
+```
+
+## Solde commercial de la zone euro par partenaire (biens)
+
+```{r}
+ig_d("eurostat", "ext_st_easitc", "easitc-balance-dumbbell-fr")
+```
+
+# La zone euro en Europe
+
+```{r, echo = F}
+ig_b("europe", "carte-zone-euro-1152x644")
+```
+
+
+# UE à 27, zone euro (20 pays) et États-Unis : PIB par habitant
+
+```{r, echo = F}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-EU2027-1999-fr")
+```
+
+
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "monetary-policy", 
+        "europe") |>
+  theme_file_updates()
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("zone-euro") |>
+  source_dataset_file_updates()
+```
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

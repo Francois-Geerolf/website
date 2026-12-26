@@ -1,0 +1,107 @@
+---
+title: Is France Falling Behind?
+metadata-files: 
+  - _common.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "en_US.UTF-8"))
+invisible(Sys.setenv(TZ = "America/Los_Angeles"))
+# Version anglaise de declassement.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -en » : data/_figures_langue.csv
+```
+
+Is France losing ground relative to its neighbours? GDP and income per capita in purchasing power standards (PPS), in levels and over time, compared with the European Union, the euro area and the United States.
+
+# Key figures {#key-figures}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("falling-behind")
+```
+
+# Latest data
+
+::: {.panel-tabset}
+
+## GDP per capita in PPS, 2025 (EU = 100)
+
+```{r}
+ig_d("eurostat", "tec00114", "glance-ranking")
+```
+
+## France, Germany, Italy, United Kingdom, Switzerland, United States
+
+```{r}
+ig_d("eurostat", "tec00114", "FR-DE-IT-UK-CH-US")
+```
+
+## Quarterly GDP per capita: France, Italy, euro area, United States
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-FRA-ITA-2000-en")
+```
+
+## Adjusted disposable income per capita (EU = 100)
+
+```{r}
+ig_d("eurostat", "tec00113", "FR-DE-IT-ES-vs-EU")
+```
+
+:::
+
+# GDP per capita
+
+::: {.panel-tabset}
+
+## France, euro area and EU-27, 1996-
+
+```{r}
+ig_d("eurostat", "nama_10_pc", "FR-EA20-CPEURHAB-1996-en")
+```
+
+## In volume terms: Germany, France, Italy
+
+```{r}
+ig_d("eurostat", "nama_10_pc", "DE-IT-FR-CLV20EURHAB")
+```
+
+## In volume terms, 2000 = 100
+
+```{r}
+ig_d("eurostat", "nama_10_pc", "fg-pc-rebased")
+```
+
+## 2000 and 2025, EU = 100
+
+```{r}
+ig_d("eurostat", "nama_10_pc", "fg-pc-dumbbell")
+```
+
+## GDP and consumption per capita
+
+```{r}
+ig_d("eurostat", "nama_10_pc", "fg-pc-scatter")
+```
+
+:::
+
+# Household income
+
+```{r}
+ig_d("eurostat", "tec00113", "glance-ranking")
+```
+
+# Datasets
+
+```{r, echo = F}
+theme_source_datasets("falling-behind") |>
+  source_dataset_file_updates()
+```
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

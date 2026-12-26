@@ -22,6 +22,7 @@ public-debt,bank2
 finances-publiques,bank2
 depenses-publiques,cash-stack
 declassement,graph-down-arrow
+falling-behind,graph-down-arrow
 demographie,people
 demography,people
 echelles-log,rulers
@@ -35,6 +36,7 @@ energy,lightning-charge
 epargne,piggy-bank
 saving,piggy-bank
 euro,currency-euro
+zone-euro,currency-euro
 europe,globe-europe-africa
 europe-slack,globe-europe-africa
 finance,coin
