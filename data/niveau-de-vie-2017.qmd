@@ -4,6 +4,7 @@ subtitle: '<i class="bi bi-layers" aria-hidden="true" title="Thème" style="font
 lang: fr
 filters:
   - ../code/genderize-fr.lua
+  - ../code/langue-themes.lua
 author:
   - name: François Geerolf
     url: https://fgeerolf.com

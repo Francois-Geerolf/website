@@ -2,6 +2,16 @@
 title: Bibliographie
 metadata-files: 
   - _common_fr.yml
+format:
+  html:
+    include-in-header:
+      - text: |
+          <link rel="canonical" href="https://fgeerolf.com/bibliographie.html">
+          <link rel="alternate" hreflang="fr" href="https://fgeerolf.com/bibliographie.html">
+          <link rel="alternate" hreflang="en" href="https://fgeerolf.com/bibliography.html">
+          <link rel="alternate" hreflang="x-default" href="https://fgeerolf.com/bibliographie.html">
+    include-after-body:
+      - data/_lang_switch.html
 ---
 
 ```{r, echo = FALSE, message = FALSE, warning = F}
@@ -10,7 +20,7 @@ invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 load("_bibliography.RData")
 print_bibliography <- .  %>%
-  gt() %>%
+  gt(locale = "fr") %>%
   fmt_markdown(columns = c(PDF, HTML, GitHub)) %>%  # render the <i> icons/links
   cols_align(align = "center", columns = c(PDF, HTML, GitHub)) %>%
   cols_width(
@@ -20,6 +30,7 @@ print_bibliography <- .  %>%
     date ~ px(60),
     File ~ px(100)
   ) %>%
+  cols_label(File = "Fichier", Content = "Référence", date = "Date") %>%
   opt_interactive(
     use_search       = T,
     use_resizers     = T,

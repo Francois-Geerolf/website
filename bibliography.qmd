@@ -2,6 +2,16 @@
 title: Bibliography
 metadata-files: 
   - _common.yml
+format:
+  html:
+    include-in-header:
+      - text: |
+          <link rel="canonical" href="https://fgeerolf.com/bibliography.html">
+          <link rel="alternate" hreflang="fr" href="https://fgeerolf.com/bibliographie.html">
+          <link rel="alternate" hreflang="en" href="https://fgeerolf.com/bibliography.html">
+          <link rel="alternate" hreflang="x-default" href="https://fgeerolf.com/bibliographie.html">
+    include-after-body:
+      - data/_lang_switch.html
 ---
 
 
@@ -21,6 +31,7 @@ print_bibliography <- .  %>%
     date ~ px(60),
     File ~ px(100)
   ) %>%
+  cols_label(Content = "Reference", date = "Date") %>%
   opt_interactive(
     use_search       = T,
     use_resizers     = T,
