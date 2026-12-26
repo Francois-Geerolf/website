@@ -1,0 +1,124 @@
+---
+title: François Geerolf
+lang: en
+page: accueil
+racine: ".."
+shortcodes:
+  - ../code/travaux.lua
+format:
+  html:
+    code-fold: false
+    toc: true
+    theme: [flatly, ../data/_fgeerolf.scss]
+    embed-resources: false
+    other-links:
+      - text: "Data"
+        href: "https://fgeerolf.com/en/data/"
+        icon: layers
+      - text: "UCLA"
+        href: "https://fgeerolf.com/ucla/"
+      - text: "CEPII"
+        href: "https://fgeerolf.com/en/cepii/"
+      - text: "OFCE"
+        href: "https://fgeerolf.com/en/ofce/"
+      - text: "IFE"
+        href: "https://fgeerolf.com/en/ife/"
+    include-in-header:
+      - text: |
+          <link rel="canonical" href="https://fgeerolf.com/en/">
+          <link rel="alternate" hreflang="fr" href="https://fgeerolf.com/">
+          <link rel="alternate" hreflang="en" href="https://fgeerolf.com/en/">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+          <style>.fg-langue { color: #6c757d; font-size: .9em; }</style>
+    include-after-body:
+      - ../statcounter.html
+      - ../data/_lang_switch.html
+editor: source
+---
+
+Economist, [IFE](https://fgeerolf.com/en/ife/) (Institut Français d’Économie)
+
+Formerly economist at [OFCE](https://fgeerolf.com/en/ofce/), scientific advisor at [CEPII](https://fgeerolf.com/en/cepii/) and assistant professor at [UCLA](https://fgeerolf.com/ucla/).
+
+[![](../files/ife-logo.png){width=25%}](https://fgeerolf.com/en/ife/)
+[![](../files/OFCE_(logo).png){width=20%}](https://fgeerolf.com/en/ofce/)
+[![](../files/cepii-logo.png){width=20%}](https://fgeerolf.com/en/cepii/)
+[![](../files/ucla-logo.png){width=15%}](https://fgeerolf.com/ucla/)
+
+# Working Papers
+
+## Research papers
+
+{{< travaux documents originaux >}}
+
+## Translated from French
+
+{{< travaux documents traductions >}}
+
+## Available in French only
+
+{{< travaux documents ailleurs >}}
+
+# Publications
+
+## Research articles and reports
+
+{{< travaux publications originaux >}}
+
+## Translated from French
+
+{{< travaux publications traductions >}}
+
+## Available in French only
+
+{{< travaux publications ailleurs >}}
+
+# Public Debate
+
+## Op-eds, interviews and debates
+
+{{< travaux tribunes langue >}}
+
+{{< travaux interviews langue >}}
+
+{{< travaux interventions langue >}}
+
+## Available in French only
+
+{{< travaux tribunes ailleurs >}}
+
+{{< travaux interviews ailleurs >}}
+
+{{< travaux interventions ailleurs >}}
+
+# Teaching
+
+{{< travaux cours langue >}}
+
+{{< travaux cours ailleurs >}}
+
+# Ph.D. Dissertation
+
+{{< travaux these tous >}}
+
+# Research Interests
+
+Macroeconomics, Finance, Inflation, Housing, Pareto
+
+# Curriculum Vitae
+
+CV. [[<i class="fa-solid fa-user-tie"></i> pdf](https://fgeerolf.com/cv.pdf)] [[<i class="fa-solid fa-camera"></i> jpg](https://fgeerolf.com/files/fgeerolf-1.jpg)] [[<i class="fa-solid fa-camera"></i> png](https://fgeerolf.com/files/fgeerolf-1.png)]
+
+Bibliography. [[<i class="fa-solid fa-book"></i> html](https://fgeerolf.com/bibliography.html)] [[<i class="fa-solid fa-book"></i> idref](https://www.idref.fr/158596331)]
+
+# Awards
+
+Top Finance Graduate Award 2014. [[<i class="fas fa-globe"></i> html](https://www.tilmeld.dk/financegradaward2022/previous-winners)]
+
+L.E. Rivot Prize, Académie des Sciences, 2008.
+
+# Contact
+
+Email: francois.geerolf@sciencespo.fr
+
+Institut Français d'Economie (IFE)

@@ -1,0 +1,62 @@
+---
+title: IFE - Institut français d'économie
+lang: en
+page: ife
+racine: "../.."
+shortcodes:
+  - ../../code/travaux.lua
+author:
+  - name: François Geerolf
+    url: https://fgeerolf.com/en
+format:
+  html:
+    code-fold: false
+    toc: true
+    theme: [flatly, ../../data/_fgeerolf.scss]
+    embed-resources: false
+    other-links:
+      - text: "Home"
+        href: "https://fgeerolf.com/en/"
+        icon: house
+      - text: "UCLA"
+        href: "https://fgeerolf.com/ucla/"
+      - text: "CEPII"
+        href: "https://fgeerolf.com/en/cepii/"
+      - text: "OFCE"
+        href: "https://fgeerolf.com/en/ofce/"
+    include-in-header:
+      - text: |
+          <link rel="canonical" href="https://fgeerolf.com/en/ife/">
+          <link rel="alternate" hreflang="fr" href="https://fgeerolf.com/ife/">
+          <link rel="alternate" hreflang="en" href="https://fgeerolf.com/en/ife/">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+          <style>.fg-langue { color: #6c757d; font-size: .9em; }</style>
+    include-after-body:
+      - ../../statcounter.html
+      - ../../data/_lang_switch.html
+editor: source
+---
+
+[![](../../files/ife-logo.png){width=25%}](https://fgeerolf.com/en/ife/)
+
+Work done since July 1, 2026 at [IFE](https://ife.eco) (Institut français d'économie), born of the merger of [CEPII](https://fgeerolf.com/en/cepii/) and [OFCE](https://fgeerolf.com/en/ofce/).
+
+# Working Papers
+
+## Research papers
+
+{{< travaux documents originaux >}}
+
+## Translated from French
+
+{{< travaux documents traductions >}}
+
+# Publications
+
+## Research articles and reports
+
+{{< travaux publications originaux >}}
+
+## Translated from French
+
+{{< travaux publications traductions >}}

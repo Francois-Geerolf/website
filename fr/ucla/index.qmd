@@ -1,0 +1,170 @@
+---
+title: UCLA - Université de Californie à Los Angeles
+lang: fr
+page: ucla
+racine: "../.."
+shortcodes:
+  - ../../code/travaux.lua
+filters:
+  - ../../code/genderize-fr.lua
+author:
+  - name: François Geerolf
+    url: https://fgeerolf.com
+format:
+  html:
+    code-fold: false
+    toc: true
+    theme: [flatly, ../../data/_fgeerolf.scss]
+    embed-resources: false
+    other-links:
+      - text: "Accueil"
+        href: "https://fgeerolf.com/"
+        icon: house
+      - text: "CEPII"
+        href: "https://fgeerolf.com/cepii/"
+      - text: "OFCE"
+        href: "https://fgeerolf.com/ofce/"
+      - text: "IFE"
+        href: "https://fgeerolf.com/ife/"
+    include-in-header:
+      - text: |
+          <link rel="canonical" href="https://fgeerolf.com/fr/ucla/">
+          <link rel="alternate" hreflang="fr" href="https://fgeerolf.com/fr/ucla/">
+          <link rel="alternate" hreflang="en" href="https://fgeerolf.com/ucla/">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+          <style>.fg-langue { color: #6c757d; font-size: .9em; }</style>
+    include-after-body:
+      - ../../statcounter.html
+      - ../../data/_lang_switch.html
+editor: source
+---
+
+[![](../../files/ucla-logo.png){width=15%}](https://fgeerolf.com/fr/ucla/)
+
+# Postes universitaires
+
+Professeur assistant à la *University of California, Los Angeles* (UCLA), \hfill 2014-2022.
+
+Chercheur invité au *Becker Friedman Institute for Economics* de l'Université de Chicago (BFI), \hfill avril 2017.
+
+Chercheur invité au *Massachusetts Institute of Technology* (MIT), \hfill automne 2013.
+
+Professeur invité à *Sciences Po* (en congé de UCLA) \hfill 2017; 2021-2022.
+
+# Recherche
+
+## Articles de recherche
+
+{{< travaux documents ailleurs >}}
+
+## En français
+
+{{< travaux documents langue >}}
+
+# Séminaires sur invitation (sélection)
+
+2021 : Banque d'Israël, Banque de France.  
+
+2020 : Princeton, Carnegie Mellon, FMI.  
+
+2019 : PSE, Harvard Econ, UCSD, Michigan, Chicago Fed, EIEF, UC Riverside.  
+
+2018 : HEC.  
+
+2017 : NYU Stern, USC Lusk, Stanford GSB, Zurich, Chicago Econ.  
+
+2016 : Yale, Stanford, UC Riverside, Chicago Fed, Polytechnique, PSE.  
+
+2015 : Wharton Econ, Wisconsin-Madison, USC, INSEAD, CIRED.  
+
+2014 : UCSD, UC Berkeley, UC Irvine, MIT, UPenn, HEC Finance, Fed Board, Harvard Econ, UCLA, NYU Econ, CREI.
+
+# Présentations en conférence (sélection)
+
+2021 : SED Annual Meeting 2021 (Barcelona).  
+
+2019 : Annual Conference Chaire Banque de France at PSE (Paris),
+4th Annual California Macroeconomics Conference (Claremont).  
+
+2018 : SED Annual Meeting 2018 (Mexico City) [[<i class="fas fa-file-pdf"></i> pdf](https://sed2018.itam.mx/pdf/brochure.pdf)],
+9th Summer Macro-Finance Workshop (Paris).  
+
+2017 : SED Annual Meeting 2017 (Edinburgh) [[<i class="fas fa-file-pdf"></i> pdf](https://edwebcontent.ed.ac.uk/sites/default/files/atoms/files/sed_brochure_for_website2.pdf)],
+Conference on Housing, Urban Development, and the Macroeconomy, INET (USC).  
+
+2016 : NBER EF\&G Meeting (Chicago),
+SED Annual Meeting 2016 (Toulouse) [[<i class="fas fa-file-pdf"></i> pdf](https://www.tse-fr.eu/sites/default/files/liens/documents/conference_brochure_sed_2016.pdf)],
+Bank of France Conference on Granularity (Paris),
+5th HKUST International Workshop on Macroeconomics (Hong Kong).
+
+2015 : Chicago Initiative in Theory and Empirics (CITE) conference (Chicago),
+Minnesota Macro Workshop in Macroeconomic Theory (Minneapolis),
+SED Annual Meeting 2015 (Warsaw),
+4th Junior Conference on Macroeconomics a.k.a Pizzanomics, Instituto Einaudi (Rome) [[<i class="fas fa-file-pdf"></i> pdf](https://www.eief.it/files/2015/06/pizzanomics-2015_program.pdf)],
+3rd GSE Summer Forum "Firms in the Global Economy" (Barcelona),
+INET-IMF Conference on Macroeconomic Externalities (Washington).
+
+2014 : SED Annual Meeting 2014 (Toronto),
+2nd GSE Summer Forum (Barcelona),
+Cowles 10th Annual Conference on GE and its Applications (Yale),
+FRIC Top Finance Graduate Award Conference (Copenhaguen).
+
+2013 : Sveriges Riksbank Conference on "Bubbles" (Stockholm).
+
+# Discussions (sélection)
+
+## Conférences
+
+IMF/EUI Conference on Secular Stagnation and Growth (Florence). [[<i class="fas fa-globe"></i> html](https://www.imf.org/external/np/seminars/eng/2015/secularstag/)]
+
+NBER Conference on Multiple Equilibria (San Francisco Fed). [[<i class="fas fa-globe"></i> html](https://www.frbsf.org/news-and-media/events/2015/05/multiple-equilibria-and-financial-crises/)]
+
+Nemmers Prize Conference in honor of Jean Tirole (Northwestern). [[<i class="fas fa-file-pdf"></i> slides](https://www.anderson.ucla.edu/documents/areas/ctr/ziman/Gilbert_Ettinger_ZC_Housing-Macro-Economy-Conf_05.11-12.16.pdf)] [[<i class="fas fa-globe"></i> html](https://economics.northwestern.edu/events/nemmers/2014.html)]
+
+EABCN-INET Conference on Macro Stabilization (Cambridge).
+
+## Ateliers
+
+CEPII Workshop: Interplay between finance and macroeconomics in a global integration context (Paris), juillet 2019. Discussion de _Austerity_. [[<i class="fas fa-globe"></i> html](https://www.cepii.fr/CEPII/en/evenements/abstract.asp?IDReu=476)]
+
+# Enseignement à UCLA
+
+{{< travaux cours ailleurs >}}
+
+# Encadrement de thèses
+
+Colin Weiss (premier poste : Federal Reserve Board).  
+
+Flavien Moreau (premier poste : Fonds monétaire international).  
+
+# Financements
+
+*UCLA Faculty Senate Grant* \hfill 2015-2016.  
+
+*UCLA Ziman Center for Real Estate Research Grant* \hfill 2014, 2016, 2018.  
+
+# Rapports pour des revues (sélection)
+
+*American Economic Journal: Macro, American Economic Journal: Micro, American Economic Review, Econometrica, Economic Theory, Economic Journal, International Economic Review, International Journal of Central Banking, Journal of Economic Theory, Journal of Finance, Journal of International Economics, Journal of Political Economy, Journal of Public Economics, Quarterly Journal of Economics, Review of Economic Studies, Review of Financial Studies, Theoretical Economics.*
+
+# Affiliations professionnelles
+
+Macro Finance Society.  
+
+CEPR, chercheur affilié (*Research Affiliate*).  
+
+# Organisation
+
+Membre du comité de programme de la SED \hfill 2016, 2017, 2018.
+
+Conférence *Housing and Macroeconomics* à UCLA, co-organisateur \hfill 2016. [[<i class="fas fa-file-pdf"></i> pdf](https://www.anderson.ucla.edu/documents/areas/ctr/ziman/Gilbert_Ettinger_ZC_Housing-Macro-Economy-Conf_05.11-12.16.pdf)]
+
+*West Coast Search and Matching Meeting*, co-organisateur \hfill 2014.
+
+# Dans la presse
+
+{{< include ../../press/en/TheEconomist2017.qmd >}}
+
+# Présentations
+
+{{< include ../../presentations/en/Geerolf2021.qmd >}}

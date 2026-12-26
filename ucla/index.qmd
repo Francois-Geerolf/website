@@ -1,9 +1,13 @@
 ---
 title: UCLA - University of California, Los Angeles
 lang: en
+page: ucla
+racine: ".."
+shortcodes:
+  - ../code/travaux.lua
 author:
   - name: François Geerolf
-    url: https://fgeerolf.com
+    url: https://fgeerolf.com/en
 format:
   html:
     code-fold: false
@@ -11,19 +15,25 @@ format:
     theme: [flatly, ../data/_fgeerolf.scss]
     embed-resources: false
     other-links:
-      - href: "https://fgeerolf.com/"
-        text: "Home"
+      - text: "Home"
+        href: "https://fgeerolf.com/en/"
         icon: house
       - text: "CEPII"
-        href: "https://fgeerolf.com/cepii/"
+        href: "https://fgeerolf.com/en/cepii/"
       - text: "OFCE"
-        href: "https://fgeerolf.com/ofce/"
+        href: "https://fgeerolf.com/en/ofce/"
       - text: "IFE"
-        href: "https://fgeerolf.com/ife/"
+        href: "https://fgeerolf.com/en/ife/"
     include-in-header:
       - text: |
+          <link rel="canonical" href="https://fgeerolf.com/ucla/">
+          <link rel="alternate" hreflang="fr" href="https://fgeerolf.com/fr/ucla/">
+          <link rel="alternate" hreflang="en" href="https://fgeerolf.com/ucla/">
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    include-after-body: ../statcounter.html
+          <style>.fg-langue { color: #6c757d; font-size: .9em; }</style>
+    include-after-body:
+      - ../statcounter.html
+      - ../data/_lang_switch.html
 editor: source
 ---
 
@@ -41,27 +51,11 @@ Visiting Professor at *Sciences Po* (on leave from UCLA) \hfill 2017; 2021-2022.
 
 # Research
 
-## English
+{{< travaux documents langue >}}
 
-{{< include ../working-papers/en/Geerolf2017.qmd >}}
-Revision requested at American Economic Review
+## Available in French only
 
-{{< include ../working-papers/en/Geerolf2018a.qmd >}}
-
-{{< include ../working-papers/en/Geerolf2015.qmd >}}
-
-{{< include ../working-papers/en/Geerolf2018b.qmd >}}
-
-{{< include ../working-papers/en/Geerolf2019a.qmd >}}
-
-{{< include ../working-papers/en/Geerolf2019b.qmd >}}
-
-{{< include ../working-papers/en/Geerolf2019c.qmd >}}
-
-## Français
-
-<!-- Quel taux d'actualisation public ? -->
-{{< include ../working-papers/fr/Geerolf2019.qmd >}}
+{{< travaux documents ailleurs >}}
 
 # Invited Seminars (Selected)
 
@@ -131,11 +125,7 @@ CEPII Workshop: Interplay between finance and macroeconomics in a global integra
 
 # Teaching at UCLA
 
-{{< include ../teaching/en/Geerolf2014b.qmd >}}
-
-{{< include ../teaching/en/Geerolf2014a.qmd >}}
-
-{{< include ../teaching/en/Geerolf2016.qmd >}}
+{{< travaux cours langue >}}
 
 # Advising
 

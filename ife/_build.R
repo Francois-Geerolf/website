@@ -40,7 +40,7 @@ fichiers <- list.files(
   full.names = TRUE
 )
 
-fichiers <- fichiers[grepl("^\\./ife/", fichiers)]
+fichiers <- fichiers[grepl("^\\./(en/)?ife/", fichiers)]
 
 # Mesure du temps total
 debut_total <- Sys.time()

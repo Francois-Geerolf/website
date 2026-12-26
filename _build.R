@@ -45,6 +45,9 @@ fichiers <- list.files(
   full.names = T
 )
 
+# Page d'accueil anglaise -> https://fgeerolf.com/en/
+fichiers <- c(fichiers, "./en/index.qmd")
+
 # Remove index.qmd
 # fichiers <- setdiff(fichiers, "./index.qmd")
 

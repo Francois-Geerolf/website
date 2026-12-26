@@ -1,6 +1,10 @@
 ---
 title: IFE - Institut français d'économie
 lang: fr
+page: ife
+racine: ".."
+shortcodes:
+  - ../code/travaux.lua
 filters:
   - ../code/genderize-fr.lua
 author:
@@ -13,19 +17,25 @@ format:
     theme: [flatly, ../data/_fgeerolf.scss]
     embed-resources: false
     other-links:
-      - href: "https://fgeerolf.com/"
-        text: "Accueil"
+      - text: "Accueil"
+        href: "https://fgeerolf.com/"
         icon: house
       - text: "UCLA"
-        href: "https://fgeerolf.com/ucla/"
+        href: "https://fgeerolf.com/fr/ucla/"
       - text: "CEPII"
         href: "https://fgeerolf.com/cepii/"
       - text: "OFCE"
         href: "https://fgeerolf.com/ofce/"
     include-in-header:
       - text: |
+          <link rel="canonical" href="https://fgeerolf.com/ife/">
+          <link rel="alternate" hreflang="fr" href="https://fgeerolf.com/ife/">
+          <link rel="alternate" hreflang="en" href="https://fgeerolf.com/en/ife/">
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    include-after-body: ../statcounter.html
+          <style>.fg-langue { color: #6c757d; font-size: .9em; }</style>
+    include-after-body:
+      - ../statcounter.html
+      - ../data/_lang_switch.html
 editor: source
 ---
 
@@ -35,58 +45,14 @@ Travaux réalisés depuis le 1er juillet 2026 à l'[IFE](https://ife.eco) (Insti
 
 # Documents de travail
 
-## Français
+{{< travaux documents langue >}}
 
-<!-- L'indépendance de la statistique publique à l'épreuve du pouvoir d'achat -->
-{{< include ../working-papers/fr/Geerolf2026n.qmd >}}
+# Publications
 
-<!-- Un IPCH alternatif -->
-<!-- {{< include ../working-papers/fr/Geerolf2026l.qmd >}} -->
+## Articles, chapitres et notes
 
-<!-- Ce que vaut un euro chez le pharmacien -->
-{{< include ../working-papers/fr/Geerolf2026k.qmd >}}
+{{< travaux publications langue >}}
 
-<!-- CAS Pensions : l'Insee et la convention budgétaire -->
-<!-- {{< include ../working-papers/fr/Geerolf2026m.qmd >}} -->
+## Rapports et articles de recherche
 
-<!-- Mesurer l'évolution des salaires -->
-{{< include ../working-papers/fr/Geerolf2026j.qmd >}}
-
-<!-- Mesurer l'évolution des salaires dans le secteur privé -->
-{{< include ../working-papers/fr/Geerolf2026i.qmd >}}
-
-<!-- Mesurer l'évolution des salaires dans la fonction publique -->
-{{< include ../working-papers/fr/Geerolf2026h.qmd >}}
-
-<!-- Pouvoir d'achat : avant le vent, le thermomètre -->
-{{< include ../working-papers/fr/Geerolf2026g.qmd >}}
-
-<!-- La proie et l'ombre (réponse à Philippe Herlin) -->
-{{< include ../working-papers/fr/Geerolf2026o.qmd >}}
-
-## Anglais
-
-<!-- The Share of Inherited Wealth in France: Revisiting Flow-Based Estimates -->
-{{< include ../working-papers/en/Geerolf2026b.qmd >}}
-
-# Articles
-
-## Français
-
-<!-- Pouvoir d'achat : ce que masquent les revenus du patrimoine -->
-{{< include ../publications/fr/Geerolf2026c.qmd >}}
-
-<!-- L'harmonisation européenne de la mesure de l'inflation : un chantier inachevé -->
-{{< include ../publications/fr/Geerolf2026b.qmd >}}
-
-## Anglais
-
-<!-- The ECB’s monetary stance: time to balance the risks -->
-{{< include ../publications/en/Blot2026b.qmd >}}
-
-<!-- Purchasing power: what capital income conceals -->
-{{< include ../publications/en/Geerolf2026c.qmd >}}
-
-<!-- The European Harmonization of Inflation Measurement: an Unfinished Project -->
-{{< include ../publications/en/Geerolf2026b.qmd >}}
-
+{{< travaux publications ailleurs >}}

@@ -1,0 +1,60 @@
+---
+title: CEPII - French Center for Research and Expertise on the World Economy
+lang: en
+page: cepii
+racine: "../.."
+shortcodes:
+  - ../../code/travaux.lua
+author:
+  - name: François Geerolf
+    url: https://fgeerolf.com/en
+format:
+  html:
+    code-fold: false
+    toc: true
+    theme: [flatly, ../../data/_fgeerolf.scss]
+    embed-resources: false
+    other-links:
+      - text: "Home"
+        href: "https://fgeerolf.com/en/"
+        icon: house
+      - text: "UCLA"
+        href: "https://fgeerolf.com/ucla/"
+      - text: "OFCE"
+        href: "https://fgeerolf.com/en/ofce/"
+      - text: "IFE"
+        href: "https://fgeerolf.com/en/ife/"
+    include-in-header:
+      - text: |
+          <link rel="canonical" href="https://fgeerolf.com/en/cepii/">
+          <link rel="alternate" hreflang="fr" href="https://fgeerolf.com/cepii/">
+          <link rel="alternate" hreflang="en" href="https://fgeerolf.com/en/cepii/">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+          <style>.fg-langue { color: #6c757d; font-size: .9em; }</style>
+    include-after-body:
+      - ../../statcounter.html
+      - ../../data/_lang_switch.html
+editor: source
+---
+
+[![](../../files/cepii-logo.png){width=20%}](https://fgeerolf.com/en/cepii/)
+
+Work done for CEPII, notably as _Scientific Advisor_ to CEPII in 2020-2021 (while _Assistant Professor_ at UCLA).
+
+# Articles
+
+{{< travaux publications langue >}}
+
+# CEPII Blog
+
+See [the page](https://www.cepii.fr/blog/bi/contributeur.asp?auteur=François%20Geerolf) of the _CEPII Blog_ [(in French)]{.fg-langue}.
+
+# Public Debate
+
+{{< travaux tribunes langue >}}
+
+{{< travaux tribunes ailleurs >}}
+
+# Expert Work
+
+Parliamentary committee of inquiry into the factors behind the fall in the share of industry in French GDP and the means to relocate industry, notably pharmaceuticals, round table of young economists, September 30, 2021. [(in French)]{.fg-langue} [[<i class="fas fa-globe"></i> html](https://www.assemblee-nationale.fr/dyn/15/comptes-rendus/cecifccpi/l15cecifccpi2021007_compte-rendu)] [[<i class="fas fa-file-pdf"></i> pdf](https://www.assemblee-nationale.fr/dyn/15/comptes-rendus/cecifccpi/l15cecifccpi2021007_compte-rendu.pdf)]

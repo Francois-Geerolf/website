@@ -1,0 +1,257 @@
+# Travaux affichés sur les pages d'accueil (principale, OFCE, CEPII, IFE, UCLA), dans les deux langues.
+# Une seule fiche par travail, dans l'ordre d'affichage. Lu par code/travaux.lua.
+#   fr, en    fichier de la version française / anglaise (l'une ou l'autre suffit)
+#   pages     pages où le travail apparaît : accueil ofce cepii ife ucla
+#   original: en   travail bilingue écrit d'abord en anglais (classé avec la recherche sur les pages anglaises)
+#   ucla-fr, ucla-en   note ajoutée après la fiche, sur cette page et dans cette langue
+
+documents:
+  - en: working-papers/en/Geerolf2017.qmd
+    pages: accueil ucla
+    ucla-en: "Revision requested at American Economic Review"
+    ucla-fr: "Révision demandée par l'American Economic Review"
+  - en: working-papers/en/Geerolf2018a.qmd
+    pages: accueil ucla
+  - en: working-papers/en/Geerolf2015.qmd
+    pages: accueil ucla
+  - en: working-papers/en/Geerolf2018b.qmd
+    pages: accueil ucla
+  - en: working-papers/en/Geerolf2019a.qmd
+    pages: accueil ucla
+  - en: working-papers/en/Geerolf2019b.qmd
+    pages: accueil ucla
+  - en: working-papers/en/Geerolf2019c.qmd
+    pages: accueil ucla
+  - en: working-papers/en/Geerolf2020.qmd
+    pages: accueil
+  - fr: working-papers/fr/Geerolf2026n.qmd
+    en: working-papers/en/Geerolf2026n.qmd
+    pages: accueil ofce ife
+  - fr: working-papers/fr/Geerolf2026k.qmd
+    en: working-papers/en/Geerolf2026k.qmd
+    pages: accueil ofce ife
+  - fr: working-papers/fr/Geerolf2026p.qmd
+    en: working-papers/en/Geerolf2026p.qmd
+    pages: accueil
+  - fr: working-papers/fr/Geerolf2026j.qmd
+    en: working-papers/en/Geerolf2026j.qmd
+    pages: accueil ofce ife
+  - fr: working-papers/fr/Geerolf2026i.qmd
+    en: working-papers/en/Geerolf2026i.qmd
+    pages: accueil ofce ife
+  - fr: working-papers/fr/Geerolf2026h.qmd
+    en: working-papers/en/Geerolf2026h.qmd
+    pages: accueil ofce ife
+  - fr: working-papers/fr/Geerolf2026zd.qmd
+    en: working-papers/en/Geerolf2026b.qmd
+    original: en
+    pages: accueil ofce ife
+  - fr: working-papers/fr/Geerolf2026g.qmd
+    en: working-papers/en/Geerolf2026g.qmd
+    pages: accueil ofce ife
+  - fr: working-papers/fr/Geerolf2026o.qmd
+    en: working-papers/en/Geerolf2026o.qmd
+    pages: accueil ofce ife
+  - fr: working-papers/fr/Geerolf2026e.qmd
+    en: working-papers/en/Geerolf2026e.qmd
+    pages: accueil ofce
+  - fr: working-papers/fr/Geerolf2026d.qmd
+    en: working-papers/en/Geerolf2026d.qmd
+    pages: accueil ofce
+  - fr: working-papers/fr/Geerolf2026b.qmd
+    en: working-papers/en/Geerolf2026zg.qmd
+    pages: accueil ofce
+  - fr: working-papers/fr/Geerolf2026c.qmd
+    en: working-papers/en/Geerolf2026c.qmd
+    pages: accueil ofce
+  - fr: working-papers/fr/Geerolf2026a.qmd
+    en: working-papers/en/Geerolf2026zf.qmd
+    pages: accueil ofce
+  - fr: working-papers/fr/Geerolf2026ze.qmd
+    en: working-papers/en/Geerolf2026a.qmd
+    original: en
+    pages: accueil ofce
+  - fr: working-papers/fr/Geerolf2025c.qmd
+    en: working-papers/en/Geerolf2025c.qmd
+    pages: accueil ofce
+  - fr: working-papers/fr/Geerolf2025b.qmd
+    en: working-papers/en/Geerolf2025b.qmd
+    pages: accueil ofce
+  - fr: working-papers/fr/Geerolf2025a.qmd
+    pages: accueil ofce
+  - fr: working-papers/fr/Geerolf2021.qmd
+    pages: accueil ofce
+  - fr: working-papers/fr/Geerolf2019.qmd
+    pages: accueil ucla
+  - fr: working-papers/fr/Geerolf2019b.qmd
+    en: working-papers/en/Geerolf2019d.qmd
+    original: en
+    pages: accueil
+
+publications:
+  - en: publications/en/Blot2026b.qmd
+    pages: accueil ofce ife
+  - en: publications/en/Blot2026a.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2026c.qmd
+    en: publications/en/Geerolf2026c.qmd
+    pages: accueil ofce ife
+  - fr: publications/fr/Geerolf2026b.qmd
+    en: publications/en/Geerolf2026b.qmd
+    pages: accueil ofce ife
+  - fr: publications/fr/Geerolf2026a.qmd
+    en: publications/en/Geerolf2026a.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Audard2026.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2026e.qmd
+    en: publications/en/Geerolf2026e.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2026d.qmd
+    en: publications/en/Geerolf2026d.qmd
+    pages: accueil ofce
+  - en: publications/en/Creel2025.qmd
+    pages: accueil ofce
+  - en: publications/en/Blot2025b.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2025a.qmd
+    en: publications/en/Geerolf2025a.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Blot2025.qmd
+    en: publications/en/Blot2025.qmd
+    original: en
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2024d.qmd
+    en: publications/en/Geerolf2024d.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2024c.qmd
+    en: publications/en/Geerolf2024c.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2024b.qmd
+    en: publications/en/Geerolf2024b.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2024a.qmd
+    en: publications/en/Geerolf2024a.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Aurissergues2024.qmd
+    en: publications/en/Aurissergues2024.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2023c.qmd
+    en: publications/en/Geerolf2023c.qmd
+    pages: accueil ofce
+  - en: publications/en/Blot2023d.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2023b.qmd
+    en: publications/en/Geerolf2023b.qmd
+    pages: accueil ofce
+  - en: publications/en/Blot2023c.qmd
+    pages: accueil ofce
+  - en: publications/en/Blot2023b.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Dees2023.qmd
+    pages: accueil ofce
+  - en: publications/en/Blot2023a.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Antonin2023.qmd
+    en: publications/en/Antonin2023.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2023a.qmd
+    en: publications/en/Geerolf2023a.qmd
+    pages: accueil ofce
+  - en: publications/en/Blot2022.qmd
+    pages: accueil ofce
+  - en: publications/en/Geerolf2022c.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Allegre2022.qmd
+    en: publications/en/Geerolf2022b.qmd
+    original: en
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2022b.qmd
+    en: publications/en/Geerolf2022d.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Creel2022.qmd
+    en: publications/en/Creel2022.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2022.qmd
+    en: publications/en/Geerolf2022.qmd
+    pages: accueil ofce
+  - fr: publications/fr/Geerolf2021c.qmd
+    en: publications/en/Geerolf2021c.qmd
+    pages: accueil cepii
+  - fr: publications/fr/Geerolf2021b.qmd
+    en: publications/en/Geerolf2021b.qmd
+    pages: accueil cepii
+  - fr: publications/fr/Geerolf2021a.qmd
+    en: publications/en/Geerolf2021a.qmd
+    pages: accueil cepii
+  - fr: publications/fr/Geerolf2020b.qmd
+    en: publications/en/Geerolf2020b.qmd
+    pages: accueil cepii
+  - fr: publications/fr/Geerolf2020a.qmd
+    en: publications/en/Geerolf2020a.qmd
+    pages: accueil cepii
+  - fr: publications/fr/Geerolf2018b.qmd
+    en: publications/en/Geerolf2018b.qmd
+    pages: accueil cepii
+  - fr: publications/fr/Geerolf2018a.qmd
+    en: publications/en/Geerolf2018a.qmd
+    pages: accueil cepii
+
+tribunes:
+  - fr: public-debate/fr/Concialdi2025.qmd
+    en: public-debate/en/Concialdi2025.qmd
+    pages: accueil ofce
+  - fr: public-debate/fr/Geerolf2025.qmd
+    en: public-debate/en/Geerolf2025.qmd
+    pages: accueil ofce
+  - fr: public-debate/fr/Geerolf2021.qmd
+    pages: accueil cepii
+  - fr: public-debate/fr/Bensidoun2021.qmd
+    en: public-debate/en/Bensidoun2021.qmd
+    pages: accueil cepii
+  - fr: public-debate/fr/Geerolf2020.qmd
+    en: public-debate/en/Geerolf2020.qmd
+    pages: accueil cepii
+
+interviews:
+  - fr: public-debate/fr/Geerolf2025b.qmd
+    en: public-debate/en/Geerolf2025b.qmd
+    pages: accueil ofce
+  - fr: public-debate/fr/Geerolf2024a.qmd
+    pages: accueil ofce
+  - fr: public-debate/fr/Geerolf2022b.qmd
+    pages: accueil ofce
+  - fr: public-debate/fr/Geerolf2022.qmd
+    pages: accueil ofce
+
+interventions:
+  - fr: public-debate/fr/Geerolf2026.qmd
+    en: public-debate/en/Geerolf2026.qmd
+    pages: accueil ofce
+  - fr: public-debate/fr/EcalleGeerolf2025.qmd
+    en: public-debate/en/EcalleGeerolf2025.qmd
+    pages: accueil ofce
+  - fr: public-debate/fr/Geerolf2024b.qmd
+    pages: accueil ofce
+  - fr: public-debate/fr/Geerolf2022a.qmd
+    pages: accueil ofce
+
+cours:
+  - fr: teaching/fr/Geerolf2025.qmd
+    pages: accueil ofce
+  - fr: teaching/fr/Geerolf2024.qmd
+    pages: accueil ofce
+  - en: teaching/en/Geerolf2022.qmd
+    pages: accueil ofce
+  - en: teaching/en/Geerolf2021.qmd
+    pages: accueil ofce
+  - en: teaching/en/Geerolf2014b.qmd
+    pages: accueil ucla
+  - en: teaching/en/Geerolf2014a.qmd
+    pages: accueil ucla
+  - en: teaching/en/Geerolf2016.qmd
+    pages: accueil ucla
+
+these:
+  - en: publications/en/Geerolf2013.qmd
+    pages: accueil

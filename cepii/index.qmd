@@ -1,6 +1,10 @@
 ---
 title: CEPII - Centre d'études prospectives et d'informations internationales
 lang: fr
+page: cepii
+racine: ".."
+shortcodes:
+  - ../code/travaux.lua
 filters:
   - ../code/genderize-fr.lua
 author:
@@ -13,19 +17,25 @@ format:
     theme: [flatly, ../data/_fgeerolf.scss]
     embed-resources: false
     other-links:
-      - href: "https://fgeerolf.com/"
-        text: "Accueil"
+      - text: "Accueil"
+        href: "https://fgeerolf.com/"
         icon: house
       - text: "UCLA"
-        href: "https://fgeerolf.com/ucla/"
+        href: "https://fgeerolf.com/fr/ucla/"
       - text: "OFCE"
         href: "https://fgeerolf.com/ofce/"
       - text: "IFE"
         href: "https://fgeerolf.com/ife/"
     include-in-header:
       - text: |
+          <link rel="canonical" href="https://fgeerolf.com/cepii/">
+          <link rel="alternate" hreflang="fr" href="https://fgeerolf.com/cepii/">
+          <link rel="alternate" hreflang="en" href="https://fgeerolf.com/en/cepii/">
           <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    include-after-body: ../statcounter.html
+          <style>.fg-langue { color: #6c757d; font-size: .9em; }</style>
+    include-after-body:
+      - ../statcounter.html
+      - ../data/_lang_switch.html
 editor: source
 ---
 
@@ -35,37 +45,7 @@ Travaux réalisés pour le CEPII, notamment lorsque j'étais _Conseiller Scienti
 
 # Articles
 
-## En Français
-
-{{< include ../publications/fr/Geerolf2021b.qmd >}}
-
-{{< include ../publications/fr/Geerolf2021c.qmd >}}
-
-{{< include ../publications/fr/Geerolf2021a.qmd >}}
-
-{{< include ../publications/fr/Geerolf2020b.qmd >}}
-
-{{< include ../publications/fr/Geerolf2020a.qmd >}}
-
-{{< include ../publications/fr/Geerolf2018b.qmd >}}
-
-{{< include ../publications/fr/Geerolf2018a.qmd >}}
-
-## In English
-
-{{< include ../publications/en/Geerolf2021b.qmd >}}
-
-{{< include ../publications/en/Geerolf2021c.qmd >}}
-
-{{< include ../publications/en/Geerolf2021a.qmd >}}
-
-{{< include ../publications/en/Geerolf2020b.qmd >}}
-
-{{< include ../publications/en/Geerolf2020a.qmd >}}
-
-{{< include ../publications/en/Geerolf2018b.qmd >}}
-
-{{< include ../publications/en/Geerolf2018a.qmd >}}
+{{< travaux publications langue >}}
 
 # Blog du CEPII
 
@@ -73,11 +53,7 @@ Voir [la page](https://www.cepii.fr/blog/bi/contributeur.asp?auteur=François%20
 
 # Débat public
 
-{{< include ../public-debate/fr/Geerolf2021.qmd >}}
-
-{{< include ../public-debate/fr/Bensidoun2021.qmd >}}
-
-{{< include ../public-debate/fr/Geerolf2020.qmd >}}
+{{< travaux tribunes tous >}}
 
 # Expertise
 

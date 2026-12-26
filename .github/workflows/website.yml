@@ -6,11 +6,15 @@ on:
       - "*"
       - ".*"
       - "!*/**"
+      - "en/index.qmd"
+      - "code/travaux.lua"
   pull_request:
     paths:
       - "*"
       - ".*"
       - "!*/**"
+      - "en/index.qmd"
+      - "code/travaux.lua"
   schedule:
     - cron: '0 5 * * *'   # tous les jours à 05:00 UTC
 
