@@ -1,7 +1,7 @@
 section,rang,cle,icone,nom,precision,fichier,serie,freq,affiche,ecart,unite,dec,facteur,reel,page
+Salaires,1,salaire_net,,,,insee-cles-a,salaire_net,,,,,0,1,,
 Salaires,1,poste_prive,,,,cles-salaire-poste,poste_prive,,,,,0,1,,
 Salaires,1,poste_etat,,,,cles-salaire-poste,poste_etat,,,,,0,1,,
-Salaires,2,salaire_net,,,,insee-cles-a,salaire_net,,,,,0,1,,
 Salaires,2,smpt,,,,salaires,smpt,,,,,0,1,,
 Salaires,2,smic,,,,insee-cles-m,smic_net,,,,,0,1,,
 Salaires,2,,👩‍💼,Écart de salaire entre femmes et hommes,"secteur privé, en équivalent temps plein",insee-cles-a,ecart_salaire_fh,A,niveau,pt,%,1,1,,SALAIRES-ANNUELS
