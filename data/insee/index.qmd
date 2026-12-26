@@ -40,7 +40,7 @@ si_css()
 
 ## Chiffres clés {#chiffres-cles}
 
-L'économie et la société françaises en quelques chiffres, par thème : dernière valeur publiée, évolution sur un an et sur dix ans.
+D'abord le salaire réel, les prix (IPCH) et le pouvoir d'achat des ménages, puis le reste de l'économie. Les indicateurs principaux de chaque thème sont surlignés.
 
 ```{r, echo = F, output = "asis"}
 # Indicateurs : une ligne de _chiffres_cles.csv chacun ; séries : data/_series/,

@@ -198,7 +198,7 @@ tc_calcul <- function(l, fichier, col, base) {
 #         du dernier mois connu
 #   taux  hausse sur un an (%) corrigée de la hausse de l'IPCH sur un an (moyennes trimestrielles)
 tc_deflate <- c(smb = "fin", shboe = "fin", smpt = "moy", salaire_net = "moy", smic = "mois", nego_branches = "taux",
-                poste_prive = "moy", poste_etat = "moy")
+                poste_prive = "moy", poste_etat = "moy", niveau_vie = "moy")
 # Années estimées, faute de publication de l'Insee : signalées sous le chiffre.
 tc_estime <- list(poste_prive = c(2022, 2024), poste_etat = 2021:2023)
 
