@@ -1,0 +1,163 @@
+---
+title: "Italie"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+`italy` <-tribble(
+  ~source, ~dataset,
+  "oecd", "QNA",
+  "wdi", "NY.GDP.PCAP.PP.CD") %>%
+  arrange(source, dataset)
+# Version française de italy.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("italie")
+```
+
+# Dernières données
+
+## PIB réel depuis 2008 : l'Italie et l'Europe, la France, l'Allemagne, l'Espagne
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-rebased-fr")
+```
+
+## Croissance trimestrielle du PIB, pays européens
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-heatmap-fr")
+```
+
+## Composantes du PIB depuis 2019
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-components-fr")
+```
+
+## Inflation : totale et sous-jacente
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-big-countries-fr")
+```
+
+## Taux de chômage
+
+```{r}
+ig_d("eurostat", "une_rt_m", "IT-sex-fr")
+```
+
+## Sentiment économique : Italie, France, Allemagne, Espagne
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "ESI-FR-DE-IT-ES-fr")
+```
+
+## Production industrielle depuis 2019
+
+```{r}
+ig_d("eurostat", "sts_inpr_m", "FR-DE-IT-2019-fr")
+```
+
+## Dette publique
+
+```{r}
+ig_d("eurostat", "gov_10q_ggdebt", "FR-DE-IT-ES-NL-fr")
+```
+
+## Dette et déficit, pays de l'UE
+
+```{r}
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-scatter-fr")
+```
+
+# PIB et productivité
+
+## PIB par habitant : l'Italie et les États-Unis, la zone euro, la France
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-FRA-ITA-2000")
+```
+
+## PIB par habitant en SPA, pays européens
+
+```{r}
+ig_d("eurostat", "tec00114", "glance-ranking-fr")
+```
+
+## Productivité horaire du travail
+
+```{r}
+ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-productivity-fr")
+```
+
+## Exportations nettes : Italie, Portugal
+
+```{r}
+ig_d("oecd", "QNA_NX", "NX-VOBARSA-ITA-PRT-fr")
+```
+
+# Les jeunes
+
+## Chômage des jeunes : Grèce, Espagne, Italie, Portugal
+
+```{r}
+ig_d("eurostat", "tipslm80", "EL-ES-IT-PT-fr")
+```
+
+## Taux de NEET (15-29 ans)
+
+```{r}
+ig_d("eurostat", "edat_lfse_18", "NEET-EA21-IT-ES-EL-DE-fr")
+```
+
+## Émigration des jeunes adultes d'Europe du Sud
+
+```{r}
+ig_d("eurostat", "migr_emi2", "emigration-young-south-fr")
+```
+
+# Démographie
+
+## Naissances (cumul sur 12 mois) : Allemagne, France, Italie
+
+```{r}
+ig_d("eurostat", "demo_fmonth", "DE-FR-IT-1980-12months")
+```
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "politique-monetaire",
+        "europe-comparaisons",
+        "inflation-en-europe",
+        "allemagne",
+        "macro-france",
+        "italie",
+        "pologne",
+        "grece") |>
+  theme_file_updates()
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("italie") |>
+  source_dataset_file_updates()
+```
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

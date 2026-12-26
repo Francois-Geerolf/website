@@ -37,7 +37,7 @@ ig_d("insee", "CNT-2020-CB", "CNT-2020-CB-productivite")
 ## Productivité horaire trimestrielle en Europe, base 100 en 2000
 
 ```{r}
-ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-productivity")
+ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-productivity-fr")
 ```
 
 ## Productivité horaire : France, Allemagne, Italie depuis 2010
@@ -49,13 +49,13 @@ ig_d("eurostat", "namq_10_lp_ulc", "RLPRHW-PER-FR-DE-IT-2010")
 ## Coûts salariaux unitaires, glissement annuel
 
 ```{r}
-ig_d("eurostat", "namq_10_lp_ulc", "NULC-PER-GROWTH-EA20-FR-DE-IT-ES")
+ig_d("eurostat", "namq_10_lp_ulc", "NULC-PER-GROWTH-EA20-FR-DE-IT-ES-fr")
 ```
 
 ## Productivité et coûts salariaux unitaires depuis fin 2019
 
 ```{r}
-ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-scatter")
+ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-scatter-fr")
 ```
 
 # France sur longue période
@@ -89,31 +89,31 @@ ig_d("insee", "T_6212", "total")
 ## PIB par heure travaillée, par pays
 
 ```{r}
-ig_d("oecd", "PDB_LV", "PDB_LV-rank-GDPHRS")
+ig_d("oecd", "PDB_LV", "PDB_LV-rank-GDPHRS-fr")
 ```
 
 ## France vs. États-Unis : décomposition du PIB par habitant
 
 ```{r}
-ig_d("oecd", "PDB_LV", "PDB_LV-FRA-USA-components")
+ig_d("oecd", "PDB_LV", "PDB_LV-FRA-USA-components-fr")
 ```
 
 ## Écart de PIB par habitant avec les États-Unis, par pays
 
 ```{r}
-ig_d("oecd", "PDB_LV", "PDB_LV-gap-decomposition")
+ig_d("oecd", "PDB_LV", "PDB_LV-gap-decomposition-fr")
 ```
 
 ## Productivité horaire, Europe du Sud vs. France et Allemagne
 
 ```{r}
-ig_d("oecd", "PDB_LV", "GDPHRS-ITA-DEU-GRC-ESP-PRT-FRA")
+ig_d("oecd", "PDB_LV", "GDPHRS-ITA-DEU-GRC-ESP-PRT-FRA-fr")
 ```
 
 ## Rattrapage (ou décrochage) vis-à-vis des États-Unis, 2000-2023
 
 ```{r}
-ig_d("oecd", "PDB_LV", "PDB_LV-catchup-GDPHRS")
+ig_d("oecd", "PDB_LV", "PDB_LV-catchup-GDPHRS-fr")
 ```
 
 # Croissance de la productivité
@@ -121,19 +121,19 @@ ig_d("oecd", "PDB_LV", "PDB_LV-catchup-GDPHRS")
 ## PIB par heure travaillée, base 100 en 1995
 
 ```{r}
-ig_d("oecd", "PDB_GR", "PDB_GR-lines-GDPHRS")
+ig_d("oecd", "PDB_GR", "PDB_GR-lines-GDPHRS-fr")
 ```
 
 ## Ralentissement : 1995-2007 vs. 2007-2023
 
 ```{r}
-ig_d("oecd", "PDB_GR", "PDB_GR-dumbbell-GDPHRS")
+ig_d("oecd", "PDB_GR", "PDB_GR-dumbbell-GDPHRS-fr")
 ```
 
 ## Comptabilité de la croissance : capital TIC, autre capital, PGF
 
 ```{r}
-ig_d("oecd", "PDB_GR", "PDB_GR-growth-accounting-FRA-USA")
+ig_d("oecd", "PDB_GR", "PDB_GR-growth-accounting-FRA-USA-fr")
 ```
 
 # Heures travaillées
@@ -141,7 +141,7 @@ ig_d("oecd", "PDB_GR", "PDB_GR-growth-accounting-FRA-USA")
 ## Heures annuelles par travailleur, depuis 1970
 
 ```{r}
-ig_d("oecd", "ANHRS", "ANHRS-long-run")
+ig_d("oecd", "ANHRS", "ANHRS-long-run-fr")
 ```
 
 # Bases de données

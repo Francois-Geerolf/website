@@ -1,0 +1,169 @@
+---
+title: "La courbe de Phillips"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+# Version française de phillips.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("courbe-de-phillips")
+```
+
+# Dernières données
+
+## États-Unis : inflation (CPI) et chômage depuis 2011
+
+```{r}
+ig_d("fred", "phillips", "CPIAUCSL-UNRATE-2010-fr")
+```
+
+## Zone euro : inflation sous-jacente et chômage
+
+```{r}
+ig_d("ecb", "phillips", "XEF000-UNEH-fr")
+```
+
+## Europe : hausse des salaires et chômage selon les pays, dernière année
+
+```{r}
+ig_d("eurostat", "phillips", "fg-ph-cross-fr")
+```
+
+## Europe : courbes de Phillips salariales par pays, 2003-2012, 2013-2019, 2020-
+
+```{r}
+ig_d("eurostat", "phillips", "fg-ph-scatter-fr")
+```
+
+# États-Unis
+
+## Une courbe de Phillips plus plate : variation de l'inflation et écart de chômage
+
+```{r}
+ig_d("fred", "phillips", "us-flattening-fr")
+```
+
+## Persistance de l'inflation et pente de la courbe de Phillips (estimations glissantes)
+
+```{r}
+ig_d("fred", "phillips", "rolling-US-1980-fr")
+```
+
+## Hausse des salaires et chômage depuis 1945
+
+```{r}
+ig_d("fred", "phillips", "us-history-wage-fr")
+```
+
+## Bretton Woods et changes flexibles, 1947-2020
+
+```{r}
+ig_d("fred", "phillips", "UNRATE-CPIAUCSL-1947-2020-fr")
+```
+
+# Zone euro
+
+## Inflation et chômage, 1998-2015 et 2015-2020
+
+```{r}
+ig_d("ecb", "phillips", "ecb-1998-2015-2020-fr")
+```
+
+## Chômage et chômage structurel (NAWRU, Commission européenne)
+
+```{r}
+ig_d("ameco", "ZNAWRU", "EA19-unemp-vs-nawru-fr")
+```
+
+# Pays de l'OCDE, par décennie (jusqu'en 2025)
+
+```{r}
+ig_d("oecd", "phillips", "phillips-decades-big4-fr")
+```
+
+# La courbe de Phillips d'origine, Royaume-Uni
+
+## Hausse des salaires et chômage, 1860-1915
+
+```{r}
+ig_d("fred", "phillips", "uk-1860-1915-colors-new2-fr")
+```
+
+## Avec les prix
+
+```{r}
+ig_d("fred", "phillips", "uk-1860-1915-with-prices-fr")
+```
+
+# Eurostat : salaires, coûts salariaux unitaires et chômage
+
+## Grèce
+
+```{r}
+ig_d("eurostat", "phillips", "nama-10-lp-ulc-EL-fr")
+```
+
+## France
+
+```{r}
+ig_d("eurostat", "phillips", "nama-10-lp-ulc-FR-fr")
+```
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "inflation-france",
+        "salaires",
+        "anticipations-inflation") |>
+  theme_file_updates()
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("courbe-de-phillips") |>
+  source_dataset_file_updates()
+```
+
+# Bibliographie
+
+## Anglais
+
+{{< include ../working-papers/en/Geerolf2023.qmd >}}
+
+{{< include ../working-papers/en/Geerolf2022.qmd >}}
+
+{{< include ../working-papers/en/Geerolf2019d.qmd >}}
+
+{{< include ../publications/en/Geerolf2021b.qmd >}}
+
+{{< include ../publications/en/Geerolf2021a.qmd >}}
+
+{{< include ../working-papers/en/Geerolf2020.qmd >}}
+
+## Français
+
+{{< include ../working-papers/fr/Geerolf2019b.qmd >}}
+
+{{< include ../publications/fr/Geerolf2021b.qmd >}}
+
+{{< include ../publications/fr/Geerolf2021a.qmd >}}
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

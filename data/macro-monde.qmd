@@ -1,0 +1,159 @@
+---
+title: "Macroéconomie mondiale : indicateurs clés"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+# Version française de macro.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("macro-monde")
+```
+
+# Dernières données
+
+## Tableau de bord des Perspectives économiques de l'OCDE
+
+```{r}
+ig_d("oecd", "EO", "EO-dashboard-heatmap-fr")
+```
+
+## Croissance du PIB réel prévue pour 2027
+
+```{r}
+ig_d("oecd", "EO", "EO-growth-ranking-fr")
+```
+
+## France, Allemagne, États-Unis : indicateurs clés depuis 2000
+
+```{r}
+ig_d("oecd", "EO", "EO-indicators-since-2000-fr")
+```
+
+## PIB réel depuis 2019 : grandes économies
+
+```{r}
+ig_d("oecd", "KEI", "KEI-index-major-economies-fr")
+```
+
+## Croissance cumulée depuis 2019, pays de l'OCDE
+
+```{r}
+ig_d("oecd", "KEI", "KEI-growth-since-2019-fr")
+```
+
+## Taux de chômage, dernier mois
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "ranked-latest-fr")
+```
+
+## PIB par habitant, en % du niveau américain : 2000 et 2025
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "QNA_EXPENDITURE_CAPITA-dumbbell-us-fr")
+```
+
+# États-Unis, zone euro, France
+
+
+## PIB par habitant, PPA
+
+### Ensemble
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.PP.CD", "US-XC-FR-base-100", root = "fr/data")
+```
+
+
+
+
+
+### 2008-
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.PP.CD", "US-XC-FR-base-100-2008", root = "fr/data")
+```
+
+
+
+
+
+## PIB réel par habitant, PPA (dollars internationaux constants de 2021)
+
+### 1990-
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.PP.KD", "US-XC-FR-base-100", root = "fr/data")
+```
+
+
+
+### 2008-
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.PP.KD", "US-XC-FR-base-100-2008", root = "fr/data")
+```
+
+
+
+
+## PIB par habitant
+
+### 1960-
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.CD", "US-XC-FR-base-100", root = "fr/data")
+```
+
+
+
+
+### 2008-
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.CD", "US-XC-FR-base-100-2008", root = "fr/data")
+```
+
+
+## PIB réel par habitant
+
+### 1960-
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.KD", "US-XC-FR-base-100", root = "fr/data")
+```
+
+
+
+
+### 2008-
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.KD", "US-XC-FR-base-100-2008", root = "fr/data")
+```
+
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("macro-monde") |>
+  source_dataset_file_updates()
+```
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

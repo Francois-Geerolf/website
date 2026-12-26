@@ -59,7 +59,7 @@ ig_d("insee", "t_recapAgent_val", "t_recapAgent_val-b9nf")
 ## Europe : taux d'épargne des ménages
 
 ```{r}
-ig_d("eurostat", "nasq_10_ki", "ki-new-heatmap")
+ig_d("eurostat", "nasq_10_ki", "ki-new-heatmap-fr")
 ```
 
 :::
@@ -143,13 +143,13 @@ ig_d("eurostat", "nasq_10_ki", "SRGS14S15-FR-DE-IT-ES-EA20-2015")
 ## Revenu réel et taux d'épargne depuis 2019
 
 ```{r}
-ig_d("eurostat", "nasq_10_ki", "ki-new-scatter")
+ig_d("eurostat", "nasq_10_ki", "ki-new-scatter-fr")
 ```
 
 ## OCDE : épargne et investissement de la nation
 
 ```{r}
-ig_d("oecd", "QNA_INC_SAV", "QNA_INC_SAV-saving-investment")
+ig_d("oecd", "QNA_INC_SAV", "QNA_INC_SAV-saving-investment-fr")
 ```
 
 :::
@@ -262,7 +262,7 @@ ig_b("GarbintiLamarche2014", "graphique3")
 ## Europe : par quintile
 
 ```{r}
-ig_d("eurostat", "icw_sr_03", "fg-sr03-profile")
+ig_d("eurostat", "icw_sr_03", "fg-sr03-profile-fr")
 ```
 
 :::

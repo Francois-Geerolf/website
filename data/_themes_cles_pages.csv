@@ -97,3 +97,24 @@ business-cycle,FR,,pib_trim climat climat_emploi confiance ipi conso_biens ipc c
 environment,FR,,ges@FR ges@EU ges_an@FR ges_an@DE renouvelables@FR renouvelables@DE renouvelables@EU renouv_elec@FR renouv_transport@FR co2
 public-finances,FR,,solde_fr depenses_fr po dette_fr dette_eur interets depenses@EA prelevements@EA solde@EA
 public-spending,FR,,depenses_fr dep_social@FR dep_vieillesse dep_sante dep_enseignement dep_economie dep_defense remun_publique@FR invest_public@FR interets_pib@FR depenses@EA
+inflation-en-europe,,,inflation@EA sousjacente@EA infl_services infl_alim infl_energie inflation@DE inflation@FR inflation@IT inflation@ES inflation@EU
+inflation-en-europe-2017,,2017-01-01,inflation@EA sousjacente@EA infl_services infl_alim infl_energie inflation@DE inflation@FR inflation@IT inflation@ES
+anticipations-inflation,,,ces_1an spf michigan t5y5 antic_1an antic_5ans inflation@EA inflation@US
+macro-monde,,,pib@US pib@EA pib@JP pib@GB pib@CN inflation@US inflation@EA inflation@JP inflation@GB inflation@CN chomage@US chomage@EA chomage@JP
+investissement,,,investissement@EA investissement@DE investissement@FR investissement@IT investissement@ES investissement@US invest_snf@EA invest_public@EA invest_public@DE invest_public@FR
+commerce-exterieur,,,courant@US courant@CN courant@DE courant@FR courant_ea biens_us biens_ea solde_biens parts_marche@US parts_marche@DE parts_marche@FR
+courbe-de-phillips,,,chomage@US inflation@US sousjacente@US ahe chomage@EA inflation@EA sousjacente@EA remuneration_ea chomage@FR inflation@FR
+dette,,,pib_dette_totale@US pib_dette_totale@EA pib_dette_totale@FR pib_dette_totale@JP pib_dette_totale@CN dette_menages_pib@US dette_menages_pib@FR dette_entreprises@US dette_entreprises@FR dette_entreprises@CN service_dette@US service_dette@FR
+politique-monetaire,,,dfr fed taux_directeur@GB taux_directeur@JP estr effr inflation@EA inflation@US bilan_bce bilan_fed taux_entreprises_ea taux_immo_ea
+monnaie,,,m1 m3 prets_menages prets_entreprises bilan_bce titres_bce excedent_liquidite billets m2 bilan_fed
+actions,,,sp500 nasdaq stoxx cac40 dax msci msci_em
+marches-financiers,,,sp500 stoxx cac40 msci obl10@US obl10@DE cds@FR cds@IT cds@ES ciss
+finance-internationale,,,courant@US courant@DE courant@FR courant@CN courant_ea pen_ea pen@DE pen@FR pen@IT target@DE target@FR target@IT credit_dollar
+allemagne,DE,,pib@DE production@DE inflation@DE sousjacente@DE chomage@DE taux_emploi@DE dette@DE solde@DE obl10@DE courant@DE pib_hab@DE cout_travail@DE
+italie,IT,,pib@IT inflation@IT sousjacente@IT chomage@IT taux_emploi@IT dette@IT solde@IT ecart10@IT courant@IT pib_hab@IT esi@IT
+etats-unis,US,,pib@US inflation@US pce_core chomage@US payrolls ahe epargne@US fed solde@US dette@US courant@US pib_hab@US
+europe-comparaisons,,,pib@EA pib@EU pib@DE pib@FR pib@IT pib@ES inflation@EA inflation@EU chomage@EA chomage@EU dette@EA dette@EU
+capacites-inemployees,,,chomage@EA chomage_jeunes@EA chomage@FR chomage@DE chomage@IT chomage@ES taux_emploi@EA pib@EA sousjacente@EA remuneration_ea prets_menages
+etats-unis-europe,,,pib@US pib@EA inflation@US inflation@EA chomage@US chomage@EA fed dfr pib_hab@US pib_hab@EA pib_heure@US pib_heure@EA dette@US dette@EA
+etats-unis-france,,,pib@US pib_trim inflation@US inflation@FR chomage@US chomage@FR taux_emploi@US taux_emploi@FR pib_hab@US pib_hab@FR pib_heure@US pib_heure@FR heures@US heures@FR
+lois-de-pareto,,,patrimoine_top10 patrimoine_top10_ea top1_us gini_fr d9_d1 salaire_net patrimoine_median

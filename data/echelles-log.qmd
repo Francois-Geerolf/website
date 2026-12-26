@@ -65,7 +65,7 @@ ig_d("log", "echelles-log-article", "stylise-echelles-log-both")
 ### Loi de Moore
 
 ```{r}
-ig_d("log", "microprocessor-trend-data", "transistors-echelles-log-both")
+ig_d("log", "microprocessor-trend-data", "transistors-echelles-log-both-fr")
 ```
 
 ## L'échelle linéaire exagère les hausses récentes
@@ -73,13 +73,13 @@ ig_d("log", "microprocessor-trend-data", "transistors-echelles-log-both")
 ### Prix à la consommation aux États-Unis
 
 ```{r}
-ig_d("fred", "cpi", "CPIAUCNS-echelles-log-both")
+ig_d("fred", "cpi", "CPIAUCNS-echelles-log-both-fr")
 ```
 
 ### Nasdaq
 
 ```{r}
-ig_d("fred", "log", "NASDAQCOM-echelles-log-both")
+ig_d("fred", "log", "NASDAQCOM-echelles-log-both-fr")
 ```
 
 ## L'échelle linéaire masque les ruptures de pente
@@ -303,7 +303,7 @@ ig_d("shiller", "cpi", "cpi-bind")
 ## Fred
 
 ```{r}
-ig_d("fred", "cpi", "CPIAUCSL-bind")
+ig_d("fred", "cpi", "CPIAUCSL-bind-fr")
 ```
 
 

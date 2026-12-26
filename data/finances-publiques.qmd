@@ -48,7 +48,7 @@ ig_d("insee", "t_3201", "t_3201-solde")
 ## Dépenses et recettes en Europe
 
 ```{r}
-ig_d("eurostat", "gov_10a_main", "gov-main-scatter")
+ig_d("eurostat", "gov_10a_main", "gov-main-scatter-fr")
 ```
 
 :::
@@ -104,19 +104,19 @@ ig_d("insee", "t_3217", "taxe-fonciere")
 ### Par type d'impôt
 
 ```{r}
-ig_d("eurostat", "gov_10a_taxag", "gov-taxag-mix")
+ig_d("eurostat", "gov_10a_taxag", "gov-taxag-mix-fr")
 ```
 
 ### Grands pays, 1995-
 
 ```{r}
-ig_d("eurostat", "gov_10a_taxag", "gov-taxag-lines")
+ig_d("eurostat", "gov_10a_taxag", "gov-taxag-lines-fr")
 ```
 
 ### Recettes par source
 
 ```{r}
-ig_d("eurostat", "gov_10a_main", "gov-main-revenue")
+ig_d("eurostat", "gov_10a_main", "gov-main-revenue-fr")
 ```
 
 :::
@@ -160,19 +160,19 @@ ig_d("insee", "t_3201", "3-20-1-19-9")
 ### Par type
 
 ```{r}
-ig_d("eurostat", "gov_10a_main", "gov-main-spending")
+ig_d("eurostat", "gov_10a_main", "gov-main-spending-fr")
 ```
 
 ### Par fonction
 
 ```{r}
-ig_d("eurostat", "gov_10a_exp", "gov-exp-stack")
+ig_d("eurostat", "gov_10a_exp", "gov-exp-stack-fr")
 ```
 
 ### Grands pays, 1995-
 
 ```{r}
-ig_d("eurostat", "gov_10a_main", "gov-main-lines")
+ig_d("eurostat", "gov_10a_main", "gov-main-lines-fr")
 ```
 
 :::

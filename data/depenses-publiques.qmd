@@ -72,7 +72,7 @@ ig_d("insee", "t_compteapu_val", "t_compteapu_val-dumbbell")
 ## Europe, dernière année
 
 ```{r}
-ig_d("eurostat", "tec00023", "glance-ranking")
+ig_d("eurostat", "tec00023", "glance-ranking-fr")
 ```
 
 :::
@@ -102,7 +102,7 @@ ig_d("insee", "t_3201", "3-20-1-19")
 ## Comparaison européenne
 
 ```{r}
-ig_d("eurostat", "gov_10a_main", "gov-main-spending")
+ig_d("eurostat", "gov_10a_main", "gov-main-spending-fr")
 ```
 
 :::
@@ -114,25 +114,25 @@ ig_d("eurostat", "gov_10a_main", "gov-main-spending")
 ## Europe, par fonction
 
 ```{r}
-ig_d("eurostat", "gov_10a_exp", "gov-exp-stack")
+ig_d("eurostat", "gov_10a_exp", "gov-exp-stack-fr")
 ```
 
 ## Europe, tableau
 
 ```{r}
-ig_d("eurostat", "gov_10a_exp", "gov-exp-heat")
+ig_d("eurostat", "gov_10a_exp", "gov-exp-heat-fr")
 ```
 
 ## Défense, santé, éducation, protection sociale
 
 ```{r}
-ig_d("eurostat", "gov_10a_exp", "gov-exp-lines")
+ig_d("eurostat", "gov_10a_exp", "gov-exp-lines-fr")
 ```
 
 ## Défense, 2021 et dernière année
 
 ```{r}
-ig_d("eurostat", "gov_10a_exp", "gov-exp-defence")
+ig_d("eurostat", "gov_10a_exp", "gov-exp-defence-fr")
 ```
 
 ## Maladie, vieillesse, survivants (France)
@@ -156,7 +156,7 @@ ig_d("insee", "t_compteapu_val", "PIB-D41")
 ## Europe
 
 ```{r}
-ig_d("eurostat", "gov_10q_ggnfa", "gov-ggnfa-interest")
+ig_d("eurostat", "gov_10q_ggnfa", "gov-ggnfa-interest-fr")
 ```
 
 :::

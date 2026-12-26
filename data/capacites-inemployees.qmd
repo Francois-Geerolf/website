@@ -1,0 +1,278 @@
+---
+title: "Capacités inemployées en zone euro"
+metadata-files: 
+  - _common_fr.yml
+---
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+knitr::opts_chunk$set(echo = T)
+# Version française de europe-slack.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+# Info
+
+Les **capacités inemployées**, c'est-à-dire l'écart entre ce que l'économie produit et ce qu'elle *pourrait*
+produire sans accroître l'inflation, ne s'observent pas directement. Cette page
+réunit les indices qui, pris ensemble, suggèrent que la zone euro
+a gardé des capacités inemployées importantes et durables pendant la plus grande partie de la décennie
+qui a suivi la crise de 2008, et qu'il en reste aujourd'hui.
+
+Chaque graphique vient de la page de sa base de données ; ils sont ici classés
+par thème.
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("capacites-inemployees")
+```
+
+# La situation actuelle
+
+Survolez les graphiques interactifs pour lire les chiffres de chaque période.
+
+Les derniers chiffres, avant les données de plus long terme ci-dessous.
+
+## Taux de chômage : dernier mois et 10 ans plus tôt
+
+```{r}
+ig_d("eurostat", "une_rt_m", "glance-ranking-fr")
+```
+
+## Taux de chômage depuis 2000 : zone euro et quatre grands pays
+
+```{r}
+hc_chomage_pays(codes = c("EA21", "FR", "DE", "IT", "ES"))
+```
+
+## Chômage des jeunes : 2025 et 2015
+
+```{r}
+ig_d("eurostat", "tipslm80", "glance-ranking-fr")
+```
+
+## PIB réel depuis le Covid-19
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop-fr")
+```
+
+## PIB réel depuis 2015 : zone euro et quatre grands pays
+
+```{r}
+hc_pib_pays()
+```
+
+## Sentiment économique dans la zone euro
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "gl-ea-area-fr")
+```
+
+# Écart de production et production potentielle
+
+## Europe et États-Unis depuis 1999
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-1999-flags-fr")
+```
+
+
+## Europe, États-Unis, OCDE
+
+### 2011-
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-OECD-2011-new-english-fr")
+```
+
+### 2019-
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-OECD-2019-new-english-fr")
+```
+
+
+
+
+
+
+## AMECO : écart de production, zone euro et quatre grands pays
+
+Selon les comptes de la Commission européenne elle-même, la zone euro est restée sous son potentiel de 2009 à 2016, avec un écart de près de 10 % du PIB potentiel en Espagne et de 5 % en Italie au creux de 2013.
+
+```{r}
+ig_d("ameco", "AVGDGP", "EA19-DEU-FRA-ITA-ESP-fr")
+```
+
+## OCDE : zone euro et États-Unis
+
+La zone euro a connu une *double récession* (2011-2013) que les États-Unis n'ont pas
+connue : l'écart de production s'est creusé une seconde fois quand la politique budgétaire
+s'est durcie et que la crise des dettes souveraines s'est étendue.
+
+```{r}
+ig_d("oecd", "EO_GAP", "EA17-USA-fr")
+```
+
+# Chômage et écart de chômage
+
+## Chômage dans la zone euro depuis 2000
+
+```{r}
+ig_d("eurostat", "une_rt_m", "EA21-since-1998-fr")
+```
+
+## Zone euro et quatre grands pays
+
+L'agrégat cache une dispersion forte et durable : en Espagne et en Italie, le
+chômage est resté supérieur à 10 % pendant la plus grande partie des années 2010.
+
+```{r}
+ig_d("eurostat", "une_rt_m", "EA21-FR-DE-IT-ES-2002-fr")
+```
+
+## Chômage effectif et NAWRU
+
+Dans le dernier millésime, l'estimation AMECO du chômage *structurel* (le NAWRU)
+de la zone euro baisse presque sans interruption après 2009, de 9,3 % à 6,6 % en 2025, alors même
+que le chômage effectif est monté à 12,1 % en 2013. Le chômage effectif est resté supérieur au
+NAWRU de 2009 à 2021.
+
+```{r}
+ig_d("ameco", "ZNAWRU", "EA19-unemp-vs-nawru-fr")
+```
+
+## Le NAWRU de l'Espagne, millésime par millésime
+
+Les estimations faites pendant la crise étaient très différentes. Dans le millésime 2013, le NAWRU
+de l'Espagne passe de 11,9 % en 2007 à 23,7 % en 2013 : il suit le chômage effectif,
+ce qui requalifie du chômage conjoncturel en chômage structurel et réduit d'autant les capacités
+inemployées mesurées. Dans le millésime 2026, l'estimation pour 2013 n'est plus que de 16,9 %.
+
+```{r}
+ig_d("ameco", "ZNAWRU", "ESP-odd-vintages-fr")
+```
+
+# Le sous-emploi au sens large
+
+## Sous-emploi au sens large d'Eurostat : zone euro et quatre grands pays
+
+Le taux de chômage sous-estime les capacités inemployées. La mesure large d'Eurostat ajoute
+les personnes à temps partiel subi, celles qui sont disponibles pour travailler mais ne cherchent pas d'emploi, et
+celles qui en cherchent un sans être immédiatement disponibles. Selon cette mesure, environ une personne sur
+sept de la population active élargie de la zone euro était sous-employée même en
+2018-2019.
+
+```{r}
+ig_d("eurostat", "lfsi_sla_q", "SLACK-EA20-FR-DE-ES-IT-fr")
+```
+
+## Ce que le taux de chômage ne mesure pas
+
+Au-delà des chômeurs, trois groupes forment le sous-emploi au sens large : les personnes à temps
+partiel qui veulent travailler davantage, celles qui sont disponibles mais ne cherchent pas
+d'emploi, et celles qui en cherchent un sans être immédiatement disponibles. Ensemble, elles
+ajoutent plusieurs points de pourcentage de la population active élargie.
+
+```{r}
+ig_d("eurostat", "lfsi_sla_q", "EA20-slack-components-fr")
+```
+
+## Temps partiel subi
+
+Le temps partiel subi, c'est-à-dire celui des personnes qui travaillent à temps partiel faute
+de trouver un temps plein, a augmenté d'environ moitié en France, doublé en Italie et plus que doublé en Espagne et en Grèce dans la décennie qui a suivi 2008, alors qu'il *baissait* en Allemagne.
+
+```{r}
+ig_d("oecd", "INVPT_I", "SHINV-EMP-FRA-DEU-ITA-ESP-GRC-fr")
+```
+
+
+
+# La demande adressée aux entreprises
+
+## Opinion sur les carnets de commandes, industrie de la zone euro
+
+Dans l'enquête de la Commission européenne auprès de l'industrie, le solde des entreprises jugeant
+leurs carnets de commandes « supérieurs » ou « inférieurs » à la normale est resté très négatif de 2008
+à 2013, s'est redressé vers 2017-2018 puis en 2021-2022, et est de nouveau négatif depuis fin 2022 : pendant de longues périodes, ce sont les
+clients qui ont manqué, et non les capacités.
+
+```{r}
+ig_d("eurostat", "ei_bsin_m_r2", "BS-IOB-EA20-2000-fr")
+```
+
+# Des compétences sous-employées
+
+## Chômage dans la zone euro selon le niveau de diplôme
+
+Les plus diplômés ont été touchés aussi : le taux de chômage des
+diplômés du supérieur de la zone euro est passé d'environ 4 % en 2008 à plus de 7 % en 2013, et n'a retrouvé son niveau de 2008 qu'en 2022,
+signe que le manque d'emplois concernait toute l'économie et ne tenait pas
+aux qualifications.
+
+```{r}
+ig_d("eurostat", "lfsa_urgaed", "EA-unemployment-by-education-fr")
+```
+
+# Les jeunes : chômage, inactivité, émigration
+
+## Chômage des jeunes
+
+### Allemagne, Grèce, Italie, Espagne et zone euro
+
+```{r}
+ig_d("eurostat", "tipslm80", "EA20-EL-ES-IT-DE-fr")
+```
+
+###
+
+## Taux de NEET (15-29 ans) : ni en emploi, ni en études, ni en formation
+
+```{r}
+ig_d("eurostat", "edat_lfse_18", "NEET-EA21-IT-ES-EL-DE-fr")
+```
+
+## Émigration des jeunes adultes d'Europe du Sud
+
+Quand le marché du travail national reste dégradé, les travailleurs partent. L'émigration des
+20-34 ans depuis l'Italie a augmenté pendant les années 2010 et progresse encore ;
+celle d'Espagne et de Grèce a culminé pendant la crise. (La série espagnole
+comprend aussi de nombreux ressortissants étrangers qui repartent : le
+niveau est donc à lire avec prudence, c'est l'évolution qui compte.)
+
+```{r}
+ig_d("eurostat", "migr_emi2", "emigration-young-south-fr")
+```
+
+# Une faible demande de crédit
+
+## Enquête sur la distribution du crédit : demande de crédit des ménages
+
+Pourcentage net des banques de la zone euro qui déclarent une hausse de la demande de crédit des ménages au cours des
+trois derniers mois. Il a été négatif à la fois pour le crédit à la consommation et pour les crédits à l'habitat de
+2008T1 à 2009T2, de 2011T2 à 2013T3 et de 2022T4 à 2024T1, et il est de nouveau négatif
+depuis 2026T3.
+
+```{r}
+ig_d("ecb", "BLS", "BLS.Q.U2.ALL.Z.H.H-C.B3.ZZ.D.WFNET-fr")
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("capacites-inemployees") |>
+  source_dataset_file_updates()
+```
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

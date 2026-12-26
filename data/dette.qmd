@@ -1,0 +1,155 @@
+---
+title: "Dette privée et publique"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+# Version française de debt.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+Crédit total au secteur non financier (ménages, sociétés non financières, administrations publiques), ratios de service de la dette et dette des ménages. Pour la seule dette publique, voir [dette publique](dette-publique.html).
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("dette")
+```
+
+# Dernières données
+
+Crédit au secteur non financier (BRI), tous prêteurs, % du PIB, dernier trimestre.
+
+::: {.panel-tabset}
+
+## Classement par secteur
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "tc-rank-total", root = "fr/data")
+```
+
+## Évolution depuis fin 2019
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "tc-dumbbell-2019", root = "fr/data")
+```
+
+## Dette privée et dette publique
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "tc-scatter", root = "fr/data")
+```
+
+:::
+
+# Dette par secteur
+
+::: {.panel-tabset}
+
+## France
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "A-A-FR", root = "fr/data")
+```
+
+## États-Unis
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "A-A-US", root = "fr/data")
+```
+
+## Ménages, la France et ses voisins
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "FR-voisins-H", root = "fr/data")
+```
+
+## Entreprises, la France et ses voisins
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "FR-voisins-N", root = "fr/data")
+```
+
+## Ménages, tous les pays
+
+```{r}
+ig_d("bis", "TOTAL_CREDIT", "tc-rank-H", root = "fr/data")
+```
+
+:::
+
+# Ratios de service de la dette
+
+Paiements d'intérêts et amortissements, en part du revenu (BRI).
+
+::: {.panel-tabset}
+
+## Ménages
+
+```{r}
+ig_d("bis", "DSR", "FR-DE-US-H-fr")
+```
+
+## Sociétés non financières
+
+```{r}
+ig_d("bis", "DSR", "FR-DE-US-N-fr")
+```
+
+## Secteur privé non financier
+
+```{r}
+ig_d("bis", "DSR", "FR-DE-US-P-fr")
+```
+
+## États-Unis, par secteur
+
+```{r}
+ig_d("bis", "DSR", "USA-fr")
+```
+
+## France, par secteur
+
+```{r}
+ig_d("bis", "DSR", "FRA-fr")
+```
+
+:::
+
+# Europe
+
+::: {.panel-tabset}
+
+## Dette du secteur privé, % du PIB
+
+```{r}
+ig_d("eurostat", "tipspd20", "glance-ranking-fr")
+```
+
+## Dette des ménages rapportée à leur revenu
+
+```{r}
+ig_d("eurostat", "tec00104", "glance-ranking-fr")
+```
+
+:::
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("dette") |>
+  source_dataset_file_updates()
+```
+
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

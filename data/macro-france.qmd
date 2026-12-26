@@ -87,7 +87,7 @@ ig_d("insee", "CNT-2020-CSI", "CNT-2020-CSI-financement")
 ## La France en Europe : PIB depuis le Covid-19
 
 ```{r}
-ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
+ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop-fr")
 ```
 
 # Comptes trimestriels : tableaux Insee
@@ -288,7 +288,7 @@ ig_d("insee", "CNT-2020-PIB-EQB-RF", "P51-P51B-P51G-P51M-P51P-P51S-1980")
 ## Investissement par produit (% du PIB)
 
 ```{r}
-ig_d("eurostat", "namq_10_an6", "asset-composition-FR")
+ig_d("eurostat", "namq_10_an6", "asset-composition-FR-fr")
 ```
 
 # Chômage
@@ -319,7 +319,7 @@ ig_d("insee", "CHOMAGE-TRIM-NATIONAL", "chomage-Age")
 ### France VS Zone €
 
 ```{r}
-ig_d("eurostat", "une_rt_m", "EA-FR-1998")
+ig_d("eurostat", "une_rt_m", "EA-FR-1998-fr")
 ```
 
 
@@ -329,7 +329,7 @@ ig_d("eurostat", "une_rt_m", "EA-FR-1998")
 #### All
 
 ```{r}
-ig_d("eurostat", "une_rt_m", "FR-DE-IT-ES-NL-PT")
+ig_d("eurostat", "une_rt_m", "FR-DE-IT-ES-NL-PT-fr")
 ```
 
 
@@ -337,7 +337,7 @@ ig_d("eurostat", "une_rt_m", "FR-DE-IT-ES-NL-PT")
 #### 2014-
 
 ```{r}
-ig_d("eurostat", "une_rt_m", "FR-DE-IT-ES-NL-PT-2014")
+ig_d("eurostat", "une_rt_m", "FR-DE-IT-ES-NL-PT-2014-fr")
 ```
 
 # Emploi
@@ -598,13 +598,13 @@ ig_d("bdf", "BPM6", "services-S-SXD-SC-SD-M-cumul")
 ## France, Allemagne, Espagne, Italie
 
 ```{r}
-ig_d("eurostat", "ei_bpm6iip_q", "FR-DE-ES-IT-net-iip")
+ig_d("eurostat", "ei_bpm6iip_q", "FR-DE-ES-IT-net-iip-fr")
 ```
 
 ## Position extérieure nette de la France, par instrument
 
 ```{r}
-ig_d("eurostat", "ei_bpm6iip_q", "FR-FA-instruments")
+ig_d("eurostat", "ei_bpm6iip_q", "FR-FA-instruments-fr")
 ```
 
 # Pour en savoir plus...

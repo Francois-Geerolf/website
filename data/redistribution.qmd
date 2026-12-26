@@ -90,7 +90,7 @@ ig_b("insee", "IA88", "fig2")
 Indice de Gini du revenu marchand (point gris, avant impôts et transferts) et du revenu disponible (flèche, après), dernière année disponible. La France est au troisième rang de l'OCDE pour la réduction du Gini (de 0,525 à 0,305 en 2024), derrière la Finlande et la Belgique. Une partie de cet écart tient à la façon dont l'OCDE traite les retraites publiques : voir [plus bas](#retraites-ocde).
 
 ```{r}
-ig_d("oecd", "IDD", "IDD-gini-redistribution")
+ig_d("oecd", "IDD", "IDD-gini-redistribution-fr")
 ```
 
 ## Gini du revenu disponible
@@ -98,7 +98,7 @@ ig_d("oecd", "IDD", "IDD-gini-redistribution")
 Après impôts et transferts, la France est nettement moins inégalitaire que la moyenne de l'OCDE, le Royaume-Uni ou les États-Unis.
 
 ```{r}
-ig_d("oecd", "IDD", "IDD-gini-ranking")
+ig_d("oecd", "IDD", "IDD-gini-ranking-fr")
 ```
 
 ## Pauvreté avant et après impôts et transferts
@@ -106,7 +106,7 @@ ig_d("oecd", "IDD", "IDD-gini-ranking")
 Taux de pauvreté au seuil de 50 % du revenu disponible médian, avant impôts et transferts (abscisse) et après (ordonnée). La France a le taux de pauvreté avant transferts le plus élevé de l'OCDE (autour de 36 %), mais l'un des plus faibles après (autour de 8-9 %). Les États-Unis passent d'environ 27 % à 18 %.
 
 ```{r}
-ig_d("oecd", "IDD", "poverty-before-after-total")
+ig_d("oecd", "IDD", "poverty-before-after-total-fr")
 ```
 
 ## Taux de pauvreté par pays (Eurostat)
@@ -114,7 +114,7 @@ ig_d("oecd", "IDD", "poverty-before-after-total")
 Au seuil de 60 % du niveau de vie médian retenu par Eurostat, la France se situe dans la moyenne européenne (16,3 % en 2025). Le taux de pauvreté après transferts dépend aussi de la dispersion des revenus primaires et du seuil choisi : au seuil de 50 % retenu par l'OCDE, la France fait mieux que la moyenne.
 
 ```{r}
-ig_d("eurostat", "ilc_li02", "fg-li02-lollipop")
+ig_d("eurostat", "ilc_li02", "fg-li02-lollipop-fr")
 ```
 
 # Dépenses sociales et prélèvements obligatoires
@@ -124,7 +124,7 @@ ig_d("eurostat", "ilc_li02", "fg-li02-lollipop")
 La France a les dépenses sociales publiques les plus élevées de l'OCDE : 30,7 % du PIB en 2019. Les dépenses privées obligatoires ou volontaires (assurance santé, retraites d'entreprise) y restent faibles. Aux États-Unis, la dépense sociale totale, publique et privée, est presque aussi élevée (30,6 % du PIB contre 34,3 %). Mais la part privée, financée selon les moyens de chacun, redistribue beaucoup moins.
 
 ```{r}
-ig_d("oecd", "SOCX_AGG", "SOCX_AGG-public-private")
+ig_d("oecd", "SOCX_AGG", "SOCX_AGG-public-private-fr")
 ```
 
 ## Dépenses sociales publiques par fonction
@@ -134,7 +134,7 @@ ig_d("oecd", "SOCX_AGG", "SOCX_AGG-public-private")
 ### OCDE, par branche (2019)
 
 ```{r}
-ig_d("oecd", "SOCX_AGG", "SOCX_AGG-branches-countries")
+ig_d("oecd", "SOCX_AGG", "SOCX_AGG-branches-countries-fr")
 ```
 
 ### Europe, dépenses publiques par fonction (dernière année)
@@ -142,7 +142,7 @@ ig_d("oecd", "SOCX_AGG", "SOCX_AGG-branches-countries")
 Protection sociale (en gris), santé, éducation… : données Eurostat (COFOG), plus récentes que celles de l'OCDE.
 
 ```{r}
-ig_d("eurostat", "gov_10a_exp", "gov-exp-stack")
+ig_d("eurostat", "gov_10a_exp", "gov-exp-stack-fr")
 ```
 
 :::
@@ -154,13 +154,13 @@ ig_d("eurostat", "gov_10a_exp", "gov-exp-stack")
 ### OCDE (2021)
 
 ```{r}
-ig_d("oecd", "REV", "REV-TAXGDP-families-countries")
+ig_d("oecd", "REV", "REV-TAXGDP-families-countries-fr")
 ```
 
 ### Europe (dernière année)
 
 ```{r}
-ig_d("eurostat", "gov_10a_taxag", "gov-taxag-mix")
+ig_d("eurostat", "gov_10a_taxag", "gov-taxag-mix-fr")
 ```
 
 :::
@@ -182,13 +182,13 @@ Les données de l'IDD permettent de le montrer de trois façons :
 En France, 78 % du revenu disponible des plus de 65 ans provient de transferts publics, contre 45 % aux Pays-Bas, 43 % au Royaume-Uni et en Suisse et 41 % aux États-Unis. Dans ces pays, les retraites d'entreprise (en orange) sont comptées dans le revenu marchand.
 
 ```{r}
-ig_d("oecd", "PAG", "PAG-income-sources-65")
+ig_d("oecd", "PAG", "PAG-income-sources-65-fr")
 ```
 
 ## Gini du revenu marchand des plus de 65 ans
 
 ```{r}
-ig_d("oecd", "IDD", "IDD-gini-mrkt-over-65")
+ig_d("oecd", "IDD", "IDD-gini-mrkt-over-65-fr")
 ```
 
 ## Gini du revenu marchand : 18-65 ans et population totale
@@ -196,13 +196,13 @@ ig_d("oecd", "IDD", "IDD-gini-mrkt-over-65")
 Point gris : Gini du revenu marchand des 18-65 ans. Flèche : Gini du revenu marchand de l'ensemble de la population, la même année. L'écart est le plus grand dans les pays à retraites publiques par répartition, et faible dans les pays à fonds de pension.
 
 ```{r}
-ig_d("oecd", "IDD", "IDD-gini-mrkt-total-vs-18-65")
+ig_d("oecd", "IDD", "IDD-gini-mrkt-total-vs-18-65-fr")
 ```
 
 ## Gini avant et après impôts et transferts, 18-65 ans
 
 ```{r}
-ig_d("oecd", "IDD", "IDD-gini-redistribution-18-65")
+ig_d("oecd", "IDD", "IDD-gini-redistribution-18-65-fr")
 ```
 
 ## Pauvreté avant et après transferts : ensemble, 18-65 ans, plus de 65 ans
@@ -210,13 +210,13 @@ ig_d("oecd", "IDD", "IDD-gini-redistribution-18-65")
 Avant transferts, la France a le taux de pauvreté le plus élevé de l'OCDE pour l'ensemble de la population (environ 36 %). Pour les 18-65 ans, il n'est plus que d'environ 23 %. Chez les plus de 65 ans, il atteint près de 84 %, puisque les retraites publiques ne sont pas comptées. Après transferts, la pauvreté des 18-65 ans est en France inférieure à la moyenne de l'OCDE, et celle des plus de 65 ans est l'une des plus faibles (autour de 6 %).
 
 ```{r}
-ig_d("oecd", "IDD", "poverty-before-after-3panels")
+ig_d("oecd", "IDD", "poverty-before-after-3panels-fr")
 ```
 
 ## France : indice de Gini selon le concept de revenu et l'âge
 
 ```{r}
-ig_d("oecd", "IDD", "IDD-gini-FRA-age")
+ig_d("oecd", "IDD", "IDD-gini-FRA-age-fr")
 ```
 
 # Politique familiale

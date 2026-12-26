@@ -62,7 +62,7 @@ hc_encours_credit()
 ## Prix des logements en Europe, glissement annuel
 
 ```{r}
-ig_d("ecb", "RESR", "resr-yoy")
+ig_d("ecb", "RESR", "resr-yoy-fr")
 ```
 
 # Prix des logements
@@ -106,13 +106,13 @@ ig_d("notaires", "dep", "Paris-Essonne-SeineetMarne-Em2")
 ## Comparaison européenne depuis la pandémie
 
 ```{r}
-ig_d("ecb", "RESR", "resr-2019")
+ig_d("ecb", "RESR", "resr-2019-fr")
 ```
 
 ## France, Allemagne, Espagne, Pays-Bas, Italie
 
 ```{r}
-ig_d("eurostat", "ei_hppi_q", "FR-DE-ES-NL-IT-index")
+ig_d("eurostat", "ei_hppi_q", "FR-DE-ES-NL-IT-index-fr")
 ```
 
 ## Taux BCE vs. immobilier
@@ -193,7 +193,7 @@ ig_d("bdf", "MIR1", "taux-credits-habitats")
 ## Taux des crédits à l'habitat : France, Allemagne, Italie
 
 ```{r}
-ig_d("ecb", "MIR", "A2C-2010")
+ig_d("ecb", "MIR", "A2C-2010-fr")
 ```
 
 ## Taux BCE et taux immobilier
@@ -237,7 +237,7 @@ ig_d("bdf", "BSI1", "encours-habitat-log")
 ## Croissance des crédits aux ménages, corrigée des cessions (BCE)
 
 ```{r}
-ig_d("ecb", "BSI", "adjusted-loans-households-FR")
+ig_d("ecb", "BSI", "adjusted-loans-households-FR-fr")
 ```
 
 # Conditions d'octroi
@@ -350,7 +350,7 @@ ig_d("insee", "CONSTRUCTION-LOGEMENTS", "NLCR-101")
 ## Production dans la construction en Europe, depuis 2019
 
 ```{r}
-ig_d("eurostat", "ei_isbu_m", "gl-rebased")
+ig_d("eurostat", "ei_isbu_m", "gl-rebased-fr")
 ```
 
 ## Variation annuelle de l'indice du coût de la construction (ICC)

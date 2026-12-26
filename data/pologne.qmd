@@ -25,31 +25,31 @@ theme_cles("pologne")
 ## PIB réel depuis le Covid-19, pays européens
 
 ```{r}
-ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
+ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop-fr")
 ```
 
 ## Croissance trimestrielle du PIB, pays européens
 
 ```{r}
-ig_d("eurostat", "namq_10_gdp", "gdp-new-heatmap")
+ig_d("eurostat", "namq_10_gdp", "gdp-new-heatmap-fr")
 ```
 
 ## Inflation : ensemble et sous-jacente
 
 ```{r}
-ig_d("eurostat", "prc_hicp_minr", "nw-big-countries")
+ig_d("eurostat", "prc_hicp_minr", "nw-big-countries-fr")
 ```
 
 ## Taux de chômage : Pologne et autres pays vs. UE
 
 ```{r}
-ig_d("eurostat", "une_rt_m", "glance-multiples")
+ig_d("eurostat", "une_rt_m", "glance-multiples-fr")
 ```
 
 ## Solde public, pays de l'UE
 
 ```{r}
-ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-lollipop")
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-lollipop-fr")
 ```
 
 # Comparaisons de PIB
@@ -77,7 +77,7 @@ ig_d("eurostat", "tec00114", "EL-PL-HU-fr")
 ## Investissement par type d'actif (% du PIB)
 
 ```{r}
-ig_d("eurostat", "namq_10_an6", "fg-inv-multiples")
+ig_d("eurostat", "namq_10_an6", "fg-inv-multiples-fr")
 ```
 
 # Bases de données

@@ -1,0 +1,142 @@
+---
+title: "Finance internationale"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+# Version française de international-finance.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("finance-internationale")
+```
+
+# Dernières données
+
+## Soldes courants en Europe, quatre derniers trimestres
+
+```{r}
+ig_d("eurostat", "ei_bpm6ca_q", "bpca-q-lollipop-fr")
+```
+
+## Soldes courants des pays de l'OCDE, 2025
+
+```{r}
+ig_d("oecd", "BOP", "BOP-CA-ranking-fr")
+```
+
+## Positions extérieures nettes, 2025
+
+```{r}
+ig_d("eurostat", "tipsii10", "glance-ranking-fr")
+```
+
+## Soldes TARGET par banque centrale nationale
+
+```{r}
+ig_d("ecb", "TGB", "tgb-now-fr")
+```
+
+# Comptes courants
+
+## États-Unis et Union européenne
+
+```{r}
+ig_d("oecd", "BOP", "CA-EU27-USA-1999-fr")
+```
+
+## États-Unis, Chine, Allemagne, Japon, France
+
+```{r}
+ig_d("oecd", "BOP", "BOP-CA-big5-lines-fr")
+```
+
+## Évolution depuis 2007
+
+```{r}
+ig_d("oecd", "BOP", "BOP-CA-2007-last-fr")
+```
+
+## France, Allemagne, Italie, Espagne
+
+```{r}
+ig_d("eurostat", "ei_bpm6ca_q", "CA-BAL-FR-DE-IT-ES-fr")
+```
+
+## France, Allemagne, Italie, Espagne : par composante
+
+```{r}
+ig_d("eurostat", "ei_bpm6ca_q", "bpca-q-big4-fr")
+```
+
+## Zone euro : par composante
+
+```{r}
+ig_d("ecb", "BPS", "bps-comp-fr")
+```
+
+## Zone euro : par partenaire (quatre trimestres jusqu'à 2022T3)
+
+```{r}
+ig_d("ecb", "BP6", "bp6-partners-fr")
+```
+
+# Positions extérieures
+
+## États-Unis, Espagne, Italie, Allemagne, France, Grèce (FMI)
+
+```{r}
+ig_d("imf", "IFR_BP6_USD", "US-ES-IT-DE-FR-GR-fr")
+```
+
+## France, Allemagne, Espagne, Italie (Eurostat)
+
+```{r}
+ig_d("eurostat", "ei_bpm6iip_q", "FR-DE-ES-IT-net-iip-fr")
+```
+
+## Pays de la zone euro : 2013 et aujourd'hui
+
+```{r}
+ig_d("ecb", "BPS", "bps-iip-fr")
+```
+
+# Soldes TARGET
+
+## Allemagne, France, Italie, Espagne
+
+```{r}
+ig_d("ecb", "TGB", "tgb-big4-fr")
+```
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "commerce-exterieur",
+        "taux-de-change",
+        "monnaie") |>
+  theme_file_updates()
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("finance-internationale") |>
+  source_dataset_file_updates()
+```
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

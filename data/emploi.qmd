@@ -165,13 +165,13 @@ ig_d("insee", "DEMANDES-EMPLOIS-NATIONALES", "A-B-C")
 ## Taux d'emploi des 15-64 ans en Europe
 
 ```{r}
-ig_d("eurostat", "lfsq_ergaed", "gl-lfsq_ergaed-lines")
+ig_d("eurostat", "lfsq_ergaed", "gl-lfsq_ergaed-lines-fr")
 ```
 
 ## Taux d'emploi des 25-54 ans : France, Allemagne, Italie, Espagne, Royaume-Uni, États-Unis
 
 ```{r}
-ig_d("oecd", "IALFS_INDIC", "IALFS_INDIC-prime-age-emp")
+ig_d("oecd", "IALFS_INDIC", "IALFS_INDIC-prime-age-emp-fr")
 ```
 
 ## Taux d'emploi des peu diplômés
@@ -183,7 +183,7 @@ ig_d("eurostat", "lfsq_ergaed", "ED0-2-EL-DE-FR-ES-IT-1995")
 ## Taux de chômage : France et zone euro
 
 ```{r}
-ig_d("eurostat", "une_rt_m", "EA-FR-1998")
+ig_d("eurostat", "une_rt_m", "EA-FR-1998-fr")
 ```
 
 # Bases de données

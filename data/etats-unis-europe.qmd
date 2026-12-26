@@ -1,0 +1,164 @@
+---
+title: "États-Unis et Europe"
+metadata-files: 
+  - _common_fr.yml
+---
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+knitr::opts_chunk$set(echo = T)
+# Version française de us-eu.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("etats-unis-europe")
+```
+
+# Dernières données
+
+## PIB réel depuis 2019 : grandes économies
+
+```{r}
+ig_d("oecd", "KEI", "KEI-index-major-economies-fr")
+```
+
+## PIB réel par habitant depuis 2019 : États-Unis, zone euro, OCDE
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-OECD-2019-new-english-fr")
+```
+
+## Taux de chômage
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "USA-EA-1990-fr")
+```
+
+## Inflation : contributions dans la zone euro et aux États-Unis
+
+```{r}
+ig_d("fred", "inflation", "eu-us-contributions-fred-fr")
+```
+
+## Inflation sous-jacente : zone euro et États-Unis
+
+```{r}
+ig_d("fred", "inflation", "CPILFESL-PCEPILFE-TOTNRGFOODEA20MI15XM-2020-fr")
+```
+
+## Taux directeurs
+
+```{r}
+ig_d("bis", "CBPOL_D", "US-XM-2022-dates2-deposit-fr")
+```
+
+## Taille des bilans des banques centrales (échelle log)
+
+```{r}
+ig_d("fred", "money", "assets-ECB-FED-log-fr")
+```
+
+# PIB
+
+## En volume, par habitant, depuis 1999
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-1999-fr")
+```
+
+## Dollars courants
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.CD", "XC-US-PIB-dollars", root = "fr/data")
+```
+
+## En PPA
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.PP.CD", "US-FR-XC-GDP-PPP-1990", root = "fr/data")
+```
+
+## Comparaison avec la Chine
+
+### Zone euro
+
+```{r}
+ig_d("wdi", "NY.GDP.MKTP.PP.CD", "CN-US-XC-PPP-current", root = "fr/data")
+```
+
+### UE à 27
+
+```{r}
+ig_d("wdi", "NY.GDP.MKTP.PP.CD", "CN-US-EU-PPP-current", root = "fr/data")
+```
+
+# International : compte courant, exportations nettes
+
+## Compte courant
+
+### Zone euro à 20 et États-Unis
+
+```{r}
+ig_d("oecd", "BOP", "CA-USA-EA20-2012-fr")
+```
+
+### UE à 27 et États-Unis
+
+```{r}
+ig_d("oecd", "BOP", "CA-EU27-USA-1999-fr")
+```
+
+## Exportations nettes
+
+### États-Unis
+
+```{r}
+ig_d("bea", "T10105", "net-exports-plain-fr")
+```
+
+### Zone euro, Allemagne, France
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "P6-P7-SCA-FR-DE-EA-fr")
+```
+
+## Solde des échanges de biens de la zone euro par partenaire
+
+```{r}
+ig_d("eurostat", "ext_st_easitc", "easitc-balance-dumbbell-fr")
+```
+
+# Dette publique, déficit public
+
+## Déficit
+
+```{r}
+ig_d("imf", "GGXCNL_G01_GDP_PT", "U2-US-2010-french")
+```
+
+## Dette brute
+
+```{r}
+ig_d("imf", "G_XWDG_G01_GDP_PT", "US-U2-1999-2023")
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("etats-unis-europe") |>
+  source_dataset_file_updates()
+```
+
+
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

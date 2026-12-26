@@ -1,0 +1,167 @@
+---
+title: "Monnaie et crédit"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+# Version française de money.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+Les taux directeurs et les réunions des banques centrales sont sur la page [politique monétaire](politique-monetaire.html).
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("monnaie")
+```
+
+# Dernières données
+
+## Croissance de la monnaie et du crédit dans la zone euro
+
+```{r}
+ig_d("ecb", "BSI_PUB", "bsi-pub-growth-fr")
+```
+
+## M3 et ses composantes, zone euro
+
+```{r}
+ig_d("ecb", "BSI_PUB", "bsi-pub-m3-comp-fr")
+```
+
+## Bilan de l'Eurosystème
+
+```{r}
+ig_d("ecb", "ILM", "ilm-size-fr")
+```
+
+## Resserrement quantitatif : variation mensuelle des titres détenus
+
+```{r}
+ig_d("ecb", "ILM_PUB", "ilm-pub-qt-fr")
+```
+
+# Agrégats monétaires
+
+## M1, M2, M3 : croissance annuelle, 1980-
+
+```{r}
+ig_d("ecb", "BSI", "M1-M2-M3-A-fr")
+```
+
+## M1 : billets, pièces et dépôts à vue (échelle log)
+
+```{r}
+ig_d("ecb", "BSI", "M1-E-log-fr")
+```
+
+## M2-M1 : dépôts à court terme
+
+```{r}
+ig_d("ecb", "BSI", "M2-M1-E-fr")
+```
+
+## M3-M2 : instruments négociables
+
+```{r}
+ig_d("ecb", "BSI", "M3-M2-E-fr")
+```
+
+## Dépôts de M3 par secteur détenteur : croissance annuelle
+
+```{r}
+ig_d("ecb", "BSI", "breakdown-deposits-M3-growth-fr")
+```
+
+# Crédit
+
+## Crédits aux ménages de la zone euro, par objet
+
+```{r}
+ig_d("ecb", "BSI_PUB", "bsi-pub-hh-fr")
+```
+
+## Crédits aux sociétés non financières de la zone euro, par échéance
+
+```{r}
+ig_d("ecb", "BSI_PUB", "bsi-pub-nfc-fr")
+```
+
+## Crédits aux ménages : France, Allemagne, Italie, zone euro
+
+```{r}
+ig_d("ecb", "BSI", "adjusted-loans-households-FR-DE-IT-U2-fr")
+```
+
+## Crédits aux sociétés non financières : France, Allemagne, Italie, zone euro
+
+```{r}
+ig_d("ecb", "BSI", "adjusted-loans-NFC-FR-DE-IT-U2-fr")
+```
+
+## France : croissance des crédits aux ménages
+
+```{r}
+ig_d("bdf", "BSI1", "bsi1-croissance-credits")
+```
+
+# Bilans des banques centrales
+
+## Actifs de l'Eurosystème, par type
+
+```{r}
+ig_d("ecb", "ILM", "ilm-assets-fr")
+```
+
+## Titres détenus au titre des programmes d'achats
+
+```{r}
+ig_d("ecb", "liq_daily", "liq-daily-app-fr")
+```
+
+## BCE et Fed (échelle log)
+
+```{r}
+ig_d("fred", "money", "assets-ECB-FED-log-fr")
+```
+
+## Opérations d'apport de liquidité de l'Eurosystème (en années de PIB)
+
+```{r}
+ig_d("ecb", "ILM", "liquidity-providing-stacked-GDP-fr")
+```
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "politique-monetaire",
+        "taux-dinteret",
+        "marches-financiers",
+        "finance-internationale") |>
+  theme_file_updates()
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("monnaie") |>
+  source_dataset_file_updates()
+```
+
+# Travaux en lien
+
+{{< include ../publications/monetary-policy.qmd >}}
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

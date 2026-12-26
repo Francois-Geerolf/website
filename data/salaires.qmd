@@ -342,7 +342,7 @@ ig_d("insee", "SMIC-COTISATIONS", "SMIC-reel-indice-2005")
 ## Comparaison internationale : salaire minimum en % du salaire médian (OCDE)
 
 ```{r}
-ig_d("oecd", "MIN2AVE", "MIN2AVE-rank-median")
+ig_d("oecd", "MIN2AVE", "MIN2AVE-rank-median-fr")
 ```
 
 # Pour en savoir plus...

@@ -1,0 +1,600 @@
+---
+title: "Allemagne"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+`germany` <-tribble(
+  ~source, ~dataset,
+  "oecd", "QNA",
+  "wdi", "NY.GDP.PCAP.PP.CD") %>%
+  arrange(source, dataset)
+# Version française de germany.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("allemagne")
+```
+
+# Dernières données
+
+## Allemagne, France, États-Unis : indicateurs clés et prévisions de l'OCDE
+
+```{r}
+ig_d("oecd", "EO", "EO-indicators-since-2000-fr")
+```
+
+## PIB depuis le Covid-19 : l'Allemagne et les autres pays européens
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop-fr")
+```
+
+## PIB réel depuis 2008 : Allemagne, France, Italie, Espagne, Europe
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-rebased-fr")
+```
+
+## Croissance trimestrielle du PIB, pays européens
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-heatmap-fr")
+```
+
+## Composantes du PIB depuis 2019
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-components-fr")
+```
+
+## Inflation : l'Allemagne et les autres grandes économies
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-big-countries-fr")
+```
+
+## Taux de chômage
+
+```{r}
+ig_d("eurostat", "une_rt_m", "DE-sex-fr")
+```
+
+```{r}
+ig_d("eurostat", "une_rt_m", "glance-multiples-fr")
+```
+
+## Confiance des entreprises et des consommateurs
+
+### Sentiment économique : Allemagne, France, Italie, Espagne
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "ESI-FR-DE-IT-ES-fr")
+```
+
+### Confiance dans l'industrie : Allemagne, France, Italie
+
+```{r}
+ig_d("eurostat", "ei_bsin_m_r2", "BS-ICI-FR-DE-IT-2000-fr")
+```
+
+## Production industrielle
+
+### Allemagne, France, Italie, zone euro depuis 2019
+
+```{r}
+ig_d("eurostat", "sts_inpr_m", "FR-DE-IT-2019-fr")
+```
+
+### Par secteur, par rapport à 2019
+
+```{r}
+ig_d("eurostat", "sts_inpr_m", "big4-dotplot-fr")
+```
+
+## Compte courant
+
+```{r}
+ig_d("eurostat", "bop_c6_q", "DE-CA-GS-G-fr")
+```
+
+## Solde des échanges de biens, pays de l'UE
+
+```{r}
+ig_d("eurostat", "ext_st_27_2020msbec", "trade-balance-dumbbell-fr")
+```
+
+## Dette et déficit publics
+
+### Dette publique : France et Allemagne
+
+```{r}
+ig_d("eurostat", "gov_10q_ggdebt", "FR-DE-fr")
+```
+
+### Solde public, pays de l'UE
+
+```{r}
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-lollipop-fr")
+```
+
+# Le PIB à long terme
+
+## PIB réel par habitant, PPA : France et Allemagne
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.PP.KD", "FR-DE-index", root = "fr/data")
+```
+
+## L'Allemagne et la France, l'Italie, la zone euro depuis 2017
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "B1GQ-SCA-CLV10MEUR-DE-EA19-FR-IT-2017")
+```
+
+## Croissance de la demande intérieure et de la demande extérieure
+
+On décompose la croissance du PIB entre demande intérieure et demande extérieure :
+
+```{r}
+ig_b("germany", "decompose-internal-external-FRA-GER")
+```
+
+# Industrie manufacturière
+
+## Chimie (industrie intensive en énergie)
+
+```{r}
+ig_d("eurostat", "sts_inpr_m", "C20-FR-DE-IT-EA20-2019-fr")
+```
+
+## Chiffre d'affaires manufacturier : marché intérieur et marchés étrangers
+
+```{r}
+ig_d("eurostat", "sts_intvnd_m", "C-DE-1995-fr")
+```
+
+# Excédents commerciaux, épargne et investissement
+
+## Exportations nettes (% du PIB)
+
+### Allemagne, France, zone euro
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "P6-P7-SCA-FR-DE-EA-fr")
+```
+
+### Allemagne, prix courants
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_NATIO_CURR", "P6-P7-B1GQ-DEU-fr")
+```
+
+## Épargne et investissement (% du PIB)
+
+```{r}
+ig_d("oecd", "QNA_NX", "DEU-S-I-fr")
+```
+
+## Comptes courants des pays aux plus grands excédents et déficits
+
+```{r}
+ig_d("oecd", "BOP", "BOP-CA-big5-lines-fr")
+```
+
+## Investissement par type d'actif
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "fg-inv-multiples-fr")
+```
+
+```{r}
+ig_d("oecd", "SNA_TABLE8A", "DEU-fr")
+```
+
+## Taux d'épargne, taux de marge, taux d'investissement
+
+```{r}
+ig_d("eurostat", "nasq_10_ki", "ki-new-small-multiples-fr")
+```
+
+# Compétitivité et coûts du travail
+
+## Coûts salariaux unitaires nominaux : France et Allemagne
+
+```{r}
+ig_d("ameco", "PLCD", "FRA-DEU-1990-fr")
+```
+
+## Coûts salariaux unitaires réels (part du travail) : France et Allemagne
+
+```{r}
+ig_d("ameco", "QLCD", "FRA-DEU-1990-fr")
+```
+
+## Coûts salariaux unitaires, sur un an, pays européens
+
+```{r}
+ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-heatmap-fr")
+```
+
+## Productivité horaire du travail
+
+```{r}
+ig_d("eurostat", "namq_10_lp_ulc", "ulc-new-productivity-fr")
+```
+
+## Salaires moyens réels
+
+```{r}
+ig_d("oecd", "AV_AN_WAGE", "AV_AN_WAGE-index-large-fr")
+```
+
+## Durée annuelle moyenne du travail par travailleur
+
+```{r}
+ig_d("oecd", "ANHRS", "TE-DEU-FRA-ITA-fr")
+```
+
+# Marché du travail
+
+## Sous-emploi au sens large
+
+```{r}
+ig_d("eurostat", "lfsi_sla_q", "SLACK-EA20-FR-DE-ES-IT-fr")
+```
+
+## Temps partiel
+
+### France, Allemagne
+
+```{r}
+ig_d("oecd", "DP_LIVE", "PARTEMP-DEU-FRA-fr")
+```
+
+### Allemagne, Japon, Pays-Bas
+
+```{r}
+ig_d("oecd", "DP_LIVE", "PARTEMP-DEU-JPN-NLD-fr")
+```
+
+### Temps partiel subi, Allemagne, selon l'âge
+
+```{r}
+ig_d("oecd", "GENDER_EMP", "EMP6-DEU-AGE-fr")
+```
+
+## Taux d'activité
+
+### 25-54
+
+```{r}
+ig_d("oecd", "LFS_SEXAGE_I_R", "LFPR-2554-fr")
+```
+
+### Femmes, 25-54 ans
+
+```{r}
+ig_d("oecd", "LFS_SEXAGE_I_R", "LFPR-2554-WOMEN-fr")
+```
+
+### 65-69
+
+```{r}
+ig_d("oecd", "LFS_SEXAGE_I_R", "LFPR-6569-fr")
+```
+
+## Taux d'emploi, 25-54 ans
+
+```{r}
+ig_d("oecd", "LFS_SEXAGE_I_R", "EPR-2554-DEU-fr")
+```
+
+# Épargne et patrimoine (comptes nationaux de l'OCDE)
+
+## Épargne nette - ensemble de l'économie
+
+```{r}
+ig_d("oecd", "NAAG", "B8NS-FRA-DEU-fr")
+```
+
+## Capacité / besoin de financement - administrations publiques
+
+```{r}
+ig_d("oecd", "NAAG", "B8NS13S-FRA-DEU-fr")
+```
+
+## Épargne des ménages (% du revenu disponible)
+
+```{r}
+ig_d("oecd", "NAAG", "B8NS14-S15SB6NS14-FRA-DEU-fr")
+```
+
+## Capacité / besoin de financement - ménages et ISBLSM
+
+```{r}
+ig_d("oecd", "NAAG", "B9S14-S15S-FRA-DEU-fr")
+```
+
+## Capacité / besoin de financement - ensemble de l'économie
+
+```{r}
+ig_d("oecd", "NAAG", "B9S1S-FRA-DEU-fr")
+```
+
+## Capacité / besoin de financement - sociétés
+
+```{r}
+ig_d("oecd", "NAAG", "B9S11-S12S-FRA-DEU-fr")
+```
+
+## Patrimoine net total des ménages
+
+```{r}
+ig_d("oecd", "NAAG", "TOTNETWORTHS14-S15NDI-FRA-DEU-fr")
+```
+
+## Consommation de logement des ménages (% du revenu disponible ajusté net)
+
+```{r}
+ig_d("oecd", "NAAG", "P040B7NS14-S15-FRA-DEU-fr")
+```
+
+# Dépenses sociales et retraites
+
+## Vieillesse - prestations en espèces
+
+```{r}
+ig_d("oecd", "SOCX_AGG", "old-cash-fr")
+```
+
+## Total - prestations en espèces
+
+```{r}
+ig_d("oecd", "SOCX_AGG", "total-cash-DEU-FRA-fr")
+```
+
+## Santé
+
+```{r}
+ig_d("oecd", "SOCX_AGG", "health-DEU-FRA-fr")
+```
+
+## Famille
+
+```{r}
+ig_d("oecd", "SOCX_AGG", "family-DEU-FRA-fr")
+```
+
+## Logement
+
+```{r}
+ig_d("oecd", "SOCX_AGG", "housing-DEU-FRA-fr")
+```
+
+## Chômage - prestations en espèces
+
+```{r}
+ig_d("oecd", "SOCX_AGG", "BRANCH-7-FRA-DEU-NLD-fr")
+```
+
+## Dépenses publiques de retraite
+
+```{r}
+ig_d("oecd", "PAG", "PEN25-FRA-DEU-fr")
+```
+
+## Taux de remplacement bruts des retraites
+
+```{r}
+ig_d("oecd", "PAG", "PEN3B-FRA-DEU-fr")
+```
+
+```{r}
+ig_d("oecd", "DP_LIVE", "GPENSION-MEN-fr")
+```
+
+```{r}
+ig_d("oecd", "DP_LIVE", "GPENSION-WOMEN-fr")
+```
+
+## Panorama des pensions : autres indicateurs
+
+```{r}
+ig_d("oecd", "PAG", "PEN5B-FRA-DEU-1990-fr")
+```
+
+```{r}
+ig_d("oecd", "PAG", "PEN10B-FRA-DEU-1990-fr")
+```
+
+## Droits à pension (% du PIB), pays européens
+
+```{r}
+ig_d("eurostat", "nasa_10_pens", "pen-new-lollipop-fr")
+```
+
+## Indicateurs sur les retraites par capitalisation (OCDE)
+
+```{r}
+ig_b("germany", "funded-pensions-2")
+```
+
+# Inégalités et pauvreté
+
+## Rapport des parts de déciles (D10/D1) et D9/D1 (Eurostat)
+
+```{r}
+ig_d("eurostat", "ilc_di01", "ILC-DI01")
+```
+
+```{r}
+ig_d("eurostat", "ilc_di01", "ILC-eurostat-D9D1")
+```
+
+## Taux de risque de pauvreté (60 % de la médiane)
+
+```{r}
+ig_d("eurostat", "ilc_li02", "LI-R-M60-fr")
+```
+
+## Coefficient de Gini, revenu disponible
+
+```{r}
+ig_d("oecd", "IDD", "GINI-FRA-DEU-fr")
+```
+
+## Coefficient de Gini, avant impôts et transferts
+
+```{r}
+ig_d("oecd", "IDD", "GINIB-DEU-FRA-fr")
+```
+
+## P90/P10 et S80/S20
+
+```{r}
+ig_d("oecd", "IDD", "P90P10-FRA-DEU-fr")
+```
+
+```{r}
+ig_d("oecd", "IDD", "S80S20-FRA-DEU-fr")
+```
+
+## Ratio de Palma
+
+```{r}
+ig_d("oecd", "IDD", "PALMA-DEU-FRA-fr")
+```
+
+## Taux de pauvreté (50 % de la médiane), après et avant impôts et transferts
+
+```{r}
+ig_d("oecd", "IDD", "PVT5A-DEU-FRA-fr")
+```
+
+```{r}
+ig_d("oecd", "IDD", "PVT5B-DEU-FRA-fr")
+```
+
+## Revenu disponible moyen par groupe d'âge
+
+### 76 ans et plus
+
+```{r}
+ig_d("oecd", "IDD", "INCAC7-FRA-DEU-fr")
+```
+
+### 66-75
+
+```{r}
+ig_d("oecd", "IDD", "INCAC6-FRA-DEU-fr")
+```
+
+### 26-40
+
+```{r}
+ig_d("oecd", "IDD", "INCAC3-FRA-DEU-fr")
+```
+
+# Taux d'imposition
+
+## Taux de l'impôt sur les sociétés
+
+```{r}
+ig_d("oecd", "CTS_CIT", "DEU-fr")
+```
+
+## Taux effectifs d'imposition en cas de hausse des heures travaillées
+
+```{r}
+ig_d("oecd", "METR", "SINGLE-AW-0-DEU-fr")
+```
+
+```{r}
+ig_d("oecd", "METR", "SINGLE-AW-1-DEU-fr")
+```
+
+## Taux de l'impôt sur le revenu
+
+```{r}
+ig_d("oecd", "TABLE_I1", "DEU-fr")
+```
+
+## Taux marginaux supérieurs de l'impôt sur le revenu
+
+```{r}
+ig_d("oecd", "TABLE_I7", "DEU-fr")
+```
+
+## Taux légaux totaux d'imposition des dividendes
+
+```{r}
+ig_d("oecd", "TABLE_II4", "DEU-fr")
+```
+
+## Taux de cotisations sociales des salariés
+
+```{r}
+ig_d("oecd", "TABLE_III1", "DEU-fr")
+```
+
+# L'Allemagne en 1995-2004
+
+## Total des impôts (en milliards)
+
+```{r}
+ig_d("oecd", "REV", "DEU-TOTALTAX-95-04-fr")
+```
+
+## TVA (en milliards)
+
+```{r}
+ig_d("oecd", "REV", "DEU-5111-95-04-fr")
+```
+
+## Impôts sur des biens et services particuliers (en milliards)
+
+```{r}
+ig_d("oecd", "REV", "DEU-5120-95-04-fr")
+```
+
+## Exportations et importations
+
+```{r}
+ig_d("oecd", "QNA_NX", "DEU-X-M-95-04-fr")
+```
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "politique-monetaire",
+        "europe-comparaisons",
+        "inflation-en-europe",
+        "pologne",
+        "grece",
+        "italie",
+        "macro-france") |>
+  theme_file_updates()
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("allemagne") |>
+  source_dataset_file_updates()
+```
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

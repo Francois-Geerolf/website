@@ -511,19 +511,19 @@ ig_d("insee", "reve-niv-vie-individu-activite", "1996-2008-2019-moy")
 ## Revenu disponible brut réel par habitant, 1999-
 
 ```{r}
-ig_d("eurostat", "nasq_10_nf_tr", "B6G-R-HAB-FR-DE-IT-ES-EA-1999")
+ig_d("eurostat", "nasq_10_nf_tr", "B6G-R-HAB-FR-DE-IT-ES-EA-1999-fr")
 ```
 
 ## Revenu disponible brut réel par habitant, 2017-
 
 ```{r}
-ig_d("eurostat", "nasq_10_nf_tr", "B6G-R-HAB-FR-DE-IT-ES-NL-2017")
+ig_d("eurostat", "nasq_10_nf_tr", "B6G-R-HAB-FR-DE-IT-ES-NL-2017-fr")
 ```
 
 ## Revenu disponible brut (nominal), 1999-
 
 ```{r}
-ig_d("eurostat", "nasq_10_nf_tr", "B6G-FR-DE-IT-ES-NL-1999")
+ig_d("eurostat", "nasq_10_nf_tr", "B6G-FR-DE-IT-ES-NL-1999-fr")
 ```
 
 

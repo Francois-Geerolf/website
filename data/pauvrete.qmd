@@ -99,25 +99,25 @@ ig_d("insee", "irsocerfs2024_1970-2024_IG_B", "g1-erfs-ig-b-1970-2024")
 ## Europe, dernière année
 
 ```{r}
-ig_d("eurostat", "ilc_li02", "fg-li02-lollipop")
+ig_d("eurostat", "ilc_li02", "fg-li02-lollipop-fr")
 ```
 
 ## Europe, depuis 2010
 
 ```{r}
-ig_d("eurostat", "ilc_li02", "fg-li02-heat")
+ig_d("eurostat", "ilc_li02", "fg-li02-heat-fr")
 ```
 
 ## Enfants et personnes âgées
 
 ```{r}
-ig_d("eurostat", "ilc_li02", "fg-li02-age")
+ig_d("eurostat", "ilc_li02", "fg-li02-age-fr")
 ```
 
 ## OCDE, avant et après impôts et transferts
 
 ```{r}
-ig_d("oecd", "IDD", "poverty-before-after-total")
+ig_d("oecd", "IDD", "poverty-before-after-total-fr")
 ```
 
 :::

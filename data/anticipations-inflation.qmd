@@ -1,0 +1,144 @@
+---
+title: "Anticipations d'inflation"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+# Version française de inflation-expectations.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("anticipations-inflation")
+```
+
+# Dernières données
+
+Survolez les graphiques interactifs pour lire les chiffres de chaque période.
+
+## Consommateurs de la zone euro : inflation attendue à 1, 3 et 5 ans (BCE, CES)
+
+```{r}
+hc_anticipations()
+```
+
+## Prévisionnistes professionnels de la zone euro : anticipations de long terme (BCE, SPF)
+
+```{r}
+ig_d("ecb", "SPF", "spf-lt-fr")
+```
+
+## États-Unis : marchés (5 ans dans 5 ans) et consommateurs (Michigan, à 1 an)
+
+```{r}
+hc_us_anticipations()
+```
+
+## États-Unis, consommateurs : université du Michigan, à 1 an
+
+```{r}
+ig_d("fred", "inflation", "MICH-1995-fr")
+```
+
+## France, entreprises : inflation attendue (enquête de la Banque de France)
+
+```{r}
+ig_d("bdf", "SI_AI", "siai-inflation-mediane")
+```
+
+# Consommateurs de la zone euro (enquête CES de la BCE)
+
+## Inflation perçue et inflation mesurée
+
+```{r}
+ig_d("ecb", "CES", "ces-perceived-fr")
+```
+
+## Par pays : mesurée, perçue et attendue
+
+```{r}
+ig_d("ecb", "CES", "ces-country-fr")
+```
+
+## Selon l'âge et le revenu
+
+```{r}
+ig_d("ecb", "CES", "ces-groups-fr")
+```
+
+# Prévisionnistes professionnels (BCE, SPF)
+
+## Prévisions à un an et réalisations
+
+```{r}
+ig_d("ecb", "SPF", "spf-fvo-fr")
+```
+
+## Distribution de probabilité de l'inflation attendue
+
+```{r}
+ig_d("ecb", "SPF", "spf-prob-fr")
+```
+
+# États-Unis : prix de l'essence et anticipations d'inflation
+
+```{r}
+ig_d("fred", "energy", "GASREGW-MICH-1995-fr")
+```
+
+# France
+
+## Entreprises : hausses de salaires attendues et inflation attendue
+
+```{r}
+ig_d("bdf", "SI_AI", "siai-salaires-inflation")
+```
+
+## L'inflation dans la presse : indicateur de perceptions et d'anticipations
+
+```{r}
+ig_d("bdf", "PAI", "pai-indicateur-recent")
+```
+
+## Indicateur de presse, mois par mois depuis 2004
+
+```{r}
+ig_d("bdf", "PAI", "pai-heatmap")
+```
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "inflation-france",
+        "inflation-en-europe",
+        "inflation-france") |>
+  theme_file_updates()
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("anticipations-inflation") |>
+  source_dataset_file_updates()
+```
+
+# Bibliographie
+
+
+{{< include ../publications/inflation.qmd >}}
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

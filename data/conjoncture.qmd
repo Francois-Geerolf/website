@@ -129,13 +129,13 @@ ig_d("bdf", "CONJ", "TUC-long")
 ## Indicateurs de confiance de la Commission européenne, France
 
 ```{r}
-ig_d("eurostat", "ei_bssi_m_r2", "FR-confidence-indicators")
+ig_d("eurostat", "ei_bssi_m_r2", "FR-confidence-indicators-fr")
 ```
 
 ## Sentiment économique : France, Allemagne, Italie, Espagne
 
 ```{r}
-ig_d("eurostat", "ei_bssi_m_r2", "ESI-FR-DE-IT-ES")
+ig_d("eurostat", "ei_bssi_m_r2", "ESI-FR-DE-IT-ES-fr")
 ```
 
 ## Production industrielle

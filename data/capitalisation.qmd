@@ -58,7 +58,7 @@ ig_d("yahoo", "SP500", "magnificent-7-2010-log")
 En France, plus des trois quarts du revenu disponible des plus de 65 ans viennent des retraites publiques par répartition ; les retraites professionnelles par capitalisation (en orange) pèsent beaucoup plus aux Pays-Bas, au Royaume-Uni ou en Suisse.
 
 ```{r}
-ig_d("oecd", "PAG", "PAG-income-sources-65")
+ig_d("oecd", "PAG", "PAG-income-sources-65-fr")
 ```
 
 ## Droits à pension accumulés, % du PIB
@@ -66,7 +66,7 @@ ig_d("oecd", "PAG", "PAG-income-sources-65")
 La « dette implicite » des régimes par répartition : droits à pension déjà acquis par les cotisants et les retraités.
 
 ```{r}
-ig_d("eurostat", "nasa_10_pens1", "F63LE-S1P-PCGDP")
+ig_d("eurostat", "nasa_10_pens1", "F63LE-S1P-PCGDP-fr")
 ```
 
 ## Épargne financière des ménages, fin 2025

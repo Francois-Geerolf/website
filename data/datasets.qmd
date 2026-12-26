@@ -6,6 +6,8 @@ author:
   - name: François Geerolf
     url: https://fgeerolf.com
 format: html
+filters:
+  - ../code/langue-themes.lua
 toc: true
 theme: flatly
 embed-resources: false

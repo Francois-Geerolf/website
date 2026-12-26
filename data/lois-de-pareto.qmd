@@ -1,0 +1,111 @@
+---
+title: "Lois de Pareto"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+# Version française de pareto.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+
+Le haut de la distribution des salaires en France est très proche d'une loi de Pareto : en échelle log-log, la part des salariés en équivalent temps plein gagnant plus de *s* est une droite, de pente (exposant de Pareto) d'environ −2,7, stable d'une année à l'autre.
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("lois-de-pareto")
+```
+
+# Dernières données : salaires, 2025
+
+::: {.panel-tabset}
+
+## Graphique log-log, 2025
+
+```{r}
+ig_d("insee", "IP2132", "figure3-pareto")
+```
+
+## 2024 et 2025, par rapport à la médiane
+
+```{r}
+ig_d("insee", "IP2132", "pareto-2024-2025-relatif")
+```
+
+## 2024 et 2025, en euros
+
+```{r}
+ig_d("insee", "IP2132", "pareto-2024-2025-euros")
+```
+
+## Salaire par centile
+
+```{r}
+ig_d("insee", "IP2132", "figure3-centiles")
+```
+
+:::
+
+# Millésimes antérieurs (Insee Première)
+
+::: {.panel-tabset}
+
+## IP 2020 : ensemble de la distribution
+
+```{r}
+ig_d("insee", "ip2020", "fig3")
+```
+
+## IP 2020 : 10 % les mieux payés
+
+```{r}
+ig_d("insee", "ip2020", "fig3-90")
+```
+
+## IP 1863 : 10 % les mieux payés
+
+```{r}
+ig_d("insee", "ip1863", "fig3-90")
+```
+
+## IP 1863 : 20 % les mieux payés
+
+```{r}
+ig_d("insee", "ip1863", "salaires-distribution-80")
+```
+
+## IP 1288 : salaires bruts annuels
+
+```{r}
+ig_d("insee", "ip1288", "pareto-loglog")
+```
+
+:::
+
+# Patrimoine
+
+Le patrimoine est beaucoup plus concentré que le revenu : courbes de Lorenz du patrimoine brut et du niveau de vie (Insee, début 2021).
+
+```{r}
+ig_d("insee", "FPORSOC25-E3", "FPORSOC25-E3-lorenz")
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("lois-de-pareto") |>
+  source_dataset_file_updates()
+```
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

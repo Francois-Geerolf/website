@@ -137,13 +137,13 @@ ig_d("dares", "demandeurs-emploi-inscrits-france-travail-donnees-mensuelles", "d
 ## France et zone euro
 
 ```{r}
-ig_d("eurostat", "une_rt_m", "EA-FR-1998")
+ig_d("eurostat", "une_rt_m", "EA-FR-1998-fr")
 ```
 
 ## Pays de l'OCDE : dernier mois et fourchette depuis 2000
 
 ```{r}
-ig_d("oecd", "IALFS_UNE_M", "IALFS_UNE_M-history-range")
+ig_d("oecd", "IALFS_UNE_M", "IALFS_UNE_M-history-range-fr")
 ```
 
 # BIT vs. Pôle Emploi

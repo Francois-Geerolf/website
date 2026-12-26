@@ -32,31 +32,31 @@ theme_cles("ecologie")
 ## Émissions trimestrielles de GES : France, Allemagne, Italie, Espagne
 
 ```{r}
-ig_d("eurostat", "env_ac_aigg_q", "FR-DE-IT-ES-GHG-total")
+ig_d("eurostat", "env_ac_aigg_q", "FR-DE-IT-ES-GHG-total-fr")
 ```
 
 ## Émissions de GES de l'UE, par activité
 
 ```{r}
-ig_d("eurostat", "env_ac_aigg_q", "gl-area")
+ig_d("eurostat", "env_ac_aigg_q", "gl-area-fr")
 ```
 
 ## Variation des émissions depuis 2010, par pays
 
 ```{r}
-ig_d("eurostat", "env_ac_aigg_q", "gl-lollipop")
+ig_d("eurostat", "env_ac_aigg_q", "gl-lollipop-fr")
 ```
 
 ## Part des renouvelables dans la consommation finale brute d'énergie
 
 ```{r}
-ig_d("eurostat", "nrg_ind_ren", "overall-share-FR-DE-ES-SE")
+ig_d("eurostat", "nrg_ind_ren", "overall-share-FR-DE-ES-SE-fr")
 ```
 
 ## Part des renouvelables, 2004 vs. dernière année
 
 ```{r}
-ig_d("eurostat", "nrg_ind_ren", "fg-nrg_ind_ren-dumbbell")
+ig_d("eurostat", "nrg_ind_ren", "fg-nrg_ind_ren-dumbbell-fr")
 ```
 
 # Émissions
@@ -64,7 +64,7 @@ ig_d("eurostat", "nrg_ind_ren", "fg-nrg_ind_ren-dumbbell")
 ## Union européenne, par secteur (trimestriel)
 
 ```{r}
-ig_d("eurostat", "env_ac_aigg_q", "EU27-GHG-by-sector")
+ig_d("eurostat", "env_ac_aigg_q", "EU27-GHG-by-sector-fr")
 ```
 
 ## France, par secteur, en Mt (Citepa, 1990-2024)
@@ -116,13 +116,13 @@ ig_d("insee", "IA98", "figure2")
 ## Par usage : électricité, chaleur, transports
 
 ```{r}
-ig_d("eurostat", "nrg_ind_ren", "fg-nrg_ind_ren-small-multiples")
+ig_d("eurostat", "nrg_ind_ren", "fg-nrg_ind_ren-small-multiples-fr")
 ```
 
 ## France, par usage
 
 ```{r}
-ig_d("eurostat", "nrg_ind_ren", "sector-breakdown-FR")
+ig_d("eurostat", "nrg_ind_ren", "sector-breakdown-FR-fr")
 ```
 
 # Énergie
@@ -130,13 +130,13 @@ ig_d("eurostat", "nrg_ind_ren", "sector-breakdown-FR")
 ## Dépendance énergétique
 
 ```{r}
-ig_d("eurostat", "nrg_bal_c", "nrg-new-dependency")
+ig_d("eurostat", "nrg_bal_c", "nrg-new-dependency-fr")
 ```
 
 ## Mix de consommation finale, par pays
 
 ```{r}
-ig_d("eurostat", "nrg_bal_c", "nrg-new-mix")
+ig_d("eurostat", "nrg_bal_c", "nrg-new-mix-fr")
 ```
 
 # Fiscalité environnementale
@@ -144,19 +144,19 @@ ig_d("eurostat", "nrg_bal_c", "nrg-new-mix")
 ## France, Allemagne, Espagne, Italie
 
 ```{r}
-ig_d("eurostat", "env_ac_tax", "FR-DE-ES-IT-total-env-tax")
+ig_d("eurostat", "env_ac_tax", "FR-DE-ES-IT-total-env-tax-fr")
 ```
 
 ## Dernière année vs. 2000, par pays
 
 ```{r}
-ig_d("eurostat", "env_ac_tax", "gl-dumbbell")
+ig_d("eurostat", "env_ac_tax", "gl-dumbbell-fr")
 ```
 
 ## France, par catégorie
 
 ```{r}
-ig_d("eurostat", "env_ac_tax", "FR-tax-by-category")
+ig_d("eurostat", "env_ac_tax", "FR-tax-by-category-fr")
 ```
 
 # Transports

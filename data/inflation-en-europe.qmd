@@ -1,0 +1,186 @@
+---
+title: "L'inflation en Europe"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+# Version française de inflation-europe.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("inflation-en-europe")
+```
+
+# Dernières données d'inflation
+
+Survolez les graphiques interactifs pour lire les chiffres de chaque période.
+
+## Zone euro : inflation totale, sous-jacente et des services
+
+```{r}
+hc_ipch_zone_euro()
+```
+
+## Ce qui fait l'inflation : contributions par composante
+
+```{r}
+ig_d("ecb", "HICP", "hicp-contrib-fr")
+```
+
+## France, Allemagne, Italie, Espagne, zone euro depuis 2020 : totale et sous-jacente
+
+```{r}
+ig_d("ecb", "HICP", "hicp-big4-2020-fr")
+```
+
+## Dans l'UE : dernier mois et un an plus tôt
+
+```{r}
+ig_d("ecb", "HICP", "hicp-dumbbell-fr")
+```
+
+## Zone euro par poste de dépenses, mois par mois
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-heatmap-fr")
+```
+
+# Pays
+
+## Inflation par pays, année par année
+
+```{r}
+ig_d("ecb", "HICP", "hicp-heat-fr")
+```
+
+## De combien les prix ont-ils augmenté depuis 2019 ?
+
+```{r}
+ig_d("ecb", "HICP", "hicp-since2019-fr")
+```
+
+## Dispersion de l'inflation entre pays (écart-type pondéré)
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "weighted-EA21-fr")
+```
+
+## Loyers (loyers effectifs), depuis 2017
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "CP041-DE-FR-IT-ES-EA-2017")
+```
+
+## Inflation moyenne sur 12 mois : France, Allemagne, Italie, Espagne, Pays-Bas
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "MV12-FR-DE-IT-ES-NL-fr")
+```
+
+# États-Unis et Europe
+
+## Les mesures de l'inflation : CPI, PCE, IPCH
+
+```{r}
+hc_us_ea()
+```
+
+## Inflation sous-jacente : États-Unis et zone euro
+
+```{r}
+hc_us_ea(core = TRUE)
+```
+
+## Les mesures de l'inflation : niveaux de prix
+
+```{r}
+ig_d("fred", "inflation", "CPIAUCSL-PCEPI-CP0000USM086NEST-CP00MI15EA20M086NEST-2020-index-fr")
+```
+
+## Inflation sous-jacente
+
+```{r}
+ig_d("fred", "inflation", "CPILFESL-PCEPILFE-TOTNRGFOODEA20MI15XM-2020-fr")
+```
+
+## Décomposition : énergie, alimentation, loyers, reste
+
+```{r}
+ig_d("fred", "inflation", "eu-us-contributions-fred-fr")
+```
+
+## Les prix de l'énergie
+
+```{r}
+ig_d("fred", "energy", "electricity-natural-gas-fuel-2020-facet-fr")
+```
+
+## Ensemble, loyers
+
+```{r}
+ig_d("fred", "housing", "all-rents-HICP-CPI-fr")
+```
+
+# Pondérations - France
+
+
+## Alimentation + logement + transports = plus de la moitié
+
+### % de la consommation - Pondérations
+
+```{r}
+ig_d("eurostat", "prc_hicp_iw", "FR-weights-food-housing-transport-fr")
+```
+
+### % de la consommation
+
+```{r}
+ig_d("eurostat", "nama_10_co3_p3", "FR-CP04-CP07-CP01-PCTOT-fr")
+```
+
+### En % du PIB
+
+```{r}
+ig_d("eurostat", "nama_10_co3_p3", "FR-CP04-CP07-CP01-CPMEUR-fr")
+```
+
+
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "inflation-france",
+        "inflation-france",
+        "anticipations-inflation",
+        "salaires") |>
+  theme_file_updates()
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("inflation-en-europe") |>
+  source_dataset_file_updates()
+```
+
+# Bibliographie
+
+
+{{< include ../publications/inflation.qmd >}}
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

@@ -1,0 +1,100 @@
+---
+title: "États-Unis et France"
+metadata-files: 
+  - _common_fr.yml
+---
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+knitr::opts_chunk$set(echo = T)
+# Version française de us-fr.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("etats-unis-france")
+```
+
+# Dernières données
+
+## PIB réel depuis 2019 : grandes économies
+
+```{r}
+ig_d("oecd", "KEI", "KEI-index-major-economies-fr")
+```
+
+## Prix à la consommation depuis 2019 (IPCH américain : jusqu'en décembre 2024)
+
+```{r}
+ig_d("oecd", "PRICES_ALL", "T-FRA-USA-2019-fr")
+```
+
+## Taux de chômage, dernier mois (pays de l'OCDE)
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "ranked-latest-fr")
+```
+
+## Taux de chômage : États-Unis, France, zone euro, Allemagne, Espagne, Italie
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "USA-EA-FRA-DEU-ESP-ITA-1999-fr")
+```
+
+## Compte courant
+
+```{r}
+ig_d("oecd", "BOP", "CA-EU27-USA-DEU-FRA-1999-smoothed-fr")
+```
+
+# PIB
+
+## PIB par habitant, PPA et dollars courants
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.PP.CD", "US-FR-XC-GDP-PPP-1999", root = "fr/data")
+```
+
+## Consommation réelle des ménages par habitant
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_NATIO_CURR", "USA-EA-FRA-DEU-1999-percapita-fr")
+```
+
+## Investissement réel (FBCF) par habitant
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_NATIO_CURR", "P51G-USA-EA-FRA-DEU-1999-percapita")
+```
+
+# Prix
+
+## Prix à la consommation depuis 2002 (IPCH américain : jusqu'en décembre 2024)
+
+```{r}
+ig_d("oecd", "PRICES_ALL", "T-FRA-USA-2002-fr")
+```
+
+## Loyers effectifs (États-Unis : jusqu'en décembre 2024)
+
+```{r}
+ig_d("oecd", "PRICES_ALL", "CP041-FRA-USA-2002-fr")
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("etats-unis-france") |>
+  source_dataset_file_updates()
+```
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

@@ -79,6 +79,7 @@
   pos <- gregexpr(.fl$re_jeton, k, perl = TRUE)
   j <- regmatches(k, pos)[[1]]
   jt <- vapply(j, .fl$jeton, "", l = l, USE.NAMES = FALSE)
+  if (grepl("^(1[89]|20)[0-9]{2} ?[-\u2013] ?(1[89]|20)[0-9]{2}$", k)) return(s)      # « 1960-1983 » : des années, pas des âges
   gab <- k
   if (length(j)) regmatches(gab, pos) <- list(paste0("{", seq_along(j), "}"))
   pose <- function(g) { for (i in seq_along(jt)) g <- gsub(paste0("{", i, "}"), jt[i], g, fixed = TRUE); g }
@@ -87,6 +88,7 @@
     if (!length(j)) return(s)
     ps <- gregexpr(.fl$re_jeton, s, perl = TRUE); js <- regmatches(s, ps)[[1]]
     if (length(js)) regmatches(s, ps) <- list(vapply(js, .fl$jeton, "", l = l, USE.NAMES = FALSE))
+    if (l == "fr") s <- sub("^([$\u00a5])([0-9][0-9.,\u00a0]*)$", "\\2\u00a0\\1", s)
     if (l == "fr") s <- gsub("([0-9])%", "\\1\u00a0%", s) else s <- gsub("([0-9])[ \u00a0\u202f]%", "\\1%", s)
     return(s)
   }
@@ -105,10 +107,13 @@
 
 .fl$tr <- function(x) {
   if (is.null(x) || is.expression(x) || is.call(x) || !(is.character(x) || is.factor(x))) return(x)
+  if (is.factor(x)) x <- as.character(x)
   x[] <- vapply(as.character(x), function(s) {
     if (!is.na(s) && .fl$cle(s) %in% .fl$faits) return(s)
     if (!is.na(s) && grepl("<(img|b|span|br|/)[^<>]*>", s)) return(.fl$md(s))
-    r <- .fl$un(s, .fl$l, .fl$D); .fl$faits <- c(.fl$faits, .fl$cle(r)); r
+    r <- .fl$un(s, .fl$l, .fl$D)
+    if (.fl$l == "fr") r <- gsub(paste0("(", .fl$re_mois, ") ([0-9]{1,2}),? ([0-9]{4})"), "\\2 \\1 \\3", r, perl = TRUE)   # Dec 18, 2026
+    .fl$faits <- c(.fl$faits, .fl$cle(r)); r
   }, "", USE.NAMES = FALSE)
   x
 }
@@ -138,7 +143,7 @@
   if (inherits(g, "gtable")) { g$grobs <- lapply(g$grobs, .fl$marche); return(g) }
   if (inherits(g, "text") && !is.null(g$label)) g$label <- .fl$tr(g$label)
   if (inherits(g, c("textrepeltree", "labelrepeltree")) && !is.null(g$data$label)) g$data$label <- .fl$tr(g$data$label)
-  if (!is.null(g$lab) && is.character(g$lab)) g$lab <- .fl$tr(g$lab)
+  if (!is.null(g$lab) && (is.character(g$lab) || is.factor(g$lab))) g$lab <- .fl$tr(g$lab)
   if (!is.null(g$children) && length(g$children)) for (n in names(g$children)) g$children[[n]] <- .fl$marche(g$children[[n]])
   if (!is.null(g$grobs)) g$grobs <- lapply(g$grobs, .fl$marche)
   g
@@ -149,7 +154,17 @@
 fig_traduite <- function(p, langue) {
   .fl$l <- langue; .fl$D <- .fl$dico(langue); .fl$faits <- character()
   ns <- asNamespace("ggplot2"); orig <- get("titleGrob", ns)
-  neuf <- function(label, ...) orig(.fl$tr(label), ...)
+  neuf <- function(label, ...) {
+    a <- list(...)
+    x <- .fl$tr(label)
+    # titre plus long que le graphique : sur deux lignes
+    if (length(x) == 1 && is.character(x) && !is.na(x) && nchar(x) > 40 && !grepl("\n", x)) {
+      v <- isTRUE(a$angle %in% c(90, 270)); place <- grDevices::dev.size("in")[if (v) 2 else 1] * (if (v) 0.82 else if (isTRUE(a$hjust == 0.5)) 0.62 else 0.9)
+      l <- tryCatch(grid::convertWidth(grid::grobWidth(grid::textGrob(x, gp = if (is.null(a$gp)) grid::gpar() else a$gp)), "in", valueOnly = TRUE), error = function(e) 0)
+      if (l > place) for (w in seq(ceiling(nchar(x) / 2), nchar(x))) { z <- strwrap(gsub(" ([:;%?!])", "\u00a0\\1", x), w + 1); if (length(z) <= 2) { x <- paste(z, collapse = "\n"); break } }
+    }
+    orig(x, ...)
+  }
   utils::assignInNamespace("titleGrob", neuf, ns)
   on.exit(utils::assignInNamespace("titleGrob", orig, ns))
   if (requireNamespace("ggtext", quietly = TRUE)) {

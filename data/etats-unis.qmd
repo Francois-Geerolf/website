@@ -1,0 +1,177 @@
+---
+title: "États-Unis"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+# Version française de macro-us.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("etats-unis")
+```
+
+# Dernières données
+
+Survolez les graphiques interactifs pour lire les chiffres de chaque période.
+
+## Croissance du PIB réel par trimestre
+
+```{r}
+hc_us_pib()
+```
+
+## Composantes du PIB, derniers trimestres
+
+```{r}
+ig_d("bea", "T10101", "recent-quarters-heatmap-fr")
+```
+
+## Composantes du PIB depuis le Covid-19
+
+```{r}
+ig_d("bea", "T10101", "components-since-covid-fr")
+```
+
+## Taux de chômage depuis 2000
+
+```{r}
+hc_us_chomage("2000-01-01")
+```
+
+## Inflation : CPI et PCE, totale et sous-jacente
+
+```{r}
+hc_us_inflation()
+```
+
+## États-Unis et zone euro : taux directeurs
+
+```{r}
+ig_d("bis", "CBPOL_D", "US-XM-2022-dates2-deposit-fr")
+```
+
+# PIB
+
+## Le PIB et sa tendance de 1947-2007
+
+```{r}
+ig_d("bea", "T10101", "gdp-level-vs-trend-fr")
+```
+
+## Croissance annuelle du PIB réel
+
+```{r}
+ig_d("bea", "T10101", "annual-gdp-growth-fr")
+```
+
+## Croissance moyenne sur 10 et 20 ans glissants
+
+```{r}
+ig_d("bea", "T10101", "gdp-growth-10y-average-fr")
+```
+
+## PIB réel, échelle log
+
+### Annuel
+
+```{r}
+ig_d("bea", "T10106", "us-log-real-gdp-nipa-trend-fr")
+```
+
+### Trimestriel, 2005-
+
+```{r}
+ig_d("bea", "T10106", "us-log-real-gdp-nipa-Q-2005-fr")
+```
+
+## Écart de production (% du PIB potentiel)
+
+```{r}
+ig_d("fred", "gdp", "output-gap-1965-fr")
+```
+
+## PIB et consommation (échelle log)
+
+```{r}
+ig_d("bea", "T10105", "gdp-conso-log-fr")
+```
+
+## Parts des principales composantes dans le PIB
+
+```{r}
+ig_d("bea", "T10105", "gdp-shares-small-multiples-fr")
+```
+
+# Finances publiques
+
+## Solde budgétaire (% du PIB)
+
+```{r}
+ig_d("fred", "gdp", "surplus-gdp-1929-2019-fr")
+```
+
+# Taux de chômage
+
+## Ensemble
+
+```{r}
+ig_d("fred", "unr", "UNRATE-fr")
+```
+
+## 1990-
+
+```{r}
+ig_d("fred", "unr", "UNRATE-1990-fr")
+```
+
+# Emploi manufacturier
+
+## Ensemble
+
+```{r}
+ig_d("fred", "industry", "MANEMP-presidents-fr")
+```
+
+## 1993-
+
+```{r}
+ig_d("fred", "industry", "MANEMP-presidents-1993-fr")
+```
+
+# Exportations nettes
+
+## % du PIB
+
+```{r}
+ig_d("bea", "T10105", "net-exports-plain-fr")
+```
+
+## Compte courant, plus grandes économies
+
+```{r}
+ig_d("oecd", "BOP", "BOP-CA-big5-lines-fr")
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("etats-unis") |>
+  source_dataset_file_updates()
+```
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

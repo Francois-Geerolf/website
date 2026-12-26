@@ -1,0 +1,136 @@
+---
+title: "Investissement"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+
+# Version française de investment.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("investissement")
+```
+
+# Dernières données
+
+## Investissement par actif, % du PIB, pays européens
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "fg-inv-composition-fr")
+```
+
+## Composantes du PIB depuis 2019 : Europe et quatre grands pays
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-components-fr")
+```
+
+## Taux d'investissement des sociétés non financières
+
+```{r}
+ig_d("eurostat", "nasq_10_ki", "IRGS11-FR-DE-IT-ES-EA20-2000")
+```
+
+## Investissement en logement depuis la hausse des taux de 2022
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "hx-countries-fr")
+```
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "hx-scatter-fr")
+```
+
+## Taux des crédits immobiliers et taux de dépôt de la BCE
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "hx-ea-rates-fr")
+```
+
+## États-Unis : composantes du PIB depuis le Covid-19
+
+```{r}
+ig_d("bea", "T10101", "components-since-covid-fr")
+```
+
+# Europe
+
+## Investissement par type d'actif, quelques pays
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "fg-inv-multiples-fr")
+```
+
+## Investissement fixe total : France, Allemagne, Italie, Espagne
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "total-fixed-assets-FR-DE-IT-ES-fr")
+```
+
+# France
+
+## Investissement par secteur institutionnel, % du PIB
+
+```{r}
+ig_d("insee", "CNT", "P51-P51B-P51G-P51M-P51P-P51S-1980")
+```
+
+## Investissement total (% du PIB) et taux de marge des sociétés non financières
+
+```{r}
+ig_d("insee", "CNT-2020-CSI", "investissement-taux-marge")
+```
+
+## Investissement par produit, % du PIB
+
+```{r}
+ig_d("eurostat", "namq_10_an6", "asset-composition-FR-fr")
+```
+
+## Contributions à la croissance du PIB : consommation et investissement
+
+```{r}
+ig_d("insee", "CNA-2020-PIB", "PIB-P3-P51G")
+```
+
+# États-Unis : stock de capital
+
+## Actifs fixes privés, % du PIB
+
+```{r}
+ig_d("bea", "FAAt303ESI", "net-stock-to-gdp-fr")
+```
+
+## Composition des actifs fixes non résidentiels
+
+```{r}
+ig_d("bea", "FAAt401", "fa401-asset-mix-fr")
+```
+
+## L'essor des produits de la propriété intellectuelle
+
+```{r}
+ig_d("bea", "FAAt401", "fa401-ipp-share-industry-fr")
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("investissement") |>
+  source_dataset_file_updates()
+```
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

@@ -290,7 +290,7 @@ ig_d("bdf", "DET", "det-tous")
 Chaque trait fin est une édition des prévisions AMECO de la Commission européenne ; le trait noir est la dernière.
 
 ```{r}
-ig_d("ameco", "vintages-public-finances", "debt-paths")
+ig_d("ameco", "vintages-public-finances", "debt-paths-fr")
 ```
 
 ### Oxford Economics (mars 2024)
@@ -406,25 +406,25 @@ ig_d("eurostat", "gov_10q_ggdebt", "FR-DE-french")
 ### Dette : 2019 et dernier trimestre
 
 ```{r}
-ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-dumbbell")
+ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-dumbbell-fr")
 ```
 
 ### Déficit, dernier trimestre
 
 ```{r}
-ig_d("eurostat", "gov_10q_ggnfa", "gov-ggnfa-lollipop")
+ig_d("eurostat", "gov_10q_ggnfa", "gov-ggnfa-lollipop-fr")
 ```
 
 ### Dette et déficit, dernière année
 
 ```{r}
-ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-scatter")
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-scatter-fr")
 ```
 
 ### Charge d'intérêts
 
 ```{r}
-ig_d("eurostat", "gov_10q_ggnfa", "gov-ggnfa-interest")
+ig_d("eurostat", "gov_10q_ggnfa", "gov-ggnfa-interest-fr")
 ```
 
 :::
@@ -482,19 +482,19 @@ ig_d("insee", "COMPTES-ETAT", "REC-2018")
 ### Écart OAT-Bund à 10 ans
 
 ```{r}
-ig_d("investing", "spreads", "spreads-fr-de-longterme")
+ig_d("investing", "spreads", "spreads-fr-de-longterme-fr")
 ```
 
 ### Taux à 10 ans, zone euro
 
 ```{r}
-ig_d("eurostat", "ei_mfir_m", "MF-LTGBY-RT-FR-DE-IT-ES-2005")
+ig_d("eurostat", "ei_mfir_m", "MF-LTGBY-RT-FR-DE-IT-ES-2005-fr")
 ```
 
 ### Courbe des taux : France et Europe du Sud
 
 ```{r}
-ig_d("investing", "sovereign_yields", "index-yield-curve-france-PIGS")
+ig_d("investing", "sovereign_yields", "index-yield-curve-france-PIGS-fr")
 ```
 
 :::

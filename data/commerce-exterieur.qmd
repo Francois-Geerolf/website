@@ -1,0 +1,153 @@
+---
+title: "Commerce extérieur"
+metadata-files: 
+  - _common_fr.yml
+---
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+
+# Version française de trade.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("commerce-exterieur")
+```
+
+# Dernières données
+
+## Solde des échanges de biens : 2019 et 12 derniers mois, pays de l'UE
+
+```{r}
+ig_d("eurostat", "ext_st_27_2020msbec", "trade-balance-dumbbell-fr")
+```
+
+## Compte courant, 12 derniers mois, pays européens
+
+```{r}
+ig_d("eurostat", "ei_bpm6ca_m", "bpcam-lollipop-fr")
+```
+
+## Solde des échanges de biens de la zone euro avec le reste du monde
+
+```{r}
+ig_d("eurostat", "ext_st_easitc", "EXT-EA21-BAL-fr")
+```
+
+## Solde commercial de la zone euro par partenaire
+
+```{r}
+ig_d("eurostat", "ext_st_easitc", "easitc-balance-dumbbell-fr")
+```
+
+## Échanges de l'UE à 27 avec la Chine, cumul sur 12 mois (échelle log)
+
+```{r}
+ig_d("eurostat", "ext_st_eu27_2020sitc", "CN-MONTHLY-ROLL12-log-fr")
+```
+
+## Exportations extra-UE par groupe de produits
+
+```{r}
+ig_d("eurostat", "ext_st_27_2020msbec", "trade-extra-eu-index-fr")
+```
+
+## Comptes courants des plus grandes économies
+
+```{r}
+ig_d("oecd", "BOP", "BOP-CA-big5-lines-fr")
+```
+
+# Exportations nettes
+
+## États-Unis
+
+```{r}
+ig_d("bea", "T10105", "net-exports-plain-fr")
+```
+
+## Allemagne, France, zone euro (trimestriel)
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "P6-P7-SCA-FR-DE-EA-fr")
+```
+
+## France, Allemagne, Italie, zone euro (annuel)
+
+```{r}
+ig_d("eurostat", "nama_10_gdp", "P6-P7-NSA-FR-DE-IT-EA20-fr")
+```
+
+# Solde des échanges de biens
+
+## Mensuel, France, Allemagne, Italie
+
+```{r}
+ig_d("eurostat", "ext_st_27_2020msbec", "BAL-RT-TOTAL-FR-DE-IT-fr")
+```
+
+## Solde de l'UE à 27 avec les États-Unis, la Chine, le Royaume-Uni, le Japon
+
+```{r}
+ig_d("eurostat", "ext_st_eu27_2020sitc", "BAL-US-CN-UK-JP-fr")
+```
+
+## UE, Chine, États-Unis
+
+```{r}
+ig_d("eurostat", "ext_lt_introeu27_2020", "BAL-EU272020-CNXHK-US-fr")
+```
+
+# Commerce entre l'UE et la Chine
+
+## Solde commercial de l'UE à 27 avec la Chine (% du PIB)
+
+```{r}
+ig_d("eurostat", "ext_st_eu27_2020sitc", "CN-BALANCE-PCT-GDP-fr")
+```
+
+## Part de la Chine dans le commerce extra-UE
+
+```{r}
+ig_d("eurostat", "ext_st_eu27_2020sitc", "CN-SHARE-EXTRA-EU-fr")
+```
+
+# Parts dans les exportations mondiales
+
+```{r}
+ig_d("eurostat", "ext_lt_introeu27_2020", "gl-shares-fr")
+```
+
+# Commerce de la zone euro par produit
+
+```{r}
+ig_d("eurostat", "ext_st_easitc", "easitc-composition-area-fr")
+```
+
+# Termes de l'échange
+
+```{r}
+ig_d("eurostat", "ext_lt_intertrd", "gl-tot-fr")
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("commerce-exterieur") |>
+  source_dataset_file_updates()
+```
+
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

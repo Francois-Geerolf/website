@@ -150,25 +150,25 @@ ig_d("insee", "reve-patrim-brut-compo", "composition")
 ## Patrimoine médian
 
 ```{r}
-ig_d("ecb", "DWA", "dwa-median")
+ig_d("ecb", "DWA", "dwa-median-fr")
 ```
 
 ## Indice de Gini
 
 ```{r}
-ig_d("ecb", "DWA", "dwa-gini")
+ig_d("ecb", "DWA", "dwa-gini-fr")
 ```
 
 ## Répartition par groupe
 
 ```{r}
-ig_d("ecb", "DWA", "dwa-shares")
+ig_d("ecb", "DWA", "dwa-shares-fr")
 ```
 
 ## Part des 10 % les plus dotés, 2019-
 
 ```{r}
-ig_d("ecb", "DWA", "dwa-top-change")
+ig_d("ecb", "DWA", "dwa-top-change-fr")
 ```
 
 :::

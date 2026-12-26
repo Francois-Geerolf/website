@@ -1,0 +1,356 @@
+---
+title: "Europe"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+source(here::here("code", "theme_charts.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+# Version française de europe.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("europe-comparaisons")
+```
+
+# Dernières données
+
+Survolez les graphiques interactifs pour lire les chiffres de chaque période.
+
+## PIB réel depuis le Covid-19, pays européens
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop-fr")
+```
+
+## PIB réel depuis 2015 : zone euro et quatre grands pays
+
+```{r}
+hc_pib_pays()
+```
+
+## Croissance trimestrielle du PIB par pays
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "gdp-new-heatmap-fr")
+```
+
+## Inflation : dernier mois, par pays
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "nw-ranking-fr")
+```
+
+## Inflation dans les grandes économies depuis 2021
+
+```{r}
+hc_ipch_pays("2021-01-01")
+```
+
+## Taux de chômage : dernier mois et 10 ans plus tôt
+
+```{r}
+ig_d("eurostat", "une_rt_m", "glance-ranking-fr")
+```
+
+## Taux de chômage depuis 2000 : zone euro, quatre grands pays, États-Unis
+
+```{r}
+hc_chomage_pays()
+```
+
+## Sentiment économique, zone euro
+
+```{r}
+ig_d("eurostat", "ei_bssi_m_r2", "gl-ea-area-fr")
+```
+
+## Production manufacturière par pays
+
+```{r}
+ig_d("eurostat", "sts_inpr_m", "countries-lollipop-fr")
+```
+
+## Dette et déficit publics
+
+```{r}
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-scatter-fr")
+```
+
+```{r}
+ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-dumbbell-fr")
+```
+
+## Soldes courants
+
+```{r}
+ig_d("eurostat", "bop_c6_q", "q-glance-lollipop-fr")
+```
+
+# Travaux en lien
+
+
+## Anglais
+
+{{< include ../publications/en/Blot2025.qmd >}}
+
+{{< include ../publications/en/Blot2023d.qmd >}}
+
+{{< include ../publications/en/Geerolf2023b.qmd >}}
+
+{{< include ../publications/en/Blot2023c.qmd >}}
+
+{{< include ../publications/en/Blot2023b.qmd >}}
+
+{{< include ../publications/en/Blot2023a.qmd >}}
+
+{{< include ../publications/en/Blot2022.qmd >}}
+
+
+## Français
+
+{{< include ../publications/fr/Geerolf2025a.qmd >}}
+
+{{< include ../publications/fr/Blot2025.qmd >}}
+
+{{< include ../publications/fr/Geerolf2024d.qmd >}}
+
+{{< include ../public-debate/fr/Geerolf2024b.qmd >}}
+
+{{< include ../publications/fr/Geerolf2023b.qmd >}}
+
+{{< include ../publications/fr/Geerolf2023a.qmd >}}
+
+{{< include ../publications/fr/Allegre2022.qmd >}}
+
+{{< include ../publications/fr/Creel2022.qmd >}}
+
+# Poids relatif
+
+## Part dans le PIB mondial : États-Unis, Chine, UE
+
+### 1960-
+
+```{r}
+ig_d("wdi", "NY.GDP.MKTP.CD", "US-CN-EU", root = "fr/data")
+```
+
+### 1995-
+
+```{r}
+ig_d("wdi", "NY.GDP.MKTP.CD", "US-CN-EU-1995", root = "fr/data")
+```
+
+## PIB par habitant en SPA, pays européens
+
+```{r}
+ig_d("eurostat", "tec00114", "glance-ranking-fr")
+```
+
+```{r}
+ig_d("eurostat", "nama_10_pc", "FR-EU-PL-HU-PL-EL-IT-main-EU-fr")
+```
+
+# Comparaisons de PIB
+
+## Europe et États-Unis (OCDE)
+
+### États-Unis et zone euro à 20
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-2000-new-english-fr")
+```
+
+### États-Unis, zone euro à 20 et UE à 27
+
+```{r}
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-EU2027-1999-fr")
+```
+
+## Europe et États-Unis depuis 2008 (Banque mondiale)
+
+### PIB, dollars courants
+
+```{r}
+ig_d("wdi", "NY.GDP.MKTP.CD", "XC-US-PIB-dollars", root = "fr/data")
+```
+
+### PIB, dollars PPA constants
+
+```{r}
+ig_d("wdi", "NY.GDP.MKTP.PP.KD", "XC-US-PIB-dollars", root = "fr/data")
+```
+
+### PIB par habitant, dollars courants
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.CD", "XC-US-PIB-dollars", root = "fr/data")
+```
+
+### PIB par habitant, dollars PPA constants
+
+```{r}
+ig_d("wdi", "NY.GDP.PCAP.PP.KD", "XC-US-PIB-dollars", root = "fr/data")
+```
+
+## Allemagne, France, Italie, Espagne
+
+### Depuis le Covid-19
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "DE-IT-ES-FR-2019")
+```
+
+### 1996- (Allemagne, France, Italie, zone euro)
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "B1GQ-SCA-CLV10MEUR-DE-EA19-FR-IT-1996")
+```
+
+# Chômage
+
+## Zone euro et États-Unis
+
+```{r}
+ig_d("oecd", "IALFS_UNE_M", "USA-EA-1990-fr")
+```
+
+## Zone euro et quatre grands pays
+
+```{r}
+ig_d("eurostat", "une_rt_m", "EA21-FR-DE-IT-ES-2002-fr")
+```
+
+## Moyennes annuelles par pays depuis 2011
+
+```{r}
+ig_d("eurostat", "une_rt_m", "glance-heatmap-fr")
+```
+
+# Emploi dans l'industrie manufacturière
+
+## France, Italie, Allemagne
+
+```{r}
+ig_d("eurostat", "namq_10_a10_e", "C-TOTAL-FR-DE-IT-1995-flags-fr")
+```
+
+## France, Italie, Allemagne, Espagne, Europe
+
+```{r}
+ig_d("eurostat", "namq_10_a10_e", "C-TOTAL-FR-DE-IT-ES-EA-1995-flags-fr")
+```
+
+## Espagne, Pays-Bas, Portugal
+
+```{r}
+ig_d("eurostat", "namq_10_a10_e", "C-TOTAL-ES-NL-PT-1995-flags-fr")
+```
+
+# Solde courant
+
+## Ensemble
+
+```{r}
+ig_d("eurostat", "bop_gdp6_q", "DE-ES-FR-IT-NL-EA20-fr")
+```
+
+## 2012-
+
+```{r}
+ig_d("eurostat", "bop_gdp6_q", "DE-ES-FR-IT-NL-EA20-2012-fr")
+```
+
+# Position extérieure nette
+
+## Trimestriel
+
+### France, Allemagne, Espagne, Italie
+
+```{r}
+ig_d("eurostat", "ei_bpm6iip_q", "FR-DE-ES-IT-net-iip-fr")
+```
+
+### Principaux pays européens
+
+```{r}
+ig_d("eurostat", "ei_bpm6iip_q", "iip-lines-fr")
+```
+
+## % du PIB
+
+### Dernière valeur, par pays
+
+```{r}
+ig_d("eurostat", "bop_gdp6_q", "gdp6-glance-lollipop-fr")
+```
+
+### Allemagne, Espagne, France, Italie, Pays-Bas
+
+```{r}
+ig_d("eurostat", "tipsii40", "DE-ES-FR-IT-NL-2000-fr")
+```
+
+### Avec la Grèce
+
+```{r}
+ig_d("eurostat", "tipsii40", "DE-BE-FR-IT-NL-ES-EL-fr")
+```
+
+# Commerce extérieur
+
+## Exportations nettes, trimestriel
+
+```{r}
+ig_d("eurostat", "namq_10_gdp", "P6-P7-SCA-FR-DE-IT-EA-ES-1998")
+```
+
+## Compte courant, moyenne sur 3 ans
+
+```{r}
+ig_d("eurostat", "tipsbp20", "mean-sd-EU27-FR-DE-fr")
+```
+
+## Solde des échanges de biens de la zone euro par partenaire : 2019 et 12 derniers mois
+
+```{r}
+ig_d("eurostat", "ext_st_easitc", "easitc-balance-dumbbell-fr")
+```
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "etats-unis-europe",
+        "capacites-inemployees",
+        "zone-euro",
+        "allemagne",
+        "pologne",
+        "grece",
+        "italie",
+        "macro-france",
+        "inflation-en-europe",
+        "politique-monetaire") |>
+  theme_file_updates()
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("europe-comparaisons") |>
+  source_dataset_file_updates()
+```
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

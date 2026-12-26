@@ -28,43 +28,43 @@ theme_cles("grece")
 ## PIB réel depuis le Covid-19, pays européens
 
 ```{r}
-ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop")
+ig_d("eurostat", "namq_10_gdp", "gdp-new-lollipop-fr")
 ```
 
 ## Croissance trimestrielle du PIB, pays européens
 
 ```{r}
-ig_d("eurostat", "namq_10_gdp", "gdp-new-heatmap")
+ig_d("eurostat", "namq_10_gdp", "gdp-new-heatmap-fr")
 ```
 
 ## Inflation : ensemble et sous-jacente
 
 ```{r}
-ig_d("eurostat", "prc_hicp_minr", "nw-big-countries")
+ig_d("eurostat", "prc_hicp_minr", "nw-big-countries-fr")
 ```
 
 ## Taux de chômage
 
 ```{r}
-ig_d("eurostat", "une_rt_m", "EL-sex")
+ig_d("eurostat", "une_rt_m", "EL-sex-fr")
 ```
 
 ## Dette publique : 2019 vs. dernier point
 
 ```{r}
-ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-dumbbell")
+ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-dumbbell-fr")
 ```
 
 ## Solde public, pays de l'UE
 
 ```{r}
-ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-lollipop")
+ig_d("eurostat", "gov_10dd_edpt1", "gov-edpt1-lollipop-fr")
 ```
 
 ## Balance courante : 2007, 2019, dernier point
 
 ```{r}
-ig_d("eurostat", "bop_c6_q", "q-glance-dumbbell")
+ig_d("eurostat", "bop_c6_q", "q-glance-dumbbell-fr")
 ```
 
 # Comparaisons
@@ -90,19 +90,19 @@ ig_d("eurostat", "tec00114", "FR-DE-EL-PL-fr")
 ## France, Portugal, Espagne, Grèce, Italie
 
 ```{r}
-ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "FRA-PRT-ESP-GRC-ITA-1999")
+ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "FRA-PRT-ESP-GRC-ITA-1999-fr")
 ```
 
 ## Balance courante : France, Grèce, États-Unis
 
 ```{r}
-ig_d("oecd", "BOP", "GRC-FRA-USA-1999-smoothed")
+ig_d("oecd", "BOP", "GRC-FRA-USA-1999-smoothed-fr")
 ```
 
 ## Chômage des jeunes : Grèce, Espagne, Italie, Portugal
 
 ```{r}
-ig_d("eurostat", "tipslm80", "EL-ES-IT-PT")
+ig_d("eurostat", "tipslm80", "EL-ES-IT-PT-fr")
 ```
 
 <!-- Notes de travail, à rédiger :

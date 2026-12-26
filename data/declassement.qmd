@@ -46,7 +46,7 @@ ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-FRA-ITA-2000")
 ## Revenu disponible ajusté par habitant (UE = 100)
 
 ```{r}
-ig_d("eurostat", "tec00113", "FR-DE-IT-ES-vs-EU")
+ig_d("eurostat", "tec00113", "FR-DE-IT-ES-vs-EU-fr")
 ```
 
 :::
@@ -58,31 +58,31 @@ ig_d("eurostat", "tec00113", "FR-DE-IT-ES-vs-EU")
 ## France, zone euro et UE à 27, 1996-
 
 ```{r}
-ig_d("eurostat", "nama_10_pc", "FR-EA20-CPEURHAB-1996")
+ig_d("eurostat", "nama_10_pc", "FR-EA20-CPEURHAB-1996-fr")
 ```
 
 ## En volume : Allemagne, France, Italie
 
 ```{r}
-ig_d("eurostat", "nama_10_pc", "DE-IT-FR-CLV20EURHAB")
+ig_d("eurostat", "nama_10_pc", "DE-IT-FR-CLV20EURHAB-fr")
 ```
 
 ## En volume, 2000 = 100
 
 ```{r}
-ig_d("eurostat", "nama_10_pc", "fg-pc-rebased")
+ig_d("eurostat", "nama_10_pc", "fg-pc-rebased-fr")
 ```
 
 ## 2000 et 2025, UE = 100
 
 ```{r}
-ig_d("eurostat", "nama_10_pc", "fg-pc-dumbbell")
+ig_d("eurostat", "nama_10_pc", "fg-pc-dumbbell-fr")
 ```
 
 ## PIB et consommation par habitant
 
 ```{r}
-ig_d("eurostat", "nama_10_pc", "fg-pc-scatter")
+ig_d("eurostat", "nama_10_pc", "fg-pc-scatter-fr")
 ```
 
 :::
@@ -90,7 +90,7 @@ ig_d("eurostat", "nama_10_pc", "fg-pc-scatter")
 # Revenu des ménages
 
 ```{r}
-ig_d("eurostat", "tec00113", "glance-ranking")
+ig_d("eurostat", "tec00113", "glance-ranking-fr")
 ```
 
 # Bases de données

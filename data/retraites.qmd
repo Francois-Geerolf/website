@@ -38,7 +38,7 @@ ig_d("ipp", "revalorisation_pension", "merge-indicefp-2017")
 ## Dépenses de retraite en Europe, % du PIB
 
 ```{r}
-ig_d("eurostat", "spr_exp_pens", "fx-part2")
+ig_d("eurostat", "spr_exp_pens", "fx-part2-fr")
 ```
 
 ## Dépenses de vieillesse et de survie en France, % du PIB
@@ -78,25 +78,25 @@ ig_d("ipp", "revalorisation_pension", "reval-2021-reel")
 ## Europe, depuis 2000
 
 ```{r}
-ig_d("eurostat", "spr_exp_pens", "fx-part4")
+ig_d("eurostat", "spr_exp_pens", "fx-part4-fr")
 ```
 
 ## Par type de pension
 
 ```{r}
-ig_d("eurostat", "spr_exp_pens", "fx-part3")
+ig_d("eurostat", "spr_exp_pens", "fx-part3-fr")
 ```
 
 ## France, Allemagne, Italie
 
 ```{r}
-ig_d("eurostat", "spr_exp_pens", "TOTAL-TOTAL-PC-GDP-DE-FR-IT")
+ig_d("eurostat", "spr_exp_pens", "TOTAL-TOTAL-PC-GDP-DE-FR-IT-fr")
 ```
 
 ## Projections 2015-2050 (OCDE)
 
 ```{r}
-ig_d("oecd", "PAG", "PAG-public-spending-projection")
+ig_d("oecd", "PAG", "PAG-public-spending-projection-fr")
 ```
 
 # Âge de départ et niveau des pensions (OCDE)
@@ -104,25 +104,25 @@ ig_d("oecd", "PAG", "PAG-public-spending-projection")
 ## Âge effectif de sortie du marché du travail et durée de la retraite
 
 ```{r}
-ig_d("oecd", "PAG", "PAG-exit-age-years-retirement")
+ig_d("oecd", "PAG", "PAG-exit-age-years-retirement-fr")
 ```
 
 ## Âge légal de la retraite, actuel et futur
 
 ```{r}
-ig_d("oecd", "PAG", "PAG-retirement-age-current-future")
+ig_d("oecd", "PAG", "PAG-retirement-age-current-future-fr")
 ```
 
 ## Taux de remplacement net
 
 ```{r}
-ig_d("oecd", "PAG", "PAG-net-replacement-rate-rank")
+ig_d("oecd", "PAG", "PAG-net-replacement-rate-rank-fr")
 ```
 
 ## Taux de pauvreté des plus de 65 ans
 
 ```{r}
-ig_d("oecd", "PAG", "PAG-old-age-poverty-rank")
+ig_d("oecd", "PAG", "PAG-old-age-poverty-rank-fr")
 ```
 
 # Espérance de vie et démographie
@@ -142,7 +142,7 @@ ig_b("insee", "ip2005", "fig3")
 ## Ratio de dépendance des personnes âgées, projections
 
 ```{r}
-ig_d("oecd", "POP_PROJ", "POP_PROJ-oadr-lines")
+ig_d("oecd", "POP_PROJ", "POP_PROJ-oadr-lines-fr")
 ```
 
 # Bases de données

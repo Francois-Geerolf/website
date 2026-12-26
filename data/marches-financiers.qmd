@@ -1,0 +1,158 @@
+---
+title: "Marchés financiers"
+metadata-files: 
+  - _common_fr.yml
+---
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+# Version française de finance.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+Les graphiques quotidiens et interactifs des indices boursiers, des taux obligataires et des taux de change sont sur les pages [actions](actions.html), [taux d'intérêt](taux-dinteret.html) et [taux de change](taux-de-change.html).
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("marches-financiers")
+```
+
+# Dernières données
+
+## Bourses : Euro Stoxx, S&P 500, Nikkei (2019 = 100, échelle log)
+
+```{r}
+ig_d("ecb", "FM", "fm-equity-log-fr")
+```
+
+## CDS souverains, aujourd'hui
+
+```{r}
+ig_d("investing", "cds", "cds-niveau")
+```
+
+## CDS souverains en Europe, depuis 2025
+
+```{r}
+ig_d("investing", "cds", "cds-euro-2025")
+```
+
+## Stress systémique dans la zone euro (CISS)
+
+```{r}
+ig_d("ecb", "CISS", "ciss-ea-fr")
+```
+
+# Valorisation des marchés d'actions
+
+## CAPE de Shiller, 1880-
+
+```{r}
+ig_d("shiller", "index", "CAPE-1880-2020")
+```
+
+## Rendement du dividende et des bénéfices
+
+```{r}
+ig_d("shiller", "index", "dividend-earnings-yield")
+```
+
+## Prime de risque des actions selon les pays
+
+```{r}
+ig_d("investing", "indices", "erp-slope-plot-fr")
+```
+
+# Rendements des marchés d'actions
+
+## S&P 500 et CAC 40, indices de prix et dividendes réinvestis, 2010-
+
+```{r}
+ig_d("investing", "indices", "FCHI-PX1GR-SPX-SPXTR-2010")
+```
+
+## S&P 500 et CAC 40, dividendes réinvestis, 1990-
+
+```{r}
+ig_d("yahoo", "indices", "SP500TR-CAC40TR-1990-bind-fr")
+```
+
+## CAC 40 : indice de prix et dividendes réinvestis (échelle log)
+
+```{r}
+ig_d("yahoo", "indices", "FCHI-cac40GR-1990-log")
+```
+
+## DAX (dividendes réinvestis), IBEX 35 et CAC 40 (indices de prix)
+
+```{r}
+ig_d("yahoo", "indices", "GDAXI-IBEX-FCHI-1995-bind-fr")
+```
+
+## Grandes valeurs internationales
+
+```{r}
+ig_d("investing", "stocks", "stocks-intl")
+```
+
+# Marchés obligataires
+
+## Taux souverains à 10 ans : États-Unis, zone euro, Japon
+
+```{r}
+ig_d("ecb", "FM", "fm-yields-fr")
+```
+
+## Taux à 10 ans : États-Unis, Royaume-Uni, France, Allemagne, 2017-
+
+```{r}
+ig_d("investing", "bonds", "DEU-GBR-FRA-USA-10Y-2017-fr")
+```
+
+## CDS souverains en Europe, 2008-
+
+```{r}
+ig_d("investing", "cds", "cds-euro-longterme-2005")
+```
+
+## Stress souverain par pays (CISS)
+
+```{r}
+ig_d("ecb", "CISS", "ciss-sov-fr")
+```
+
+# Profits des entreprises
+
+## Taux de marge des sociétés non financières
+
+```{r}
+ig_d("eurostat", "nasq_10_nf_tr", "B2A3G-S11-BE-DE-FR-EA20-SCA-GVA-fr")
+```
+
+# Thèmes reliés
+
+```{r, echo = F}
+tribble(~ theme,
+        "actions",
+        "taux-dinteret",
+        "taux-de-change",
+        "monnaie") |>
+  theme_file_updates()
+```
+
+# Bases de données
+
+```{r, echo = F}
+theme_source_datasets("marches-financiers") |>
+  source_dataset_file_updates()
+```
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```

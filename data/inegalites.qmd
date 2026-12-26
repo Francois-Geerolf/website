@@ -178,25 +178,25 @@ ig_d("insee", "reve-patrim-brut-compo", "composition")
 ## Part du revenu des 10 % les plus aisés (Europe)
 
 ```{r}
-ig_d("eurostat", "ilc_di01", "fg-di01-lollipop")
+ig_d("eurostat", "ilc_di01", "fg-di01-lollipop-fr")
 ```
 
 ## 10 % les plus aisés et 40 % les plus modestes
 
 ```{r}
-ig_d("eurostat", "ilc_di01", "fg-di01-palma")
+ig_d("eurostat", "ilc_di01", "fg-di01-palma-fr")
 ```
 
 ## Gini du revenu disponible (OCDE)
 
 ```{r}
-ig_d("oecd", "IDD", "IDD-gini-ranking")
+ig_d("oecd", "IDD", "IDD-gini-ranking-fr")
 ```
 
 ## Gini du patrimoine (zone euro)
 
 ```{r}
-ig_d("ecb", "DWA", "dwa-gini")
+ig_d("ecb", "DWA", "dwa-gini-fr")
 ```
 
 :::

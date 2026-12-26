@@ -1,0 +1,47 @@
+---
+title: "Panorama des bases de données"
+metadata-files: 
+  - _common_fr.yml
+---
+
+```{r, echo = F, warnings = F}
+source(here::here("_rinit.R"))
+knitr::opts_chunk$set(echo = F)
+cat_pages <- datasets |>
+  mutate(updated = pmin(as.Date(data_updated), as.Date(.html), na.rm = TRUE),
+         rang = if ("rank_score" %in% names(datasets)) coalesce(rank_score, -Inf) else -Inf,
+         Title = coalesce(Title, dataset))
+lien <- function(url, texte) sprintf("<a href='%s'>%s</a>", url, htmltools::htmlEscape(texte))
+colonnes <- function(...) list(..., updated = reactable::colDef(name = "Mise à jour", minWidth = 80, maxWidth = 110))
+# Version française de datasets.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+# Recherche
+
+`r format(nrow(cat_pages), big.mark = " ")` pages de données issues de `r n_distinct(cat_pages$source)` sources, les plus consultées d'abord. Tapez un mot, un code ou le nom d'une source.
+
+```{r}
+cat_pages |>
+  arrange(desc(rang), desc(updated)) |>
+  transmute(page = lien(sprintf("https://fgeerolf.com/data/%s/%s.html", source, dataset), Title),
+            source = paste0(source_logo_md(source), lien(sprintf("https://fgeerolf.com/data/%s/", source), source)), updated) |>
+  reactable::reactable(searchable = TRUE, striped = TRUE, highlight = TRUE, compact = TRUE, defaultPageSize = 20,
+    showPageSizeOptions = TRUE, pageSizeOptions = c(20, 50, 100), language = reactable::reactableLang(searchPlaceholder = "Chercher une base",
+      noData = "Aucun résultat", pageInfo = "{rowStart} à {rowEnd} sur {rows}", pagePrevious = "Précédent", pageNext = "Suivant", pageSizeOptions = "{rows} par page"),
+    columns = colonnes(page = reactable::colDef(name = "Base", html = TRUE, minWidth = 260),
+                       source = reactable::colDef(name = "Source", html = TRUE, minWidth = 100, maxWidth = 170)))
+```
+
+# Par source
+
+```{r}
+cat_pages |>
+  summarise(pages = n(), updated = max(updated, na.rm = TRUE), .by = source) |>
+  arrange(desc(pages), source) |>
+  transmute(source = paste0(source_logo_md(source), lien(sprintf("https://fgeerolf.com/data/%s/", source), source)), pages, updated) |>
+  reactable::reactable(striped = TRUE, highlight = TRUE, compact = TRUE, defaultPageSize = 25, showPageSizeOptions = TRUE, pageSizeOptions = c(25, 50, 200),
+    language = reactable::reactableLang(pageInfo = "{rowStart} à {rowEnd} sur {rows}", pagePrevious = "Précédent", pageNext = "Suivant", pageSizeOptions = "{rows} par page"),
+    columns = colonnes(source = reactable::colDef(name = "Source", html = TRUE, minWidth = 160),
+                       pages = reactable::colDef(name = "Pages", minWidth = 90, maxWidth = 130)))
+```

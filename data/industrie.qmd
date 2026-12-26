@@ -58,13 +58,13 @@ hc_climat_industrie()
 ## Production manufacturière en Europe depuis 2019
 
 ```{r}
-ig_d("eurostat", "ei_isin_m", "gl-rebased")
+ig_d("eurostat", "ei_isin_m", "gl-rebased-fr")
 ```
 
 ## Production manufacturière, dernier mois vs. 2019
 
 ```{r}
-ig_d("eurostat", "ei_isin_m", "gl-lollipop")
+ig_d("eurostat", "ei_isin_m", "gl-lollipop-fr")
 ```
 
 ## Emploi salarié par grand secteur (base 100 au T4 2019)
@@ -102,25 +102,25 @@ ig_d("insee", "IPI-2021", "electricite-2017")
 ## France vs. Union européenne
 
 ```{r}
-ig_d("eurostat", "sts_inpr_m", "FR-EU2027-2000")
+ig_d("eurostat", "sts_inpr_m", "FR-EU2027-2000-fr")
 ```
 
 ## France, Allemagne, Italie, UE
 
 ```{r}
-ig_d("eurostat", "sts_inpr_m", "FR-DE-IT-2000")
+ig_d("eurostat", "sts_inpr_m", "FR-DE-IT-2000-fr")
 ```
 
 ## Par secteur : Allemagne, France, Italie, Espagne vs. 2019
 
 ```{r}
-ig_d("eurostat", "sts_inpr_m", "big4-dotplot")
+ig_d("eurostat", "sts_inpr_m", "big4-dotplot-fr")
 ```
 
 ## Industries énergo-intensives, UE
 
 ```{r}
-ig_d("eurostat", "sts_inpr_m", "EU27-energy-intensive")
+ig_d("eurostat", "sts_inpr_m", "EU27-energy-intensive-fr")
 ```
 
 # Production industrielle par secteur
@@ -264,19 +264,19 @@ ig_d("eurostat", "namq_10_a10", "manufacturing-value-added-2000")
 ## VA industrielle et manufacturière, % du PIB (trimestriel)
 
 ```{r}
-ig_d("eurostat", "namq_10_a10", "C-TOTAL-FR-DE-IT-ES-EA-1995-flags")
+ig_d("eurostat", "namq_10_a10", "C-TOTAL-FR-DE-IT-ES-EA-1995-flags-fr")
 ```
 
 ## VA manufacturière, % du PIB (annuel)
 
 ```{r}
-ig_d("eurostat", "nama_10_a64", "C-TOTAL-FR-DE-EL-IT-ES-PT")
+ig_d("eurostat", "nama_10_a64", "C-TOTAL-FR-DE-EL-IT-ES-PT-fr")
 ```
 
 ## France, longue période (1960-2018)
 
 ```{r}
-ig_d("oecd", "SNA_TABLE1", "B1GVC-B1GVB-E-B1-GE-FRA-2")
+ig_d("oecd", "SNA_TABLE1", "B1GVC-B1GVB-E-B1-GE-FRA-2-fr")
 ```
 
 ## France, Allemagne, UE, monde (Banque mondiale)
@@ -322,13 +322,13 @@ ig_d("oecd", "SNA_TABLE3", "EEM-EEMVC-EEMVB-E-PER-FRA")
 ## Part de l'emploi : France, Allemagne
 
 ```{r}
-ig_d("eurostat", "nama_10_a64_e", "C-TOTAL-FR-DE-1995")
+ig_d("eurostat", "nama_10_a64_e", "C-TOTAL-FR-DE-1995-fr")
 ```
 
 ## Nombre d'emplois : France, Allemagne
 
 ```{r}
-ig_d("eurostat", "nama_10_a64_e", "C-TOTAL-FR-DE-1995-THSPER-valeur")
+ig_d("eurostat", "nama_10_a64_e", "C-TOTAL-FR-DE-1995-THSPER-valeur-fr")
 ```
 
 ## Part de l'emploi : Allemagne, Italie, France, zone euro, Espagne
@@ -375,7 +375,7 @@ ig_d("insee", "CNT-2020-CB", "DSN-DSM-DIM-FZ-2019T4")
 ## Investissement de l'industrie (B-E), % du PIB
 
 ```{r}
-ig_d("eurostat", "nama_10_a64_p5", "TOTAL-FR-UK-IT-ES-DE-CPMEUR-N11G-B-E")
+ig_d("eurostat", "nama_10_a64_p5", "TOTAL-FR-UK-IT-ES-DE-CPMEUR-N11G-B-E-fr")
 ```
 
 # Bases de données
