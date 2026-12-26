@@ -73,6 +73,10 @@ Formerly economist at [OFCE](https://fgeerolf.com/en/ofce/), scientific advisor 
 
 # Public Debate
 
+## Expert Work
+
+{{< travaux expertise tous >}}
+
 ## Op-eds, interviews and debates
 
 {{< travaux tribunes langue >}}
@@ -94,10 +98,6 @@ Formerly economist at [OFCE](https://fgeerolf.com/en/ofce/), scientific advisor 
 {{< travaux cours langue >}}
 
 {{< travaux cours ailleurs >}}
-
-# Expert Work
-
-{{< travaux expertise tous >}}
 
 # Ph.D. Dissertation
 

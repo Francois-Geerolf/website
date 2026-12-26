@@ -53,8 +53,10 @@ Voir [la page](https://www.cepii.fr/blog/bi/contributeur.asp?auteur=François%20
 
 # Débat public
 
-{{< travaux tribunes tous >}}
-
-# Expertise
+## Expertise
 
 Commission d’enquête chargée d’identifier les facteurs qui ont conduit à la chute de la part de l’industrie dans le PIB de la France et de définir les moyens à mettre en œuvre pour relocaliser l’industrie et notamment celle du médicament, Table ronde de jeunes économistes, 30 septembre 2021. [[<i class="fas fa-globe"></i> html](https://www.assemblee-nationale.fr/dyn/15/comptes-rendus/cecifccpi/l15cecifccpi2021007_compte-rendu)] [[<i class="fas fa-file-pdf"></i> pdf](https://www.assemblee-nationale.fr/dyn/15/comptes-rendus/cecifccpi/l15cecifccpi2021007_compte-rendu.pdf)]
+
+## Tribunes
+
+{{< travaux tribunes tous >}}

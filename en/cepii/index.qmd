@@ -51,10 +51,12 @@ See [the page](https://www.cepii.fr/blog/bi/contributeur.asp?auteur=François%20
 
 # Public Debate
 
+## Expert Work
+
+Parliamentary committee of inquiry into the factors behind the fall in the share of industry in French GDP and the means to relocate industry, notably pharmaceuticals, round table of young economists, September 30, 2021. [(in French)]{.fg-langue} [[<i class="fas fa-globe"></i> html](https://www.assemblee-nationale.fr/dyn/15/comptes-rendus/cecifccpi/l15cecifccpi2021007_compte-rendu)] [[<i class="fas fa-file-pdf"></i> pdf](https://www.assemblee-nationale.fr/dyn/15/comptes-rendus/cecifccpi/l15cecifccpi2021007_compte-rendu.pdf)]
+
+## Op-eds
+
 {{< travaux tribunes langue >}}
 
 {{< travaux tribunes ailleurs >}}
-
-# Expert Work
-
-Parliamentary committee of inquiry into the factors behind the fall in the share of industry in French GDP and the means to relocate industry, notably pharmaceuticals, round table of young economists, September 30, 2021. [(in French)]{.fg-langue} [[<i class="fas fa-globe"></i> html](https://www.assemblee-nationale.fr/dyn/15/comptes-rendus/cecifccpi/l15cecifccpi2021007_compte-rendu)] [[<i class="fas fa-file-pdf"></i> pdf](https://www.assemblee-nationale.fr/dyn/15/comptes-rendus/cecifccpi/l15cecifccpi2021007_compte-rendu.pdf)]

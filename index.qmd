@@ -69,6 +69,10 @@ Anciennement économiste à l'[OFCE](https://fgeerolf.com/ofce/), conseiller sci
 
 # Débat public
 
+## Expertise
+
+{{< travaux expertise tous >}}
+
 ## Tribunes
 
 {{< travaux tribunes tous >}}
@@ -84,10 +88,6 @@ Anciennement économiste à l'[OFCE](https://fgeerolf.com/ofce/), conseiller sci
 # Enseignement
 
 {{< travaux cours tous >}}
-
-# Expertise
-
-{{< travaux expertise tous >}}
 
 # Thèse de doctorat
 

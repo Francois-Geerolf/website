@@ -67,6 +67,10 @@ editor: source
 
 # Public Debate
 
+## Expert Work
+
+{{< travaux expertise tous >}}
+
 ## Op-eds, interviews and debates
 
 {{< travaux tribunes langue >}}
@@ -86,7 +90,3 @@ editor: source
 {{< travaux cours langue >}}
 
 {{< travaux cours ailleurs >}}
-
-# Expert Work
-
-{{< travaux expertise tous >}}
