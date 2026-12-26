@@ -55,7 +55,17 @@ Travaux réalisés pour le CEPII, notamment lorsque j'étais _Conseiller Scienti
 
 {{< include ../publications/en/Geerolf2021b.qmd >}}
 
+{{< include ../publications/en/Geerolf2021c.qmd >}}
+
 {{< include ../publications/en/Geerolf2021a.qmd >}}
+
+{{< include ../publications/en/Geerolf2020b.qmd >}}
+
+{{< include ../publications/en/Geerolf2020a.qmd >}}
+
+{{< include ../publications/en/Geerolf2018b.qmd >}}
+
+{{< include ../publications/en/Geerolf2018a.qmd >}}
 
 # Blog du CEPII
 

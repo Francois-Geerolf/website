@@ -242,6 +242,9 @@ Revision requested at American Economic Review
 <!-- Not All Energy Shocks Are Created Equal -->
 {{< include publications/en/Blot2026a.qmd >}}
 
+<!-- Purchasing power: what capital income conceals -->
+{{< include publications/en/Geerolf2026c.qmd >}}
+
 <!-- The European Harmonization of Inflation Measurement: an Unfinished Project -->
 {{< include publications/en/Geerolf2026b.qmd >}}
 
@@ -299,6 +302,12 @@ Revision requested at American Economic Review
 <!-- The direct and indirect impacts of the war on inflation -->
 {{< include publications/en/Blot2023a.qmd >}}
 
+<!-- A Macroeconomic Analysis of Inflation -->
+{{< include publications/en/Antonin2023.qmd >}}
+
+<!-- Economic Policy in Europe in the Face of Inflation -->
+{{< include publications/en/Geerolf2023a.qmd >}}
+
 <!-- The “Baqaee-Farhi approach” and a russian gas embargo -->
 {{< include publications/en/Geerolf2022c.qmd >}}
 
@@ -314,14 +323,32 @@ Revision requested at American Economic Review
 <!-- Inflation and purchasing power: “it’s the politics, stupid !” -->
 {{< include publications/en/Geerolf2022d.qmd >}}
 
+<!-- Europe: real progress, but choices to be faced -->
+{{< include publications/en/Creel2022.qmd >}}
+
 <!-- On Insee’s blog post ‘Yes, Insee does take housing into account in inflation!’ -->
 {{< include publications/en/Geerolf2022.qmd >}}
 
 <!-- Should Keynesian Economics Abandon the Phillips Curve? -->
 {{< include publications/en/Geerolf2021b.qmd >}}
 
+<!-- Is Public Debt a Problem? -->
+{{< include publications/en/Geerolf2021c.qmd >}}
+
 <!-- The Phillips Curve Is Not What You Think -->
 {{< include publications/en/Geerolf2021a.qmd >}}
+
+<!-- Rebalancing the euro area: easier with the right diagnosis! -->
+{{< include publications/en/Geerolf2020b.qmd >}}
+
+<!-- (Accelerated) Deindustrialization: the Role of Macroeconomic Policies -->
+{{< include publications/en/Geerolf2020a.qmd >}}
+
+<!-- Macroeconomic Effects of Fiscal Policy: the Return of Keynes -->
+{{< include publications/en/Geerolf2018b.qmd >}}
+
+<!-- Raising or cutting taxes: what effects on the economy? The example of the property tax -->
+{{< include publications/en/Geerolf2018a.qmd >}}
 
 # Débat public
 

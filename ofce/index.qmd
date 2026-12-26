@@ -184,6 +184,9 @@ editor: source
 <!-- Not All Energy Shocks Are Created Equal -->
 {{< include ../publications/en/Blot2026a.qmd >}}
 
+<!-- Purchasing power: what capital income conceals -->
+{{< include ../publications/en/Geerolf2026c.qmd >}}
+
 <!-- The European Harmonization of Inflation Measurement: an Unfinished Project -->
 {{< include ../publications/en/Geerolf2026b.qmd >}}
 
@@ -241,6 +244,12 @@ editor: source
 <!-- The direct and indirect impacts of the war on inflation -->
 {{< include ../publications/en/Blot2023a.qmd >}}
 
+<!-- A Macroeconomic Analysis of Inflation -->
+{{< include ../publications/en/Antonin2023.qmd >}}
+
+<!-- Economic Policy in Europe in the Face of Inflation -->
+{{< include ../publications/en/Geerolf2023a.qmd >}}
+
 <!-- The “Baqaee-Farhi approach” and a russian gas embargo -->
 {{< include ../publications/en/Geerolf2022c.qmd >}}
 
@@ -252,6 +261,9 @@ editor: source
 
 <!-- Inflation and purchasing power: “it’s the politics, stupid !” -->
 {{< include ../publications/en/Geerolf2022d.qmd >}}
+
+<!-- Europe: real progress, but choices to be faced -->
+{{< include ../publications/en/Creel2022.qmd >}}
 
 <!-- On Insee’s blog post ‘Yes, Insee does take housing into account in inflation!’ -->
 {{< include ../publications/en/Geerolf2022.qmd >}}
