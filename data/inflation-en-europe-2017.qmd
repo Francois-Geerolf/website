@@ -1,0 +1,131 @@
+---
+title: "L'inflation en Europe depuis 2017"
+metadata-files: 
+  - _common_fr.yml
+---
+
+
+```{r, echo = FALSE, message = FALSE}
+source(here::here("_rinit.R"))
+invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
+invisible(Sys.setenv(TZ = "Europe/Paris"))
+`inflation-europe-2017` <- tribble(
+  ~source, ~dataset,
+  "ecb", "CES",
+  "eurostat",  "prc_hicp_manr",
+  "eurostat",  "prc_hicp_minr",
+  "eurostat",  "prc_hicp_midx",
+  "eurostat",  "prc_hicp_mmor",
+  "eurostat",  "prc_hicp_inw",
+  "eurostat",  "prc_hicp_cow",
+  "eurostat",  "prc_ppp_ind",
+  "eurostat",  "prc_hicp_ctrb",
+  "eurostat", "nama_10_co3_p3") %>%
+  arrange(source, dataset)
+# Version française de inflation-europe-2017.qmd : reporter ici tout changement, et inversement.
+# Graphiques en « -fr » : data/_figures_langue.csv
+```
+
+# Chiffres clés {#chiffres-cles}
+
+```{r, echo = F, results = "asis"}
+source(here::here("code", "theme_cles.R"))
+theme_cles("inflation-en-europe-2017")
+```
+
+# Ensemble
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "TOTAL-DE-FR-IT-ES-EA20-2017T1-Q")
+```
+
+
+
+# Alimentation (CP01)
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "CP01-DE-FR-IT-ES-EA20-2017-fr")
+```
+
+# Voitures (CP0711)
+
+
+## Toutes les voitures (CP0711)
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "CP0711-DE-FR-IT-ES-EA20-2017-fr")
+```
+
+## Voitures neuves (CP07111)
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "CP07111-DE-FR-IT-ES-EA20-2017-fr")
+```
+
+## Voitures d'occasion (CP07112)
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "CP07112-DE-FR-IT-ES-EA20-2017-fr")
+```
+
+
+
+# Loyers (CP041)
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "CP041-DE-FR-IT-ES-EA-2017")
+```
+
+# Information et communication (CP08)
+
+## Services d'information et de communication (CP083)
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "CP083-DE-FR-IT-ES-EA20-2017-fr")
+```
+
+## Téléphones mobiles (CP0812)
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "CP0812-DE-FR-IT-ES-EA20-2017-fr")
+```
+
+## Ensemble
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "CP08-DE-FR-IT-ES-EA20-2017")
+```
+
+
+# Habillement (CP03), moyenne sur 12 mois
+
+Selon Eurostat, le « bridged overlap » ne doit être utilisé que dans des circonstances exceptionnelles.
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "CP03-DE-FR-IT-ES-EA20-2017-MA12-fr")
+```
+
+
+# Santé (CP06)
+
+## Produits médicaux (CP0612)
+
+Vaccins
+
+```{r}
+ig_d("eurostat", "prc_hicp_minr", "CP0612-DE-FR-IT-ES-EA20-2017-fr")
+```
+
+# Pondérations : France, 2025
+
+```{r}
+ig_b("eurostat", "prc_hicp_inw_ex3")
+```
+
+
+
+
+```{r, echo = F}
+#| output: asis
+page_compile_line()
+```
