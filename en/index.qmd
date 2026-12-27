@@ -109,7 +109,7 @@ Macroeconomics, Finance, Inflation, Housing, Pareto
 
 # Curriculum Vitae
 
-CV. [[<i class="fa-solid fa-user-tie"></i> pdf](https://fgeerolf.com/cv.pdf)] [[<i class="fa-solid fa-camera"></i> jpg](https://fgeerolf.com/files/fgeerolf-1.jpg)] [[<i class="fa-solid fa-camera"></i> png](https://fgeerolf.com/files/fgeerolf-1.png)]
+CV. [[<i class="fa-solid fa-user-tie"></i> pdf](https://fgeerolf.com/cv.pdf)] [[<i class="fa-solid fa-user-tie"></i> in French](https://fgeerolf.com/cv-fr.pdf)] [[<i class="fa-solid fa-camera"></i> jpg](https://fgeerolf.com/files/fgeerolf-1.jpg)] [[<i class="fa-solid fa-camera"></i> png](https://fgeerolf.com/files/fgeerolf-1.png)]
 
 Bibliography. [[<i class="fa-solid fa-book"></i> html](https://fgeerolf.com/bibliography.html)] [[<i class="fa-solid fa-book"></i> idref](https://www.idref.fr/158596331)]
 

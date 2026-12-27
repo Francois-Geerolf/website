@@ -99,7 +99,7 @@ Macroéconomie, finance, inflation, logement, distributions de Pareto
 
 # Curriculum Vitae
 
-CV. [[<i class="fa-solid fa-user-tie"></i> en anglais](https://fgeerolf.com/cv.pdf)] [[<i class="fa-solid fa-camera"></i> jpg](https://fgeerolf.com/files/fgeerolf-1.jpg)] [[<i class="fa-solid fa-camera"></i> png](https://fgeerolf.com/files/fgeerolf-1.png)]
+CV. [[<i class="fa-solid fa-user-tie"></i> pdf](https://fgeerolf.com/cv-fr.pdf)] [[<i class="fa-solid fa-user-tie"></i> en anglais](https://fgeerolf.com/cv.pdf)] [[<i class="fa-solid fa-camera"></i> jpg](https://fgeerolf.com/files/fgeerolf-1.jpg)] [[<i class="fa-solid fa-camera"></i> png](https://fgeerolf.com/files/fgeerolf-1.png)]
 
 Bibliographie. [[<i class="fa-solid fa-book"></i> html](https://fgeerolf.com/bibliographie.html)] [[<i class="fa-solid fa-book"></i> idref](https://www.idref.fr/158596331)]
 

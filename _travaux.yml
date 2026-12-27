@@ -1,7 +1,7 @@
 # Travaux affichés sur les pages d'accueil (principale, OFCE, CEPII, IFE, UCLA), dans les deux langues.
 # Une seule fiche par travail, dans l'ordre d'affichage. Lu par code/travaux.lua.
 # Pousser ce fichier recompile toutes ces pages ; une fiche modifiée seule attend la compilation de la nuit.
-# Pour publier tout de suite une fiche modifiée, changer cette ligne et la pousser avec la fiche : 2026-12-26 23:50
+# Pour publier tout de suite une fiche modifiée, changer cette ligne et la pousser avec la fiche : 2026-12-27 09:30
 #   fr, en    fichier de la version française / anglaise (l'une ou l'autre suffit)
 #   pages     pages où le travail apparaît : accueil ofce cepii ife ucla
 #   original: en   travail bilingue écrit d'abord en anglais (classé avec la recherche sur les pages anglaises)
