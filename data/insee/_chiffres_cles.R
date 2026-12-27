@@ -16,9 +16,7 @@
 #                   qui change par à-coups (Smic), « avant » = montant antérieur
 #   ecart           évolutions affichées en % (niveaux), pt (taux) ou abs (même unité)
 #   unite, dec      unité et nombre de décimales ; facteur : multiplicateur
-#   reel            1 : évolution sur 10 ans donnée aussi hors inflation (IPCH) ;
-#                   ipch : volume de l'Insee, évolution sur 10 ans refaite avec l'IPCH
-#                   au lieu du déflateur de la consommation
+#   reel            1 : évolution sur 10 ans donnée aussi hors inflation (IPCH)
 #   page            page de données du site, sans .html
 #
 #   source(here::here("data", "insee", "_chiffres_cles.R"))
@@ -121,11 +119,6 @@ cc_calcul <- function(l) {
   # Sur 10 ans : évolution cumulée pour les prix et les volumes.
   dix <- if (l$ecart == "%") c(100 * niv(10), 1) else c(x - cc_il_y_a(a, d, 10), if (l$ecart == "pt") 2 else 3)
   reel <- if (l$reel %in% 1) 100 * ((1 + niv(10)) * cc_ipch(lubridate::`%m-%`(d, lubridate::years(10)), l$freq) / cc_ipch(d, l$freq) - 1) else NA_real_
-  # Prix du trimestre d'après les évolutions trimestrielles publiées du déflateur.
-  if (l$reel %in% "ipch") {
-    p <- cc_serie("pouvoir-achat", "prix"); d0 <- lubridate::`%m-%`(d, lubridate::years(10))
-    reel <- 100 * ((1 + niv(10)) * prod(1 + p$v[p$date > d0 & p$date <= d] / 100) * cc_ipch(d0, "T") / cc_ipch(d, "T") - 1)
-  }
   txt <- function(e) if (e[2] == 3) cc_fleche(e[1], l$dec, l$unite) else cc_fleche(e[1], 1, c("%", "pt")[e[2]])
   # Série sans nouvelle publication depuis longtemps : signalée dans le tableau.
   vieux <- as.numeric(Sys.Date() - d) > c(M = 190, T = 310, A = 1400)[[l$freq]]
@@ -136,8 +129,7 @@ cc_calcul <- function(l) {
        # Série de moins de dix ans : évolution depuis son début.
        dix = if (is.na(dix[1]) && l$ecart == "%") paste0(txt(c(100 * (s$v[nrow(s)] / s$v[1] - 1), 1)),
                 "<span class='cc-s'>depuis ", lubridate::year(s$date[1]), "</span>") else txt(dix),
-       reel = if (is.na(reel)) "" else sprintf("<span class='cc-s'>%s : %s%s</span>",
-         if (l$reel == "ipch") "avec l'IPCH" else "hors inflation",
+       reel = if (is.na(reel)) "" else sprintf("<span class='cc-s'>hors inflation : %s%s</span>",
          if (round(reel, 1) > 0) "+" else "", cc_val(reel, 1, "%")),
        courbe = cc_courbe(if (l$affiche == "evol") s else a, l$freq,
                           if (l$affiche == "evol") 1 else l$dec, if (l$affiche == "evol") "" else l$unite))
@@ -230,7 +222,6 @@ cc_sections <- function() {
        "<b>Réel</b> : corrigé de l'indice harmonisé (IPCH) plutôt que de l'IPC ; pourquoi : <a href='../IPC-ou-IPCH.html'>IPC ou IPCH ?</a> ",
        "<b>Salaire à poste donné</b> : salaire net « à structure constante » ; l'Insee ne l'a pas publié pour le privé en 2022 et en 2024, ni pour l'État depuis 2021 ; les années manquantes sont estimées, et la dernière année montrée pour le privé est la dernière publiée. ",
        "<b>Pouvoir d'achat hors revenus du patrimoine</b> : hors intérêts, dividendes et assurance-vie, nets des intérêts versés ; calculs de l'auteur d'après les comptes nationaux. ",
-       "<b>Avec l'IPCH</b> : même revenu, déflaté par l'IPCH au lieu du déflateur de la consommation. ",
        "Niveau de vie médian : série raccordée aux changements de méthode de l'Insee (2010, 2012, 2020), donc comparable dans le temps ; les montants d'avant 2020 diffèrent un peu de ceux publiés à l'époque. ",
        "Sources : Insee, DGAFP, Eurostat, calculs de l'auteur ; données mises à jour le ", format(maj, "%d/%m/%Y"), ".</p>")
 }

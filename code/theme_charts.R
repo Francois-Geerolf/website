@@ -270,10 +270,11 @@ loyers_cumul <- function(serie, base = "2019-10-01") {
 
 # Pouvoir d'achat par UC, avec et sans les revenus de la propriété (article pouvoir-achat-2025).
 hc_pa_hors_propriete <- function() {
-  theme_series("pouvoir-achat-hors-propriete") |>
+  theme_series("pouvoir-achat-hors-propriete") |>   # depuis 2000
+    dplyr::mutate(dplyr::across(c(tous_revenus, hors_propriete), ~ rebase(.x, date, "2000-01-01"))) |>
     hc_long(c(tous_revenus = "Tous revenus", hors_propriete = "Hors revenus de la propriété")) |>
     hover_lines(c(`Tous revenus` = "#2c3e50", `Hors revenus de la propriété` = "#1B998B"),
-                ylab = "Base 100 en 2019", unit = "", sign = FALSE, zero = FALSE, ref = 100,
+                ylab = "Base 100 en 2000", unit = "", sign = FALSE, zero = FALSE, ref = 100,
                 caption = paste0("Par unité de consommation. 2026 : prévision de l'Insee (septembre 2026).\nHors revenus de la propriété : intérêts, dividendes et assurance-vie, nets des intérêts versés, services bancaires imputés neutralisés.\n",
                                  "Sources : Insee, comptes nationaux (base 2020) ; Eurostat ; calculs de l'auteur."))
 }

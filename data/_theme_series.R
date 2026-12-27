@@ -497,9 +497,11 @@ export("cles-salaire-poste", function() {
     ungroup() |>
     transmute(date = as.Date(paste0(annee, "-01-01")), series, value) |> wide()
 })
-export("pouvoir-achat-hors-propriete", function() {
-  readr::read_csv(file.path(articles, "pouvoir-achat-2025", "pouvoir-achat-hors-propriete-2019.csv"), show_col_types = FALSE) |>
-    transmute(date = as.Date(paste0(annee, "-01-01")), tous_revenus = officiel_base100_2019, hors_propriete = hors_propriete_base100_2019)
+export("pouvoir-achat-hors-propriete", function() {   # depuis 2000, base 100 en 2019
+  readr::read_csv(file.path(articles, "pouvoir-achat-2025", "pouvoir-achat-hors-propriete-2000.csv"), show_col_types = FALSE) |>
+    transmute(date = as.Date(paste0(annee, "-01-01")),
+              tous_revenus = round(100 * officiel_base100_2000 / officiel_base100_2000[annee == 2019], 2),
+              hors_propriete = round(100 * hors_propriete_base100_2000 / hors_propriete_base100_2000[annee == 2019], 2))
 })
 
 # --- chiffres clés des pages thèmes ------------------------------------------
