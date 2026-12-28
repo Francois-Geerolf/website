@@ -144,7 +144,7 @@ theme_source_datasets("courbe-de-phillips") |>
 
 {{< include ../working-papers/en/Geerolf2023.qmd >}}
 
-{{< include ../working-papers/en/Geerolf2022.qmd >}}
+{{< include ../working-papers/en/Geerolf2021.qmd >}}
 
 {{< include ../working-papers/en/Geerolf2019d.qmd >}}
 
@@ -154,6 +154,8 @@ theme_source_datasets("courbe-de-phillips") |>
 
 {{< include ../working-papers/en/Geerolf2020.qmd >}}
 
+{{< include ../working-papers/en/Geerolf2017b.qmd >}}
+
 ## Français
 
 {{< include ../working-papers/fr/Geerolf2019b.qmd >}}
@@ -161,6 +163,8 @@ theme_source_datasets("courbe-de-phillips") |>
 {{< include ../publications/fr/Geerolf2021b.qmd >}}
 
 {{< include ../publications/fr/Geerolf2021a.qmd >}}
+
+{{< include ../working-papers/fr/Geerolf2017.qmd >}}
 
 
 ```{r, echo = F}

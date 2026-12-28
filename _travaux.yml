@@ -92,6 +92,9 @@ documents:
     en: working-papers/en/Geerolf2019d.qmd
     original: en
     pages: accueil
+  - fr: working-papers/fr/Geerolf2017.qmd
+    en: working-papers/en/Geerolf2017b.qmd
+    pages: accueil
 
 publications:
   - en: publications/en/Blot2026b.qmd
