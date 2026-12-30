@@ -189,7 +189,7 @@ tribble(~ theme,
 
 ```{r, echo = F}
 source(here::here("code", "theme_biblio.R"))
-theme_bibliography("patrimoine", 3)
+theme_bibliography("patrimoine")
 ```
 
 # Bases de données

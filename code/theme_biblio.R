@@ -1,16 +1,17 @@
 # Bibliographie d'une page de thème : tous les travaux de data/_themes_biblio.csv
-# rattachés au thème, du plus récent au plus ancien, d'abord dans la langue de la page.
+# rattachés au thème qui existent dans la langue de la page (fiche fr pour une page
+# française, en pour une page anglaise), du plus récent au plus ancien.
 #
 #   source(here::here("code", "theme_biblio.R"))
-#   theme_bibliography("xrates")               sous un titre #
-#   theme_bibliography("industrie", 3)         sous un titre ## (niveau des sous-titres)
+#   theme_bibliography("xrates")
 #
 # data/_themes_biblio.csv, une ligne par travail :
-#   fr, en  : fiche française / anglaise, sans .qmd (l'une ou l'autre suffit)
+#   fr, en  : fiche française / anglaise, sans .qmd ; vide = pas de version dans cette
+#             langue, le travail n'apparaît alors que sur les pages de l'autre
 #   themes  : pages françaises du catalogue (_themes_catalogue.csv), "a|b|c" ; vaut pour
 #             la page anglaise et les variantes 2017
 # Un nouveau travail = une ligne ; toutes ses pages suivent à la compilation suivante.
-# Vérifier (nombre par thème, fiches sans ligne ou sans thème) :
+# Vérifier (nombre par page, fiches sans ligne ou sans thème, pages sans section) :
 #   cd ~/github/website; Rscript code/theme_biblio.R
 
 .tb_root <- if (file.exists(path.expand("~/github/website/data/_themes_biblio.csv")))
@@ -37,33 +38,35 @@ if (!exists("theme_topic")) source(file.path(.tb_root, "code", "theme_datasets.R
   if (length(a)) 100 * as.integer(a) else 0
 }
 
-theme_bibliography <- function(theme, niveau = 2) {
+theme_bibliography <- function(theme) {
   topic <- theme_topic(theme)
   t <- .tb_table()
-  t <- t[vapply(strsplit(t$themes, "|", fixed = TRUE), function(x) topic$fr %in% x, NA), ]
-  fr <- identical(topic$lang, "fr")
-  bloc <- function(langue, titre) {
-    f <- file.path(.tb_root, paste0(stats::na.omit(t[[langue]]), ".qmd"))
-    if (!nrow(t) || all(is.na(t[[langue]]))) return(NULL)
-    absents <- f[!file.exists(f)]
-    if (length(absents)) warning("fiches introuvables : ", paste(absents, collapse = ", "))
-    txt <- vapply(setdiff(f, absents), function(p)
-      trimws(paste(readLines(p, encoding = "UTF-8", warn = FALSE), collapse = "\n")), "")
-    txt <- txt[order(-vapply(txt, .tb_date, 1))]
-    c(paste(strrep("#", niveau), titre), txt)
-  }
-  l <- list(fr = bloc("fr", if (fr) "Français" else "French"), en = bloc("en", if (fr) "Anglais" else "English"))
-  out <- unlist(l[if (fr) c("fr", "en") else c("en", "fr")], use.names = FALSE)
-  if (!length(out)) { warning("aucun travail pour le thème ", theme); return(invisible()) }
-  knitr::asis_output(paste0("\n\n", paste(out, collapse = "\n\n"), "\n\n"))
+  fiches <- t[[topic$lang]][vapply(strsplit(t$themes, "|", fixed = TRUE), function(x) topic$fr %in% x, NA)]
+  f <- file.path(.tb_root, paste0(fiches[!is.na(fiches)], ".qmd"), fsep = "/")
+  if (all(is.na(fiches))) { warning("aucun travail dans cette langue pour le thème ", theme); return(invisible()) }
+  absents <- f[!file.exists(f)]
+  if (length(absents)) warning("fiches introuvables : ", paste(absents, collapse = ", "))
+  txt <- vapply(setdiff(f, absents), function(p)
+    trimws(paste(readLines(p, encoding = "UTF-8", warn = FALSE), collapse = "\n")), "")
+  txt <- txt[order(-vapply(txt, .tb_date, 1))]
+  knitr::asis_output(paste0("\n\n", paste(txt, collapse = "\n\n"), "\n\n"))
 }
 
 # --- contrôle en ligne de commande ------------------------------------------
 if (sys.nframe() == 0L) {
   t <- .tb_table()
-  cat_th <- readr::read_csv(file.path(.tb_root, "data", "_themes_catalogue.csv"), show_col_types = FALSE)$fr
+  catal <- readr::read_csv(file.path(.tb_root, "data", "_themes_catalogue.csv"), show_col_types = FALSE)
+  cat_th <- catal$fr
   th <- strsplit(t$themes, "|", fixed = TRUE)
-  print(data.frame(travaux = vapply(cat_th, function(x) sum(vapply(th, function(y) x %in% y, NA)), 1L)))
+  n <- function(l) vapply(cat_th, function(x) sum(vapply(th, function(y) x %in% y, NA) & !is.na(t[[l]])), 1L)
+  print(data.frame(fr = n("fr"), en = n("en")))
+  # pages avec des travaux mais sans section, ou l'inverse
+  for (l in c("fr", "en")) for (v in c(l, paste0("var_", l))) for (i in which(!is.na(catal[[v]]))) {
+    q <- file.path(c(.tb_root, path.expand("~/iCloud/website")), "data", paste0(catal[[v]][i], ".qmd"))
+    q <- q[file.exists(q)]
+    if (length(q) && any(grepl("theme_bibliography(", readLines(q[1], warn = FALSE), fixed = TRUE)) != (n(l)[[i]] > 0))
+      cat(catal[[v]][i], ":", if (n(l)[[i]]) "travaux mais pas de section" else "section sans travaux", "\n")
+  }
   inconnus <- setdiff(stats::na.omit(unlist(th)), cat_th)
   if (length(inconnus)) cat("\nThèmes inconnus du catalogue :", inconnus, "\n")
   fiches <- c(t$fr, t$en); fiches <- fiches[!is.na(fiches)]
