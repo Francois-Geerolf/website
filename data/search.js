@@ -58,21 +58,24 @@
       "justify-content:center;color:#8a8a8a;font-size:13px}",
       "#dataset-search .ds-k{flex:0 0 auto;font-size:.68rem;text-transform:uppercase;",
       "letter-spacing:.03em;padding:.08rem .35rem;border-radius:.25rem;background:#d9e6ee;color:#245}",
+      // Sources stand out in one colour, the blue of the "source" badge: a
+      // tinted row with a solid badge for a source itself, and a blue pill for
+      // the source name at the right of each dataset row.
+      "#dataset-search .ds-k.s{background:#2c6e9b;color:#fff}",
+      "#dataset-search a.ds-row.src{background:#e3eff7;box-shadow:inset 3px 0 0 #2c6e9b}",
+      "#dataset-search a.ds-row.src.sel,#dataset-search a.ds-row.src:hover{background:#cfe3f0}",
+      "#dataset-search .src .ds-t{font-weight:600;color:#1d4f72;white-space:normal}",
       "#dataset-search .ds-k.d{background:#e5e5e5;color:#444}",
       "#dataset-search .ds-k.t{background:#e6efd9;color:#354a1c}",
       "#dataset-search .ds-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-      "#dataset-search .ds-src{flex:0 1 auto;min-width:0;max-width:7rem;overflow:hidden;",
-      "text-overflow:ellipsis;white-space:nowrap;font-size:.75rem;color:#888}",
+      "#dataset-search .ds-src{flex:0 0 auto;max-width:8rem;overflow:hidden;",
+      "text-overflow:ellipsis;white-space:nowrap;font-size:.75rem;font-weight:600;",
+      "padding:.05rem .45rem;border-radius:.6rem;background:#d9e6ee;color:#1d4f72}",
       "#dataset-search .ds-hint{padding:.5rem .7rem;color:#888;font-size:.85rem}",
       // Narrow phones: drop the source badge rather than let it shrink to
       // an unreadable "p." sliver -- the title gets the room instead.
-      "@media (max-width:420px){#dataset-search .ds-src{display:none}}",
-      "@media (prefers-color-scheme:dark){",
-      "#dataset-search a.ds-row.sel,#dataset-search a.ds-row:hover{background:#1f2d36}",
-      "#dataset-search .ds-k{background:#2a3f4c;color:#bcd}",
-      "#dataset-search .ds-k.d{background:#3a3a3a;color:#ccc}",
-      "#dataset-search .ds-k.t{background:#33401f;color:#cde0ac}",
-      "#dataset-search .ds-logo.ds-theme{color:#9aa0a6}}"
+      "@media (max-width:420px){#dataset-search .ds-src{display:none}}"
+      // No dark variant: the site itself is always light.
     ].join("");
     document.head.appendChild(css);
   }
@@ -239,7 +242,7 @@
       // repeating it there is just noise. Was the last-modified date (it.m)
       // until it turned out no one reads it and on mobile its fixed-width
       // span squeezed the title down to an unreadable sliver.
-      return '<a class="ds-row" role="option" href="' + it.u + '">' + logo +
+      return '<a class="ds-row' + (it.k === "s" ? " src" : "") + '" role="option" href="' + it.u + '">' + logo +
         '<span class="ds-k ' + it.k + '">' + label[it.k] + "</span>" +
         '<span class="ds-t">' + esc(it.t) + "</span>" +
         (it.k === "d" && it.s && !SRC ? '<span class="ds-src">' + esc(it.s) + "</span>" : "") +
