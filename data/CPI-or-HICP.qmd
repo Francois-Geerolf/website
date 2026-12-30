@@ -339,8 +339,8 @@ tribble(~ theme,
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("CPI-or-HICP") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("CPI-or-HICP")
 ```
 
 ```{r, echo = F}

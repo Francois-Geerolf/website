@@ -167,8 +167,8 @@ ig_d("oecd", "BOP", "BOP-CA-big5-lines-fr")
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("etats-unis") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("etats-unis")
 ```
 
 ```{r, echo = F}

@@ -525,8 +525,8 @@ ig_b("insee", "RPM2021", "F31", "table1")
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("immobilier") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("immobilier")
 ```
 
 # Thèmes reliés

@@ -128,8 +128,8 @@ ig_d("oecd", "SNA_TABLE29", "SNA_TABLE29-total-ranking")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("pensions") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("pensions")
 ```
 
 # Linked themes

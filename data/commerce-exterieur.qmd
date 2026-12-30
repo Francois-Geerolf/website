@@ -141,8 +141,8 @@ ig_d("eurostat", "ext_lt_intertrd", "gl-tot-fr")
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("commerce-exterieur") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("commerce-exterieur")
 ```
 
 

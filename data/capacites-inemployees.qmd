@@ -267,8 +267,8 @@ ig_d("ecb", "BLS", "BLS.Q.U2.ALL.Z.H.H-C.B3.ZZ.D.WFNET-fr")
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("capacites-inemployees") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("capacites-inemployees")
 ```
 
 

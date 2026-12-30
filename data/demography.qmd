@@ -146,8 +146,8 @@ ig_d("wdi", "SP.POP.TOTL", "DE-FR-IT")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("demography") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("demography")
 ```
 
 # Related themes

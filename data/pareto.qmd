@@ -104,8 +104,8 @@ ig_d("insee", "FPORSOC25-E3", "FPORSOC25-E3-lorenz")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("pareto") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("pareto")
 ```
 
 

@@ -149,8 +149,8 @@ ig_d("eurostat", "ext_lt_intertrd", "gl-tot")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("trade") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("trade")
 ```
 
 

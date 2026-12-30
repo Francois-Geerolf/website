@@ -224,8 +224,8 @@ ig_d("oecd", "POP_PROJ", "POP_PROJ-oadr-lines-fr")
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("demographie") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("demographie")
 ```
 
 # Thèmes reliés

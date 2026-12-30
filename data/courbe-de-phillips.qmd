@@ -134,8 +134,8 @@ tribble(~ theme,
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("courbe-de-phillips") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("courbe-de-phillips")
 ```
 
 # Bibliographie

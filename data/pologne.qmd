@@ -83,8 +83,8 @@ ig_d("eurostat", "namq_10_an6", "fg-inv-multiples-fr")
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("pologne") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("pologne")
 ```
 
 

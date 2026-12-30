@@ -288,8 +288,8 @@ ig_d("ecb", "BLS", "BLS.Q.U2.ALL.Z.H.H-C.B3.ZZ.D.WFNET")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("europe-slack") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("europe-slack")
 ```
 
 

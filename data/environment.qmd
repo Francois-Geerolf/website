@@ -166,8 +166,8 @@ ig_d("sdes", "parc_vp_france_2024", "carburant-electrique-en")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("environment") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("environment")
 ```
 
 # Related themes

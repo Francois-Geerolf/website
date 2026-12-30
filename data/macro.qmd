@@ -173,8 +173,8 @@ ig_d("wdi", "NY.GDP.PCAP.KD", "US-XC-FR-base-100-2008")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("macro") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("macro")
 ```
 
 

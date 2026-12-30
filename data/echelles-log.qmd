@@ -313,8 +313,8 @@ ig_d("fred", "cpi", "CPIAUCSL-bind-fr")
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("echelles-log") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("echelles-log")
 ```
 
 

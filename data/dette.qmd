@@ -143,8 +143,8 @@ ig_d("eurostat", "tec00104", "glance-ranking-fr")
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("dette") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("dette")
 ```
 
 

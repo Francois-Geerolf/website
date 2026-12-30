@@ -122,8 +122,8 @@ ig_d("eurostat", "ext_st_27_2020msbec", "trade-balance-dumbbell")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("poland") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("poland")
 ```
 
 ```{r, echo = F}

@@ -159,8 +159,8 @@ ig_d("insee", "T_82XX", "T_82XX-secteurs")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("wealth") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("wealth")
 ```
 
 

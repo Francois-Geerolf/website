@@ -144,8 +144,8 @@ ig_b("dgafp", "RA_2022", "figure10-FPE-contractuels")
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("fonction-publique") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("fonction-publique")
 ```
 
 # Thèmes reliés

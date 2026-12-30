@@ -189,8 +189,8 @@ ig_d("eurostat", "une_rt_m", "EA-FR-1998-fr")
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("emploi") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("emploi")
 ```
 
 # Thèmes reliés

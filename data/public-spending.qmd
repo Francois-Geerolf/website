@@ -157,8 +157,8 @@ tribble(~ theme,
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("public-spending") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("public-spending")
 ```
 
 # Bibliography

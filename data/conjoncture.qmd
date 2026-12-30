@@ -212,8 +212,8 @@ ig_d("insee", "IPI-2021", "CZ-BE-mai-2017")
 ## Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("conjoncture") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("conjoncture")
 ```
 
 

@@ -290,8 +290,8 @@ ig_d("fred", "housing", "CP041MI15EA20M086NEST-CUSR0000SEHA")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("housing") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("housing")
 ```
 
 # Linked themes

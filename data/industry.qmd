@@ -351,8 +351,8 @@ ig_d("wdi", "PA.NUS.PPPC.RF", "JP-DE-CH")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("industry") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("industry")
 ```
 
 # Linked themes

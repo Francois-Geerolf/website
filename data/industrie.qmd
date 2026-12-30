@@ -381,8 +381,8 @@ ig_d("eurostat", "nama_10_a64_p5", "TOTAL-FR-UK-IT-ES-DE-CPMEUR-N11G-B-E-fr")
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("industrie") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("industrie")
 ```
 
 # Thèmes reliés

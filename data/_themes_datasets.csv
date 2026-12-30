@@ -1,0 +1,299 @@
+theme,signe,source,dataset,titre
+anticipations-inflation,+,,,"inflation.*(expect|anticip|percept)|(expect|anticip|percept).*inflation"
+anticipations-inflation,+,ecb,^(CES|CES_EA6|ECS|SPF)$,
+anticipations-inflation,+,philadelphia-fed,forecast,
+anticipations-inflation,+,eurostat|ec|insee,^(ei_bsco_m|CONSUMPTION|ENQ-CONJ-MENAGES)$,
+anticipations-inflation,+,boe|aft,^(gilt-yields|list-OATi|list-OATeuroi)$,
+inflation-france,+,,,"consumer price|prix a la consommation|\binflation|hicp|\bcpi\b|\bipch?\b|retail prices|producer price|prix (de|a la) production|variet.*prix|prix.*alimentation|price indic|big mac"
+inflation-france,+,insee,^(IPC|IPCH|CPI|IPGD|IPPI|IPPS|PPI|Indices_detailles|impact_donnees|liste-varietes|echantillon-agglo|ponderations-elem|Varietes|tranches_unites|table_poste),
+inflation-france,+,ecb,^(HICP$|ICP$|ICP_PUB|JDF_ICP_|MOBILE_ICP|MOBILE_KEY_1|SPF|MPD|CES|ECS),
+inflation-france,+,bls,^(ap|cu|cw|mu|su|r-coicop-data)$,
+inflation-france,+,consumption|wb,^(vat-inflation|CMO)$,
+inflation-france,-,phillips|aft,,
+inflation-france,-,,,"housing price|house price|property price|logements|construction neuve|purchasing power parit"
+inflation-france,-,eurostat|ecb|insee,^(pat_ep|sts_copi|tipser10|JDF_EXR|IP_salaires),
+inflation-en-europe,+,eurostat,^(prc_hicp|ei_cphi_m|sts_(inpp|inpi|sepp)|coicop$),
+inflation-en-europe,+,ecb,^(HICP$|ICP$|ICP_PUB|JDF_ICP_|MOBILE_ICP|MOBILE_KEY_1|SPF|MPD|CES|ECS),
+inflation-en-europe,+,bdf|destatis|germany|ons|buba,^(ICP|HICP|61111|61241|prices-france-germany|MM23|producer-prices|expectations),
+inflation-en-europe,+,oecd|imf|bis|ilo,^(PRICES_|PCPIH|CPI$|MEI_PRICES_PPI|CPI_NCYR_COI_RT_M),
+inflation-en-europe,+,insee|circana|the-economist,^(IPCH-2025|IPCH-2015|iri|big_mac_source_data),
+IPC-ou-IPCH,+,insee,^(IPC|IPCH|CPI$|Indices_detailles|impact_donnees|liste-varietes|echantillon-agglo|ponderations-elem|Varietes|tranches_unites|table_poste),
+IPC-ou-IPCH,+,eurostat,^(prc_hicp|coicop),
+IPC-ou-IPCH,+,ecb|bdf,^(HICP|ICP|ICP_PUB|JDF_ICP_COICOP.*)$,
+IPC-ou-IPCH,+,germany|oecd,^(prices-france-germany|PRICES_CPI|PRICES_ALL)$,
+energie,+,,,"energy|energi|energetique|electric|petrol|\boil\b|natural gas|gaz naturel|\bgas\b|\bgaz et\b|\bcoal\b|carburant|gasoline|nuclear|fossil|\bfioul\b|\bfuel|degree days|renewable"
+energie,+,cre|eia|ember|iea|ademe,,
+energie,+,eurostat,^nrg_,
+energie,-,imf,^PCPI,
+energie,-,phillips|citepa|pareto,,
+energie,-,,,"passenger cars|voitures particulieres|credit cards"
+matieres-premieres,+,,,"commodit|matieres premieres|price of gold|prix.*agricol|prix.*agricultur|oil price|\boil bulletin|(petrole|oil|gas).*(futures|contrats)|(natural resources|mineral|forest|coal|oil|gas) rents|terms of trade|\bipampa\b|bitcoin prices|wholesale electricity|prix des terres"
+matieres-premieres,+,cpb|fred|wb|mtes,^(trade-prices|energy|CMO|prix_HTT_TTC)$,
+matieres-premieres,+,insee|agreste,^(IPPMP|IPAGRI|twitter|prix-),
+pouvoir-achat,+,,,"pouvoir d.achat|purchasing power(?! parit| adjusted)|revenu disponible|disposable income|disponible brut|revenu.*arbitrable|pre-engage|depenses contraintes"
+pouvoir-achat,+,insee,^(t_210|T_7401|t_men_val|t_dpe_val|CN[AT]-20..-(RDB|CSI)|TCRED-SALAIRES-REVENUS-(MEN|STRUCTURE)|IPC-2025|IPCH-2025|SALAIRES-ACEMO-2017|RPM2024-F1$|ENQ-CONJ-MENAGES),
+pouvoir-achat,+,oecd|eurostat|bdf|dares,^(HH_DASH|HHDASH_INDIC|nas[aq]_10_ki|projections|les-indices-de-salaire-de-base),
+pouvoir-achat,-,insee,^irsocerfs,
+pouvoir-achat,-,eurostat,^ilc_di,
+pouvoir-achat,+,insee,^(CONSO-MENAGES-2020|CNA-2020-CONSO-MEN|IP2110|IP1864_donnees|t_conso_v|conso-mensuelle),
+pouvoir-achat,+,insee,^(CNA-201[04]-CONSO-MEN|CONSO-MENAGES-201[04]$|T_CONSO_EFF_|conso-eff-|[Tt]_220[1-4]|[Tt]_520[1-6]|ip1794),
+salaires,+,,,"salaire|salarial|salariaux|\bsmic\b|\bwages?\b|\bearnings\b|remuneration|compensation (of employees|per hour)|(labour|labor) cost|cout (horaire )?du travail|traitement (indiciaire|brut)|soldes des militaires|prime de partage|taux de salaire|executive pay|power law of pay|pay gap|revenus? d.activite|personal income(?! tax)"
+salaires,+,insee,^(SLS2010|ECRT|dads|base-cc-|T10[1-5](_|$)|T20[1-4]_|ICT|ICHT|ir_salaires|if230|ip1828|ip2020|SMIC),
+salaires,+,eurostat|ilo,^(earn_|lc_|EAR_|LAP_),
+salaires,+,oecd,^(CBC|TXWDECOMP|AWCOMP|DEC_I|TABLE_I[4-6]|QNA_D1|QNA_INCOME),
+salaires,+,bls|ecb|bdf,^(ce|ec|le|sm|EWT|INW|LCI|STS)$,
+salaires,+,dares|ameco,^(les-heures-supp|la-negociation|[PQ]LC),
+salaires,-,shiller|phillips|zillow|bea|un,,
+salaires,-,,,"insurance|dividend|appartements"
+salaires,-,bls|pareto|insee,^(cw|twitch_leak|T102B)$,
+salaires,+,eurostat,^nama_10_fte$,
+niveau-de-vie,+,,,"niveaux? de vie|disposable income|revenu disponible|disponible brut|revenu.*arbitrable|median income|budget des? famille|(consommation|depenses) des menages selon|depenses.*niveau de vie|standard of living|revenus? distribue|consumption expenditure.*(quintile|household|coicop)|economic resources"
+niveau-de-vie,+,insee,^(reve-niv|reve-conso|RPM20|RDB|bdf20|bdf06|irsocbdf|filosofi|if196|t_210|T_7401|T_1115|CNA-20..-RDB|FPS2019|resume_qruc|table_conso_moyenne),
+niveau-de-vie,+,eurostat,^(ilc_di0|hbs_|icw_|nama_10_pc|tec0011|sdg_10_10|tgs00026|nama_10r_2hhinc|prc_ppp),
+niveau-de-vie,+,oecd|cor|pip|fred,^(IDD|HH_DASH|HHDASH_INDIC|niveau-de-vie-retraites|median-income|gdp)$,
+niveau-de-vie,-,insee,^FPS2020,
+niveau-de-vie,+,eurostat,^(nama_10r_3gva|namq_10_fcs)$,
+inegalites,+,,,"inegalit|inequal|\bgini\b|decile|dixieme|quantile|quintile|income (share|quintile)|share held by|tres hauts revenus|hautes? remuneration|haut patrimoine|distribution (du|des|de la|of) (salaire|niveau|revenu|wealth|income|the wealth)|distributional|distributionnel|fortune|wealth (share|distribution|concentration)|power law|different income groups|pay gap|wage gap|ecarts? .*femmes"
+inegalites,+,wid|hfcs,,
+inegalites,+,oecd|pareto,^(IDD|DEC_I|WEALTH|france)$,
+inegalites,-,desf|dgfip|pareto,^(nid_25479|vins|twitch),
+inegalites,-,fama-french,,
+inegalites,-,ilo,^LAP,
+pauvrete,+,,,"pauvre|poverty|privation|deprivation|minimum vieillesse|minima sociaux|prestations sociales|adequately warm|\brsa\b|social benefit recip|social exclusion|vulnerabilite energetique|difficultes financieres|filosofi|paris solidarite"
+pauvrete,+,oecd|insee,^(IDD|SOCX_AGG|SOCR|irsocerfs2024$|FPS2019|reve-pauv),
+redistribution,+,,,"redistribut|prelevements et transferts|taxes and transfers|impot sur le(s)? revenu|income tax|tax wedge|taxing wages|taux marginaux|social (benefit|expenditure)|prestations (sociales|en nature)|transferts en nature|revenus? distribue|tax rate on (entering|increasing)|social security contribution|taux de cotisation|taux global de prelevement|replacement rate|credits d.impot sur le revenu|income quintile|equivalised disposable"
+redistribution,+,wid|oecd|ipp|insee|cbo,^(income-shares|IDD|bareme_ir|crds|irsocerfs2024_IG[15]|reve-niv-vie-indic|reve-protec-montant|RPM2021_D2|spending-and-revenues),
+redistribution,+,eurostat,^(ilc_di|earn_nt_taxrate|spr_exp),
+redistribution,-,,,"corporate income tax|societes"
+patrimoine,+,,,"patrimoine|patrimonia|\bwealth\b|non-financial assets|fortune|heritier|household (assets|net wealth)|households. financial|financial balance sheets|detention de la residence principale|financial accounts of the united|distributional wealth|household debt|endettement des menages"
+patrimoine,+,insee,^(T_82|t_8200|T_8200|CNA-20..-PAT),
+patrimoine,+,bdf|oecd|eurostat|bea,^(CFT|CNF|CNFSI|7HA_A_Q|FIN_IND_FBS|QASA_7HH|nasa_10_f_bs|FAAt101)$,
+patrimoine,-,wdi|fred,^(?!wealth),
+epargne,+,,,"epargne|\bsavings?\b(?! - energy)|sector accounts|comptes? de(s)? secteurs? institutionnel|comptes? des menages|(besoins|capacites).*financement des secteurs|accounts of households|non-financial (accounts|transactions)|household income and"
+epargne,+,insee,^(T_1113|T_7[1-6]0|TEE_20|t_men_val|t_pouvachat|T_4101),
+epargne,+,eurostat,^(nas[aq]_|icw_sr|tec00104|sdg_08_11),
+epargne,+,ecb|bea|oecd|bdf,^(QSA|IEAQ|IEAQ_PUB|IEAF|IDCS|T50100|T20100|T20600|T20900|SNA_TABLE2|QNA_INC_SAV|HH_DASH|HHDASH_INDIC|NAAG_V|CER|CFT|CNF|SA|PEA)$,
+epargne,-,insee|bis|hfcs,^(CN[AT]-201|household-assets),
+epargne,+,insee|oecd,^([Tt]_8100|T_8101|SNA_TABLE6[12]0|QASA_TABLE6[12]0),
+epargne,+,insee,^CNA-2014-TOF,
+chomage,+,,,"chomage|unemploy|demandeurs d.emploi|inscrits a (france travail|pole)|\bnairu\b|\bnawru\b|market slack|underutili[sz]ation|not in (education|employment)|workers on short time|activite partielle|chomeur|labour market:|labour force and unemploy"
+chomage,+,unedic,,
+chomage,+,insee|ecb|bdf|bls,^(UEM|LFSI|LFSI_PUB|IESS|IESS_PUB|STS|ln|la)$,
+chomage,+,eurostat|oecd,^(ei_lmh|une_|lfsi_long_q|IALFS|STLABOUR|DUR_|AVD_DUR),
+chomage,-,phillips,,
+emploi,+,,,"\bemplois?\b|\bemploy(ment|ed|ees)\b|effectifs? salarie|salaries (et|par|de|des|au|concern)|job (vacanc|open|creation)|labou?r (force|market|input)|vacanc|activity rate|participation rate|hours (actually )?worked|weekly hours|duree.*(du|de) travail|payroll|temps partiel|working (life|hours)|metiers|part-time|auto-entrepreneur|self-employed|job postings"
+emploi,+,dares,,
+emploi,+,bls|cbp|ilo,^(ce|jt|bd|ln|sm|sa|cbp|EMP_|HOW_),
+emploi,+,oecd,^(ALFS|LFS|STLABOUR|IALFS|EPL_|FTPT|GENDER_EMP|ANHRS|SNA_TABLE(3|7A?)$|INVPT),
+emploi,-,,,"^(?!.*\bemployment\b).*unemploy|demandeurs d.emploi|chomage|\binscrits\b|compensation of employees|earnings|salaire|social security contribution|replacement rate|tax rate|\bwages?\b"
+emploi,-,phillips,,
+emploi,+,dares|insee,^(portraits-stat|EMPLOI-BIT-TRIM|le-temps-partiel|la-structure-des-remun),
+emploi,-,,,"emplois?.ressources|ressources.emplois|ses emplois|unit labour|employment cost index"
+emploi,-,pareto|r-g,,
+emploi,-,insee|eurostat,^(irsoc|hbs_),
+emploi,+,acoss,^etablissements-et-effectifs,
+productivite,+,,,"productivit|\btfp\b|unit labou?r cost|growth accounting|output per (hour|worker)|per person employed|value added per worker|labou?r (income )?share|share of labou?r"
+productivite,+,eu-klems|john-fernald-tfp,,
+productivite,+,oecd|ameco|pwt|eurostat,^(ANHRS|QLCD|PLC|potential-growth|capital$|labsh|enpe_nama|tipslm10),
+productivite,+,insee,^(T_621|CNA-20..-EMPLOI|T_6201_6203),
+productivite,-,phillips,,
+fonction-publique,+,,,"fonction publique|emploi public|agents publi|point d.indice|enseignants|personnels de l.education|effectifs (militaires|de la defense|territoriaux)|soldes des militaires|personnel des armees|prives? et (le )?public|salaries des hopitaux|budget et effectifs|professeurs des ecoles"
+fonction-publique,+,dgafp,,
+fonction-publique,+,oecd|ipp,^(GOV$|ret_etat),
+fonction-publique,-,depp,(prive-sous-contrat|taux-encadrement),
+demographie,+,,,"\bpopulation\b|\bbirths?\b|naissance|fecondit|fertil|mortal|\bdeaths?\b|\bdeces\b|life expectancy|esperance de vie|migra|immigre|mariage|divorce|demograph|pyramide des ages|ageing|dependency ratio|prenoms|titres de sejour|\bvisas\b|life years|parental household|perte d.autonomie"
+demographie,+,ined,,
+demographie,+,eurostat,^(demo_|migr_|proj_|hlth_cd),
+demographie,+,oecd|insee,^(FAMILY|HISTPOP|POP|ALFS_POP|HEALTH_MORT|ip2087|ip2121|IP2127|ip1849|ip2076),
+demographie,-,eurostat|oecd|cens,^(lfst|cens_|met_lfe|REGION),
+demographie,-,,,"pauvre|niveau de vie|detenue|unemploy|chomage|ministere|economic resources|gini|risk of poverty"
+demographie,-,insee,^(irsoc|IA|reve|TCRED-SAL|base-cc),
+demographie,-,eurostat|wdi|ilo|insee,^(edat_|ilc_|SL\.|EMP_|TCRED-COND),
+retraites,+,,,"retraite|\bpensions?\b|minimum vieillesse|replacement ratio"
+retraites,+,cor|retraites-complementaires,,
+retraites,+,oecd|insee|un,^(ELSPENSIONS|PAG|SNA_TABLE29|fertility-life|demo-pop-pyram),
+retraites,-,ecb,,
+retraites,-,insee,^(REVALORISATION-PENSIONS|T_720[23]),
+retraites,-,,,"pension funds"
+capitalisation,+,,,"pension fund|funded pension|fonds de pension|pension reserve|epargne salariale|assurance.vie|pension (plans|entitlements|schemes)|institutional investors|engagements des regimes|rendement des actions|equity|return on capital"
+capitalisation,+,ecb,^(PFB|ICPF|JDF_ICPF),
+capitalisation,+,yahoo|gfd|shiller|fama-french|investing|us,^(total_return|stock$|data$|FF3|cac40|shiller$),
+capitalisation,+,bdf|acpr|eurostat|pwt,^(PEA|CER|ACPR|ACPR_ASS_RC|ICB|assurance|sbs_pen|capital$),
+capitalisation,+,germany|cor,^(pensions$|comparaisons-internationales|depenses-ressources|sensibilite),
+capitalisation,-,insee|bdf,^(T_7202|ACPR_ASS_AS),
+immobilier,+,,,"immobil|(house|home|property) (price|value|sales)|real home|housing|\blogements?\b|real estate|mortgage|\bhabitat\b|\bhabitation\b|\bloyers?\b|\brents?\b|\brental|\bdpe\b|droits de mutation|appartements?|\bmaisons\b|building permit|residential|residences? (principales|secondaires)|foncier|locatif|proprietaire|construction (price|cost)|dwelling|tenure status|valeurs foncieres"
+immobilier,+,acpr,^(as\d|credithab|financement|rembours),
+immobilier,+,ademe|dvf|notaires|freddie|fhfa|zillow|dhup|cgedd|dallas-fed|elasticity|olap,,
+immobilier,+,insee,^(CONSTRUCTION-LOG|IPLA|IRL|IP-PROD-CONS|IPEA|IC-PROD|ENQ-CONJ-(PROMO|IND-BAT|ART-BAT)|t_construc|INDEX-BT|sl_T),
+immobilier,+,eurostat|ecb,^(prc_hpi|sts_co|ei_isbu|ei_bsbu|RES|SHI|RPP|RPV|CPP),
+immobilier,-,phillips,,
+immobilier,-,imf,^PCPI,
+immobilier,-,wdi,RT\.ZS,
+immobilier,-,,,"taxes? fonciere.*2024$|energy consumption"
+immobilier,-,bea,,
+loyers,+,,,"\bloyers?\b|\brents?\b|\brental|\blocatif|locataire|taux d.effort|price-to-rent|\bbail\b|housing cost|observed rent|depenses de logement"
+loyers,+,olap|dhup,,
+loyers,+,insee,^(IRL|ILC|INDICES_LOYERS|SERIES_LOYERS),
+loyers,-,phillips|wdi,,
+conjoncture,+,,,"business (climate|survey|cycle|conditions|outlook)|confidence|conjoncture|climat des affaires|sentiment|leading indicator|economic outlook|recession|defaillances|procedures collectives|nowcast|bankruptc|economic projections|professional forecast|haut conseil|coincident index|opinion surveys|projections macro|macroeconomic projection|creations? d.entreprises|gdpplus"
+conjoncture,+,insee,^(CNT-2020|IPI-2021|CONSO-MENAGES-2020|conso-mensuelle|ICA-2021|IPS-2021|VOV-2021|t_pib_v|CHOMAGE-TRIM|EMPLOI-SALARIE-TRIM),
+conjoncture,+,bdf|ec|oecd|eurostat,^(CONJ|STBS|projections|INDUSTRY|CONSUMPTION|MEI_CLI|KEI|ei_bs),
+conjoncture,+,philadelphia-fed|hcfp|imf|ameco|ons,^(real-time|manufacturing|WEO|WEO_vintages|previsions|vintages-gdp|vintages-output|monthly-gdp),
+conjoncture,-,compustat,,
+conjoncture,-,insee|frb-ny,^(impact_|household),
+conjoncture,+,insee,^(ICA-20..-|VOV-2015|IPS-2015|CONSO-MENAGES-2014$|CONSO-MENAGES-2020),
+conjoncture,+,eurostat,^(ei_isrt_m|sts_se(pr|tu)|sts_trtu),
+macro-monde,+,,,"\bgdp\b|\bpib\b|gross domestic product|\bgni\b|economic outlook|main economic indicators|national accounts|main aggregates|world economic|output gap"
+macro-monde,+,maddison|imf,^(?!CPI|BOP|EER|MFS|GG|G_|DOT|FM|HPD|GDD|PCPI|IIP|ER|CTOT|CO2E|DIP|ENVTX|FAS|FDI|FD|FFS|FSI|GFS|IFR|IFS|IL|IMTS|ITG|Mauro|PCPS|PPI|PSBS|RSUI|SRD|WORLD|WP|COFER|ECFIE|ICSD|BGS|PI|LS),
+macro-monde,+,gfd|pwt|oecd,^(gdp|gdpc|gdp-measures|convergence|KEI|MEI$|QNA$|NAAG|EO$),
+macro-monde,-,insee|phillips|bea|cepii|sdes,,
+macro-monde,-,,,"debt|deficit|credit|balance of payments|social|taxes|expenditure by function"
+macro-monde,+,cepii,^CHELEM_2018,
+macro-monde,-,depp|desf|ilo|aft,,
+macro-monde,-,ecb|eurostat|imf|wdi,^(JDF|gov_|GFS|EG\.|EN\.|PA\.),
+industrie,+,,,"industr|manufactur|high-tech|car makers|capacity utili[sz]ation|value added.*(activity|branche)|new orders|new car regist|short-term (business|statistics)|structural analysis|\bstan\b"
+industrie,+,insee,^(IPI|IND$|IPPI|PPI$|ENQ-CONJ-(ACT-IND|INV-IND|TRES)|t_manuf|T_6[12]01_6|t_coutprodmanuf|ICA-20..-IND),
+industrie,+,eurostat|frb|cpb,^(sts_in|sbs_|htec_|G17|industrial-production),
+industrie,-,phillips|desf|cepii|aft,,
+industrie,-,,,"industrial countries|gas prices|consumption in industry"
+industrie,-,eurostat,^sbs_pen,
+industrie,+,insee,^(t_6[12]0|t_prod_v|t_va_v),
+industrie,+,insee,^([Tt]_510[1-6]|[Tt]_610[1-6]|[Tt]_620[1-3]|t_coutprodenf_val|ip2115),
+investissement,+,,,"\binvestment\b(?! (fund|position))|investissements?\b(?!s? directs)|capital (formation|stock|services|fixe)|\bfbcf\b|fixed assets|intangible|taux de marge|\br&d\b|\bgfcf\b|depenses de recherche|credit d.impot (recherche|innovation)|venture capital|depreciation|formation brute"
+investissement,+,oecd|eurostat|imf|pwt,^(SNA_TABLE(8|9)A?$|GERD|MSTI|nama_10_(an6|nfa)|namq_10_an6|ICSD|csh_i),
+investissement,+,insee,^(ENQ-CONJ-INV|T_4101|T_111[012]|T_46|t_64|T_646),
+investissement,-,fama-french|phillips|ecb,,
+investissement,-,,,"direct investment|investment position|institutional|saving, sectoral|gdp and components"
+commerce-exterieur,+,,,"\btrade\b|\bexports?\b|exportations|\bimports?\b|importations|commerce (exterieur|mondial|francais|par produit)|excedents|echanges (exterieurs|de biens)|balance (des|of) pa(ie|y)ments?|current account|droits de douane|customs|tariffs?\b|competitiveness|value added in (exp|final)|solde commercial|\bports?\b|dependances|external balance|clients et fournisseurs|fournisseurs et clients|foreign demand"
+commerce-exterieur,+,comtrade|douanes|wto|figaro,,
+commerce-exterieur,+,cepii,^(baci|chel|TRADHIST_v4),
+commerce-exterieur,+,eurostat|ecb,^(ext_|bop_|mar_|tipsbp|tipsex|TRD|WTS|JDF_EXR),
+commerce-exterieur,-,phillips|frb|bis|yahoo,,
+commerce-exterieur,-,,,"retail|wholesale|in months|energy imports|trade in employment"
+commerce-exterieur,-,cre|sdes|medes|citepa,,
+commerce-exterieur,+,insee,^T_5407,
+commerce-exterieur,+,bdf|insee,^(GSTIX|gscpi_data)$,
+courbe-de-phillips,+,,,"phillips curve|\bnairu\b|\bnawru\b"
+courbe-de-phillips,+,phillips,,
+courbe-de-phillips,+,fred|ecb|gfd|boe|bls,^(phillips|inflation|unr|cpi|A47|A48|A50|cu|ln|EWT)$,
+courbe-de-phillips,+,eurostat|oecd|insee,^(une_rt_m|prc_hicp_minr|lc_lci_r2_q|IALFS_UNE_M|PRICES_CPI|CHOMAGE-TRIM-NATIONAL|IPC-2025|SALAIRES-ACEMO-2017)$,
+ecologie,+,,,"emissions? (de|of|from|accounts|\()|greenhouse|effet de serre|\bco2\b|carbon\b|carbone|environment|environnement|renewable|changement climatique|polluant|pollution|\bforest\b|\bdpe\b|eau propre|vie (aquatique|terrestre)|\bzfe\b|fossil|espaces? verts?|\barbres\b|ilots de fraicheur|developpement durable n.(12|11)|motor energy|voitures? (particulieres|electriques)|parc automobile|energie propre|artificialis|occupation du (territoire|sol)|empreinte fonciere|bilan energetique|energy mix"
+ecologie,+,citepa|ademe|ember|iea|eia,,
+ecologie,+,eurostat,^(env_|nrg_(bal|ind|cb)|road_eqr),
+ecologie,-,ember,prices,
+ecologie,-,,,"emissions? (de|of) titres|bitcoin"
+ecologie,+,eurostat|insee,^(road_eqs_carage|TCRED-SERVICES-TOURISME-TRANSPORTS-IMM-VN)$,
+finances-publiques,+,,,"administrations? (publiques?|de securite)|finances publiques|budget (de l.etat|et effectifs|de defense)|prelevements obligatoires|\bimpots?\b|\btva\b|fiscalite|\btaxes? (fonciere|d.habitation|sur la valeur)|recettes fiscales|dette (publique|de l.etat|de maastricht|negociable|des collectiv|sociale)|collectivites|dotations de l.etat|mesures nouvelles|passage du (deficit|resultat|total)|(depenses|dettes?) et (recettes|deficit)|obligations de l.etat|syndications|\bvat\b|etat employeur|depenses de l.etat|compte de l.etat|recettes et depenses"
+finances-publiques,+,desf|dgfip|desl|hcfp|cepii,^(?!TRAD|baci|chel|CHEL|bilateral|villa-change),
+finances-publiques,+,insee,^(t_31|t_32|T_32|t_33|T_33|T_730|APU|CGD|CGO|GGD|GGO|COMPTES-ETAT|DETTE|dette$|econ-fin-pub|CNA-20..-(DEP|DETTE)),
+finances-publiques,+,oecd|bdf|aft|cnam|unedic,^(REVFRA|QFAGG|DET|list-OAT|hist_mlt|historique|resultats_synthese|financement$),
+finances-publiques,-,paris,,
+finances-publiques,-,,,"entreprises? de defense"
+finances-publiques,+,ecb|imf,^(E09|WORLD|FD)$,
+dette-publique,+,,,"\b(public|government|federal|national|sovereign)\b.{0,25}debt|\bdette\b.*(publique|etat|administrations|collectivites|maastricht|social|negociable|unedic)|public (deficit|finances)|fiscal (monitor|rules)|government (balance|net|deficit|finance stat)|(primary|adjusted) .*balance|structural primary|interest payments|obligations de l.etat|\boat|stability programmes|public debt|deficits? (and|des)|net lending \(|r - g|budgetary|debt service ratios$|finances publiques|public sector|edp tables|federal budget|maastricht"
+dette-publique,+,aft|hcfp|cbo,,
+dette-publique,+,imf,^(FM|GDD|HPD|GG|G_XWDG|Mauro|PSBS|WEO$),
+dette-publique,+,eurostat|ecb|bdf|oecd,^(gov_10dd|gov_10q|gov_10a_(main|ggfa)|tipsgo10|GFS$|GST$|EDP|DET|QFAGG|GOV_DEBT|SNA_TABLE(12|750)$),
+dette-publique,-,,,"household debt|private sector debt|securities by sector|referendum|bonds? prices"
+dette-publique,-,cbo|aft,^(economic-proj|coef_oati),
+dette-publique,-,ons|bis,^(earnings|DEBTSEC)$,
+depenses-publiques,+,,,"depenses?.*(publique|administration|de l.etat|par fonction|d.education|de sante|de soins|de defense|culturelles|collectivites|en faveur|pour l.emploi|sociales|personnel|formation|ministere|d.hospitalisation)|\bcofog\b|(government|public|federal|social|military|health(care)?|defen[cs]e|education).{0,25}(spending|expenditure)|government (final )?consumption|expenditure (on|by) (social|function)|social benefits|spending by|budget (de|et|general)|assurance maladie|depenses et recettes|finances of education|educational finance|government allocations|recettes et depenses"
+depenses-publiques,+,cnam,^(resultats|risque|depenses),
+depenses-publiques,+,eurostat|oecd|imf|insee,^(gov_10a_(exp|main)|tec000(10|23)|SOCX|SHA|SNA_TABLE11$|GFSE|GFS_COFOG|t_33|T_33|CNA-20..-DEP),
+depenses-publiques,+,desl|s2e|depp|hcfp|cbo,^(depenses|comptes-coll|investissement-local|budget-defense|depense-|structure-depense|mesures|spending|federal),
+depenses-publiques,-,insee,^(bdf|irsoc|RDB|IP1864|if203|T_CONSO|T_22|t_22|T_520[1-6]|t_520),
+depenses-publiques,-,,,"menages|household|tourism|personal|depenses de recherche|r&d"
+depenses-publiques,-,elabe|unedic,,
+depenses-publiques,-,eurostat,^ilc_,
+depenses-publiques,+,ecb,^E11$,
+depenses-publiques,+,imf,^FD$,
+dette,+,,,"\bdebts?\b|\bdettes?\b|endettement|credit (to|growth|gap)|credits? (aux|et depots|bancaire|a l.habitat|conditions)|(consumer|household|domestic|private sector) credit|credit-to-gdp|\bloans?\b|delinquenc|mortgage lending|financement (de l.habitat|des pme)|lending survey|distribution du credit|debt service"
+dette,+,bis|frb-ny|imf|frb,^(TOTAL_CREDIT|DSR|CREDIT_GAP|household|GDD|Z1|G19|H8)$,
+dette,+,acpr,^(as\d|credithab|financement|rembours),
+dette,-,,,"credit transfers|credit cards|payments, cards|sociale|reference"
+dette,+,boe|ecb,^(household-credit|SAFE)$,
+taux-dinteret,+,,,"interest rate|taux (d.interet|souverains?|directeurs?|des emprunts|a court terme)|\byields?\b(?!.*crop)|\boat\b|treasury|\bbonds?\b|policy rate|\bspreads?\b|money market|\beonia\b|short-term rate|bank rate|cash rate|repo operations|lending rate|adjudications|marche financier, taux|terms of business lending|r - g|convergence criterion|return on capital"
+taux-dinteret,+,ecb,^(IRS|YC|FM|MIR|RIR|EST|EON|MMS|EMMS|MOBILE_(MIR|KEY_8)|JDF_(PUB_)?MIR|STP),
+taux-dinteret,+,eurostat|frb|bdf|aft|fred|imf,^(irt_|ei_mfir|H15|ESTR|FM$|MIR|list-|hist|r$|IFS$|MFS_IR),
+taux-dinteret,-,phillips,,
+taux-dinteret,-,imf|oecd,^FM$,
+taux-dinteret,+,bdf,^TCN,
+politique-monetaire,+,,,"monetary (policy|base)|central bank|banques? centrales?|policy rate|bank rate|cash rate|\bfomc\b|\bmpc\b|ecb meeting|liquidity (management)?|open market|asset purchase|balance sheet of the|bundesbank and|held by the federal|repo operations|reserves of (banks|the eurosystem)|short-term rate|money market|\beonia\b|chairs of the fed|target balance|ecb (financial|executive)|calendar of bank|ecb executive"
+politique-monetaire,+,ecb,^(OMO|ILM|liq_daily|meetings|APP_PEPP|EA_MPD|speeches|EST|EON|MMS|EMMS|EFS|TGB|RA(6|S)?(_PUB)?$|SPF$|MPD$|BLS$|FM$|FCI|MOBILE_KEY),
+politique-monetaire,+,frb|fred|bdf|imf|investing,^(meetings|H3|H15|H6|r$|money|ESTR|BLS|MFS_|policy_rates|IFS$),
+politique-monetaire,-,imf,^MFS_FMP,
+politique-monetaire,-,bis,^(GLI)$,
+politique-monetaire,+,cleveland-fed,^(inflation-expectations|yield-curve),
+monnaie,+,,,"\bmoney (supply|stock|and|in)\b|credit and money|monetary (aggregate|base)|broad money|agregats monetaires|\bm[1-4]\b|banknote|\bcoins?\b|bank (lending|credit)|balance sheets? (items|of (euro|the bundes|banks))|depots|liquidity|bitcoin:|central bank (balance|total)|aggregated balance sheet of euro|assets and liabilities of commercial|domestic credit|bank deposits|epargne reglementee|cashless"
+monnaie,+,ecb,^(BSI|JDF_(PUB_)?BSI|MOBILE_(BSI|KEY_2)|BKN|BNT|BLS|ILM|EFS|MFI|SSI|CBD),
+monnaie,+,bdf|frb|fred|bis,^(BSI|H3|H6|H8|money|CBTA|GLI|TOTAL_CREDIT|CPMI_(MACRO|CT1)),
+monnaie,-,ecb,ICPF,
+taux-de-change,+,,,"exchange rates?\b|taux de change|\bfranc\b|\bcurrenc(y|ies)\b|monnaies|\bparites\b|foreign exchange|purchasing power parit|\bppps\b|ppp benchmark|conversion factor|big mac|bitcoin|competitiveness|reserve assets|reserves de change|total reserves|official reserves|exchange-rate"
+taux-de-change,+,ecb|wdi|fred,^(EXR|MOBILE_(EXR|KEY_6)|JDF_EXR|FXI|WTS|PA\.NUS|PX\.REX|xrates$),
+taux-de-change,-,pwt|ilo,,
+taux-de-change,-,phillips,^(?!classification),
+taux-de-change,-,,,"\bnational currency\b"
+actions,+,,,"\bstocks? (market|price|return|traded)|stocks since|share price|\bequit(y|ies)\b|boursier|actions? (francaise|americaine|du cac|dans le monde)|cours.*(actions|dividendes)|rendement des actions|\bcac 40\b|s&p 500|dividend|nasdaq|market (value|capitali[sz]ation)|listed shares|fonds indiciels|largest listed|fama-french"
+actions,+,yahoo|investing|r-g,^(CAC40|SP500|adjusted|indices|stock|stocks|total_return|etfs|cac40|automakers|companies|country),
+actions,-,oecd|quandl,,
+marches-financiers,+,,,"\bstocks? (market|price|return|traded)|share price|boursier|rendement des actions|dividend|market capitali[sz]ation|\bcds\b|financial (market|stress|conditions|integration|development)|systemic|\bsecurities\b|titres|derivatives|investment funds?|\bopc\b|soundness|\bbonds?\b|\byields?\b|\bspreads?\b|treasury|risk (dashboard|assessment)|fonds indiciels|listed shares|contrats a terme|energy futures|dealogic"
+marches-financiers,+,fama-french|yahoo|investing,,
+marches-financiers,-,oecd|dsed|dgafp|agreste,,
+marches-financiers,-,,,"titres de sejour|securities settlement"
+finance-internationale,+,,,"current accounts?\b|balance (of|des) pa(ie|y)ments?|investment position|direct investment|investissements directs|external debt|foreign (assets|claims|exchange)|\breserves\b(?! of banks)|\btarget (balance|2)|target balances|remittances|cross-border|international debt|non.residents|\boda\b|global liquidity|groupes francais a l.etranger|currency composition|external balance|services bilat|commodity terms|reserve assets"
+finance-internationale,+,eurostat|ecb|bis|imf,^(bop_|ei_bpm6|tipsbp|tipsii|BOP|BP6|BPS|ST1|ST3|ESB|TGB|RA6|LBS_D|CBS$|GLI|DEBTSEC|IIP|IFR|DIP|COFER|IL$),
+finance-internationale,+,gfd,^bop$,
+finance-internationale,-,boe,^money$,
+finance-internationale,-,phillips|aft|oecd,^(?!BOP|IIP|MEI_BOP6),
+macro-france,+,insee,^(CNT-2020|CNA-2020|CHOMAGE-TRIM-NAT|EMPLOI-(SAL|BIT)|IPC-2025$|IPCH-2025$|CLIMAT-AFF|ENQ-CONJ-(MEN|ACT-IND|SERV)|IPI-2021|COM-EXT|DETTE-TRIM-APU-2020|APU_2020|BALANCE-PAI|t_pib_v|T_1101_1103|T_110[45]|T_1115|t_pouvachat|t_compteapu_val$|CONSO-MENAGES-2020|POPULATION-STR|gdp|econ-gen|TEE_2025|T_7301|t_3101|t_3106|t_index),
+macro-france,+,bdf|hcfp|douanes|wid|dbnomics,^(projections|CONJ|BPM6|STS|ICP|previsions|commerce-ensemble|france-long-run|pouvoir-achat)$,
+macro-france,+,,,"france.*(compared|gdp|\bpib\b)|\bpib\b.*france|france, united"
+macro-france,+,eurostat|oecd|imf|ameco,^(namq_10_gdp|nama_10_pc|une_rt_m|gov_10dd_edpt1|nama_10_lp_ulc|EO$|QNA_EXPENDITURE_CAPITA|PDB_LV|WEO$|AVGDGP),
+macro-france,+,insee,^(t_110[123]p?$|CNA-20..-PIB|TCRED-ECONOMIE-(PIB|VAB)-REG$|T_1106|T_1114),
+macro-france,+,insee,^(CN[AT]-201[04]-(PIB|CPEB|ERE|TEI|CB|OPERATIONS|CONSO)|T_1116|TCRED-ECONOMIE-(PIB|VAB)-REG),
+macro-france,+,insee,^([Tt][Ee][Ee]_|T[Ee][Ee]?S_|t_recap|t_biens_v|t_servmarch_v|T_9200),
+declassement,+,,,"(gdp|gni|income|\bpib\b).*(per (capita|person|inhabitant)|par habitant)|\bconvergence\b(?! crit)|purchasing power (parit|adjusted)|\bppps\b|gdp per hour|great divergence"
+declassement,+,maddison,,
+declassement,+,oecd|pwt|insee|eurostat,^(PDB_|PDYGTH|QNA_developer|QNA_EXPENDITURE_CAPITA|productivity|price-levels|T_1115|tec0011|nama_10r_2gdp|prc_ppp),
+declassement,-,ecb|insee,^(?!T_1115|t_2101),
+declassement,-,pwt,^csh_,
+allemagne,+,,,"german|allemagne|allemand|deutsche mark|bundesbank"
+allemagne,+,destatis|buba|germany,,
+allemagne|italie|grece|pologne|europe-comparaisons|zone-euro,+,eurostat,^(nam[aq]_10_(gdp|pc|a10|lp_ulc|pe|an6)|une_rt_[mqa]|prc_hicp_(minr|manr|ainr)|gov_10dd_edpt1|gov_10q_ggdebt|gov_10a_(main|exp)|irt_lt_mcby_m|sts_inpr_m|bop_gdp6_q|ei_bssi_m_r2|ei_bsco_m|demo_gind|ilc_li02|ilc_di12|lc_lci_r2_q|prc_hpi_q|prc_ppp_ind|nasa_10_ki|lfsi_emp_a|earn_mw_cur|tip)$,
+allemagne|italie|grece|pologne|europe-comparaisons|zone-euro,+,ameco,,
+allemagne|italie|grece|pologne|europe-comparaisons|zone-euro,+,imf|oecd|hfcs|ec|eu-klems,^(WEO|FM|GDD|EO|PDB_LV|QNA_EXPENDITURE_CAPITA|HOUSE_PRICES|net-wealth|EU_BUDGET|INDUSTRY|CONSUMPTION|productivity-by-industry)$,
+italie,+,,,"\bital(y|ie|ian)\b"
+italie|grece,+,investing|ecb|bis,^(spreads|cds|bonds|sovereign_yields|IRS|TGB|TOTAL_CREDIT)$,
+grece,+,,,"\bgre(ece|ek|ce)\b"
+pologne,+,,,"\bpol(and|ogne|ish)\b"
+etats-unis,+,bea|bls|bls-la|cbo|cbp|census|compustat|fhfa|frb|frb-ny|fred|freddie|john-fernald-tfp|philadelphia-fed|cleveland-fed|shiller|us|zillow,,
+etats-unis,+,,,"united states|\bu\.?s\.? |\bus\b|americain"
+etats-unis,-,fred|census|philadelphia-fed,^(japan|variable_list|industrie$|fred_MD),
+etats-unis,-,phillips|investing|yahoo|wdi,,
+etats-unis,+,phillips,^PC-US,
+etats-unis,-,,,"current us|constant .*us|dollar(s)?,"
+europe-comparaisons,+,ec|eu-klems|hfcs,,
+europe-comparaisons,+,,,"\bin (the )?eu(rope)?\b|\beuropean union\b|en europe|dans l.union europeenne|union europeenne en"
+zone-euro,+,ecb,^(ICP|HICP|MNA|LFSI|FM|EST|MOBILE_.*|SPF|MPD|IEAQ|BSI|GFS|QSA|RTD|STS|EXR|TGB|IRS|YC|EWT|INW|CES|BLS|meetings|APP_PEPP|LCI|CISS|DWA)$,
+zone-euro,+,,,"euro area|zone euro"
+zone-euro,-,ecb,^(JDF|MOBILE_KEY),
+zone-euro,-,rba|boe,,
+capacites-inemployees,+,,,"output gap|potential g(dp|rowth)|market slack|\bnairu\b|\bnawru\b|equilibrium unemployment|capacity utili[sz]ation|labour underutili|involuntary part|short time for economic|balance \(% of potential|adjusted (government|primary)|structural primary"
+capacites-inemployees,+,ameco,,
+capacites-inemployees,+,eurostat|ecb,^(lfsi_sla_q|lfsi_emp_a|une_rt_[mqa]|une_ltu_a|lfsa_urgaed|edat_lfse_18|jvs_q|ei_bsin|ei_bsse|LFSI|IESS|JVS|EWT|MPD)$,
+capacites-inemployees,+,imf|oecd|ec|hcfp|insee,^(WEO|WEO_vintages|EO|EO_GAP|EO_NAIRU|INDUSTRY|CONSUMPTION|previsions|ENQ-CONJ-ACT-IND|CHOMAGE-TRIM-NATIONAL)$,
+capacites-inemployees,-,phillips,,
+etats-unis-europe,+,,,"united states and europe|united states and euro|europe.*united states|euro.*(united states|\bu\.s\.)|france, uk, us|france, germany and united"
+etats-unis-europe,+,eu-klems|maddison|pwt|wid,^(growth-accounting-int|productivity-by|labour-share|industry-contrib|europe-us|mpd2023|convergence|productivity|us-france),
+etats-unis-europe,+,fred|bea|bls|john-fernald-tfp,^(inflation|gdp|xrates|unr|wage|r|energy|T10101|T10105|T10106|cu|r-coicop-data|ln|ce|labor-productivity-and-tfp)$,
+etats-unis-europe,+,eurostat|ecb|oecd|bis|imf,^(namq_10_gdp|une_rt_m|prc_hicp_minr|prc_hicp_manr|nama_10_lp_ulc|gov_10dd_edpt1|ICP|FM|EXR|EO|QNA_EXPENDITURE_CAPITA|PDB_LV|PDB_GR|PRICES_CPI|ANHRS|CBPOL|CPI|WEO|FM)$,
+etats-unis-france,+,,,"france.*(united states|etats-unis|\buk, us\b)|(united states|etats-unis).*france"
+etats-unis-france,+,maddison|pwt|wid|douanes,^(europe-us|mpd2023|convergence|productivity$|price-levels|us-france|france-long|droits-de-douane-am),
+etats-unis-france,+,insee|bls|bea|fred,^(CNT-2020-PIB-EQB-RF|T_1115|CHOMAGE-TRIM-NATIONAL|IPC-2025|IPCH-2025|ln|cu|r-coicop-data|T10106|gdp|inflation|unr|wage)$,
+etats-unis-france,+,oecd|imf|ilo|bis,^(QNA_EXPENDITURE_CAPITA|PDB_LV|PDB_GR|ANHRS|EO|AV_AN_WAGE|TXWDECOMP|HOUSE_PRICES|SOCX_AGG|WEO|FM|GDD|DOT_FR|DOT_US|GDP_211P_NOC_NB_A|CBPOL)$,
+echelles-log,+,,,"log scales|microprocessor|nasdaq|bitcoin: price"
+echelles-log,+,maddison|gfd|shiller|us|yahoo|fama-french,^(mpd2023|europe-us|great-div|stock$|gdpc?$|cpi|data$|data_house|shiller|indices$|total_return|FF3),
+echelles-log,+,fred|bis|boe,^(log|wage|housing|gdp|LONG_PP|LONG_CPI|A1|A48)$,
+lois-de-pareto,+,,,"power law|fortunes?\b|hautes remunerations|tres hauts revenus|top income|wealth shares|establishment size|size of establishments|largest listed"
+lois-de-pareto,+,pareto,,
+lois-de-pareto,+,dgfip|census|r-g,^(ifi|isf|ir-deciles|companiesmarketcap),

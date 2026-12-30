@@ -102,8 +102,8 @@ ig_d("oecd", "PRICES_ALL", "CP041-FRA-USA-2002")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("us-fr") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("us-fr")
 ```
 
 

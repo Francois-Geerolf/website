@@ -100,8 +100,8 @@ ig_d("insee", "FPORSOC25-E3", "FPORSOC25-E3-lorenz")
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("lois-de-pareto") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("lois-de-pareto")
 ```
 
 

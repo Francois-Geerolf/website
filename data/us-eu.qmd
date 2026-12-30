@@ -164,8 +164,8 @@ ig_d("imf", "G_XWDG_G01_GDP_PT", "US-U2-1999-2023")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("us-eu") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("us-eu")
 ```
 
 

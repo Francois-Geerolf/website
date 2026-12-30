@@ -126,8 +126,8 @@ ig_d("bea", "FAAt401", "fa401-ipp-share-industry-fr")
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("investissement") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("investissement")
 ```
 
 ```{r, echo = F}

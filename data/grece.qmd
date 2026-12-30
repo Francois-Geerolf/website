@@ -132,8 +132,8 @@ Ceci arrive avant la crise en réalité.
 # Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("grece") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("grece")
 ```
 
 ```{r, echo = F}

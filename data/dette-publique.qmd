@@ -550,8 +550,8 @@ ig_d("aft", "list-OATeuroi", "timeline")
 # Données utilisées
 
 ```{r, echo = F}
-theme_source_datasets("dette-publique") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("dette-publique")
 ```
 
 # Bibliographie

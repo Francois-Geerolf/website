@@ -170,8 +170,8 @@ ig_d("eurostat", "migr_emi2", "emigration-young-south")
 # Datasets
 
 ```{r, echo = F}
-theme_source_datasets("greece") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("greece")
 ```
 
 ```{r, echo = F}

@@ -196,8 +196,8 @@ ig_d("dares", "les-dispositifs-publics-daccompagnement-des-restructurations", "l
 ## Bases de données
 
 ```{r, echo = F}
-theme_source_datasets("chomage") |>
-  source_dataset_file_updates()
+source(here::here("code", "theme_datasets.R"))
+theme_datasets_table("chomage")
 ```
 
 ## Thèmes reliés
