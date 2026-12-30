@@ -93,7 +93,7 @@ theme_datasets_table <- function(theme, page_size = 15) {
   intro <- function(txt) htmltools::tags$p(htmltools::tags$strong(txt), style = "margin-top:1.2em")
   htmltools::tagList(
     if (!is.null(haut)) intro(if (fr) "Tracés sur cette page" else "Charted on this page"),
-    if (!is.null(haut)) htmltools::as.tags(haut),
+    if (!is.null(haut)) htmltools::HTML(haut),
     intro(sprintf(if (fr) "Autres jeux de données sur ce sujet (%d)" else "Other datasets on this topic (%d)", nrow(autres))),
     bas)
 }

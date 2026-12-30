@@ -219,3 +219,104 @@ figure.fg-fig > img {
   .fg-kpis.fg-kpis-sm { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
   .fg-kpis-sm .fg-kpi-value { font-size: 1rem; }
 }
+
+/* --- Style commun des tableaux (30/12/2026) ------------------------------ */
+/* Même allure que les tableaux reactable du site (fg_reactable_theme()) : bandeau
+   foncé, texte à gauche, nombres à droite, filets fins, sans zébrures.
+   Concerne les tableaux simples (.fg-tab : print_table(), listes de pages de
+   code/site_lists.R), les anciennes listes gt « source | dataset | Title » ou
+   « id | label », les kable zébrés et DT. Pas les tableaux « chiffres clés » (.cc)
+   ni les tableaux gt mis en forme dans leur page. */
+.fg-tab {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+  line-height: 1.5;
+  color: #2c3e50;
+  margin: 0 0 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+.fg-tab thead th {
+  background: #2c3e50;
+  color: #fff;
+  font-size: .82rem;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-bottom: none;
+  vertical-align: bottom;
+}
+.fg-tab thead th a, .fg-tab thead th code { color: inherit; }
+.fg-tab td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #e5e8ec;
+  vertical-align: middle;
+  line-height: 1.5;
+}
+.fg-tab tbody tr:hover { background: #eef4fa; }
+.fg-tab img { max-height: 1.4em; width: auto; }
+/* listes de pages : mêmes largeurs de colonnes que le tableau reactable */
+.fg-list { table-layout: fixed; }
+.fg-list td { vertical-align: top; overflow-wrap: anywhere; }
+.fg-list th:nth-child(1) { width: 46%; }
+.fg-list th:nth-child(2), .fg-list th:nth-child(3) { width: 19%; }
+.fg-list-2 th:nth-child(1) { width: 65%; }
+.fg-list-2 th:nth-child(2) { width: 35%; }
+.fg-list tr.fg-cur td { background: #dbe7f4; color: #7b8794; }
+@media (max-width: 767.98px) {
+  .fg-tab { font-size: .8rem; }
+  .fg-tab td, .fg-tab thead th { padding: 4px 5px; }
+  .fg-list th:nth-child(1) { width: 35%; }
+  .fg-list th:nth-child(4) { width: 27%; }
+  .fg-list td:nth-child(4) { white-space: nowrap; }   /* une date ne se coupe pas */
+  .fg-list-2 th:nth-child(1) { width: 60%; }
+}
+/* tableau plus large que la colonne : il défile dans sa boîte, aussi sur ordinateur */
+.cell-output-display:has(> .fg-tab), .cell-output-display:has(> div > .fg-tab) { overflow-x: auto; }
+
+/* anciennes listes gt : styles en ligne ou portés par l'id du tableau, d'où les !important */
+table.gt_table:has(th[id="source"] + th[id="dataset"]),
+table.gt_table:has(th[id="theme"] + th[id="Title"]),
+table.gt_table:has(th[id="Page"] + th[id="Intitulé"]),
+table.gt_table:has(th[id="id"] + th:is([id="label"], [id="description"])) {
+  width: 100% !important;
+  font-family: inherit !important;
+  font-size: .88rem !important;
+  line-height: 1.5 !important;
+  color: #2c3e50 !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  font-variant-numeric: tabular-nums;
+  .gt_col_headings { border: none !important; }
+  th.gt_col_heading {
+    background: #2c3e50 !important;
+    color: #fff !important;
+    font-size: .82rem !important;
+    font-weight: 700 !important;
+    text-align: left !important;
+    padding: 5px 8px !important;
+  }
+  th.gt_col_heading::first-letter { text-transform: uppercase; }
+  td {
+    text-align: left !important;
+    padding: 5px 8px !important;
+    border-top: none !important;
+    border-bottom: 1px solid #e5e8ec !important;
+    vertical-align: top !important;
+  }
+  td:not([bgcolor="#DBE7F4" i]) { background: transparent !important; }
+  th[id="Updated"], td[headers~="Updated"] { white-space: nowrap; }
+  tbody tr:hover { background: #eef4fa; }
+}
+
+/* kable zébrés et tableaux DT des anciennes pages */
+table.table-striped.table-condensed > thead th, table.dataTable > thead th {
+  background: #2c3e50 !important;
+  color: #fff !important;
+  font-size: .82rem;
+  font-weight: 700;
+  border-bottom: none !important;
+}
+table.table-striped.table-condensed, table.dataTable { font-size: .88rem; color: #2c3e50; font-variant-numeric: tabular-nums; }
+table.table-striped.table-condensed { --bs-table-striped-bg: transparent; --bs-table-bg-type: transparent; }
+table.table-striped.table-condensed > tbody > tr > *, table.dataTable > tbody > tr > * { border-bottom: 1px solid #e5e8ec; box-shadow: none !important; background-image: none; }
+table.table-striped.table-condensed > tbody > tr:nth-of-type(odd) > * { --bs-table-accent-bg: transparent; }

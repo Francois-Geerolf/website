@@ -401,20 +401,8 @@ theme_source_datasets <- function(theme) {
 # (Nobs/qmd_duration_sec/qmd_rendered_at etc), which is what this used to
 # left_join() wholesale against the global `datasets` loaded at the top of
 # this file.
-source_dataset_file_updates <- . %>%
-  left_join(
-    datasets %>%
-      dplyr::transmute(source, dataset, Title,
-                        Updated = pmin(as.Date(data_updated), as.Date(.html), na.rm = TRUE)),
-    by = c("source", "dataset")
-  ) %>%
-  mutate(dataset = glue::glue("[{dataset}](https://fgeerolf.com/data/{source}/{dataset}.html)"),
-         dataset = map(dataset, gt::md),
-         source = glue::glue("{source_logo_md(source)}[{source}](https://fgeerolf.com/data/{source})"),
-         source = map(source, gt::md)) %>%
-  gt::gt() %>%
-  gt::cols_align(align = "center", columns = everything()) %>%
-  gt::tab_options(column_labels.font.weight = "bold")
+# theme_file_updates() et source_dataset_file_updates() : code/site_lists.R
+source(here::here("code", "site_lists.R"))
 
 
 source_dataset_file_updates2 <- . %>%
@@ -462,18 +450,6 @@ source_dataset_title_file_updates <- . %>%
   gt::cols_align(align = "center", columns = everything()) %>%
   gt::tab_options(column_labels.font.weight = "bold")
 
-theme_file_updates <- . %>%
-  left_join(themes, by = c("theme")) %>%
-  # Le nom du thème EST le lien (vers sa page) -- plus de colonne "Link"
-  # séparée avec un libellé "Link" peu parlant. Icône "pile de couches"
-  # devant, comme dans les tables du catalogue (theme_icon_md()).
-  mutate(theme = glue::glue(
-    "{theme_icon_md(theme)}[{theme}](https://fgeerolf.com/data/{theme}.html)")) %>%
-  dplyr::select(-dplyr::any_of("Link")) %>%
-  gt::gt() %>%
-  gt::fmt_markdown(columns = "theme") %>%
-  gt::cols_align(align = "center", columns = everything()) %>%
-  gt::tab_options(column_labels.font.weight = "bold")
 
 
 
