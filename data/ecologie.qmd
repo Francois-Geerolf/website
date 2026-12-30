@@ -182,6 +182,13 @@ tribble(~ theme,
   theme_file_updates()
 ```
 
+# Bibliographie
+
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("ecologie")
+```
+
 ```{r, echo = F}
 #| output: asis
 page_compile_line()

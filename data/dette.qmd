@@ -147,7 +147,12 @@ source(here::here("code", "theme_datasets.R"))
 theme_datasets_table("dette")
 ```
 
+# Bibliographie
 
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("dette")
+```
 
 ```{r, echo = F}
 #| output: asis

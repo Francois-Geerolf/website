@@ -219,6 +219,12 @@ tribble(~ theme,
 
 - Insee. L'essentiel sur... le chômage. <https://www.insee.fr/fr/statistiques/4805248>
 
+# Bibliographie
+
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("chomage")
+```
 
 ```{r, echo = F}
 #| output: asis

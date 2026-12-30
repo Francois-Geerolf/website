@@ -157,8 +157,10 @@ theme_datasets_table("money")
 
 # Related papers
 
-{{< include ../publications/monetary-policy.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("money")
+```
 
 ```{r, echo = F}
 #| output: asis

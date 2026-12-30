@@ -271,6 +271,12 @@ source(here::here("code", "theme_datasets.R"))
 theme_datasets_table("capacites-inemployees")
 ```
 
+# Bibliographie
+
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("capacites-inemployees")
+```
 
 ```{r, echo = F}
 #| output: asis

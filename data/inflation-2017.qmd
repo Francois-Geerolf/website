@@ -44,9 +44,6 @@ ig_d("oecd", "QNA_EXPENDITURE_CAPITA", "USA-EA-FRA-ITA-2017-01")
 ```
 
 
-
-
-
 # Datasets
 
 ```{r, echo = F}
@@ -57,9 +54,10 @@ theme_datasets_table("inflation-2017")
 
 # Bibliography
 
-
-{{< include ../publications/inflation.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("inflation-2017")
+```
 
 ```{r, echo = F}
 #| output: asis

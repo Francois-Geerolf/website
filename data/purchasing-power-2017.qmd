@@ -5,7 +5,6 @@ metadata-files:
 ---
 
 
-
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
 source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
@@ -16,7 +15,6 @@ invisible(Sys.setenv(TZ = "America/Los_Angeles"))
 options(hc.lang = "en")
 source(here::here("code", "pages_en.R"))  # tableaux de l'Insee
 ```
-
 
 
 # Key figures {#key-figures}
@@ -35,7 +33,6 @@ ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "pouvoir-achat-2017-en")
 ```
 
 
-
 ## Quarterly, 2017Q2-
 
 ```{r}
@@ -47,7 +44,6 @@ ig_d("insee", "t_pouvachat_val", "pouvoir-achat-RDB-2017T2-en")
 ```{r}
 ig_d("insee", "t_men_val", "D11-B6-D4-log-2017T2-en")
 ```
-
 
 
 ## Latest quarterly changes (%)
@@ -149,7 +145,6 @@ ig_d("insee", "t_2103", "ASSUR-2017-en")
 ```
 
 
-
 ## Property income
 
 ### Quarterly
@@ -157,7 +152,6 @@ ig_d("insee", "t_2103", "ASSUR-2017-en")
 ```{r}
 ig_d("insee", "t_men_val", "B2S14-D4-log-2017-en")
 ```
-
 
 
 ### Annual
@@ -181,7 +175,6 @@ ig_d("insee", "t_pib_vol", "deflateur-P3M-P51M-somme-2017-en")
 ```{r}
 ig_d("insee", "t_pouvachat_val", "P3prix-B6-B7-index-2017-en")
 ```
-
 
 
 ### Consumption, GDP
@@ -208,8 +201,6 @@ ig_d("insee", "CNA-2020-CONSO-MEN", "GGL68R-HHL68R1-HHL68R2-GGL68I-NNTOTAL-VAL-2
 ```
 
 
-
-
 ### Chained prices, base year (unbalanced)
 
 ```{r}
@@ -230,11 +221,6 @@ ig_d("insee", "INDICES_LOYERS", "FM-2017-en")
 ```
 
 
-
-
-
-
-
 # Wages and purchasing power
 
 ## Annual wages
@@ -252,12 +238,6 @@ ig_d("insee", "SALAIRES-ANNUELS", "PCS-indice-2017-en")
 ```{r}
 ig_d("insee", "SALAIRES-ANNUELS", "PCS-indice-CCE-4-6-IPC-IPCH-reel-2017-en")
 ```
-
-
-
-
-
-
 
 
 ### Deciles, median, percentiles
@@ -295,7 +275,6 @@ ig_d("insee", "t_salaire_val", "TOTAL-OQ-2017T1-en")
 ```
 
 
-
 ### 2017Q1-, agriculture and industry
 
 ```{r}
@@ -323,7 +302,6 @@ ig_d("insee", "SMIC-COTISATIONS", "SMIC-2017-indice-en")
 ```
 
 
-
 # Pension increases
 
 ## Pension increases
@@ -331,7 +309,6 @@ ig_d("insee", "SMIC-COTISATIONS", "SMIC-2017-indice-en")
 ```{r, echo = F}
 ig_d("ipp", "revalorisation_pension", "reval-2017-reel-en")
 ```
-
 
 
 # Civil service index
@@ -349,7 +326,6 @@ ig_d("ipp", "indicefp", "indicefp-reel-2017-cpih-percent-net-brut-mensuel-en")
 ```{r}
 ig_d("ipp", "indicefp", "indicefp-reel-2017T2-cpih-percent-net-brut-mensuel-en")
 ```
-
 
 
 # Macroeconomic context
@@ -376,13 +352,11 @@ ig_d("eurostat", "nasq_10_nf_tr", "B6G-FR-DE-IT-ES-NL-2017")
 ```
 
 
-
 ## Gross disposable income per capita (B6G)
 
 ```{r}
 ig_d("eurostat", "nasq_10_nf_tr", "B6G-FR-DE-IT-ES-EA20-2017-POP")
 ```
-
 
 
 ## Real gross disposable income per person (B6G_R_HAB)
@@ -408,8 +382,6 @@ ig_d("insee", "IPEA-2021", "43-IPEA-2017-en")
 ```
 
 
-
-
 # Related themes
 
 ```{r, echo = F}
@@ -423,8 +395,10 @@ tribble(~ theme,
 
 # Bibliography
 
-{{< include ../publications/purchasing-power.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("purchasing-power-2017")
+```
 
 # Datasets
 

@@ -250,7 +250,6 @@ ig_b("redistribution", "redistribution-decile")
 ```
 
 
-
 # Related themes
 
 ```{r, echo = F}
@@ -273,15 +272,10 @@ theme_datasets_table("income-redistribution")
 
 # Related bibliography
 
-## In French
-
-{{< include ../public-debate/fr/Geerolf2026.qmd >}}
-
-{{< include ../public-debate/fr/Geerolf2025b.qmd >}}
-
-
-
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("income-redistribution")
+```
 
 ```{r, echo = F}
 #| output: asis

@@ -134,22 +134,10 @@ theme_datasets_table("anticipations-inflation")
 
 # Bibliographie
 
-{{< include ../working-papers/fr/Geerolf2026zi.qmd >}}
-
-{{< include ../working-papers/fr/Geerolf2026u.qmd >}}
-
-{{< include ../publications/fr/Geerolf2023b.qmd >}}
-
-{{< include ../publications/fr/Geerolf2023a.qmd >}}
-
-{{< include ../publications/fr/Geerolf2022b.qmd >}}
-
-{{< include ../publications/fr/Geerolf2021b.qmd >}}
-
-{{< include ../publications/fr/Geerolf2021a.qmd >}}
-
-{{< include ../working-papers/fr/Geerolf2019b.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("anticipations-inflation")
+```
 
 ```{r, echo = F}
 #| output: asis

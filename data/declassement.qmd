@@ -102,7 +102,10 @@ theme_datasets_table("declassement")
 
 # Bibliographie
 
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("declassement")
+```
 
 ```{r, echo = F}
 #| output: asis

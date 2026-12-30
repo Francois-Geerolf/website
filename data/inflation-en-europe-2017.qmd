@@ -122,8 +122,12 @@ ig_d("eurostat", "prc_hicp_minr", "CP0612-DE-FR-IT-ES-EA20-2017-fr")
 ig_b("eurostat", "prc_hicp_inw_ex3")
 ```
 
+# Bibliographie
 
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("inflation-en-europe-2017")
+```
 
 ```{r, echo = F}
 #| output: asis

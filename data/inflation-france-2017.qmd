@@ -70,7 +70,6 @@ ig_d("insee", "INDICES_LOYERS", "FM-2017")
 ```
 
 
-
 ### Agglomération parisienne
 
 ```{r}
@@ -82,11 +81,6 @@ ig_d("insee", "INDICES_LOYERS", "AGGLO-PARIS-2017")
 ```{r}
 ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-2017")
 ```
-
-
-
-
-
 
 
 ## Indice de Référence des Loyers (IRL)
@@ -119,7 +113,6 @@ ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-INSEE-vs-OLAP-2017-2025")
 ```
 
 
-
 # Indice des prix dans la Grande Distribution
 
 L'Insee a arrêté cet indice en décembre 2025, sans le remplacer.
@@ -149,7 +142,6 @@ ig_d("insee", "IPGD-2015", "PROD-GC-2017")
 ```
 
 
-
 ## Alimentation, loyers, chauffage, Ensemble
 
 ### IPC
@@ -165,13 +157,11 @@ ig_d("insee", "IPCH-2025", "041-045-01-00-2017")
 ```
 
 
-
 ## IPC - Ensemble, hors tabac, avec loyers fictifs
 
 ```{r}
 ig_d("insee", "IPC-2025", "tabac-2017")
 ```
-
 
 
 ## Loyers effectifs, Ensemble
@@ -232,7 +222,6 @@ ig_d("insee", "IPC-2025", "00-022-2017")
 ```
 
 
-
 ## Services
 
 ```{r}
@@ -252,10 +241,6 @@ ig_d("insee", "IPC-2015", "remplacements-habillement-2017")
 ```
 
 
-
-
-
-
 # Thèmes reliés
 
 ```{r, echo = F}
@@ -270,8 +255,10 @@ tribble(~ theme,
 
 # Bibliographie
 
-{{< include ../publications/inflation-france.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("inflation-france-2017")
+```
 
 # Bases de données
 
@@ -279,8 +266,6 @@ tribble(~ theme,
 source(here::here("code", "theme_datasets.R"))
 theme_datasets_table("inflation-france-2017")
 ```
-
-
 
 
 ```{r, echo = F}

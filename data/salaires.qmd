@@ -394,12 +394,10 @@ ig_b("salaires", "blogInsee_2023_10-les_indicateurs_stats_pour_mesurer_les_salai
 
 # Bibliographie
 
-## Français
-
-{{< include ../publications/fr/Geerolf2024c.qmd >}}
-
-{{< include ../publications/fr/Geerolf2024a.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("salaires")
+```
 
 # Thèmes reliés
 

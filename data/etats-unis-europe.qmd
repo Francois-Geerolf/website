@@ -155,8 +155,12 @@ source(here::here("code", "theme_datasets.R"))
 theme_datasets_table("etats-unis-europe")
 ```
 
+# Bibliographie
 
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("etats-unis-europe")
+```
 
 ```{r, echo = F}
 #| output: asis

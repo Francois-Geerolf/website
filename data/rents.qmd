@@ -5,7 +5,6 @@ metadata-files:
 ---
 
 
-
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
 source(here::here("code", "theme_charts.R"))
@@ -75,7 +74,6 @@ readSDMX("https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/001515333+010600351+0
   ) |>
   gt::tab_options(table.width = "auto")
 ```
-
 
 
 ## IRL and rents, year-on-year
@@ -228,15 +226,12 @@ ig_d("dhup", "loyers-appartements", "distribution-en")
 ```
 
 
-
 ## Share of furnished dwellings
 
 
 ```{r}
 ig_d("insee", "logement-meubles-petite-couronne", "carte-iris-statique-en")
 ```
-
-
 
 
 # To find out more...
@@ -263,8 +258,10 @@ theme_datasets_table("rents")
 
 # Bibliography
 
-{{< include ../publications/purchasing-power.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("rents")
+```
 
 ```{r, echo = F}
 #| output: asis

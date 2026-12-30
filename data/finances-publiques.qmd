@@ -196,7 +196,10 @@ theme_datasets_table("finances-publiques")
 
 # Bibliographie
 
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("finances-publiques")
+```
 
 ```{r, echo = F}
 #| output: asis

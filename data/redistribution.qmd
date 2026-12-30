@@ -248,7 +248,6 @@ ig_b("redistribution", "redistribution-decile")
 ```
 
 
-
 # Thèmes reliés
 
 ```{r, echo = F}
@@ -271,15 +270,10 @@ theme_datasets_table("redistribution")
 
 # Bibliographie en lien
 
-## Français
-
-{{< include ../public-debate/fr/Geerolf2026.qmd >}}
-
-{{< include ../public-debate/fr/Geerolf2025b.qmd >}}
-
-
-
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("redistribution")
+```
 
 ```{r, echo = F}
 #| output: asis

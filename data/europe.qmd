@@ -96,57 +96,6 @@ ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-dumbbell")
 ig_d("eurostat", "bop_c6_q", "q-glance-lollipop")
 ```
 
-# Related papers
-
-```{r, echo = F}
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("europe.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro-france.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("interest-rates.qmd")'
-# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("monetary-policy.qmd")'
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/macro-france.html
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/europe.html
-# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/inflation-france.html
-# sh ~/iCloud/website/website_short.sh
-```
-
-
-## English
-
-{{< include ../publications/en/Blot2025.qmd >}}
-
-{{< include ../publications/en/Blot2023d.qmd >}}
-
-{{< include ../publications/en/Geerolf2023b.qmd >}}
-
-{{< include ../publications/en/Blot2023c.qmd >}}
-
-{{< include ../publications/en/Blot2023b.qmd >}}
-
-{{< include ../publications/en/Blot2023a.qmd >}}
-
-{{< include ../publications/en/Blot2022.qmd >}}
-
-
-## French
-
-{{< include ../publications/fr/Geerolf2025a.qmd >}}
-
-{{< include ../publications/fr/Blot2025.qmd >}}
-
-{{< include ../publications/fr/Geerolf2024d.qmd >}}
-
-{{< include ../public-debate/fr/Geerolf2024b.qmd >}}
-
-{{< include ../publications/fr/Geerolf2023b.qmd >}}
-
-{{< include ../publications/fr/Geerolf2023a.qmd >}}
-
-{{< include ../publications/fr/Allegre2022.qmd >}}
-
-{{< include ../publications/fr/Creel2022.qmd >}}
-
 # Relative importance
 
 ## Share of world GDP: US, China, EU
@@ -362,6 +311,27 @@ tribble(~ theme,
 source(here::here("code", "theme_datasets.R"))
 theme_datasets_table("europe")
 ```
+
+# Related papers
+
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("europe")
+```
+
+```{r, echo = F}
+# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
+# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("europe.qmd")'
+# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro-france.qmd")'
+# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("macro.qmd")'
+# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("interest-rates.qmd")'
+# cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("monetary-policy.qmd")'
+# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/macro-france.html
+# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/europe.html
+# sh ~/iCloud/website/website_short.sh; open https://fgeerolf.com/data/inflation-france.html
+# sh ~/iCloud/website/website_short.sh
+```
+
 
 ```{r, echo = F}
 #| output: asis

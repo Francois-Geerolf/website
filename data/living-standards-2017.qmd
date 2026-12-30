@@ -309,7 +309,12 @@ source(here::here("code", "theme_datasets.R"))
 theme_datasets_table("living-standards-2017")
 ```
 
+# Bibliography
 
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("living-standards-2017")
+```
 
 ```{r, echo = F}
 #| output: asis

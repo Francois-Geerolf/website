@@ -187,9 +187,10 @@ tribble(~ theme,
 
 ## Bibliographie en lien
 
-### Français
-
-{{< include ../publications/fr/Geerolf2024a.qmd >}}
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("patrimoine", 3)
+```
 
 # Bases de données
 
@@ -197,9 +198,6 @@ tribble(~ theme,
 source(here::here("code", "theme_datasets.R"))
 theme_datasets_table("patrimoine")
 ```
-
-
-
 
 
 ```{r, echo = F}

@@ -96,44 +96,6 @@ ig_d("eurostat", "gov_10q_ggdebt", "gov-ggdebt-dumbbell-fr")
 ig_d("eurostat", "bop_c6_q", "q-glance-lollipop-fr")
 ```
 
-# Travaux en lien
-
-
-## Anglais
-
-{{< include ../publications/en/Blot2025.qmd >}}
-
-{{< include ../publications/en/Blot2023d.qmd >}}
-
-{{< include ../publications/en/Geerolf2023b.qmd >}}
-
-{{< include ../publications/en/Blot2023c.qmd >}}
-
-{{< include ../publications/en/Blot2023b.qmd >}}
-
-{{< include ../publications/en/Blot2023a.qmd >}}
-
-{{< include ../publications/en/Blot2022.qmd >}}
-
-
-## Français
-
-{{< include ../publications/fr/Geerolf2025a.qmd >}}
-
-{{< include ../publications/fr/Blot2025.qmd >}}
-
-{{< include ../publications/fr/Geerolf2024d.qmd >}}
-
-{{< include ../public-debate/fr/Geerolf2024b.qmd >}}
-
-{{< include ../publications/fr/Geerolf2023b.qmd >}}
-
-{{< include ../publications/fr/Geerolf2023a.qmd >}}
-
-{{< include ../publications/fr/Allegre2022.qmd >}}
-
-{{< include ../publications/fr/Creel2022.qmd >}}
-
 # Poids relatif
 
 ## Part dans le PIB mondial : États-Unis, Chine, UE
@@ -348,6 +310,13 @@ tribble(~ theme,
 ```{r, echo = F}
 source(here::here("code", "theme_datasets.R"))
 theme_datasets_table("europe-comparaisons")
+```
+
+# Travaux en lien
+
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("europe-comparaisons")
 ```
 
 ```{r, echo = F}

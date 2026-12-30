@@ -135,6 +135,12 @@ source(here::here("code", "theme_datasets.R"))
 theme_datasets_table("finance-internationale")
 ```
 
+# Bibliographie
+
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("finance-internationale")
+```
 
 ```{r, echo = F}
 #| output: asis

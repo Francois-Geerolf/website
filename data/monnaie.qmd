@@ -158,8 +158,10 @@ theme_datasets_table("monnaie")
 
 # Travaux en lien
 
-{{< include ../publications/monetary-policy.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("monnaie")
+```
 
 ```{r, echo = F}
 #| output: asis

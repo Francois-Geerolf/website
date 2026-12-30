@@ -20,7 +20,6 @@ options(hc.lang = "en")
 ```
 
 
-
 Expenditure of general government (central government, local authorities, social security): level, nature, function and European comparison. For the deficit and the debt, see [public debt](public-debt.html); for taxes, [public finances](public-finances.html).
 
 # Key figures {#key-figures}
@@ -163,29 +162,10 @@ theme_datasets_table("public-spending")
 
 # Bibliography
 
-## In French
-
-{{< include ../public-debate/fr/Geerolf2025.qmd >}}
-
-{{< include ../publications/fr/Geerolf2024b.qmd >}}
-
-{{< include ../public-debate/fr/EcalleGeerolf2025.qmd >}}
-
-{{< include ../publications/fr/Geerolf2021c.qmd >}}
-
-
-## In English
-
-{{< include ../public-debate/en/Geerolf2025.qmd >}}
-
-{{< include ../publications/en/Geerolf2024b.qmd >}}
-
-{{< include ../working-papers/en/Geerolf2018a.qmd >}}
-
-{{< include ../publications/en/Geerolf2013.qmd >}}
-
-
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("public-spending")
+```
 
 ```{r, echo = F}
 #| output: asis

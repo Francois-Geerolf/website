@@ -20,7 +20,6 @@ options(hc.lang = "en")
 ```
 
 
-
 Inequality of living standards, wages and wealth in France, with international comparisons. See also the themes [redistribution](income-redistribution.html), [poverty](poverty.html), [living standards](living-standards.html) and [wealth](wealth.html).
 
 # Key figures {#key-figures}
@@ -224,13 +223,10 @@ theme_datasets_table("inequality")
 
 # Related bibliography
 
-## In French
-
-{{< include ../public-debate/fr/Geerolf2026.qmd >}}
-
-{{< include ../public-debate/fr/Geerolf2025b.qmd >}}
-
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("inequality")
+```
 
 ```{r, echo = F}
 #| output: asis

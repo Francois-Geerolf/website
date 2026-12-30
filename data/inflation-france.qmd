@@ -17,7 +17,6 @@ src_insee <- "Source : Insee, indices des prix à la consommation, base 2025."
 ```
 
 
-
 # Chiffres clés {#chiffres-cles}
 
 ```{r, echo = F, results = "asis"}
@@ -127,7 +126,6 @@ c("011812233", # IPCH annuel, base 2025
     footnote = gt::md(paste0("Date: ", format(Sys.time(), "%A %d %B %Y, %Hh%M"), ". Source: Insee idbanks [011812233](https://www.insee.fr/fr/statistiques/serie/011812233) (IPCH), [011814639](https://www.insee.fr/fr/statistiques/serie/011814639) (IPC)"))
   )
 ```
-
 
 
 ## Inflation totale et sous-jacente
@@ -405,9 +403,10 @@ theme_datasets_table("inflation-france")
 
 # Bibliographie
 
-{{< include ../publications/inflation-france.qmd >}}
-
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("inflation-france")
+```
 
 ```{r, echo = F}
 #| output: asis

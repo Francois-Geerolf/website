@@ -5,7 +5,6 @@ metadata-files:
 ---
 
 
-
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
 source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
@@ -13,7 +12,6 @@ invisible(Sys.setlocale("LC_TIME", "fr_FR.UTF-8"))
 invisible(Sys.setenv(TZ = "Europe/Paris"))
 # (was: pouvoir-achat-2017 <- tribble(~source, ~dataset, ...) -- now auto: theme_source_datasets("pouvoir-achat-2017"))
 ```
-
 
 
 # Chiffres clés {#chiffres-cles}
@@ -32,7 +30,6 @@ ig_d("insee", "econ-gen-revenu-dispo-pouv-achat-2", "pouvoir-achat-2017")
 ```
 
 
-
 ## Trimestriel, 2017T2-
 
 ```{r}
@@ -44,7 +41,6 @@ ig_d("insee", "t_pouvachat_val", "pouvoir-achat-RDB-2017T2")
 ```{r}
 ig_d("insee", "t_men_val", "D11-B6-D4-log-2017T2")
 ```
-
 
 
 ## Dernières évolutions trimestrielles (%)
@@ -151,7 +147,6 @@ ig_d("insee", "t_2103", "ASSUR-2017")
 ```
 
 
-
 ## Revenus de la propriété
 
 ### Trimestriel
@@ -159,7 +154,6 @@ ig_d("insee", "t_2103", "ASSUR-2017")
 ```{r}
 ig_d("insee", "t_men_val", "B2S14-D4-log-2017")
 ```
-
 
 
 ### Annuel
@@ -183,7 +177,6 @@ ig_d("insee", "t_pib_vol", "deflateur-P3M-P51M-somme-2017")
 ```{r}
 ig_d("insee", "t_pouvachat_val", "P3prix-B6-B7-index-2017")
 ```
-
 
 
 ### Consommation, PIB
@@ -210,8 +203,6 @@ ig_d("insee", "CNA-2020-CONSO-MEN", "GGL68R-HHL68R1-HHL68R2-GGL68I-NNTOTAL-VAL-2
 ```
 
 
-
-
 ### Prix chaîné année de base (non équilibré)
 
 ```{r}
@@ -232,11 +223,6 @@ ig_d("insee", "INDICES_LOYERS", "FM-2017")
 ```
 
 
-
-
-
-
-
 # Salaires, pouvoir d'achat
 
 ## Salaires annuels
@@ -254,12 +240,6 @@ ig_d("insee", "SALAIRES-ANNUELS", "PCS-indice-2017")
 ```{r}
 ig_d("insee", "SALAIRES-ANNUELS", "PCS-indice-CCE-4-6-IPC-IPCH-reel-2017")
 ```
-
-
-
-
-
-
 
 
 ### Déciles, médiane, Centiles
@@ -297,7 +277,6 @@ ig_d("insee", "t_salaire_val", "TOTAL-OQ-2017T1")
 ```
 
 
-
 ### 2017T1-, agriculture et industrie
 
 ```{r}
@@ -325,7 +304,6 @@ ig_d("insee", "SMIC-COTISATIONS", "SMIC-2017-indice")
 ```
 
 
-
 # Revalorisation des pensions de retraite
 
 ```{r, echo = F}
@@ -338,7 +316,6 @@ ig_d("insee", "SMIC-COTISATIONS", "SMIC-2017-indice")
 ```{r, echo = F}
 ig_d("ipp", "revalorisation_pension", "reval-2017-reel")
 ```
-
 
 
 # Indice de la fonction publique
@@ -356,7 +333,6 @@ ig_d("ipp", "indicefp", "indicefp-reel-2017-cpih-percent-net-brut-mensuel")
 ```{r}
 ig_d("ipp", "indicefp", "indicefp-reel-2017T2-cpih-percent-net-brut-mensuel")
 ```
-
 
 
 # Contexte macro
@@ -383,13 +359,11 @@ ig_d("eurostat", "nasq_10_nf_tr", "B6G-FR-DE-IT-ES-NL-2017-fr")
 ```
 
 
-
 ## Revenu disponible brut par habitant (B6G)
 
 ```{r}
 ig_d("eurostat", "nasq_10_nf_tr", "B6G-FR-DE-IT-ES-EA20-2017-POP-fr")
 ```
-
 
 
 ## Revenu disponible brut, réel, par personne (B6G_R_HAB)
@@ -415,8 +389,6 @@ ig_d("insee", "IPEA-2021", "43-IPEA-2017")
 ```
 
 
-
-
 # Thèmes reliés
 
 ```{r, echo = F}
@@ -430,8 +402,10 @@ tribble(~ theme,
 
 # Bibliographie
 
-{{< include ../publications/pouvoir-dachat.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("pouvoir-achat-2017")
+```
 
 # Bases de données
 

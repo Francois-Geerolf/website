@@ -5,7 +5,6 @@ metadata-files:
 ---
 
 
-
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
 source(here::here("code", "theme_charts.R"))
@@ -204,8 +203,6 @@ tbl |>
   ) |>
   gt::tab_options(table.font.size = gt::pct(85), container.overflow.x = TRUE)
 ```
-
-
 
 
 ## Évolution de la dépense et du pouvoir d’achat des ménages
@@ -527,7 +524,6 @@ ig_d("eurostat", "nasq_10_nf_tr", "B6G-FR-DE-IT-ES-NL-1999-fr")
 ```
 
 
-
 ```{r, echo = F}
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("index.qmd")'
 # cd ~/iCloud/website/data; /usr/local/bin/R -e 'quarto::quarto_render("pouvoir-achat.qmd")'
@@ -560,8 +556,10 @@ theme_datasets_table("pouvoir-achat")
 
 # Bibliographie
 
-{{< include ../publications/pouvoir-dachat.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("pouvoir-achat")
+```
 
 ```{r, echo = F}
 #| output: asis

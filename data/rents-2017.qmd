@@ -5,7 +5,6 @@ metadata-files:
 ---
 
 
-
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
 source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
@@ -63,7 +62,6 @@ ig_d("insee", "INDICES_LOYERS", "FM-2017-en")
 ```
 
 
-
 ### Paris urban area
 
 ```{r}
@@ -75,11 +73,6 @@ ig_d("insee", "INDICES_LOYERS", "AGGLO-PARIS-2017-en")
 ```{r}
 ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-2017-en")
 ```
-
-
-
-
-
 
 
 ## Rent reference index (IRL)
@@ -137,8 +130,10 @@ theme_datasets_table("loyers")
 
 # Bibliography
 
-{{< include ../publications/purchasing-power.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("rents-2017")
+```
 
 ```{r, echo = F}
 #| output: asis

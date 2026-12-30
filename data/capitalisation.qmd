@@ -124,13 +124,10 @@ theme_datasets_table("capitalisation")
 
 # Bibliographie
 
-## En Anglais
-
-{{< include ../publications/en/Geerolf2013.qmd >}}
-
-
-
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("capitalisation")
+```
 
 ```{r, echo = F}
 #| output: asis

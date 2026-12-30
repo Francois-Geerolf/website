@@ -5,7 +5,6 @@ metadata-files:
 ---
 
 
-
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
 source(here::here("code", "theme_charts.R"))
@@ -397,11 +396,10 @@ tribble(~ theme,
 
 ## Bibliographie
 
-{{< include ../publications/fr/Geerolf2025a.qmd >}}
-
-{{< include ../publications/fr/Geerolf2024d.qmd >}}
-
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("industrie", 3)
+```
 
 ```{r, echo = F}
 #| output: asis

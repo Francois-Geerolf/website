@@ -5,7 +5,6 @@ metadata-files:
 ---
 
 
-
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
 source(here::here("code", "theme_charts.R"))
@@ -76,7 +75,6 @@ readSDMX("https://bdm.insee.fr/series/sdmx/data/SERIES_BDM/001515333+010600351+0
   ) |>
   gt::tab_options(table.width = "auto")
 ```
-
 
 
 ## IRL et loyers, glissement annuel
@@ -229,15 +227,12 @@ ig_d("dhup", "loyers-appartements", "distribution")
 ```
 
 
-
 ## Part des meublés
 
 
 ```{r}
 ig_d("insee", "logement-meubles-petite-couronne", "carte-iris-statique")
 ```
-
-
 
 
 # Pour en savoir plus...
@@ -275,8 +270,10 @@ theme_datasets_table("loyers")
 
 # Bibliographie
 
-{{< include ../publications/pouvoir-dachat.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("loyers")
+```
 
 ```{r, echo = F}
 #| output: asis

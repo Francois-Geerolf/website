@@ -540,25 +540,10 @@ tribble(~ theme,
 
 # Bibliographie
 
-## Français
-
-
-{{< include ../publications/fr/Geerolf2023c.qmd >}}
-
-{{< include ../publications/fr/Geerolf2022.qmd >}}
-
-{{< include ../publications/fr/Geerolf2021b.qmd >}}
-
-{{< include ../publications/fr/Geerolf2021a.qmd >}}
-
-{{< include ../publications/fr/Geerolf2011b.qmd >}}
-
-{{< include ../publications/fr/Geerolf2011a.qmd >}}
-
-## Anglais
-
-{{< include ../working-papers/en/Geerolf2020.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("immobilier")
+```
 
 ```{r, echo = F}
 #| output: asis

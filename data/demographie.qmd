@@ -237,6 +237,12 @@ tribble(~ theme,
   theme_file_updates()
 ```
 
+# Bibliographie
+
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("demographie")
+```
 
 ```{r, echo = F}
 #| output: asis

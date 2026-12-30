@@ -5,7 +5,6 @@ metadata-files:
 ---
 
 
-
 ```{r, echo = FALSE, message = FALSE}
 source(here::here("_rinit.R"))
 source(here::here("code", "lire_html.R"))  # lecture d'insee.fr avec cache et nouvelles tentatives
@@ -62,7 +61,6 @@ ig_d("insee", "INDICES_LOYERS", "FM-2017")
 ```
 
 
-
 ### Agglomération parisienne
 
 ```{r}
@@ -74,11 +72,6 @@ ig_d("insee", "INDICES_LOYERS", "AGGLO-PARIS-2017")
 ```{r}
 ig_d("insee", "INDICES_LOYERS", "SECTEUR-LIBRE-2017")
 ```
-
-
-
-
-
 
 
 ## Indice de Référence des Loyers (IRL)
@@ -136,8 +129,10 @@ theme_datasets_table("loyers")
 
 # Bibliographie
 
-{{< include ../publications/pouvoir-dachat.qmd >}}
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("loyers-2017")
+```
 
 ```{r, echo = F}
 #| output: asis

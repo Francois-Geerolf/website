@@ -177,6 +177,12 @@ source(here::here("code", "theme_datasets.R"))
 theme_datasets_table("macro")
 ```
 
+# Bibliography
+
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("macro")
+```
 
 ```{r, echo = F}
 #| output: asis

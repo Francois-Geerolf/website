@@ -127,13 +127,10 @@ theme_datasets_table("funded-pensions")
 
 # Bibliography
 
-## In English
-
-{{< include ../publications/en/Geerolf2013.qmd >}}
-
-
-
-
+```{r, echo = F}
+source(here::here("code", "theme_biblio.R"))
+theme_bibliography("funded-pensions")
+```
 
 ```{r, echo = F}
 #| output: asis
