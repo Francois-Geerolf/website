@@ -140,7 +140,8 @@ ig_d("bdf", "PAI", "pai-heatmap", root = "en/data")
 tribble(~ theme,
         "inflation",
         "inflation-europe",
-        "inflation-france") |>
+        "inflation-france",
+        "phillips") |>
   theme_file_updates()
 ```
 
@@ -153,8 +154,21 @@ theme_source_datasets("inflation-expectations") |>
 
 # Bibliography
 
+{{< include ../working-papers/en/Geerolf2026zi.qmd >}}
 
-{{< include ../publications/inflation.qmd >}}
+{{< include ../publications/en/Geerolf2023b.qmd >}}
+
+{{< include ../publications/en/Geerolf2023a.qmd >}}
+
+{{< include ../publications/en/Geerolf2022d.qmd >}}
+
+{{< include ../working-papers/en/Geerolf2021.qmd >}}
+
+{{< include ../publications/en/Geerolf2021b.qmd >}}
+
+{{< include ../publications/en/Geerolf2021a.qmd >}}
+
+{{< include ../working-papers/en/Geerolf2019d.qmd >}}
 
 
 ```{r, echo = F}
