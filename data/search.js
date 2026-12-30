@@ -66,7 +66,12 @@
       "#dataset-search a.ds-row.src.sel,#dataset-search a.ds-row.src:hover{background:#cfe3f0}",
       "#dataset-search .src .ds-t{font-weight:600;color:#1d4f72;white-space:normal}",
       "#dataset-search .ds-k.d{background:#e5e5e5;color:#444}",
-      "#dataset-search .ds-k.t{background:#e6efd9;color:#354a1c}",
+      // Themes: same treatment as sources, in the green of the "theme" badge.
+      "#dataset-search .ds-k.t{background:#557a2b;color:#fff}",
+      "#dataset-search a.ds-row.thm{background:#eef5e4;box-shadow:inset 3px 0 0 #557a2b}",
+      "#dataset-search a.ds-row.thm.sel,#dataset-search a.ds-row.thm:hover{background:#dfebcd}",
+      "#dataset-search .thm .ds-t{font-weight:600;color:#354a1c;white-space:normal}",
+      "#dataset-search .thm .ds-logo.ds-theme{color:#557a2b}",
       "#dataset-search .ds-t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
       "#dataset-search .ds-src{flex:0 0 auto;max-width:8rem;overflow:hidden;",
       "text-overflow:ellipsis;white-space:nowrap;font-size:.75rem;font-weight:600;",
@@ -242,7 +247,7 @@
       // repeating it there is just noise. Was the last-modified date (it.m)
       // until it turned out no one reads it and on mobile its fixed-width
       // span squeezed the title down to an unreadable sliver.
-      return '<a class="ds-row' + (it.k === "s" ? " src" : "") + '" role="option" href="' + it.u + '">' + logo +
+      return '<a class="ds-row' + ({ s: " src", t: " thm" }[it.k] || "") + '" role="option" href="' + it.u + '">' + logo +
         '<span class="ds-k ' + it.k + '">' + label[it.k] + "</span>" +
         '<span class="ds-t">' + esc(it.t) + "</span>" +
         (it.k === "d" && it.s && !SRC ? '<span class="ds-src">' + esc(it.s) + "</span>" : "") +
