@@ -2,6 +2,7 @@
 -- En-tête de la page : `racine` (chemin vers la racine du dépôt) et `page` (accueil, ofce, cepii, ife, ucla).
 -- CHOIX : langue       textes disponibles dans la langue de la page
 --         ailleurs     textes qui n'existent que dans l'autre langue, avec la mention
+--                      (page française) et textes marqués « recherche: oui », dans la langue de la page
 --         originaux    (page anglaise) textes écrits d'abord en anglais
 --         traductions  (page anglaise) textes traduits du français
 --         tous         tout, dans l'ordre de la liste
@@ -40,7 +41,9 @@ return { ["travaux"] = function(args, kwargs, meta)
   for _, e in ipairs(liste) do
     local ici, la = e[page], e[autre]
     local orig = e.en and (not e.fr or e.original)
-    local ok = choix == "tous" or (choix == "langue" and ici) or (choix == "ailleurs" and not ici)
+    -- recherche: oui -> sur les pages françaises, avec les articles de recherche en anglais (« ailleurs ») même si une version française existe
+    local rech = page == "fr" and e.recherche
+    local ok = choix == "tous" or (choix == "langue" and ici and not rech) or (choix == "ailleurs" and (not ici or rech))
       or (choix == "originaux" and orig) or (choix == "traductions" and e.fr and e.en and not orig)
     if ok and (" " .. S(e.pages) .. " "):find(" " .. nom .. " ", 1, true) then
       local b = pandoc.read(lire(racine .. "/" .. S(ici or la)), "markdown").blocks

@@ -5,6 +5,7 @@
 #   fr, en    fichier de la version française / anglaise (l'une ou l'autre suffit)
 #   pages     pages où le travail apparaît : accueil ofce cepii ife ucla
 #   original: en   travail bilingue écrit d'abord en anglais (classé avec la recherche sur les pages anglaises)
+#   recherche: oui  travail bilingue classé dans « Articles de recherche » sur la page française, sous son titre français
 #   ucla-fr, ucla-en   note ajoutée après la fiche, sur cette page et dans cette langue
 
 documents:
@@ -93,6 +94,7 @@ documents:
   - fr: working-papers/fr/Geerolf2017c.qmd
     en: working-papers/en/Geerolf2017c.qmd
     original: en
+    recherche: oui
     pages: accueil
   - fr: working-papers/fr/Geerolf2017.qmd
     en: working-papers/en/Geerolf2017b.qmd
