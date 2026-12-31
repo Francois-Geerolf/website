@@ -24,10 +24,6 @@ documents:
     pages: accueil ucla
   - en: working-papers/en/Geerolf2019c.qmd
     pages: accueil ucla
-  - fr: working-papers/fr/Geerolf2017c.qmd
-    en: working-papers/en/Geerolf2017c.qmd
-    original: en
-    pages: accueil
   - fr: working-papers/fr/Geerolf2026n.qmd
     en: working-papers/en/Geerolf2026n.qmd
     pages: accueil ofce ife
@@ -92,6 +88,10 @@ documents:
     pages: accueil ucla
   - fr: working-papers/fr/Geerolf2019b.qmd
     en: working-papers/en/Geerolf2019d.qmd
+    original: en
+    pages: accueil
+  - fr: working-papers/fr/Geerolf2017c.qmd
+    en: working-papers/en/Geerolf2017c.qmd
     original: en
     pages: accueil
   - fr: working-papers/fr/Geerolf2017.qmd
