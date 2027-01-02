@@ -51,13 +51,11 @@ cc_val <- function(x, dec, unite) {
   if (unite == "ans" && abs(round(x, dec)) < 2) unite <- "an"
   paste0(cc_nb(x, dec), if (nzchar(unite)) paste0(if (unite == "millions") " " else "\u00a0", unite))
 }
-# Évolution : flèche bleue (hausse), rouge (baisse), « = » si nulle à l'arrondi.
+# Évolution : signe et couleur, « + » en bleu (hausse), « − » en rouge (baisse), « = » si nulle à l'arrondi.
 cc_fleche <- function(x, dec, unite) {
   if (is.na(x)) return("<span class='cc-nd'>–</span>")
   if (round(x, dec) == 0) return("<span class='cc-eg'>=</span>")
-  sprintf("<span class='%s'><span class='cc-f' aria-hidden='true'>%s</span><span class='visually-hidden'>%s de</span> %s</span>",
-          if (x > 0) "cc-h" else "cc-b", if (x > 0) "▲" else "▼", if (x > 0) "hausse" else "baisse",
-          cc_val(abs(x), dec, unite))
+  sprintf("<span class='%s'>%s%s</span>", if (x > 0) "cc-h" else "cc-b", if (x > 0) "+" else "", cc_val(x, dec, unite))
 }
 cc_ech <- function(x) htmltools::htmlEscape(x, attribute = TRUE)
 
@@ -136,7 +134,7 @@ cc_calcul <- function(l) {
 }
 
 cc_ligne <- function(l) {
-  if (nzchar(l$cle)) {   # ligne des pages thèmes ; liens relatifs à data/
+  if (length(l$cle) && nzchar(l$cle)) {   # ligne des pages thèmes (pas de colonne cle chez la Dares) ; liens relatifs à data/
     r <- cc_tc$tc_ligne(l$cle, cc_tc$cat, "FR", NULL, reel = TRUE)
     return(if (is.null(r)) "" else gsub("href='", "href='../", r$html, fixed = TRUE))
   }
@@ -165,7 +163,7 @@ cc_style <- "<style>
 .cc .cc-g { width: 130px; text-align: center; } .cc-g svg { vertical-align: middle; max-width: 100%; }
 .cc-s { display: block; font-size: .78rem; font-weight: 400; color: #6c757d; }
 .cc-h, .cc-b { font-weight: 600; white-space: nowrap; } .cc-h { color: #003399; } .cc-b { color: #C0392B; }
-.cc-f { font-size: .75em; } .cc-eg { color: #6c757d; } .cc-nd { color: #adb5bd; } .cc sup { color: #C77700; }
+.cc-eg { color: #6c757d; } .cc-nd { color: #adb5bd; } .cc sup { color: #C77700; }
 .cc-note { font-size: .8rem; color: #5f6b76; line-height: 1.45; }
 /* Version compacte selon la largeur du tableau et non de l'écran : le sommaire
    latéral le rétrécit sur tablette. */
@@ -218,7 +216,7 @@ cc_sections <- function() {
   brut("<p class='cc-note'>Cliquer sur un indicateur ouvre sa page de données. ",
        "<b>Sur un an</b> et <b>sur 10 ans</b> : évolution en % pour les montants, les volumes et les effectifs, en points (pt) pour les taux, dans l'unité de l'indicateur pour les indices de climat, les soldes et les durées. ",
        "Pour les indicateurs « sur un an » (prix, salaire par tête, loyers), la colonne « sur un an » compare le rythme actuel à celui d'il y a un an, et « sur 10 ans » donne la hausse cumulée. ",
-       "La flèche indique le sens de l'évolution, pas si elle est favorable. ",
+       "Le signe et la couleur indiquent le sens de l'évolution (bleu : hausse, rouge : baisse), pas si elle est favorable. ",
        "<b>Réel</b> : corrigé de l'indice harmonisé (IPCH) plutôt que de l'IPC ; pourquoi : <a href='../IPC-ou-IPCH.html'>IPC ou IPCH ?</a> ",
        "<b>Salaire à poste donné</b> : salaire net « à structure constante » ; l'Insee ne l'a pas publié pour le privé en 2022 et en 2024, ni pour l'État depuis 2021 ; les années manquantes sont estimées, et la dernière année montrée pour le privé est la dernière publiée. ",
        "<b>Pouvoir d'achat hors revenus du patrimoine</b> : hors intérêts, dividendes et assurance-vie, nets des intérêts versés ; calculs de l'auteur d'après les comptes nationaux. ",

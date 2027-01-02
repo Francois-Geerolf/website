@@ -77,14 +77,12 @@ tc_val <- function(x, dec, unite) {
     "ans" = paste0(n, "\u00a0", if (abs(round(x, dec)) == 1) "year" else "years"),
     "millions" = paste(n, "million"), paste0(n, "\u00a0", unite)))
 }
-# Évolution : flèche bleue (hausse), rouge (baisse), « = » si nulle à l'arrondi.
+# Évolution : signe et couleur, « + » en bleu (hausse), « − » en rouge (baisse), « = » si nulle à l'arrondi.
 tc_fleche <- function(x, dec, unite) {
   if (is.na(x)) return("<span class='cc-nd'>–</span>")
   if (round(x, dec) == 0) return("<span class='cc-eg'>=</span>")
   if (unite == "%" && abs(x) >= 1000) dec <- 0
-  sprintf("<span class='%s'><span class='cc-f' aria-hidden='true'>%s</span><span class='visually-hidden'>%s</span> %s</span>",
-          if (x > 0) "cc-h" else "cc-b", if (x > 0) "▲" else "▼",
-          if (x > 0) tc_tr("hausse de", "up") else tc_tr("baisse de", "down"), tc_val(abs(x), dec, unite))
+  sprintf("<span class='%s'>%s%s</span>", if (x > 0) "cc-h" else "cc-b", if (x > 0) "+" else "", tc_val(x, dec, unite))
 }
 
 # Séries -----------------------------------------------------------------------
@@ -310,8 +308,8 @@ theme_cles <- function(theme, reel = FALSE) {
   s <- unique(champ("source")); s <- ifelse(s %in% names(tc_sources), tc_sources[s], s)
   s <- vapply(strsplit(s, "|", fixed = TRUE), function(x) x[min(length(x), tc_tr(1, 2))], "")
   note <- c(tc_tr("Cliquer sur un indicateur ouvre sa page de données.", "Click an indicator to open its data page."),
-    tc_tr("Évolutions en % pour les montants, les prix et les volumes, en points (pt) pour les taux, sinon dans l'unité de l'indicateur ; la flèche indique le sens de l'évolution, pas si elle est favorable.",
-          "Changes in % for amounts, prices and volumes, in percentage points (pp) for rates, otherwise in the indicator's own unit; the arrow shows the direction of the change, not whether it is good news."),
+    tc_tr("Évolutions en % pour les montants, les prix et les volumes, en points (pt) pour les taux, sinon dans l'unité de l'indicateur ; le signe et la couleur indiquent le sens de l'évolution (bleu : hausse, rouge : baisse), pas si elle est favorable.",
+          "Changes in % for amounts, prices and volumes, in percentage points (pp) for rates, otherwise in the indicator's own unit; the sign and colour show the direction of the change (blue: up, red: down), not whether it is good news."),
     if (any(champ("evol") == "ga")) sprintf(tc_tr("Pour les indicateurs « sur un an », la colonne « Sur un an » compare le rythme actuel à celui d'il y a un an, et « %s » donne l'évolution cumulée.",
           "For indicators measured \u201cover one year\u201d, the \u201cOver one year\u201d column compares the current rate with that of a year ago, and \u201c%s\u201d gives the cumulative change."), long),
     if (any(champ("deflate") == "TRUE")) tc_tr("Réel : corrigé de l'indice des prix à la consommation harmonisé (IPCH), du dernier mois du trimestre pour le salaire mensuel de base et le salaire horaire, du mois pour le Smic (mois pas encore publié : inflation sur un an du dernier mois connu), moyen sur la période sinon ; les courbes sont en réel. Un seul chiffre par case : indicateur non déflaté.",
